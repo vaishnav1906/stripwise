@@ -4,19 +4,21 @@ import { Link } from "react-router-dom";
 import { SearchBox } from "../components/SearchBox";
 import { asOfText, data } from "../lib/data";
 import { useTitle } from "../lib/useTitle";
+import { useT } from "../lib/i18n";
 
 const POPULAR = ["paracetamol", "metformin", "amlodipine", "pantoprazole", "atorvastatin", "cetirizine", "vitamin d3", "amoxicillin", "oral rehydration"];
 
 export default function Home() {
   useTitle("");
+  const t = useT();
   // only suggest searches that actually find something
   const popular = useMemo(() => POPULAR.filter((q) => data.search.search(q, 1).length > 0), []);
 
   return (
     <div className="stack">
       <section className="hero">
-        <h1>Same medicine. Smaller price.</h1>
-        <p className="lead">Search the official Jan Aushadhi generics, or compare the price on your own strip.</p>
+        <h1>{t("home.title")}</h1>
+        <p className="lead">{t("home.lead")}</p>
         <div style={{ maxWidth: 640, marginInline: "auto" }}>
           <SearchBox />
         </div>

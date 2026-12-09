@@ -10,6 +10,7 @@ import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
 import { buildShards } from "./ingest/shards";
+import { nameFile } from "../src/lib/shardTypes";
 import { BRANDS_CREDIT } from "../src/lib/sources";
 import type { DataFile } from "../src/lib/types";
 
@@ -149,7 +150,7 @@ function main() {
     mkdirSync(dir, { recursive: true });
   }
   for (const [name, text] of shardBuild.shards) writeFileSync(`public/data/shards/${name}.json`, text);
-  for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${name}.json`, text);
+  for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${nameFile(name)}`, text);
   writeFileSync("public/data/manifest.json", `${JSON.stringify(shardBuild.manifest, null, 2)}
 `);
   const sizes = [...shardBuild.shards.values()].map((t) => t.length).sort((a, b) => a - b);

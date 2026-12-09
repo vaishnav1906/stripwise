@@ -17,11 +17,11 @@
     "pmbi": 2000,
     "brands": 173750,
     "chains": 914,
-    "groups": 9739,
+    "groups": 9730,
     "shards": 1295,
-    "nameFiles": 1229
+    "nameFiles": 2145
   },
-  "digest": "19e7ea8f",
+  "digest": "dada04e4",
   "quarantine": {
     "rows": 79567,
     "leaked": 0

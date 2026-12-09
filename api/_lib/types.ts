@@ -22,5 +22,6 @@ export type LookupMatch = {
 
 export type LookupEvent =
   | { type: "step"; id: string; label: string; state: StepState; detail?: string }
+  | { type: "status"; enabled: boolean }
   | { type: "result"; status: "ok"; source: string; matches: LookupMatch[]; at: string }
   | { type: "result"; status: "blocked" | "not_found" | "error" | "busy" | "disabled"; message: string };

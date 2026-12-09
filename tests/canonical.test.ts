@@ -43,3 +43,13 @@ describe("canonical equivalence key", () => {
     expect(key("Paracetamol Tablets IP 500 mg")).toMatch(/^[0-9a-z]{22}$/);
   });
 });
+
+describe("thyroxine names", () => {
+  it("treats the IP name 'Thyroxine Sodium' and 'Levo-Thyroxine Sodium' as levothyroxine", () => {
+    const k = key("Levothyroxine Sodium Tablets IP 50 mcg");
+    expect(key("Thyroxine Sodium Tablets IP 50mcg")).toBe(k);
+    expect(key("Levo-Thyroxine Sodium Tablets IP 50 mcg")).toBe(k);
+    expect(key("Thyroxine (50mcg)", "tablet")).toBe(k);
+    expect(key("Thyroxine Sodium Tablets IP 25mcg")).not.toBe(k);
+  });
+});

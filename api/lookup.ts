@@ -40,6 +40,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   };
 
   if (req.method !== "GET") return stop(405, { type: "result", status: "error", message: "Use GET." });
+  // the app asks once whether live lookup is on, so it never shows a button that can only say "switched off"
+  if (new URL(req.url ?? "/", "http://localhost").searchParams.get("status") === "1") {
+    return stop(200, { type: "status", enabled: liveScraperEnabled() });
+  }
   // OFF unless explicitly switched on (ENABLE_LIVE_SCRAPER=true): pharmacy sites' terms ask for written permission
   if (!liveScraperEnabled()) {
     return stop(200, { type: "result", status: "disabled", message: "Live lookup is switched off right now." });

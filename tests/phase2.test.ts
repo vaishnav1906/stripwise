@@ -195,7 +195,7 @@ describe("pharmacy links", () => {
       pharmeasy: "https://pharmeasy.in/search/all?name=Dolo%20650",
       "tata-1mg": "https://www.1mg.com/search/all?name=Dolo%20650",
       apollo: "https://www.apollopharmacy.in/search-medicines/dolo%20650",
-      netmeds: "https://www.netmeds.com/catalogsearch/result?q=Dolo%20650",
+      netmeds: "https://www.netmeds.com/products?q=Dolo%20650",
     });
   });
   it("can't be turned into markup, a script or another site", () => {
@@ -252,5 +252,16 @@ describe("community price reports", () => {
     expect(await store.list("br-1")).toHaveLength(0);
     mem.set("stripwise.prices.v1", "not json");
     expect(await store.list("br-1")).toEqual([]); // a broken entry never breaks the app
+  });
+});
+
+import { nameFile } from "../src/lib/shardTypes";
+describe("name index file names", () => {
+  it("never uses a Windows device name (con, prn, aux, nul, com1, lpt1)", () => {
+    expect(nameFile("con")).toBe("_con.json");
+    expect(nameFile("aux")).toBe("_aux.json");
+    expect(nameFile("com1")).toBe("_com1.json");
+    expect(nameFile("co")).toBe("co.json");
+    expect(nameFile("cof")).toBe("cof.json");
   });
 });

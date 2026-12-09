@@ -2,10 +2,16 @@
 const KEY = "stripwise.list.v1";
 
 export type ListItem = {
-  /** Catalogue id of the official generic */
+  /** Product id: "ja-<code>" for an official generic, "br-…"/"ch-…" for a brand or chain product */
   id: string;
+  /** For brand and chain products: the data file that holds it */
+  shard?: string;
   /** Tablets (or ml) used per day, optional */
   perDay?: number;
+  /** Or a custom amount per month (wins over perDay) */
+  perMonth?: number;
+  /** Which option the person is thinking of */
+  choice?: "current" | "brand" | "generic";
   /** What the person pays today, optional */
   yourPrice?: number;
   yourQty?: number;
@@ -23,7 +29,9 @@ function isItem(x: unknown): x is ListItem {
   if (!x || typeof x !== "object") return false;
   const v = x as Record<string, unknown>;
   const num = (n: unknown) => n === undefined || (typeof n === "number" && Number.isFinite(n) && n >= 0);
-  return typeof v.id === "string" && num(v.perDay) && num(v.yourPrice) && num(v.yourQty);
+  const okShard = v.shard === undefined || (typeof v.shard === "string" && /^[0-9a-z]{2}$/.test(v.shard));
+  const okChoice = v.choice === undefined || v.choice === "current" || v.choice === "brand" || v.choice === "generic";
+  return typeof v.id === "string" && v.id.length <= 40 && okShard && okChoice && num(v.perDay) && num(v.perMonth) && num(v.yourPrice) && num(v.yourQty);
 }
 
 export function loadList(): ListItem[] {
@@ -44,9 +52,9 @@ export function saveList(items: ListItem[]) {
   window.dispatchEvent(new Event("stripwise-list"));
 }
 
-export function addToList(id: string): ListItem[] {
+export function addToList(id: string, shard?: string): ListItem[] {
   const items = loadList();
-  if (!items.some((i) => i.id === id)) items.push({ id });
+  if (!items.some((i) => i.id === id)) items.push(shard ? { id, shard } : { id });
   saveList(items);
   return items;
 }

@@ -8,6 +8,11 @@ Live: https://stripwise-weld.vercel.app
 
 ## What it does
 
+- **Search brands and generics together**, with suggestions as you type (173,000+ brands and the official generics), showing pack size and form.
+- **Three-tier comparison** for any product: (1) the brand itself, its listed MRP and search links to Wellness Forever, PharmEasy, Tata 1mg, Apollo Pharmacy and Netmeds; (2) every other brand with exactly the same composition, cheapest per unit first, with an "Established pharma only" filter; (3) the Jan Aushadhi equivalent (with drug code) and generic chains (Zeelab, DavaIndia). No store price is ever invented; no saving is ever computed across different units; NTI and modified-release medicines get a caution and no "best saving" badge.
+- **Report price paid** (kept on the device only), shown back as a 30-day median.
+- **Card for the pharmacist**: a 1080x1350 PNG made on the phone (English + Hindi note), to download or share on WhatsApp, also for a whole household list.
+- **My medicines** household calculator: dose frequency, the option chosen per medicine, and monthly and yearly savings.
 - **Search** the official Jan Aushadhi list (generic names, typo tolerant, synonyms such as "vit d3").
 - **Check my strip**: enter the composition, form, pack size and price from your strip. Results are shareable links.
 - **Exact matching only.** A medicine is called equivalent only when active ingredients, each strength, form and release type (ordinary, slow, gastro-resistant) all match. Same ingredient at a different strength is shown separately and labelled *not interchangeable*. "Probable" matches ask you to check each part.

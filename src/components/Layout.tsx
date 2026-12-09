@@ -2,6 +2,9 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
 import { useMyList } from "../lib/useMyList";
+import { useT } from "../lib/i18n";
+import { stopSpeaking } from "../lib/speech";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const REPO = "https://github.com/vaishnav1906/stripwise";
 
@@ -25,17 +28,19 @@ export function Layout() {
   const list = useMyList();
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
+  const t = useT();
 
   // a new page: start at the top and move focus to the content, so keyboard and screen-reader users aren't stranded
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
     main.current?.focus({ preventScroll: true });
+    stopSpeaking(); // a new page: stop reading the old one aloud
   }, [pathname]);
 
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to the content
+        {t("skip")}
       </a>
       {data.meta.sample && (
         <div className="sample-banner" role="alert">
@@ -47,16 +52,17 @@ export function Layout() {
           <Logo />
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>
-              Search
+              {t("nav.search")}
             </NavLink>
-            <NavLink to="/photo">Photo</NavLink>
-            <NavLink to="/check">Check my strip</NavLink>
+            <NavLink to="/photo">{t("nav.photo")}</NavLink>
+            <NavLink to="/check">{t("nav.check")}</NavLink>
             <NavLink to="/list">
-              My medicines {list.length > 0 && <span className="badge" aria-label={`${list.length} saved`}>{list.length}</span>}
+              {t("nav.list")} {list.length > 0 && <span className="badge" aria-label={`${list.length}`}>{list.length}</span>}
             </NavLink>
-            <NavLink to="/coverage">What's covered</NavLink>
-            <NavLink to="/about">About</NavLink>
+            <NavLink to="/coverage">{t("nav.coverage")}</NavLink>
+            <NavLink to="/about">{t("nav.about")}</NavLink>
           </nav>
+          <LanguageSwitcher />
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1} className="wrap">
@@ -64,10 +70,10 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="wrap">
-          <p>
-            <strong>Information only, not medical advice.</strong> StripWise compares prices. It never tells you to change a
-            medicine. Ask your doctor or pharmacist before you switch.
+          <p data-testid="footer-disclaimer">
+            <strong>{t("footer.disclaimer")}</strong>
           </p>
+          <p className="small">{t("footer.names")}</p>
           <p>
             Prices: Jan Aushadhi product and MRP list, Pharmaceuticals &amp; Medical Devices Bureau of India (PMBI), as of{" "}
             {asOfText()}.{" "}

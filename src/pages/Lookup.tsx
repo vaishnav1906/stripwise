@@ -5,6 +5,8 @@ import { AskAI } from "../components/AskAI";
 import { LiveLookup } from "../components/LiveLookup";
 import { buildNotFoundPrompt, notFoundSearches } from "../lib/prompts";
 import { useTitle } from "../lib/useTitle";
+import { liveLookupEnabled } from "../lib/lookupClient";
+import { useAsync } from "../lib/useAsync";
 
 /** The "this isn't in our list" page: three ways forward, none of them a dead end. */
 export default function Lookup() {
@@ -13,6 +15,7 @@ export default function Lookup() {
   const navigate = useNavigate();
   const [text, setText] = useState(q);
   useTitle(q ? `“${q}” isn't in our list yet` : "Look up a brand");
+  const live = useAsync(() => liveLookupEnabled(), []);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -39,8 +42,8 @@ export default function Lookup() {
       <header>
         <h1 data-testid="not-listed">“{q}” isn't in our list yet</h1>
         <p className="muted">
-          Our list is the official Jan Aushadhi generics, and brand names like this usually aren't in it. Here are three ways to
-          keep going.
+          We couldn't find it among the official Jan Aushadhi generics or the 170,000+ brands in our catalogue. Check the spelling,
+          or try one of these ways to keep going.
         </p>
       </header>
 
@@ -52,7 +55,7 @@ export default function Lookup() {
 
       <AskAI title="2. Check it yourself" prompt={buildNotFoundPrompt(q)} searches={notFoundSearches(q)} />
 
-      <LiveLookup query={q} />
+      {live.data === true && <LiveLookup query={q} />}
     </div>
   );
 }

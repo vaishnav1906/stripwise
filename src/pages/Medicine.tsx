@@ -15,6 +15,9 @@ import { buildPrompt, medicineSearches } from "../lib/prompts";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
+import { TierView } from "../components/TierView";
+import { shards } from "../lib/shards";
+import { useAsync } from "../lib/useAsync";
 
 export default function MedicinePage() {
   const { id = "" } = useParams();
@@ -22,6 +25,8 @@ export default function MedicinePage() {
   useTitle(m ? m.name : "Medicine not found");
   const list = useMyList();
   const [values, setValues] = useState<CalcValues>({ price: "", qty: m?.packQty ? String(m.packQty) : "", perDay: "" });
+  const key = m?.canonicalKey ?? null;
+  const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
   if (!m) return <NotFound what="medicine" />;
 
   const inList = list.some((i) => i.id === m.id);
@@ -105,6 +110,13 @@ export default function MedicinePage() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {tiers.data && tiers.data.products.length > 1 && (
+        <section className="stack">
+          <h2>Brands with exactly this composition</h2>
+          <TierView group={tiers.data} referenceId={tiers.data.products.some((p) => p.id === m.id) ? m.id : null} perDay={Number(values.perDay) || undefined} />
         </section>
       )}
 

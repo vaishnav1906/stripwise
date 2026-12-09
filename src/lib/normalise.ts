@@ -70,6 +70,8 @@ export function comparableStrength(s: Strength): string {
 const SALT_SYNONYMS: Record<string, string> = {
   amoxycillin: "amoxicillin", acetaminophen: "paracetamol", "clavulanic acid": "potassium clavulanate",
   clavulanate: "potassium clavulanate", "clavulanate potassium": "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
+  // "Thyroxine Sodium Tablets IP" is the Indian Pharmacopoeia name for levothyroxine sodium
+  "thyroxine sodium": "levothyroxine", "levo thyroxine": "levothyroxine", "levo thyroxine sodium": "levothyroxine",
   "vitamin d3": "cholecalciferol", colecalciferol: "cholecalciferol", frusemide: "furosemide",
   albuterol: "salbutamol", glyburide: "glibenclamide", rifampin: "rifampicin", adrenaline: "epinephrine",
   "vitamin c": "ascorbic acid", "vitamin b12": "cyanocobalamin", "vitamin b6": "pyridoxine",

@@ -48,7 +48,7 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
       const p = namePrefix(s.name);
       if (p) {
         const list = names.get(p) ?? [];
-        list.push([s.name, s.id, shardOf(s.canonicalKey)]);
+        list.push([s.name, s.id, shardOf(s.canonicalKey), s.unitSize, s.parsed.form, s.parsed.release]);
         names.set(p, list);
       }
     }

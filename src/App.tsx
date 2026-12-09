@@ -10,6 +10,7 @@ import MyList from "./pages/MyList";
 import NotFound from "./pages/NotFound";
 import Photo from "./pages/Photo";
 import Print from "./pages/Print";
+import ProductPage from "./pages/Product";
 import ReadStrip from "./pages/ReadStrip";
 import Search from "./pages/Search";
 
@@ -27,6 +28,7 @@ export const routes = (
       <Route index element={<Home />} />
       <Route path="search" element={<Search />} />
       <Route path="m/:id" element={<MedicinePage />} />
+      <Route path="p/:shard/:id" element={<ProductPage />} />
       <Route path="lookup" element={<Lookup />} />
       <Route path="check" element={<Check />} />
       <Route path="photo" element={<Photo />} />

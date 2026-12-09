@@ -1,4 +1,5 @@
-// Search links to pharmacies' own websites, opened in the person's browser. StripWise never reads these sites and
+// Search links to pharmacies' own websites, opened in the person's browser. All five were opened by hand on
+// 9 Dec 2026 and landed on search results for "Dolo 650". StripWise never reads these sites and
 // never shows a price for them unless one was observed (cached, with a date) or reported by people. No discount
 // percentages are ever made up: without a price the row simply says "Check live price on <store>".
 
@@ -27,7 +28,8 @@ export const STORES: Store[] = [
   { id: "tata-1mg", name: "Tata 1mg", searchUrl: (t) => `https://www.1mg.com/search/all?name=${q(t)}` },
   // Apollo's search lives in the path and is case-sensitive: lower case finds results
   { id: "apollo", name: "Apollo Pharmacy", searchUrl: (t) => `https://www.apollopharmacy.in/search-medicines/${encodeURIComponent(cleanSearchQuery(t).toLowerCase())}` },
-  { id: "netmeds", name: "Netmeds", searchUrl: (t) => `https://www.netmeds.com/catalogsearch/result?q=${q(t)}` },
+  // the old /catalogsearch/result address now returns 404 (checked 9 Dec 2026); /products?q= is the live search
+  { id: "netmeds", name: "Netmeds", searchUrl: (t) => `https://www.netmeds.com/products?q=${q(t)}` },
 ];
 
 export function storeById(id: StoreId): Store {

@@ -111,12 +111,17 @@ export class LocalPriceReportStore implements PriceReportStore {
 
   private write(list: CommunityPriceReport[]) {
     this.storage.setItem(KEY, JSON.stringify(list.slice(-MAX)));
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("stripwise-prices"));
   }
 
   async add(input: NewReport, listedUnitPrice: number | null) {
     const result = validateReport(input, listedUnitPrice);
     if (result.ok) this.write([...this.read(), result.report]);
     return result;
+  }
+
+  async all() {
+    return this.read();
   }
 
   async list(skuId: string) {

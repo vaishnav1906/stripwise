@@ -170,3 +170,53 @@ pre.prompt { white-space: pre-wrap; background: var(--surface-2); border: 1px so
   .nav a { padding: 7px 10px; font-size: 0.9rem; }
   .search { flex-direction: column; }
 }
+
+/* ---------------- Phase 3: search suggestions, tiers, stores, dialogs, cards ---------------- */
+.suggest-wrap { position: relative; }
+.suggestions { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); max-height: min(60vh, 440px); overflow-y: auto; }
+.suggestions li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+.suggestions li.active, .suggestions li:hover { background: var(--brand-soft); }
+.suggestions .s-name { font-weight: 600; }
+.suggestions .s-detail { font-size: 0.85rem; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.suggestions .s-tag { font-weight: 400; color: var(--brand-strong); font-size: 0.85rem; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 999px; padding: 2px 4px 2px 8px; }
+.lang-switch button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; padding: 5px 9px; border-radius: 999px; cursor: pointer; min-height: 32px; }
+.lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); font-weight: 600; }
+.listen-btn[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+
+.form-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 6px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.8rem; text-transform: capitalize; color: var(--text); vertical-align: middle; }
+.release-pill { text-decoration: none; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.03em; padding: 1px 6px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); cursor: help; }
+
+.caution-banner { border-width: 2px; font-size: 1rem; }
+.tier-title { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin: 0 0 8px; }
+.tier-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: 0.95rem; flex: none; }
+.tier1 { border: 2px solid var(--brand); }
+.tier-card h4 { font-size: 1.02rem; }
+.tier-card .source { font-size: 0.8rem; }
+.drug-code { font-size: 0.95rem; padding: 6px 12px; }
+.saving { color: var(--ok); }
+.ok-chip { background: var(--ok-bg); color: var(--ok); border-color: transparent; font-weight: 700; }
+.warn-text { color: var(--warn); font-weight: 600; }
+
+.store-rows { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.store-rows li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.store-rows .store-name { font-weight: 600; }
+.store-rows .store-price { grid-column: 1; font-size: 0.95rem; }
+.store-rows .btn { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+@media (max-width: 520px) {
+  .store-rows li { grid-template-columns: 1fr; }
+  .store-rows .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.segmented button { border: 0; background: transparent; color: var(--text); padding: 7px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; min-height: 36px; }
+.segmented button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); font-weight: 600; }
+
+.linklike { background: none; border: 0; padding: 4px 0; color: var(--brand-strong); font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
+
+.report-dialog { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; max-width: min(520px, 94vw); width: 100%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.report-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.form-error { color: var(--danger); background: var(--danger-bg); padding: 8px 10px; border-radius: 8px; margin: 10px 0 0; }
+
+.card-preview { width: 100%; max-width: 360px; border: 1px solid var(--border); border-radius: 12px; display: block; }
+.household .big { font-size: 1.6rem; }

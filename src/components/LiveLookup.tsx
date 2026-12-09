@@ -53,6 +53,7 @@ export function LiveLookup({ query }: { query: string }) {
     setPhase({ kind: "running", steps });
     try {
       for await (const event of streamLookup(query, controller.signal)) {
+        if (event.type === "status") continue;
         if (event.type === "step") {
           steps = withStep(steps, event);
           setPhase({ kind: "running", steps });

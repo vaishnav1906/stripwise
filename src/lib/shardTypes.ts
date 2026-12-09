@@ -15,8 +15,8 @@ export type ShardGroup = [string, Form, Release, 0 | 1, ShardItem[]];
 
 export type ShardFile = { v: number; g: Record<string, ShardGroup> };
 
-/** [name, id, shard] for brand and chain products, filed by the first letters of the name */
-export type NameEntry = [string, string, string];
+/** [name, id, shard, pack, form, release] for brand and chain products, filed by the first letters of the name */
+export type NameEntry = [string, string, string, string, Form, Release];
 /** A name file is either the entries, or (when it would be big) a note that it is split by one more letter */
 export type NamesFile = { v: number; n: NameEntry[] } | { v: number; split: string[] };
 
@@ -72,4 +72,13 @@ export function toProduct(i: ShardItem): Product {
 export function namePrefix(text: string, length = 2): string | null {
   const clean = text.toLowerCase().replace(/[^a-z0-9]/g, "");
   return clean.length >= length ? clean.slice(0, length) : null;
+}
+
+/**
+ * The file a name prefix is stored in. Windows reserves CON, PRN, AUX and NUL (and COM1-9, LPT1-9) as device
+ * names: a file called con.json can't exist there, so those prefixes get a leading underscore.
+ */
+const RESERVED = /^(?:con|prn|aux|nul|com\d|lpt\d)$/;
+export function nameFile(prefix: string): string {
+  return `${RESERVED.test(prefix) ? `_${prefix}` : prefix}.json`;
 }

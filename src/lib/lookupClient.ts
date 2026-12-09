@@ -38,3 +38,26 @@ export async function* streamLookup(query: string, signal?: AbortSignal, fetchFn
   const last = rest ? parse(rest) : null;
   if (last) yield last;
 }
+
+let statusPromise: Promise<boolean> | null = null;
+
+/**
+ * Is the live lookup switched on? Asked once per visit. Any failure counts as "off", so the app never offers a
+ * button that can only end in "switched off".
+ */
+export function liveLookupEnabled(fetchFn: typeof fetch = fetch): Promise<boolean> {
+  // a slow or hanging answer counts as "off" after 4 seconds
+  statusPromise ??= fetchFn("/api/lookup?status=1", { signal: AbortSignal.timeout?.(4000) })
+    .then((r) => (r.ok ? r.text() : ""))
+    .then((t) => {
+      const e = JSON.parse(t.trim().split(/\r?\n/)[0] || "{}");
+      return e?.type === "status" && e.enabled === true;
+    })
+    .catch(() => false);
+  return statusPromise;
+}
+
+/** For tests */
+export function resetLiveStatus() {
+  statusPromise = null;
+}

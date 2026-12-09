@@ -1,0 +1,225 @@
+// The 3-tier comparison on screen. Safety rules carried over from the engine:
+//   - no saving is ever shown between different units (it shows each unit price instead);
+//   - NTI and modified-release medicines get a caution banner and no "best saving" badge;
+//   - every price says where it comes from and when.
+import { AlertTriangle, BadgeCheck, ExternalLink, MessageSquarePlus, Store } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { compareGroup, type Alternative, type Comparison } from "../lib/compare";
+import { asOfText } from "../lib/data";
+import { rupees, rupeesShort } from "../lib/money";
+import { aggregate } from "../lib/priceReports";
+import { shardOf } from "../lib/canonical";
+import type { Product, ProductGroup } from "../lib/shardTypes";
+import { LISTED_MRP_LABEL } from "../lib/sources";
+import { useReports } from "../lib/useReports";
+import { unitName, useT } from "../lib/i18n";
+import { comparisonSpeech } from "../lib/speech";
+import { ListenButton } from "./ListenButton";
+import { FormBadge } from "./FormBadge";
+import { PharmacistCardButton } from "./PharmacistCard";
+import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
+import { ReportPrice } from "./ReportPrice";
+
+const unitWord = (p: Product) => p.unitType;
+
+export function sourceLabel(p: Product): string {
+  return p.source === "pmbi" ? `PMBI official list, ${asOfText()}` : LISTED_MRP_LABEL;
+}
+
+function PriceLine({ p }: { p: Product }) {
+  const t = useT();
+  return (
+    <p className="small" style={{ margin: "4px 0" }}>
+      {p.mrp > 0 ? (
+        <>
+          <span className="price">{t("tiers.for", { price: rupees(p.mrp), pack: p.unitSize })}</span>
+          {p.unitPrice !== null && <span className="price"> · {t("tiers.perUnit", { price: rupeesShort(p.unitPrice), unit: unitName(t.lang, unitWord(p)) })}</span>}
+        </>
+      ) : (
+        t("tiers.noListed")
+      )}
+      <span className="muted source"> · {sourceLabel(p)}</span>
+    </p>
+  );
+}
+
+function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product | null; badge: boolean }) {
+  const t = useT();
+  if (!refProduct) return null;
+  const u = (p: Product) => unitName(t.lang, unitWord(p));
+  if (!a.comparable) {
+    return (
+      <p className="small muted" data-testid="no-comparison">
+        {t("saving.notCompared", { unit: u(a.product), refUnit: u(refProduct) })}
+      </p>
+    );
+  }
+  if (a.savingPerUnit === null) return null;
+  if (a.savingPerUnit <= 0) {
+    return <p className="small muted">{a.savingPerUnit === 0 ? t("saving.same") : t("saving.more", { amount: rupeesShort(-a.savingPerUnit), unit: u(a.product) })}</p>;
+  }
+  return (
+    <p className="small saving" data-testid="saving">
+      {badge && (
+        <span className="chip ok-chip" data-testid="best-saving">
+          <BadgeCheck size={14} aria-hidden="true" /> {t("saving.best")}
+        </span>
+      )}{" "}
+      {t("saving.save", { amount: rupeesShort(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
+      {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
+    </p>
+  );
+}
+
+function Community({ productId }: { productId: string }) {
+  const t = useT();
+  const reports = useReports();
+  const agg = aggregate(reports, productId);
+  if (agg.length === 0) return null;
+  const best = [...agg].sort((a, b) => a.medianUnitPrice - b.medianUnitPrice)[0];
+  return (
+    <p className="small" data-testid="community-price">
+      {t("tiers.reported", { price: rupeesShort(best.medianUnitPrice), store: best.store, count: best.count })}
+    </p>
+  );
+}
+
+function ProductCard({ a, comparison, shard, onReport, refProduct }: { a: Alternative; comparison: Comparison; shard: string; onReport: (p: Product) => void; refProduct: Product | null }) {
+  const p = a.product;
+  const t = useT();
+  return (
+    <li className="card tier-card" data-testid="tier-item" data-id={p.id}>
+      <div className="row between">
+        <div>
+          <h4 style={{ margin: 0 }}>
+            {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
+          </h4>
+          <p className="small muted" style={{ margin: "2px 0" }}>
+            {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
+          </p>
+        </div>
+        {p.drugCode ? <span className="chip brand drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
+      </div>
+      <PriceLine p={p} />
+      <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} />
+      <Community productId={p.id} />
+      <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
+        <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
+      </button>
+    </li>
+  );
+}
+
+export function TierView({ group, referenceId, perDay }: { group: ProductGroup; referenceId: string | null; perDay?: number }) {
+  const t = useT();
+  const [establishedOnly, setEstablishedOnly] = useState(false);
+  const [reporting, setReporting] = useState<Product | null>(null);
+  const reports = useReports();
+  const shard = shardOf(group.key);
+  const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
+  const community = ref ? aggregate(reports, ref.id) : [];
+  const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community });
+  const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
+  const card = (a: Alternative) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} />;
+
+  return (
+    <section className="stack tiers" aria-label="Same medicine, compared" data-testid="tiers">
+      {c.caution.text && (
+        <div className="callout warn caution-banner" role="alert" data-testid="caution-banner">
+          <AlertTriangle size={22} aria-hidden="true" />
+          <span>
+            <strong>{t("caution.text")}</strong> {c.caution.nti ? t("caution.nti") : t("caution.release")}
+          </span>
+        </div>
+      )}
+
+      <p className="small muted">
+        {t("tiers.same")} <FormBadge form={group.form} release={group.release} />{" "}
+        <span data-testid="descriptor">{ingredientsFromDescriptor(group.descriptor).join(" + ")}</span>
+      </p>
+
+      <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
+
+      {c.tier1 && (
+        <section className="card tier1" data-testid="tier1">
+          <h2 className="tier-title"><span className="tier-num">1</span> {c.tier1.product.name}</h2>
+          <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.manufacturer}</p>
+          <PriceLine p={c.tier1.product} />
+          <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
+          <ul className="store-rows" data-testid="store-rows">
+            {c.tier1.stores.map((s) => (
+              <li key={s.store} data-store={s.store}>
+                <span className="store-name">{s.store === "local" ? t("tiers.local") : s.name}</span>
+                <span className="store-price">
+                  {s.price.kind === "mrp" && <>{rupees(s.price.value)} <span className="muted small">· {s.price.asOf}</span></>}
+                  {s.price.kind === "cached" && <>{rupees(s.price.value)} <span className="muted small">(seen {s.price.ageDays} days ago)</span></>}
+                  {s.price.kind === "community" && (
+                    <>
+                      {rupeesShort(s.price.unitPrice)} per {unitWord(c.tier1!.product)}{" "}
+                      <span className="muted small">(your reports: {s.price.count}, last 30 days)</span>
+                    </>
+                  )}
+                  {s.price.kind === "unknown" && s.url && <span className="muted small">{t("tiers.noPrice")}</span>}
+                </span>
+                {s.url ? (
+                  <a className="btn secondary small" href={s.url} target="_blank" rel="noopener noreferrer" data-testid="store-link">
+                    {t("tiers.checkStore", { store: s.name })} <ExternalLink size={14} aria-hidden="true" />
+                    <span className="sr-only"> {t("tiers.newTab")}</span>
+                  </a>
+                ) : (
+                  <span />
+                )}
+              </li>
+            ))}
+          </ul>
+          <Community productId={c.tier1.product.id} />
+          <div className="row" style={{ marginTop: 10 }}>
+            <button className="linklike small" type="button" onClick={() => setReporting(c.tier1!.product)} data-testid="report-open">
+              <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section data-testid="tier2">
+        <div className="row between">
+          <h2 className="tier-title"><span className="tier-num">2</span> {ref ? t("tiers.t2") : t("tiers.t2noRef")}</h2>
+          <div className="segmented" role="group" aria-label="Which brands">
+            <button type="button" aria-pressed={!establishedOnly} onClick={() => setEstablishedOnly(false)} data-testid="filter-all">{t("tiers.all")}</button>
+            <button type="button" aria-pressed={establishedOnly} onClick={() => setEstablishedOnly(true)} data-testid="filter-established">{t("tiers.established")}</button>
+          </div>
+        </div>
+        {c.tier2.length === 0 ? (
+          <p className="muted small">{establishedOnly ? t("tiers.none2est") : t("tiers.none2")}</p>
+        ) : (
+          <ul className="result-list">{c.tier2.slice(0, 50).map(card)}</ul>
+        )}
+        {c.tier2.length > 50 && <p className="small muted">{t("tiers.showing", { count: c.tier2.length })}</p>}
+      </section>
+
+      <section data-testid="tier3">
+        <h2 className="tier-title"><span className="tier-num">3</span> {t("tiers.t3")}</h2>
+        {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (
+          <p className="muted small">{t("tiers.none3")}</p>
+        ) : (
+          <ul className="result-list">
+            {c.tier3.janAushadhi.map(card)}
+            {c.tier3.chains.map(card)}
+          </ul>
+        )}
+        {c.tier3.janAushadhi.length > 0 && (
+          <p className="small">
+            <a href="https://www.google.com/maps/search/Jan+Aushadhi+Kendra" target="_blank" rel="noopener noreferrer">
+              {t("tiers.kendra")} <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          </p>
+        )}
+      </section>
+
+      {anyAlternatives && <PharmacistCardButton group={group} comparison={c} prescribed={ref} />}
+
+      {reporting && <ReportPrice product={reporting} onClose={() => setReporting(null)} />}
+    </section>
+  );
+}

@@ -13,6 +13,10 @@ import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
 import type { Form, Medicine } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
+import { TierView } from "../components/TierView";
+import { canonicalKey } from "../lib/canonical";
+import { shards } from "../lib/shards";
+import { useAsync } from "../lib/useAsync";
 
 const FORMS: { value: Form; label: string; qty: string }[] = [
   { value: "tablet", label: "Tablet", qty: "Tablets in the strip" },
@@ -103,6 +107,8 @@ export default function Check() {
   };
 
   const parsed = c ? parseMedicine(c, f) : null;
+  const key = parsed ? canonicalKey(parsed) : null;
+  const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
   const matches = parsed ? findMatches(parsed, data.catalog) : null;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
   const qtyLabel = FORMS.find((x) => x.value === form.f)?.qty ?? "Pack size";
@@ -172,6 +178,13 @@ export default function Check() {
                 </p>
               </div>
             )
+          )}
+
+          {tiers.data && (
+            <section className="stack" data-testid="check-tiers">
+              <h2>Every product with exactly this composition</h2>
+              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) ? perDay : undefined} />
+            </section>
           )}
 
           <ProbableList items={matches.probable} />

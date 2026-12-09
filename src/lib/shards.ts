@@ -1,7 +1,8 @@
 // Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
 // keeps them for offline use. Nothing here is personal: the files are the same for everyone.
 import { shardOf } from "./canonical";
-import { namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
+import type { Form, Release } from "./types";
+import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -12,7 +13,7 @@ const defaultFetch: FetchJson = async (path) => {
   return res.json();
 };
 
-export type NameHit = { name: string; id: string; shard: string };
+export type NameHit = { name: string; id: string; shard: string; pack: string; form: Form; release: Release };
 
 /** A data source: real files in the app, an in-memory map in the tests. */
 export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/data") {
@@ -62,13 +63,13 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   async function namesFor(query: string): Promise<NameEntry[]> {
     const two = namePrefix(query);
     if (!two) return [];
-    const file = await load<NamesFile>(`names/${two}.json`);
+    const file = await load<NamesFile>(`names/${nameFile(two)}`);
     if (!file) return [];
     if ("n" in file) return file.n;
     // a big file is split by one more letter
     const three = namePrefix(query, 3);
     if (!three || !file.split.includes(three)) return three ? [] : [];
-    const part = await load<NamesFile>(`names/${three}.json`);
+    const part = await load<NamesFile>(`names/${nameFile(three)}`);
     return part && "n" in part ? part.n : [];
   }
 
@@ -81,9 +82,9 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     if (q.length < 2) return [];
     const entries = await namesFor(query);
     const hits: NameHit[] = [];
-    for (const [name, id, shardName] of entries) {
+    for (const [name, id, shardName, pack, form, release] of entries) {
       if (name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(q)) {
-        hits.push({ name, id, shard: shardName });
+        hits.push({ name, id, shard: shardName, pack, form, release });
         if (hits.length >= limit) break;
       }
     }

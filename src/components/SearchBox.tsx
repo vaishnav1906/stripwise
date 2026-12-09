@@ -1,35 +1,134 @@
 import { Search } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { data } from "../lib/data";
+import { shards, type NameHit } from "../lib/shards";
+import type { Form, Release } from "../lib/types";
+import { FormBadge } from "./FormBadge";
+import { useT } from "../lib/i18n";
+
+type Suggestion = { key: string; to: string; name: string; detail: string; form: Form; release: Release; kind: "brand" | "generic" };
+
+/** Brands (from the on-demand index) and official generics, as you type. */
+async function suggest(q: string): Promise<Suggestion[]> {
+  const text = q.trim();
+  if (text.length < 2) return [];
+  const generics: Suggestion[] = data.search.search(text, 5).map((m) => ({
+    key: m.id, to: `/m/${m.id}`, name: m.name, detail: `Jan Aushadhi · ${m.unitSize}`, form: m.parsed.form, release: m.parsed.release, kind: "generic",
+  }));
+  let brands: NameHit[] = [];
+  try {
+    brands = await shards.searchNames(text, 8);
+  } catch {
+    brands = []; // offline and not saved yet: generics still work
+  }
+  const b: Suggestion[] = brands.map((h) => ({ key: h.id, to: `/p/${h.shard}/${h.id}`, name: h.name, detail: h.pack, form: h.form, release: h.release, kind: "brand" }));
+  return [...b, ...generics];
+}
 
 export function SearchBox({ initial = "", autoFocus = false }: { initial?: string; autoFocus?: boolean }) {
   const [q, setQ] = useState(initial);
+  const [items, setItems] = useState<Suggestion[]>([]);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
   const navigate = useNavigate();
+  const listId = useId();
+  const seq = useRef(0);
+  const t = useT();
+
+  useEffect(() => {
+    const n = ++seq.current;
+    const t = window.setTimeout(() => {
+      void suggest(q).then((s) => {
+        if (n === seq.current) {
+          setItems(s);
+          setActive(-1);
+        }
+      });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [q]);
+
+  const go = (to: string) => {
+    setOpen(false);
+    navigate(to);
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (open && active >= 0 && items[active]) return go(items[active].to);
     const text = q.trim();
-    if (text) navigate(`/search?q=${encodeURIComponent(text)}`);
+    if (text) go(`/search?q=${encodeURIComponent(text)}`);
   };
 
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => Math.min(a + 1, items.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => Math.max(a - 1, -1));
+    } else if (e.key === "Escape") setOpen(false);
+  };
+
+  const showList = open && items.length > 0 && q.trim().length >= 2;
+
   return (
-    <form className="search" role="search" onSubmit={submit}>
+    <form className="search suggest-wrap" role="search" onSubmit={submit}>
       <label className="sr-only" htmlFor="q">
-        Search a medicine
+        {t("search.label")}
       </label>
       <input
         id="q"
         type="search"
         value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Type a generic name, e.g. paracetamol 500"
+        onChange={(e) => {
+          setQ(e.target.value);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+        onKeyDown={onKey}
+        placeholder={t("search.placeholder")}
         autoComplete="off"
         autoFocus={autoFocus}
         enterKeyHint="search"
+        role="combobox"
+        aria-expanded={showList}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
       />
       <button className="btn" type="submit">
-        <Search size={18} aria-hidden="true" /> Search
+        <Search size={18} aria-hidden="true" /> {t("search.button")}
       </button>
+      {showList && (
+        <ul className="suggestions" id={listId} role="listbox" data-testid="suggestions">
+          {items.map((s, i) => (
+            <li
+              key={`${s.kind}-${s.key}`}
+              id={`${listId}-${i}`}
+              role="option"
+              aria-selected={i === active}
+              className={i === active ? "active" : ""}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                go(s.to);
+              }}
+              data-kind={s.kind}
+            >
+              <span className="s-name">
+                {s.name}
+                {s.kind === "generic" && <span className="s-tag"> · {t("search.generic")}</span>}
+              </span>
+              <span className="s-detail">
+                <FormBadge form={s.form} release={s.release} /> {s.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </form>
   );
 }
