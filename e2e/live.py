@@ -156,7 +156,7 @@ with sync_playwright() as p:
         page.goto(BASE + "/photo", wait_until="networkidle")
         page.click("[data-testid=photo-camera]")
         page.wait_for_selector("[data-testid=viewfinder] .viewfinder-box")
-        check(f"[{label}] camera viewfinder with tip", "silver foil" in page.locator("[data-testid=viewfinder]").inner_text())
+        check(f"[{label}] camera viewfinder with tip", "whole strip" in page.locator("[data-testid=viewfinder]").inner_text())
         page.wait_for_selector("[data-testid=photo-capture]:not([disabled]), [role=alert]", timeout=15000)
         check(f"[{label}] camera allowed by the site's permissions policy", page.locator("[role=alert]").count() == 0, page.locator("[role=alert]").all_inner_texts()[:1].__str__())
         page.wait_for_selector("[data-testid=photo-capture]:not([disabled])", timeout=15000)
