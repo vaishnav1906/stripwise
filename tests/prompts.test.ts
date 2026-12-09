@@ -11,7 +11,7 @@ describe("the Ask-an-AI prompt", () => {
       medicine: byName("Pantoprazole Gastro-resistant Tablets IP 40"),
       asOf: "2026-12-09",
     });
-    expect(p).toContain("I have: Pantoprazole 40 mg tablet, strip of 15, price ₹192.5.");
+    expect(p).toContain("I have: Pantoprazole 40 mg tablet, strip of 15, price ₹192.50.");
     expect(p).toContain("Pantoprazole Gastro-resistant Tablets IP 40 mg, ₹10 for 10's");
     expect(p).toContain("as of 2026-12-09");
     expect(p).toMatch(/CDSCO, NPPA, Jan Aushadhi/);
