@@ -59,16 +59,18 @@ export default function Stores() {
   const code = params.get("code")?.replace(/\D/g, "").slice(0, 8) || null;
   const manifest = useAsync(() => shards.manifest().catch(() => null), []);
   const directoryLoaded = (manifest.data?.counts.kendras ?? 0) > 0;
+  const kendraFiles = new Set(manifest.data?.kendraFiles ?? []);
 
   const load = async (where: Where) => {
     setPhase({ kind: "loading", where });
     if (where.kind === "pin") {
-      const kendras = await kendrasForPin(where.pin).catch(() => []);
+      const available = new Set((await shards.manifest().catch(() => null))?.kendraFiles ?? []);
+      const kendras = await kendrasForPin(where.pin, available).catch(() => []);
       setPhase({ kind: "done", where, kendras, pharmacies: [], osmError: false });
       return;
     }
     const [kendras, osm] = await Promise.all([
-      kendrasNear(where.at).catch(() => [] as NearbyStore[]),
+      kendrasNear(where.at, kendraFiles).catch(() => [] as NearbyStore[]),
       osmPharmacies(where.at).then((s) => ({ s, error: false }), () => ({ s: [] as NearbyStore[], error: true })),
     ]);
     const near = sortByDistance(kendras, where.at).filter((s) => (s.distanceKm ?? 0) <= 10);

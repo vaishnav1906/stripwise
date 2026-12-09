@@ -29,6 +29,10 @@ export type Manifest = {
   counts: { skus: number; pmbi: number; brands: number; chains: number; groups: number; shards: number; nameFiles: number; kendras?: number };
   /** FNV-1a over every shard's text in name order: the guard recomputes it */
   digest: string;
+  /** The 2-letter name-index files that exist, so search never asks for a missing one */
+  namePrefixes?: string[];
+  /** The Kendra directory files that exist (empty until the official list is supplied) */
+  kendraFiles?: string[];
   /** Build-time check that no quarantined row reached a shard */
   quarantine: { rows: number; leaked: 0 };
 };

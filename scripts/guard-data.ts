@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { keyFromDescriptor, shardOf } from "../src/lib/canonical";
 import { digestOf } from "./ingest/shards";
-import type { Manifest, NamesFile, ShardFile } from "../src/lib/shardTypes";
+import { nameFile, type Manifest, type NamesFile, type ShardFile } from "../src/lib/shardTypes";
 
 const fail = (msg: string) => {
   console.error(`\n${msg}\n`);
@@ -69,3 +69,7 @@ for (const f of readdirSync(`${dataDir}/names`).filter((x) => x.endsWith(".json"
   if ("n" in file) for (const [, id, shard] of file.n) if (!ids.has(id) || !texts.has(shard)) fail(`Search entry ${id} in names/${f} points nowhere.`);
 }
 console.log(`Shards OK: ${shardNames.length} files, ${items} products (${manifest.counts.brands} brands, ${manifest.counts.chains} chain, ${manifest.counts.pmbi} official), digest ${manifest.digest}.`);
+// the manifest's list of name files must match the files shipped (search relies on it to skip missing prefixes)
+for (const p of manifest.namePrefixes ?? []) {
+  if (!existsSync(`${dataDir}/names/${nameFile(p)}`)) fail(`The manifest lists names/${nameFile(p)} but the file is missing. Run \`npm run data\`.`);
+}

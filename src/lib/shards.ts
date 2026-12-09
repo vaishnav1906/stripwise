@@ -60,9 +60,14 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     return null;
   }
 
+  const manifest = () => load<Manifest>("manifest.json");
+
   async function namesFor(query: string): Promise<NameEntry[]> {
     const two = namePrefix(query);
     if (!two) return [];
+    // the manifest lists the files that exist: no request for a prefix no brand starts with
+    const m = await manifest().catch(() => null);
+    if (m?.namePrefixes && !m.namePrefixes.includes(two)) return [];
     const file = await load<NamesFile>(`names/${nameFile(two)}`);
     if (!file) return [];
     if ("n" in file) return file.n;
@@ -91,7 +96,6 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     return hits;
   }
 
-  const manifest = () => load<Manifest>("manifest.json");
 
   return { shard, group, product, searchNames, manifest };
 }

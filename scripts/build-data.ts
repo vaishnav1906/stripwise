@@ -160,6 +160,7 @@ function main() {
     for (const [name, text] of kendraFiles) writeFileSync(`public/data/kendras/${name}`, text);
   }
   shardBuild.manifest.counts.kendras = out.kendras.length;
+  shardBuild.manifest.kendraFiles = [...kendraFiles.keys()];
   writeFileSync("public/data/manifest.json", `${JSON.stringify(shardBuild.manifest, null, 2)}
 `);
   const sizes = [...shardBuild.shards.values()].map((t) => t.length).sort((a, b) => a - b);

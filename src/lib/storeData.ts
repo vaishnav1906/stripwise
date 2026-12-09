@@ -20,7 +20,8 @@ function kendraStores(rows: KendraRow[]): NearbyStore[] {
   }));
 }
 
-async function loadKendraFile(name: string): Promise<KendraRow[]> {
+async function loadKendraFile(name: string, available: Set<string>): Promise<KendraRow[]> {
+  if (!available.has(name)) return []; // not in the directory: don't ask
   const res = await fetch(`/data/kendras/${name}`);
   if (res.status === 404) return [];
   if (!res.ok) throw new Error(`kendras ${res.status}`);
@@ -29,14 +30,14 @@ async function loadKendraFile(name: string): Promise<KendraRow[]> {
 }
 
 /** Kendras for a PIN code: that PIN first, then the rest of its 3-digit area. */
-export async function kendrasForPin(pin: string): Promise<NearbyStore[]> {
-  const stores = kendraStores(await loadKendraFile(pinFile(pin)));
+export async function kendrasForPin(pin: string, available: Set<string>): Promise<NearbyStore[]> {
+  const stores = kendraStores(await loadKendraFile(pinFile(pin), available));
   return [...stores.filter((s) => s.pincode === pin), ...stores.filter((s) => s.pincode !== pin)];
 }
 
 /** Kendras within `radiusKm` of a position (the cell it is in and the eight around it). */
-export async function kendrasNear(p: LatLng): Promise<NearbyStore[]> {
-  const files = await Promise.all(cellsAround(p).map((c) => loadKendraFile(cellFile(c)).catch(() => [] as KendraRow[])));
+export async function kendrasNear(p: LatLng, available: Set<string>): Promise<NearbyStore[]> {
+  const files = await Promise.all(cellsAround(p).map((c) => loadKendraFile(cellFile(c), available).catch(() => [] as KendraRow[])));
   const seen = new Set<string>();
   return kendraStores(files.flat()).filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
 }

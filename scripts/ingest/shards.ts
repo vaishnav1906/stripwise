@@ -99,6 +99,7 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
       nameFiles: nameFiles.size,
     },
     digest: digestOf(shards),
+    namePrefixes: [...names.keys()].sort(),
     quarantine: { rows: quarantined.length, leaked: 0 },
   };
   return { shards, names: nameFiles, manifest };
