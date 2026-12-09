@@ -105,6 +105,7 @@ export function Layout() {
           <div className="footer-links">
             <Link to="/photo">{t("nav.photo")}</Link>
             <Link to="/strip">{t("strip.title")}</Link>
+            <Link to="/conditions">{t("cond.title")}</Link>
             <Link to="/coverage">{t("nav.coverage")}</Link>
             <Link to="/about">{t("nav.about")}</Link>
             <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">

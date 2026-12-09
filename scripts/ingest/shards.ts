@@ -24,6 +24,7 @@ export function digestOf(shards: Map<string, string>): string {
   return h.toString(16).padStart(8, "0");
 }
 
+export const CURATED_SOURCE = "StripWise hand-checked brands";
 const srcCode = (s: Sku["source"]): Src => (s === "pmbi" ? Src.Pmbi : s === "chain" ? Src.Chain : Src.Brand);
 
 export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { pmbi: SourceCredit; brands: SourceCredit | null }): ShardBuild {
@@ -42,6 +43,8 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
     const nti = s.parsed.components.some((c) => isNarrowTherapeuticIndex(c.salt)) ? 1 : 0;
     const group = (file.g[s.canonicalKey] ??= [descriptor, s.parsed.form, s.parsed.release, nti, []]);
     const item: ShardItem = [s.id, srcCode(s.source), s.name, s.manufacturer ?? "", s.unitSize, s.unitCount, s.unitType, s.mrp, s.drugCode ?? 0, s.chain ?? ""];
+    // hand-checked rows carry the month their price was checked, so it isn't shown as the older dataset's date
+    if (s.sourceName === CURATED_SOURCE) item.push(s.sourceDate);
     group[4].push(item);
 
     if (s.source !== "pmbi") {

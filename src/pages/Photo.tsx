@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { canonicalDescriptor } from "../lib/canonical";
 import { FormBadge } from "../components/FormBadge";
+import { ScheduleNote, saltsFromDescriptor } from "../components/ScheduleNote";
 import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
 import { rupees } from "../lib/money";
@@ -70,6 +71,7 @@ function ConfirmBrand({ matches, paid, onYes, onNo }: { matches: BrandMatch[]; p
         <div className="meta">
           <FormBadge form={m.group.form} release={m.group.release} />
           {m.product.manufacturer && <span className="small muted">{m.product.manufacturer}</span>}
+          <ScheduleNote salts={saltsFromDescriptor(m.group.descriptor)} form={m.group.form} compact />
         </div>
         <p className="small muted" style={{ margin: "12px 0 4px" }}>{t("photo.contains")}</p>
         <ul className="ingredients" data-testid="confirm-ingredients">

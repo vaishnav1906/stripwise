@@ -1,7 +1,10 @@
 import { useMemo } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
+import { HeartPulse } from "lucide-react";
 import { MedicineCard } from "../components/MedicineCard";
+import { conditionsFor } from "../lib/conditions";
+import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
 import { shards } from "../lib/shards";
@@ -13,6 +16,10 @@ export default function Search() {
   const q = (params.get("q") ?? "").trim();
   useTitle(q ? `Search: ${q}` : "Search");
   const generics = useMemo(() => (q.length >= 2 ? data.search.search(q) : []), [q]);
+  // "kabz", "acidity", "bp": a condition, not a medicine name
+  const conditions = useMemo(() => conditionsFor(q), [q]);
+  const t = useT();
+  const lang = useLang();
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async () => {
     if (q.length < 2) return { q, hits: [], close: false };
@@ -32,7 +39,7 @@ export default function Search() {
 
   // nothing at all in either list, for THIS query, and the brand search didn't fail: that is when the
   // "not in our list yet" help is needed
-  if (q.length >= 2 && current && !brands.error && generics.length === 0 && brandHits.length === 0) {
+  if (q.length >= 2 && current && !brands.error && generics.length === 0 && brandHits.length === 0 && conditions.length === 0) {
     return <Navigate to={`/lookup?q=${encodeURIComponent(q)}`} replace />;
   }
 
@@ -44,6 +51,19 @@ export default function Search() {
         <p className="muted">Type at least two letters: a brand like “Dolo 650” or a generic like “paracetamol”.</p>
       ) : (
         <>
+          {conditions.length > 0 && (
+            <section className="stack" data-testid="condition-results" style={{ gap: 8 }}>
+              {conditions.map((c) => (
+                <Link key={c.id} to={`/conditions/${c.id}`} className="card cond-hit" data-testid="condition-hit">
+                  <HeartPulse size={20} aria-hidden="true" />
+                  <span>
+                    <strong>{t("cond.searchHit", { name: c.name[lang] })}</strong>
+                    <span className="small muted" style={{ display: "block" }}>{c.ingredients.map((i) => i.name[lang]).join(" · ")}</span>
+                  </span>
+                </Link>
+              ))}
+            </section>
+          )}
           <p role="status" aria-live="polite" data-testid="result-count">
             {!current
               ? "Searching…"

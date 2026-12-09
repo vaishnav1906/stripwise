@@ -1,6 +1,7 @@
-import { ArrowRight, Camera, MapPin, ScanLine } from "lucide-react";
+import { ArrowRight, Camera, HeartPulse, MapPin, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CountUp } from "../components/CountUp";
+import { MedicineKinds } from "../components/MedicineKinds";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
@@ -71,6 +72,12 @@ export default function Home() {
           <p>{t("home.way3.text")}</p>
           <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
+        <Link to="/conditions" data-testid="home-conditions">
+          <span className="n">04</span>
+          <h3><HeartPulse size={20} aria-hidden="true" /> {t("home.way4.title")}</h3>
+          <p>{t("home.way4.text")}</p>
+          <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
+        </Link>
       </section>
 
       <hr className="rule" />
@@ -94,6 +101,10 @@ export default function Home() {
           </ul>
         </figure>
       </section>
+
+      <hr className="rule" />
+
+      <MedicineKinds />
 
       <hr className="rule" />
 

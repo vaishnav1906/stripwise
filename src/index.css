@@ -227,7 +227,8 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 .facts > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
 .facts .figure { font-size: clamp(1.7rem, 4vw, 2.4rem); display: block; line-height: 1.05; }
 .facts span.small { color: var(--muted); }
-.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 8px; }
+.ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px; }
+@media (max-width: 1100px) and (min-width: 721px) { .ways { grid-template-columns: repeat(2, 1fr); } .ways a:nth-child(3) { padding-left: 0; border-left: 0; } .ways a:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 .ways a { display: grid; align-content: start; gap: 8px; padding: 26px 26px 28px 0; text-decoration: none; color: var(--text); border-bottom: 1px solid transparent; }
 .ways a + a { padding-left: 26px; border-left: 1px solid var(--rule); }
 .ways .n { font-family: var(--serif); color: var(--accent); font-size: 0.95rem; letter-spacing: 0.02em; }
@@ -493,3 +494,43 @@ main:focus, main:focus-visible { outline: none; }
 .chip-btn.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); }
 .no-alt { border-left: 4px solid var(--accent); }
 @media (prefers-reduced-motion: reduce) { .confirm-card { animation: none; } }
+
+/* ---------------------------------------------------------------- find by condition */
+.cond-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.cond-card { position: relative; display: block; text-decoration: none; color: inherit; padding: 18px 40px 18px 20px; transition: border-color 0.15s, transform 0.15s; }
+.cond-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+.cond-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+.cond-go { position: absolute; right: 16px; top: 20px; color: var(--brand); }
+.cond-ingredient .go { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; color: var(--brand); font-weight: 600; }
+.cond-hit { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: inherit; padding: 16px 18px; border-color: color-mix(in srgb, var(--brand) 35%, var(--border)); }
+.cond-hit svg { color: var(--brand); flex: none; margin-top: 2px; }
+h2 svg { vertical-align: -3px; }
+
+/* ---------------------------------------------------------------- three kinds of medicine */
+.kinds h2 { margin-top: 0; }
+.kinds-list { list-style: none; margin: 18px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.kinds-list li { border: 1px solid var(--rule); border-radius: 18px; padding: 18px 20px; background: var(--surface); position: relative; }
+.kinds-list h3 { margin: 6px 0 8px; font-size: 1.1rem; }
+.kinds-list p { margin: 0 0 8px; }
+.kind-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.kinds-list li[data-kind="1"] .kind-n { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.kind-eg { color: var(--muted); font-style: italic; }
+.kinds-why { font-weight: 600; max-width: 62ch; }
+.kind-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); text-decoration: none; white-space: nowrap; }
+.kind-tag:hover { color: var(--brand); border-color: var(--brand); }
+
+/* ---------------------------------------------------------------- "Can I buy it myself?" (prescription schedule) */
+.sched-note { display: flex; gap: 14px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--rule); background: var(--surface); }
+.sched-note > svg { flex: none; margin-top: 2px; }
+.sched-note p { margin: 0 0 6px; }
+.sched-note .sched-q { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sched-note .sched-head { font-size: 1.05rem; }
+.sched-note .sched-src { margin: 0; }
+.sched-note.rx { border-color: var(--danger); background: var(--danger-bg); }
+.sched-note.rx > svg { color: var(--danger); }
+.sched-note.ok > svg { color: var(--brand); }
+.sched-note.unknown > svg { color: var(--accent); }
+.sched-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); width: fit-content; margin-top: 6px; }
+.sched-chip.rx { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
+.sched-chip.ok { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 40%, var(--rule)); }
+.sched-chip.unknown { color: var(--muted); }

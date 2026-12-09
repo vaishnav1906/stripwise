@@ -17,14 +17,24 @@
       "packParsed": 2442,
       "packParseRate": 99.55
     },
+    "curated": {
+      "sourceName": "StripWise hand-checked brands",
+      "rows": 23,
+      "duplicates": 0,
+      "accepted": 23,
+      "quarantined": 0,
+      "byReason": {},
+      "packParsed": 23,
+      "packParseRate": 100
+    },
     "brand": {
       "sourceName": "A-Z Medicine Dataset of India",
       "rows": 253973,
-      "duplicates": 195,
+      "duplicates": 202,
       "accepted": 174664,
-      "quarantined": 79114,
+      "quarantined": 79107,
       "byReason": {
-        "UNVERIFIED_COMBINATION": 55364,
+        "UNVERIFIED_COMBINATION": 55357,
         "MISSING_STRENGTH": 22844,
         "DISCONTINUED": 7895,
         "UNPARSED_PACK": 1586,
@@ -38,12 +48,12 @@
       "packParseRate": 99.38
     }
   },
-  "totalRows": 256426,
-  "acceptedSkus": 176664,
-  "quarantinedRows": 79567,
-  "duplicateRows": 195,
-  "canonicalGroups": 9730,
-  "groupsWithAlternatives": 5342,
+  "totalRows": 256449,
+  "acceptedSkus": 176687,
+  "quarantinedRows": 79560,
+  "duplicateRows": 202,
+  "canonicalGroups": 9746,
+  "groupsWithAlternatives": 5344,
   "ceilings": null,
   "kendras": {
     "loaded": 21963,

@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
-import { buildShards } from "./ingest/shards";
+import { buildShards, CURATED_SOURCE } from "./ingest/shards";
 import { buildKendraShards } from "./ingest/kendraShards";
 import { nameFile } from "../src/lib/shardTypes";
 import { BRANDS_CREDIT } from "../src/lib/sources";
@@ -124,6 +124,9 @@ function main() {
   const brandsAsOf = process.argv.find((a) => a.startsWith("--brands-as-of="))?.slice(15) ?? "unknown";
   if (brands && brandsAsOf !== BRANDS_CREDIT.asOf) console.warn(`  ! --brands-as-of=${brandsAsOf} differs from the dataset's recorded date (${BRANDS_CREDIT.asOf}).`);
   if (brands) input.brands = { text: brands, sourceName: BRANDS_CREDIT.name, sourceDate: brandsAsOf };
+  // hand-checked brands: committed to the repo (data/curated), each row with its own sources and date
+  const curatedFile = "data/curated/everyday-brands.csv";
+  if (existsSync(curatedFile)) input.curated = { text: readFileSync(curatedFile, "utf8"), sourceName: CURATED_SOURCE, sourceDate: "unknown" };
   const chains = optional("generic_chains.csv");
   if (chains) input.chains = { text: chains, sourceName: "Generic pharmacy chain catalogue", sourceDate: process.argv.find((a) => a.startsWith("--chains-as-of="))?.slice(15) ?? "unknown" };
   const ceilings = optional("nppa_dpco_ceilings.csv");

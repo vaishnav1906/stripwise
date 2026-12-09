@@ -16,6 +16,7 @@ import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
 import { TierView } from "../components/TierView";
+import { ScheduleNote } from "../components/ScheduleNote";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 
@@ -56,6 +57,8 @@ export default function MedicinePage() {
       </header>
 
       <Flags flags={m.flags} />
+
+      <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
 
       <section className="card" aria-labelledby="official">
         <h2 id="official">Official price</h2>

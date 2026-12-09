@@ -11,7 +11,7 @@ import { rupees, rupeesShort } from "../lib/money";
 import { aggregate } from "../lib/priceReports";
 import { shardOf } from "../lib/canonical";
 import type { Product, ProductGroup } from "../lib/shardTypes";
-import { LISTED_MRP_LABEL } from "../lib/sources";
+import { LISTED_MRP_LABEL, monthLabel } from "../lib/sources";
 import { useReports } from "../lib/useReports";
 import { unitName, useT } from "../lib/i18n";
 import { comparisonSpeech } from "../lib/speech";
@@ -20,11 +20,14 @@ import { FormBadge } from "./FormBadge";
 import { PharmacistCardButton } from "./PharmacistCard";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { ReportPrice } from "./ReportPrice";
+import { ScheduleNote, saltsFromDescriptor } from "./ScheduleNote";
 
 const unitWord = (p: Product) => p.unitType;
 
 export function sourceLabel(p: Product): string {
-  return p.source === "pmbi" ? `PMBI official list, ${asOfText()}` : LISTED_MRP_LABEL;
+  if (p.source === "pmbi") return `PMBI official list, ${asOfText()}`;
+  if (p.checkedAsOf) return `Listed MRP (as of ${monthLabel(p.checkedAsOf)}, hand-checked)`;
+  return LISTED_MRP_LABEL;
 }
 
 function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product | null; badge: boolean }) {
@@ -126,6 +129,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         </div>
       )}
 
+      <ScheduleNote salts={saltsFromDescriptor(group.descriptor)} form={group.form} />
+
       <p className="small muted">
         {t("tiers.same")} <FormBadge form={group.form} release={group.release} />{" "}
         <span data-testid="descriptor">{ingredientsFromDescriptor(group.descriptor).join(" + ")}</span>
@@ -191,7 +196,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
 
       <section data-testid="tier2">
         <div className="row between">
-          <h2 className="tier-title"><span className="tier-num">2</span> {ref ? t("tiers.t2") : t("tiers.t2noRef")}</h2>
+          <h2 className="tier-title"><span className="tier-num">2</span> {ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
+            <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-2">{t("kinds.k2.title")}</Link></h2>
           <div className="segmented" role="group" aria-label="Which brands">
             <button type="button" aria-pressed={!establishedOnly} onClick={() => setEstablishedOnly(false)} data-testid="filter-all">{t("tiers.all")}</button>
             <button type="button" aria-pressed={establishedOnly} onClick={() => setEstablishedOnly(true)} data-testid="filter-established">{t("tiers.established")}</button>
@@ -211,7 +217,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
       </section>
 
       <section data-testid="tier3">
-        <h2 className="tier-title"><span className="tier-num">3</span> {t("tiers.t3")}</h2>
+        <h2 className="tier-title"><span className="tier-num">3</span> {t("tiers.t3")}{" "}
+          <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-3">{t("kinds.k3.title")}</Link></h2>
         {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (
           <p className="muted small">{t("tiers.none3")}</p>
         ) : (

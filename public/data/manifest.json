@@ -13,16 +13,16 @@
     "asOf": "2022-11"
   },
   "counts": {
-    "skus": 176664,
+    "skus": 176687,
     "pmbi": 2000,
-    "brands": 173750,
+    "brands": 173773,
     "chains": 914,
-    "groups": 9730,
+    "groups": 9746,
     "shards": 1295,
     "nameFiles": 2145,
     "kendras": 21963
   },
-  "digest": "dada04e4",
+  "digest": "b74ebd55",
   "namePrefixes": [
     "a1",
     "a2",
@@ -690,7 +690,7 @@
     "zy"
   ],
   "quarantine": {
-    "rows": 79567,
+    "rows": 79560,
     "leaked": 0
   },
   "kendraFiles": [

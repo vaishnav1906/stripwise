@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 import { Layout } from "./components/Layout";
 import About from "./pages/About";
 import Check from "./pages/Check";
+import { ConditionPage, ConditionsIndex } from "./pages/Conditions";
 import Coverage from "./pages/Coverage";
 import Home from "./pages/Home";
 import Lookup from "./pages/Lookup";
@@ -38,6 +39,8 @@ export const routes = (
       <Route path="coverage" element={<Coverage />} />
       <Route path="strip" element={<ReadStrip />} />
       <Route path="stores" element={<Stores />} />
+      <Route path="conditions" element={<ConditionsIndex />} />
+      <Route path="conditions/:id" element={<ConditionPage />} />
       <Route path="about" element={<About />} />
       <Route path="medicine/:id" element={<Forward to={(p) => `/m/${p.id}`} />} />
       <Route path="compare" element={<Forward to={() => "/check"} />} />

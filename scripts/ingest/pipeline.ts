@@ -12,6 +12,8 @@ export type PipelineInput = {
   pmbi: { rows: RawRow[]; asOf: string; sourceName: string };
   brands?: { text: string; sourceName: string; sourceDate: string };
   chains?: { text: string; sourceName: string; sourceDate: string };
+  /** hand-checked brands (data/curated): complete compositions, each row with its own date and sources */
+  curated?: { text: string; sourceName: string; sourceDate: string };
   ceilings?: { text: string; sourceName: string };
   kendras?: { text: string };
 };
@@ -29,7 +31,7 @@ export type SourceStats = {
 
 export type IngestionSummary = {
   pmbiAsOf: string;
-  sources: Partial<Record<SourceKind, SourceStats & { sourceName: string }>>;
+  sources: Partial<Record<SourceKind | "curated", SourceStats & { sourceName: string }>>;
   totalRows: number;
   acceptedSkus: number;
   quarantinedRows: number;
@@ -84,11 +86,14 @@ function statsFor(rows: SourceRow[], skus: Sku[], quarantined: Quarantined[], du
 }
 
 export function runPipeline(input: PipelineInput): PipelineOutput {
-  const batches: { kind: SourceKind; sourceName: string; rows: SourceRow[] }[] = [
-    { kind: "pmbi", sourceName: input.pmbi.sourceName, rows: pmbiSourceRows(input.pmbi.rows, input.pmbi.asOf, input.pmbi.sourceName) },
+  const batches: { kind: SourceKind; label: SourceKind | "curated"; sourceName: string; rows: SourceRow[] }[] = [
+    { kind: "pmbi", label: "pmbi", sourceName: input.pmbi.sourceName, rows: pmbiSourceRows(input.pmbi.rows, input.pmbi.asOf, input.pmbi.sourceName) },
   ];
-  if (input.brands) batches.push({ kind: "brand", sourceName: input.brands.sourceName, rows: rowsFromBrandCsv(input.brands.text, input.brands) });
-  if (input.chains) batches.push({ kind: "chain", sourceName: input.chains.sourceName, rows: rowsFromBrandCsv(input.chains.text, { ...input.chains, kind: "chain" }) });
+  // hand-checked rows come before the big catalogue: where both list the same product, the newer, complete,
+  // checked row is the one kept
+  if (input.curated) batches.push({ kind: "brand", label: "curated", sourceName: input.curated.sourceName, rows: rowsFromBrandCsv(input.curated.text, input.curated) });
+  if (input.brands) batches.push({ kind: "brand", label: "brand", sourceName: input.brands.sourceName, rows: rowsFromBrandCsv(input.brands.text, input.brands) });
+  if (input.chains) batches.push({ kind: "chain", label: "chain", sourceName: input.chains.sourceName, rows: rowsFromBrandCsv(input.chains.text, { ...input.chains, kind: "chain" }) });
 
   const skus: Sku[] = [];
   const quarantined: Quarantined[] = [];
@@ -111,7 +116,7 @@ export function runPipeline(input: PipelineInput): PipelineOutput {
     // a loop, not push(...list): spreading 200,000 items overflows the call stack
     for (const s of ok) skus.push(s);
     for (const q of bad) quarantined.push(q);
-    sources[batch.kind] = { sourceName: batch.sourceName, ...statsFor(batch.rows, ok, bad, duplicates) };
+    sources[batch.label] = { sourceName: batch.sourceName, ...statsFor(batch.rows, ok, bad, duplicates) };
   }
 
   const groups = new Map<string, number>();

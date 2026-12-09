@@ -7,8 +7,8 @@ export const SHARD_VERSION = 1;
 export const Src = { Pmbi: 0, Brand: 1, Chain: 2 } as const;
 export type Src = (typeof Src)[keyof typeof Src];
 
-/** [id, source, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain] */
-export type ShardItem = [string, Src, string, string, string, number, PackUnit, number, number, string];
+/** [id, source, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain, checkedAsOf?] */
+export type ShardItem = [string, Src, string, string, string, number, PackUnit, number, number, string, string?];
 
 /** [descriptor, form, release, nti (1/0), items]; the descriptor hashes to the group's key */
 export type ShardGroup = [string, Form, Release, 0 | 1, ShardItem[]];
@@ -51,12 +51,14 @@ export type Product = {
   unitPrice: number | null;
   drugCode?: number;
   chain?: string;
+  /** "2026-12": a hand-checked price and composition (from the maker's label or two pharmacies), and when */
+  checkedAsOf?: string;
 };
 
 export type ProductGroup = { key: string; descriptor: string; form: Form; release: Release; nti: boolean; products: Product[] };
 
 export function toProduct(i: ShardItem): Product {
-  const [id, src, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain] = i;
+  const [id, src, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain, checkedAsOf] = i;
   return {
     id,
     source: src === Src.Pmbi ? "pmbi" : src === Src.Chain ? "chain" : "brand",
@@ -69,6 +71,7 @@ export function toProduct(i: ShardItem): Product {
     unitPrice: mrp > 0 && unitCount > 0 ? Math.round((mrp / unitCount) * 10000) / 10000 : null,
     ...(drugCode ? { drugCode } : {}),
     ...(chain ? { chain } : {}),
+    ...(checkedAsOf ? { checkedAsOf } : {}),
   };
 }
 

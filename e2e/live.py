@@ -131,6 +131,31 @@ with sync_playwright() as p:
         page.wait_for_selector("[data-testid=close-results], [data-testid=not-listed]", timeout=20000)
         check(f"[{label}] 'Amlokind AT' shows similar names", page.locator("[data-testid=close-results] [data-testid=brand-card]").count() > 0, page.url)
 
+        # find by condition: a word people use ("kabz") leads to the condition, which leads to real prices
+        page.goto(BASE + "/search?q=kabz", wait_until="networkidle")
+        page.wait_for_selector("[data-testid=condition-hit]", timeout=20000)
+        check(f"[{label}] 'kabz' finds constipation, not 'not in our list'", "/lookup" not in page.url)
+        page.click("[data-testid=condition-hit]"); page.wait_for_selector("[data-testid=condition-page]")
+        check(f"[{label}] condition page: not-a-diagnosis note and see-a-doctor advice", page.locator("[data-testid=condition-disclaimer]").count() == 1 and page.locator("[data-testid=see-doctor]").count() == 1)
+        page.locator("[data-testid=condition-ingredient]").first.click()
+        page.wait_for_selector("[data-testid=generic-results] li, [data-testid=brand-card]", timeout=20000)
+        check(f"[{label}] condition ingredient leads to prices", page.locator("[data-testid=generic-results] li").count() > 0)
+        page.goto(BASE + "/conditions/diabetes", wait_until="networkidle")
+        check(f"[{label}] long-term condition says prescription only", page.locator("[data-testid=prescription-only]").count() == 1)
+        page.goto(BASE + "/", wait_until="networkidle")
+        check(f"[{label}] home explains the three kinds of medicine", page.locator("[data-testid=medicine-kinds] li").count() == 3 and page.locator("[data-testid=home-conditions]").count() == 1)
+
+        # hand-checked brands: in search, labelled with their own date, with alternatives where they exist
+        page.goto(BASE + "/search?q=Combiflam", wait_until="networkidle")
+        page.wait_for_selector("[data-testid=brand-card]", timeout=20000)
+        page.locator("[data-testid=brand-card]").first.click(); page.wait_for_selector("[data-testid=tiers]")
+        check(f"[{label}] Combiflam is found, with alternatives", page.locator("[data-testid=tier2] li, [data-testid=tier3] li").count() > 0)
+        check(f"[{label}] hand-checked price says so", any("hand-checked" in s for s in page.locator(".source").all_inner_texts()))
+        # "Can I buy it myself?": the prescription schedule, in plain words
+        check(f"[{label}] Combiflam shows its schedule (H: prescription only)", page.get_attribute("[data-testid=schedule-note]", "data-schedule") == "H")
+        page.goto(BASE + "/conditions/fungal", wait_until="networkidle")
+        check(f"[{label}] antifungal cream: external-use exemption shown", page.locator("[data-testid=schedule-chip][data-schedule=exempt-H]").count() >= 1)
+
         # photo: read on device, confirm, match; nothing is uploaded
         page.goto(BASE + "/photo", wait_until="networkidle")
         sent = []

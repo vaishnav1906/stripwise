@@ -32,4 +32,26 @@ form and release type).
 shared under the same licence, CC BY-SA 4.0, with the attribution above. (The StripWise source code is MIT; this
 folder's data is not.)
 
+## StripWise hand-checked brands
+
+`data/curated/everyday-brands.csv` in the source repository: 23 popular brands that the community dataset lacks or that the
+import holds back as unconfirmed combinations (Combiflam, Disprin, Saridon, Digene, Gelusil and others). Each row was
+checked in December 2026. The composition comes from the manufacturer's own label or leaflet where one was available,
+otherwise from two independent pharmacy listings that agree on every ingredient and strength. The MRP is as listed then.
+Every row records its sources. Brands whose sources disagreed (for example Hifenac-P, Cheston Cold, Shelcal) were left
+out until a current label can be checked. These products are labelled "Listed MRP (as of Dec 2026, hand-checked)".
+
+## Prescription schedules ("Can I buy it myself?")
+
+`data/curated/drug-schedules.json` in the source repository: Schedules G, H, H1 and X of the Drugs Rules, 1945, from
+CDSCO's consolidated text
+(https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf), with later
+amendments: Acitretin added to H (G.S.R. 357(E), 2022); Oseltamivir and Zanamivir (G.S.R. 95(E), 2024) and Pregabalin
+(G.S.R. 377(E), 2026) added to H1. Hydroxychloroquine is treated as H1 under the Section 26B order G.S.R. 219(E), 2020.
+Notified changes not yet in force, and drafts, are not applied. Each entry records its source.
+
+India has no official list of non-prescription medicines. A medicine not named on a schedule is shown as "check the
+label", never as "no prescription needed". The red Schedule box or the Rx sign on the strip is what counts. The lists
+should be checked against CDSCO's latest consolidated text, which could not be fetched automatically.
+
 Information only, not medical advice.

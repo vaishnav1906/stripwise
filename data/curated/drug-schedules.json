@@ -1,0 +1,3339 @@
+{
+ "asOf": "2026-12",
+ "sources": [
+  {
+   "title": "The Drugs Rules, 1945 (CDSCO consolidated text, 874 pages, footer 'Central Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India')",
+   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf",
+   "date": "Uploaded under /2022/; no 'as amended up to' date printed. Includes amendments up to at least Apr 2021 (Tapentadol, G.S.R. 258(E)) but NOT Acitretin (May 2022).",
+   "notes": "Primary source for Schedules G, H, H1, X, K and Rules 65 and 97. Machine-readable text layer (not scanned). Contains OCR-like typos (e.g. 'Aliopurinol', 'Budesomde'); names kept as printed. Most footnotes for Schedules G/H/H1/X are not reproduced."
+  },
+  {
+   "title": "CDSCO 'Drugs Rules' page (amendment notification index; also lists a newer consolidated 'THE DRUGS RULES 1945 dated 01-07-2024', released 2024-09-19)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Drugs-Rules/",
+   "date": "accessed 2026-12-09",
+   "notes": "The 01-07-2024 consolidated PDF sits behind download_file_division.jsp, which was blocked to automated fetch (403 / empty); not read."
+  },
+  {
+   "title": "CDSCO Gazette Notifications index",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "accessed 2026-12-09",
+   "notes": "Lists 2018-2026 notifications on Schedules H, H1, H2, K, G. Linked PDFs (download_file_division.jsp) could not be fetched."
+  },
+  {
+   "title": "G.S.R. 588(E), 30-08-2013: inserted Schedule H1, substituted Schedule H, H1 labelling/register (w.e.f. 27-02-2014)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Drugs-Rules/",
+   "date": "2013-08-30",
+   "notes": "Known from CDSCO index and consolidated-text footnotes; notification PDF itself not read."
+  },
+  {
+   "title": "G.S.R. 277(E), 23-03-2018: Schedule H entries 538-551 (corticosteroids)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Drugs-Rules/",
+   "date": "2018-03-23",
+   "notes": "Cited in Schedule H Note 5 of the consolidated text."
+  },
+  {
+   "title": "G.S.R. 186(E), 06-03-2019: Hydroquinone in Note to Schedule H",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Drugs-Rules/",
+   "date": "2019-03-06",
+   "notes": "Index title only; reflected in Schedule H Note 4 of the consolidated text."
+  },
+  {
+   "title": "G.S.R. 794(E) and 795(E), 21-08-2018: Oxytocin moved from Schedule H (382) to Schedule H1 (47)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2018-08-21",
+   "notes": "Footnote in consolidated text: entry 382 omitted from H w.e.f. 01-09-2018."
+  },
+  {
+   "title": "G.S.R. 258(E), 07-04-2021: Tapentadol in Schedule H1 at S.No. 48",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2021-04-07",
+   "notes": "Already reflected in the consolidated text."
+  },
+  {
+   "title": "G.S.R. 357(E), 18-05-2022: Drugs (Fourth Amendment) Rules, 2022, Acitretin in Schedule H (552), in force 01-11-2022",
+   "url": "https://www.scconline.com/blog/post/2022/05/19/inclusion-of-acitretin-in-schedule-h-of-the-drugs-rules-1945-vide-drugs-fourth-amendment-rules-2022/",
+   "date": "2022-05-18",
+   "notes": "Official gazette PDF not readable (CDSCO link blocked; compfie.aparajitha.com mirror timed out). Details from secondary source plus CDSCO index title."
+  },
+  {
+   "title": "G.S.R. 95(E), 05-02-2024: Drugs (Amendment) Rules, 2024, Oseltamivir (49) and Zanamivir (50) in Schedule H1",
+   "url": "https://thehealthmaster.com/wp-content/uploads/2024/04/G.S.R.-95E-dt-05-02-2024-Inclusion-of-Oseltamivir-and-Zanamivir-in-Schedule-H1.pdf",
+   "date": "2024-02-05",
+   "notes": "Read: copy of the digitally signed Gazette of India PDF (Govt of India Press). In force on final publication. Draft was G.S.R. 686(E) 25-09-2023."
+  },
+  {
+   "title": "G.S.R. 377(E), 13-05-2026: Drugs (Second Amendment) Rules, 2026, Pregabalin in Schedule H1 (51)",
+   "url": "https://www.taxheal.com/wp-content/uploads/2026/05/272775.pdf",
+   "date": "2026-05-13 (Gazette of India Extraordinary No. 342, 20-05-2026)",
+   "notes": "Read: mirror of the digitally signed Gazette PDF. In force 180 days after publication (~16-11-2026). Final of draft G.S.R. 54(E) 21-01-2026."
+  },
+  {
+   "title": "G.S.R. 607(E), 08-07-2026: Drugs (Tenth Amendment) Rules, 2026, H1 entry 52 (oral formulations >12% alcohol v/v in packs >30 ml) and matching Schedule K carve-out",
+   "url": "https://egazette.gov.in/WriteReadData/2026/274311.pdf",
+   "date": "2026-07-08",
+   "notes": "egazette PDF could not be fetched (TLS certificate error). Wording from https://teamleaseregtech.com/updates/article/57727/drugs-tenth-amendment-rules-2026/. In force 6 months after publication (~Jan 2027)."
+  },
+  {
+   "title": "Draft G.S.R. 745(E), 19-08-2026: proposed inclusion of four drugs in Schedule H1 (DRAFT ONLY)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2026-08-19",
+   "notes": "Per secondary sources (teamleaseregtech.com article 58934, medicaldialogues.in): Flupentixol, Zopiclone, Gabapentin, Carisoprodol as 53-56. Not law; not included in the H1 list."
+  },
+  {
+   "title": "G.S.R. 477(E), 09-06-2026: removal of 'syrups' exemption under Schedule K (household remedies item 13(7))",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2026-06-09",
+   "notes": "Title from CDSCO index; content per news reports (e.g. https://theprint.in/health/india-ends-over-the-counter-sale-of-cough-syrups-without-prescription-what-new-rules-say/2961231/). Notification text not read."
+  },
+  {
+   "title": "Draft G.S.R. 393(E), 25-05-2022: proposed Schedule K exemption for OTC drugs (16 drugs) (DRAFT ONLY)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2022-05-25",
+   "notes": "No final notification found in the CDSCO index as of 2026-12-09. Draft text not read."
+  },
+  {
+   "title": "G.S.R. 219(E), 26-03-2020: sale of Hydroxychloroquine as per Schedule H1 (Section 26B order)",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Drugs-Rules/",
+   "date": "2020-03-26",
+   "notes": "Index title only; text not read."
+  },
+  {
+   "title": "G.S.R. 506(E), 22-06-2026 (final of draft G.S.R. 757(E) 16-10-2025): Schedule H2 expanded",
+   "url": "https://cdsco.gov.in/opencms/opencms/en/Notifications/Gazette-Notifications/",
+   "date": "2026-06-22",
+   "notes": "Per secondary reports, Schedule H2 is a QR-code track-and-trace schedule, NOT a prescription schedule. Not relevant to OTC status."
+  },
+  {
+   "title": "Draft amendment (Sep 2026) on Schedule H, H1 and X drugs: mandatory CCTV at medical stores (DRAFT ONLY)",
+   "url": "https://newsonair.gov.in/govt-proposes-amendments-to-drugs-rules1945-to-strengthen-oversight-of-schedule-h-h1-and-x-drugs/",
+   "date": "2026-09 (news dated 2026-09-17)",
+   "notes": "GSR number not given in the report; not law."
+  }
+ ],
+ "rules": {
+  "H": "Rule 65(9)(a): not to be sold by retail except on and in accordance with the prescription of a Registered Medical Practitioner (RMP). Rule 65(10)-(11A): prescription must be in writing, signed and dated, give patient name/address, total amount and dose; dispense only once unless the prescriber says otherwise; seller's name/address and date noted on it; no other preparation supplied in lieu. Rule 97(1)(b): label with 'Rx' top-left and red box 'SCHEDULE H PRESCRIPTION DRUG - CAUTION / Not to be sold by retail without the prescription of a Registered Medical Practitioner.' (NRx and 'WARNING' wording if also under the NDPS Act, Rule 97(1)(c)). Schedule H Note 2: salts, esters, derivatives and preparations are covered, excluding topical/external-use preparations except ophthalmic and ear/nose preparations containing antibiotics and/or steroids. Note 4: topical/external preparations containing steroids or hydroquinone are covered.",
+  "H1": "Same prescription-only rule as H (Rule 65(9)(a)), plus Rule 65(1)(h): each supply recorded in a separate register at the time of supply with the prescriber's name and address, patient's name, drug name and quantity; records kept for three years and open for inspection. Rule 97(1)(e): label 'Rx' in red top-left and red box 'SCHEDULE H1 PRESCRIPTION DRUG - CAUTION - It is dangerous to take this preparation except in accordance with the medical advice. - Not to be sold by retail without the prescription of a Registered Medical Practitioner.' (NRx if also under NDPS, Rule 97(1)(f)).",
+  "X": "Rule 65(9)(a): prescription-only, and the prescription must be in duplicate, one copy retained by the licensee for two years. Rule 65(12): stored under lock and key (or in a separated part of the premises only responsible persons can access). Rule 65(21): each supply entered in a bound, serially page-numbered register with separate pages for each drug. Retail sale of Schedule X drugs needs a separate licence (rules on licences distinguish licences for Schedule X drugs, e.g. Form 20F). Rule 97(1)(d): label 'XRx' in red and red box 'SCHEDULE X PRESCRIPTION DRUG - WARNING / To be sold by retail on the prescription of a Registered Medical Practitioner only.'",
+  "G": "Rule 97(1)(a): label in a red box 'SCHEDULE G PRESCRIPTION DRUG - CAUTION / It is dangerous to take this preparation except under medical supervision.' Rule 65(9) (the prescription-only rule) names only Schedules H, H1 and X, not G, so the Rules as read impose no prescription requirement at retail sale for Schedule G. Still, the label calls it a 'prescription drug', and Schedule K item 13 excludes G substances from household-remedy sales. Schedule G Note: covers preparations except those for topical/external use. DTAB (92nd meeting, 24-04-2025) recommended shifting all Schedule G drugs to Schedule H. Per secondary reports, no notification had done so as of 2026-12-09.",
+  "combination": "The schedule notes extend each schedule to preparations containing a listed substance: Schedule X Notes 1-2 ('preparation containing such substances' / 'Preparations containing the above substances are also covered'), Schedule H Note 2 ('preparations containing the above substances'), Schedule G Note ('Preparations containing the above substances'), and Rule 97 labelling applies 'if it contains a drug substance specified in Schedule ...'. So a combination containing a scheduled ingredient is covered by that schedule. No explicit text was found on which schedule prevails when several apply; applying the strictest is an inference, not stated text. Exception: Schedule X Note 2 proviso (meprobamate combinations exempted by the Licensing Authority fall under Schedule H per Schedule H Note 1).",
+  "otc": "No official list of OTC (non-prescription) drugs has been notified as of 2026-12-09. Draft G.S.R. 393(E) (25-05-2022), proposing 16 OTC drugs under Schedule K, was found only as a draft. Legally the Rules impose the prescription requirement only on Schedules H, H1 and X (Rule 65(9)); other drugs still have to be sold by a licensed retailer. Schedule K item 13 'household remedies' (Aspirin tablets, Paracetamol tablets, analgesic balms, antacid preparations, gripe water, inhalers for cold/nasal congestion, cough lozenges/pills/tablets ['syrups' removed by G.S.R. 477(E), 09-06-2026], liniments, skin/burn ointments, cotton/bandages/gauze/plaster, castor oil/liquid paraffin/Epsom salt, eucalyptus oil, tincture iodine/benzoin co./mercurochrome up to 100 ml, quinine sulphate tablets, iodochlorohydroxyquinoline 250 mg tablets) are exempt from the sale-licence requirement only in villages of at most 1000 people with no licensed dealer, sold in original unopened containers, and only if they contain no Schedule G, H or X substance. G.S.R. 607(E) (in force ~Jan 2027) also removes the Schedule K exemption for oral formulations with more than 12% alcohol in packs over 30 ml."
+ },
+ "notes": "- Accuracy caveat: the base lists come from CDSCO's consolidated text (2022 upload, reflecting amendments to about 2021). Later changes were added only where found: Acitretin H-552 (2022), Oseltamivir/Zanamivir H1-49/50 (2024), Pregabalin H1-51 (2026), alcohol formulations H1-52 (2026, not yet in force). Other amendments may exist that I did not find. Before publishing, check against CDSCO's 01-07-2024 consolidated PDF, which could not be fetched.\n- Schedule H serials 15, 92-98, 105, 107, 123, 132, 145, 147, 156, 184, 269, 287, 311, 324, 339, 360, 382, 392, 418 are printed as '****' (omitted). The footnote explains only 311/324/339/360/392/418 (Meropenem, Midazolam, Moxifloxacin, Nitrazepam, Pentazocine, Pyrazinamide; omitted by G.S.R. 588(E), all now in H1) and 382 (Oxytocin, now H1). Serial 187 prints as 'T**]' (garbled/omitted). All were excluded.\n- Schedule H entries 466 Sparfloxacin, 493 Thiacetazone, 507 Tramadol hydrochloride and 534 Zolpidem are printed inside footnoted square brackets, and the footnote text is not in the PDF. They are also in H1, so treat them as H1.\n- Pregabalin does not appear by name in the consolidated Schedule H list. A Health Ministry press release, seen only in search results, describes it as moving from Schedule H to H1. Either way it is H1 from about 16-11-2026.\n- Names are kept as printed, including obvious typos (e.g. 'Aliopurinol', 'Budesomde', 'Clopidogre! Bisulphate', 'Huocinolone acetonide', 'Primonidine Tartrate', 'Pantopiazole', 'Monteiukast Sodium', 'Cerdinir', 'Tniacetazone'). Normalise spellings for matching in code; do not assume the printed name is a different drug.\n- Schedule G: the PDF text layer merged several entries onto single lines (e.g. 'L-Asparaginase Bleomycin Busulphan; its salts Carbutamide'). I split them at name boundaries, so check the split against the printed page if exact entry boundaries matter. Bracketed entries (Cis-Platin, Cytarabine, Lomustine Hydrochloride, Procarpazine Hydrochloride, Sodium-2-Mercaptoethanesulfonate) were later insertions.\n- Several Schedule H entries are classes, not single substances (Antibiotics, Corticosteroids, androgenic/oestrogenic/progestational substances, NDPS narcotics, sulphonamides, phenothiazines, ergot and rauwolfia alkaloids). Any antibiotic or corticosteroid product is Schedule H (or H1 if named there) even when the molecule is not listed by name. Topical antibiotic products are excluded by Note 2 unless ophthalmic/ear/nose; topical steroids are included by Note 4.\n- Pending/draft items NOT applied: draft G.S.R. 745(E) 19-08-2026 (Flupentixol, Zopiclone, Gabapentin, Carisoprodol into H1; note Zopiclone 535 and Carisoprodol 85 are already Schedule H); Sep 2026 draft requiring CCTV at shops selling H/H1/X drugs; DTAB recommendation to move all Schedule G drugs to Schedule H; draft G.S.R. 393(E) 2022 OTC list.\n- Paracetamol is NOT listed in Schedules G, H, H1 or X. It appears only in Schedule K item 13 (household remedies, 'Paracetamol Tablets'). By contrast Ibuprofen, Diclofenac, Cetirizine, Levocetirizine, Ranitidine, Omeprazole, Pantoprazole ('Pantopiazole'), Domperidone and Atorvastatin are Schedule H; Chlorpheniramine, Diphenhydramine, Promethazine, Pheniramine, Doxylamine, Metformin and Glibenclamide are Schedule G.\n- Could not read: CDSCO download_file_division.jsp PDFs (blocked to automated fetch); egazette.gov.in PDFs (TLS certificate error in the fetch tool); the PIB press release (403); the compfie mirror of G.S.R. 357(E) (timed out).",
+ "X": [
+  {
+   "name": "Amobarbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Glutethimide",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Pentobarbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Ketamine hydrochloride",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered. Inserted by a later amendment (footnote 3; amending notification not identified in the consolidated text)."
+  },
+  {
+   "name": "Amphetamine",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Meprobamate",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered. Note 2 proviso: preparations of Meprobamate in combination with other drugs may be exempted from Schedule X by the Licensing Authority if shown not liable to misuse; such exempted preparations are covered by Schedule H (Schedule H Note 1)."
+  },
+  {
+   "name": "Phencyclidine",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Barbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Methamphetamine",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Phenometrazine",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered. Spelling as printed (phenmetrazine)."
+  },
+  {
+   "name": "Cyclobarbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Dexamphetamine",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Methylphenidate",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Secobarbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  },
+  {
+   "name": "Ethclorvynol",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered. Spelling as printed (ethchlorvynol)."
+  },
+  {
+   "name": "Methylphenobarbital",
+   "qualifier": "Note 1: any stereoisomeric form, any salt, and preparations containing it are covered."
+  }
+ ],
+ "H1": [
+  {
+   "serial": 1,
+   "name": "Alprazolam",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 2,
+   "name": "Balofloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 3,
+   "name": "Buprenorphine",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 4,
+   "name": "Capreomycin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 5,
+   "name": "Cerdinir",
+   "qualifier": "Spelled 'Cerdinir' in the CDSCO text (cefdinir presumably intended; verify). Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 6,
+   "name": "Cefditoren",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 7,
+   "name": "Cefepime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 8,
+   "name": "Cefetamet",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 9,
+   "name": "Cefixime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 10,
+   "name": "Cefoperazone",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 11,
+   "name": "Cefotaxime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 12,
+   "name": "Cefpirome",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 13,
+   "name": "Cefpodoxime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 14,
+   "name": "Ceftazidime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 15,
+   "name": "Ceftibuten",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 16,
+   "name": "Ceftizoxime",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 17,
+   "name": "Ceftriaxone",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 18,
+   "name": "Chlordiazepoxide",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 19,
+   "name": "Clofazimine",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 20,
+   "name": "Codeine",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 21,
+   "name": "Cycloserine",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 22,
+   "name": "Diazepam",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 23,
+   "name": "Diphenoxylate",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 24,
+   "name": "Doripenem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 25,
+   "name": "Ertapenem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 26,
+   "name": "Ethambutol Hydrochloride",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 27,
+   "name": "Ethionamide",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 28,
+   "name": "Feropenem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 29,
+   "name": "Gemifloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 30,
+   "name": "Imipenem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 31,
+   "name": "lsoniazid",
+   "qualifier": "Printed 'lsoniazid' (lower-case L) in the CDSCO text = Isoniazid. Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 32,
+   "name": "Levofloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 33,
+   "name": "Meropenem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 34,
+   "name": "Midazolam",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 35,
+   "name": "Moxifloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 36,
+   "name": "Nitrazepam",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 37,
+   "name": "Pentazocine",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 38,
+   "name": "Prulifloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 39,
+   "name": "Pyrazinamide",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 40,
+   "name": "Rifabutin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 41,
+   "name": "Rifampicin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 42,
+   "name": "SodiumPara-aminosalicylate",
+   "qualifier": "Printed without a space ('Sodium Para-aminosalicylate'). Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 43,
+   "name": "Sparfloxacin",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 44,
+   "name": "Tniacetazone",
+   "qualifier": "Spelled 'Tniacetazone' in the CDSCO text (Thiacetazone, cf. Schedule H entry 493). Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 45,
+   "name": "Tramadol",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 46,
+   "name": "Zolpidem",
+   "qualifier": "Original list: G.S.R. 588(E) dated 30-08-2013, in force 27-02-2014."
+  },
+  {
+   "serial": 47,
+   "name": "Oxytocin",
+   "qualifier": "Inserted by G.S.R. 795(E) 21-08-2018 (w.e.f. 01-09-2018); simultaneously omitted from Schedule H (entry 382)."
+  },
+  {
+   "serial": 48,
+   "name": "Tapentadol",
+   "qualifier": "Inserted by G.S.R. 258(E) 07-04-2021 (per CDSCO notification index)."
+  },
+  {
+   "serial": 49,
+   "name": "Oseltamivir",
+   "qualifier": "Drugs (Amendment) Rules, 2024, G.S.R. 95(E) dated 05-02-2024; in force on final publication."
+  },
+  {
+   "serial": 50,
+   "name": "Zanamivir",
+   "qualifier": "Drugs (Amendment) Rules, 2024, G.S.R. 95(E) dated 05-02-2024."
+  },
+  {
+   "serial": 51,
+   "name": "Pregabalin",
+   "qualifier": "Drugs (Second Amendment) Rules, 2026, G.S.R. 377(E) dated 13-05-2026, Gazette published 20-05-2026; comes into force 180 days after publication (about 16-11-2026), so in force as of Dec 2026."
+  },
+  {
+   "serial": 52,
+   "name": "All oral formulations containing more than 12% alcohol v/v (Ethyl Alcohol) packed and sold in packings or bottles of more than 30 milliliters",
+   "qualifier": "Drugs (Tenth Amendment) Rules, 2026, G.S.R. 607(E) dated 08-07-2026. NOT YET IN FORCE: comes into force 6 months after Gazette publication (about Jan 2027). Wording from a secondary reproduction; the official egazette PDF could not be opened (TLS error).",
+   "status": "notified_not_yet_in_force"
+  },
+  {
+   "serial": null,
+   "name": "Hydroxychloroquine",
+   "qualifier": "NOT an entry in Schedule H1. Order under Section 26B of the Act (G.S.R. 219(E), 26-03-2020) directs that retail sale of hydroxychloroquine preparations follow Schedule H1 conditions. No rescission found, but notification text not read.",
+   "status": "section_26B_order"
+  }
+ ],
+ "H": [
+  {
+   "serial": 1,
+   "name": "Abacavir",
+   "qualifier": ""
+  },
+  {
+   "serial": 2,
+   "name": "Abciximab",
+   "qualifier": ""
+  },
+  {
+   "serial": 3,
+   "name": "Acamprosate Calcium",
+   "qualifier": ""
+  },
+  {
+   "serial": 4,
+   "name": "Acebutol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 5,
+   "name": "Aclarubicin",
+   "qualifier": ""
+  },
+  {
+   "serial": 6,
+   "name": "Albendazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 7,
+   "name": "Alclometasone Dipropionate",
+   "qualifier": ""
+  },
+  {
+   "serial": 8,
+   "name": "Actilyse",
+   "qualifier": ""
+  },
+  {
+   "serial": 9,
+   "name": "Acyclovir",
+   "qualifier": ""
+  },
+  {
+   "serial": 10,
+   "name": "Adenosine",
+   "qualifier": ""
+  },
+  {
+   "serial": 11,
+   "name": "Adrenocorticotrophic Hormone (Acth)",
+   "qualifier": ""
+  },
+  {
+   "serial": 12,
+   "name": "Alendronate Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 13,
+   "name": "Aliopurinol",
+   "qualifier": ""
+  },
+  {
+   "serial": 14,
+   "name": "Alphachymotrypsin",
+   "qualifier": ""
+  },
+  {
+   "serial": 16,
+   "name": "Alprostadil",
+   "qualifier": ""
+  },
+  {
+   "serial": 17,
+   "name": "Amantadine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 18,
+   "name": "Amifostine",
+   "qualifier": ""
+  },
+  {
+   "serial": 19,
+   "name": "Amikacin Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 20,
+   "name": "Amiloride Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 21,
+   "name": "Aminepline",
+   "qualifier": ""
+  },
+  {
+   "serial": 22,
+   "name": "Aminoglu tethimide",
+   "qualifier": ""
+  },
+  {
+   "serial": 23,
+   "name": "Aminosalicylic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 24,
+   "name": "Amiodarone Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 25,
+   "name": "Amitriptyline",
+   "qualifier": ""
+  },
+  {
+   "serial": 26,
+   "name": "Amlodipine Besylate",
+   "qualifier": ""
+  },
+  {
+   "serial": 27,
+   "name": "Amoscanate",
+   "qualifier": ""
+  },
+  {
+   "serial": 28,
+   "name": "Amoxopine",
+   "qualifier": ""
+  },
+  {
+   "serial": 29,
+   "name": "Amrinone Lactate",
+   "qualifier": ""
+  },
+  {
+   "serial": 30,
+   "name": "Analgin",
+   "qualifier": ""
+  },
+  {
+   "serial": 31,
+   "name": "Androgenic Anabolic, Oestrogenic & Progestational Substances",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 32,
+   "name": "Antibiotics",
+   "qualifier": "Class entry: all antibiotics (Note 2: salts, esters, derivatives, preparations)."
+  },
+  {
+   "serial": 33,
+   "name": "Apraclonidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 34,
+   "name": "Aprotinin",
+   "qualifier": ""
+  },
+  {
+   "serial": 35,
+   "name": "Organic Compound of Arsenic",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 36,
+   "name": "Arteether",
+   "qualifier": ""
+  },
+  {
+   "serial": 37,
+   "name": "Artemether",
+   "qualifier": ""
+  },
+  {
+   "serial": 38,
+   "name": "Artesunate",
+   "qualifier": ""
+  },
+  {
+   "serial": 39,
+   "name": "Articaine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 40,
+   "name": "Atenolol",
+   "qualifier": ""
+  },
+  {
+   "serial": 41,
+   "name": "Atracurium Besylate Injection",
+   "qualifier": "Entry names the injection form."
+  },
+  {
+   "serial": 42,
+   "name": "Atorvastatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 43,
+   "name": "Auranofin",
+   "qualifier": ""
+  },
+  {
+   "serial": 44,
+   "name": "Azathioprine",
+   "qualifier": ""
+  },
+  {
+   "serial": 45,
+   "name": "Aztreonam",
+   "qualifier": ""
+  },
+  {
+   "serial": 46,
+   "name": "Bacampicillin",
+   "qualifier": ""
+  },
+  {
+   "serial": 47,
+   "name": "Baclofen",
+   "qualifier": ""
+  },
+  {
+   "serial": 48,
+   "name": "Balsalazide",
+   "qualifier": ""
+  },
+  {
+   "serial": 49,
+   "name": "Bambuterol",
+   "qualifier": ""
+  },
+  {
+   "serial": 50,
+   "name": "Barbituric Acid",
+   "qualifier": "Barbiturates listed by name in Schedule X (e.g. amobarbital, pentobarbital) are Schedule X."
+  },
+  {
+   "serial": 51,
+   "name": "Basiliximab",
+   "qualifier": ""
+  },
+  {
+   "serial": 52,
+   "name": "Benazepril Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 53,
+   "name": "Benidipine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 54,
+   "name": "Benserazide Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 55,
+   "name": "Betahistine Dihydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 56,
+   "name": "Bethanidine Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 57,
+   "name": "Bezafibrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 58,
+   "name": "Bicalutamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 59,
+   "name": "Biclotymol",
+   "qualifier": ""
+  },
+  {
+   "serial": 60,
+   "name": "Bifonazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 61,
+   "name": "Bimatoprost",
+   "qualifier": ""
+  },
+  {
+   "serial": 62,
+   "name": "Biperiden Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 63,
+   "name": "Biphenyl Acetic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 64,
+   "name": "Bitoscanate",
+   "qualifier": ""
+  },
+  {
+   "serial": 65,
+   "name": "Bleomycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 66,
+   "name": "Primonidine Tartrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 67,
+   "name": "Bromhexine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 68,
+   "name": "Bromocriptine Mesylate",
+   "qualifier": ""
+  },
+  {
+   "serial": 69,
+   "name": "Budesomde",
+   "qualifier": ""
+  },
+  {
+   "serial": 70,
+   "name": "Bulaquine",
+   "qualifier": ""
+  },
+  {
+   "serial": 71,
+   "name": "Bupivacaine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 72,
+   "name": "Bupropion",
+   "qualifier": ""
+  },
+  {
+   "serial": 73,
+   "name": "Buspirone",
+   "qualifier": ""
+  },
+  {
+   "serial": 74,
+   "name": "Butenafine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 75,
+   "name": "Butorphanol Tartrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 76,
+   "name": "Cabergoline",
+   "qualifier": ""
+  },
+  {
+   "serial": 77,
+   "name": "Calciumdobesilate",
+   "qualifier": ""
+  },
+  {
+   "serial": 78,
+   "name": "Candesartan",
+   "qualifier": ""
+  },
+  {
+   "serial": 79,
+   "name": "Capecitabine",
+   "qualifier": ""
+  },
+  {
+   "serial": 80,
+   "name": "Captopril",
+   "qualifier": ""
+  },
+  {
+   "serial": 81,
+   "name": "Carbidopa",
+   "qualifier": ""
+  },
+  {
+   "serial": 82,
+   "name": "Carbocisteine",
+   "qualifier": ""
+  },
+  {
+   "serial": 83,
+   "name": "Carboplatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 84,
+   "name": "Carboquone",
+   "qualifier": ""
+  },
+  {
+   "serial": 85,
+   "name": "Carisoprodol",
+   "qualifier": ""
+  },
+  {
+   "serial": 86,
+   "name": "L-Camitine",
+   "qualifier": ""
+  },
+  {
+   "serial": 87,
+   "name": "Carteolol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 88,
+   "name": "Carvedilol",
+   "qualifier": ""
+  },
+  {
+   "serial": 89,
+   "name": "Cefadroxyl",
+   "qualifier": ""
+  },
+  {
+   "serial": 90,
+   "name": "Cefatoxime Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 91,
+   "name": "Cefazolin Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 99,
+   "name": "Cefuroxime",
+   "qualifier": ""
+  },
+  {
+   "serial": 100,
+   "name": "Celecoxib",
+   "qualifier": ""
+  },
+  {
+   "serial": 101,
+   "name": "Centchroman",
+   "qualifier": ""
+  },
+  {
+   "serial": 102,
+   "name": "Centbutindole",
+   "qualifier": ""
+  },
+  {
+   "serial": 103,
+   "name": "Centpropazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 104,
+   "name": "Cetirizine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 106,
+   "name": "Chlormezanone",
+   "qualifier": ""
+  },
+  {
+   "serial": 108,
+   "name": "Chlorpromazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 109,
+   "name": "Chlorzoxazone",
+   "qualifier": ""
+  },
+  {
+   "serial": 110,
+   "name": "Ciclopirox Olamine",
+   "qualifier": ""
+  },
+  {
+   "serial": 111,
+   "name": "Cimetidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 112,
+   "name": "Cinnarizine",
+   "qualifier": ""
+  },
+  {
+   "serial": 113,
+   "name": "Ciprofloxacin Hydrochloride Monohydrate / Lactate",
+   "qualifier": ""
+  },
+  {
+   "serial": 114,
+   "name": "Cisplatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 115,
+   "name": "Citalopram Hydrobromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 116,
+   "name": "Clarithromycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 117,
+   "name": "Clavulanic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 118,
+   "name": "Clidinium Bromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 119,
+   "name": "Clindamycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 120,
+   "name": "Clobazam",
+   "qualifier": ""
+  },
+  {
+   "serial": 121,
+   "name": "Clobetasol Propenate",
+   "qualifier": ""
+  },
+  {
+   "serial": 122,
+   "name": "Clobetasone 17-Butyrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 124,
+   "name": "Clofibrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 125,
+   "name": "Clonazepam",
+   "qualifier": ""
+  },
+  {
+   "serial": 126,
+   "name": "Clonidine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 127,
+   "name": "Clopamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 128,
+   "name": "Clopidogre! Bisulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 129,
+   "name": "Clostebol Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 130,
+   "name": "Clotrimazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 131,
+   "name": "Clozapine",
+   "qualifier": ""
+  },
+  {
+   "serial": 133,
+   "name": "Colchicine",
+   "qualifier": ""
+  },
+  {
+   "serial": 134,
+   "name": "Corticosteroids",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 135,
+   "name": "Cotrimoxazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 136,
+   "name": "Cyclandelate",
+   "qualifier": ""
+  },
+  {
+   "serial": 137,
+   "name": "Cyclosporins",
+   "qualifier": ""
+  },
+  {
+   "serial": 138,
+   "name": "Daclizumab",
+   "qualifier": ""
+  },
+  {
+   "serial": 139,
+   "name": "Danazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 140,
+   "name": "Dapsone",
+   "qualifier": ""
+  },
+  {
+   "serial": 141,
+   "name": "Desloratadine",
+   "qualifier": ""
+  },
+  {
+   "serial": 142,
+   "name": "Desogestrol",
+   "qualifier": ""
+  },
+  {
+   "serial": 143,
+   "name": "Dexrazoxane",
+   "qualifier": ""
+  },
+  {
+   "serial": 144,
+   "name": "Dextranomer",
+   "qualifier": ""
+  },
+  {
+   "serial": 146,
+   "name": "Dextropropoxyphene",
+   "qualifier": ""
+  },
+  {
+   "serial": 148,
+   "name": "Diazoxide",
+   "qualifier": ""
+  },
+  {
+   "serial": 149,
+   "name": "Diclofenac Sodium/Potassium/Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 150,
+   "name": "Dicyclomin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 151,
+   "name": "Didanosine",
+   "qualifier": ""
+  },
+  {
+   "serial": 152,
+   "name": "Digoxine",
+   "qualifier": ""
+  },
+  {
+   "serial": 153,
+   "name": "Dilazep Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 154,
+   "name": "Diltiazem",
+   "qualifier": ""
+  },
+  {
+   "serial": 155,
+   "name": "Dinoprostone",
+   "qualifier": ""
+  },
+  {
+   "serial": 157,
+   "name": "Dipivefrin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 158,
+   "name": "Di-sodium Pamidronate",
+   "qualifier": ""
+  },
+  {
+   "serial": 159,
+   "name": "Disopyramide",
+   "qualifier": ""
+  },
+  {
+   "serial": 160,
+   "name": "Docetaxel",
+   "qualifier": ""
+  },
+  {
+   "serial": 161,
+   "name": "Domperidone",
+   "qualifier": ""
+  },
+  {
+   "serial": 162,
+   "name": "Donepezil Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 163,
+   "name": "Dopamine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 164,
+   "name": "Dothiepin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 165,
+   "name": "Doxapram Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 166,
+   "name": "Doxazosin Mesylate",
+   "qualifier": ""
+  },
+  {
+   "serial": 167,
+   "name": "Doxepin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 168,
+   "name": "Doxorubicin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 169,
+   "name": "Drotrecogin-Alpha",
+   "qualifier": ""
+  },
+  {
+   "serial": 170,
+   "name": "Ebastine",
+   "qualifier": ""
+  },
+  {
+   "serial": 171,
+   "name": "Econozole",
+   "qualifier": ""
+  },
+  {
+   "serial": 172,
+   "name": "Efavirenz",
+   "qualifier": ""
+  },
+  {
+   "serial": 173,
+   "name": "Enalapril Meleate",
+   "qualifier": ""
+  },
+  {
+   "serial": 174,
+   "name": "Enfenamic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 175,
+   "name": "Epinephrine",
+   "qualifier": ""
+  },
+  {
+   "serial": 176,
+   "name": "Epirubicine",
+   "qualifier": ""
+  },
+  {
+   "serial": 177,
+   "name": "Eptifibatide",
+   "qualifier": ""
+  },
+  {
+   "serial": 178,
+   "name": "Ergot, Alkaloids of whether Hydrogenated or not, their Homologoues, Salts",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 179,
+   "name": "Esomeprazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 180,
+   "name": "Estradiol Succinate",
+   "qualifier": ""
+  },
+  {
+   "serial": 181,
+   "name": "Estramustine Phosphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 182,
+   "name": "Etanercept",
+   "qualifier": ""
+  },
+  {
+   "serial": 183,
+   "name": "Ethacridine Lactate",
+   "qualifier": ""
+  },
+  {
+   "serial": 185,
+   "name": "Ethamsylate",
+   "qualifier": ""
+  },
+  {
+   "serial": 186,
+   "name": "Ethinyloestradiol",
+   "qualifier": ""
+  },
+  {
+   "serial": 188,
+   "name": "Etidronate Disodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 189,
+   "name": "Etodolac",
+   "qualifier": ""
+  },
+  {
+   "serial": 190,
+   "name": "Etomidate",
+   "qualifier": ""
+  },
+  {
+   "serial": 191,
+   "name": "Etoposide",
+   "qualifier": ""
+  },
+  {
+   "serial": 192,
+   "name": "Exemestane",
+   "qualifier": ""
+  },
+  {
+   "serial": 193,
+   "name": "Famciclovir",
+   "qualifier": ""
+  },
+  {
+   "serial": 194,
+   "name": "Famotidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 195,
+   "name": "Fenbendazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 196,
+   "name": "Fenofibrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 197,
+   "name": "Fexofenadine",
+   "qualifier": ""
+  },
+  {
+   "serial": 198,
+   "name": "Finasteride",
+   "qualifier": ""
+  },
+  {
+   "serial": 199,
+   "name": "Flavoxate Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 200,
+   "name": "5-Fluorouracil",
+   "qualifier": ""
+  },
+  {
+   "serial": 201,
+   "name": "Fludarabine",
+   "qualifier": ""
+  },
+  {
+   "serial": 202,
+   "name": "Flufenamic Acids",
+   "qualifier": ""
+  },
+  {
+   "serial": 203,
+   "name": "Flunarizine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 204,
+   "name": "Fluoxetine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 205,
+   "name": "Flupenthixol",
+   "qualifier": ""
+  },
+  {
+   "serial": 206,
+   "name": "Fluphenazine Enanthate and Decanoate",
+   "qualifier": "Entry names these esters specifically."
+  },
+  {
+   "serial": 207,
+   "name": "Flurazepam",
+   "qualifier": ""
+  },
+  {
+   "serial": 208,
+   "name": "Flurbiprofen",
+   "qualifier": ""
+  },
+  {
+   "serial": 209,
+   "name": "Flutamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 210,
+   "name": "Fluticasone Propionate",
+   "qualifier": ""
+  },
+  {
+   "serial": 211,
+   "name": "Fluvoxamine Maleate",
+   "qualifier": ""
+  },
+  {
+   "serial": 212,
+   "name": "Formestane",
+   "qualifier": ""
+  },
+  {
+   "serial": 213,
+   "name": "Fosfestril Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 214,
+   "name": "Fosinopril Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 215,
+   "name": "Fossphenytoin Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 216,
+   "name": "Fotemustine",
+   "qualifier": ""
+  },
+  {
+   "serial": 217,
+   "name": "Gabapentin",
+   "qualifier": ""
+  },
+  {
+   "serial": 218,
+   "name": "Galanthamine Hydrobromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 219,
+   "name": "Gallamine, its Salts, its Quaternary Compound",
+   "qualifier": ""
+  },
+  {
+   "serial": 220,
+   "name": "Gancyclovir",
+   "qualifier": ""
+  },
+  {
+   "serial": 221,
+   "name": "Ganirelix",
+   "qualifier": ""
+  },
+  {
+   "serial": 222,
+   "name": "Gatifloxacin",
+   "qualifier": ""
+  },
+  {
+   "serial": 223,
+   "name": "Gemcitabine",
+   "qualifier": ""
+  },
+  {
+   "serial": 224,
+   "name": "Gemfibrozil",
+   "qualifier": ""
+  },
+  {
+   "serial": 225,
+   "name": "Gemtuzumab",
+   "qualifier": ""
+  },
+  {
+   "serial": 226,
+   "name": "Genodeoxycholic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 227,
+   "name": "Gliclazide",
+   "qualifier": ""
+  },
+  {
+   "serial": 228,
+   "name": "Glimepiride",
+   "qualifier": ""
+  },
+  {
+   "serial": 229,
+   "name": "Glucagon",
+   "qualifier": ""
+  },
+  {
+   "serial": 230,
+   "name": "Glycopyrrolate",
+   "qualifier": ""
+  },
+  {
+   "serial": 231,
+   "name": "Glydiazinamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 232,
+   "name": "Goserelin Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 233,
+   "name": "Granisetron",
+   "qualifier": ""
+  },
+  {
+   "serial": 234,
+   "name": "Guanethidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 235,
+   "name": "Gugulipid",
+   "qualifier": ""
+  },
+  {
+   "serial": 236,
+   "name": "Halogenated Hydroxyquinolines",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 237,
+   "name": "Haloperidol",
+   "qualifier": ""
+  },
+  {
+   "serial": 238,
+   "name": "Heparin",
+   "qualifier": ""
+  },
+  {
+   "serial": 239,
+   "name": "Hepatitis B. Vaccine",
+   "qualifier": ""
+  },
+  {
+   "serial": 240,
+   "name": "Hyaluronidase",
+   "qualifier": ""
+  },
+  {
+   "serial": 241,
+   "name": "Hydrocorisone 17-Butyrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 242,
+   "name": "Hydrotalcite",
+   "qualifier": ""
+  },
+  {
+   "serial": 243,
+   "name": "Hydroxizine",
+   "qualifier": ""
+  },
+  {
+   "serial": 244,
+   "name": "Ibuprofen",
+   "qualifier": ""
+  },
+  {
+   "serial": 245,
+   "name": "Idebenone",
+   "qualifier": ""
+  },
+  {
+   "serial": 246,
+   "name": "Iindapamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 247,
+   "name": "Imipramine",
+   "qualifier": ""
+  },
+  {
+   "serial": 248,
+   "name": "Indinavir Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 249,
+   "name": "Indomethacin",
+   "qualifier": ""
+  },
+  {
+   "serial": 250,
+   "name": "Insulin Human",
+   "qualifier": ""
+  },
+  {
+   "serial": 251,
+   "name": "Interferon",
+   "qualifier": ""
+  },
+  {
+   "serial": 252,
+   "name": "Intravenous Fat Emulsion",
+   "qualifier": "Route-limited: intravenous."
+  },
+  {
+   "serial": 253,
+   "name": "Iobitridol",
+   "qualifier": ""
+  },
+  {
+   "serial": 254,
+   "name": "Iohexol",
+   "qualifier": ""
+  },
+  {
+   "serial": 255,
+   "name": "Iopamidol",
+   "qualifier": ""
+  },
+  {
+   "serial": 256,
+   "name": "Iomeprol",
+   "qualifier": ""
+  },
+  {
+   "serial": 257,
+   "name": "Iopromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 258,
+   "name": "Irbesartan",
+   "qualifier": ""
+  },
+  {
+   "serial": 259,
+   "name": "Irinotecan Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 260,
+   "name": "Iron Preparation for Parenteral use",
+   "qualifier": "Route-limited: parenteral (injectable) iron only."
+  },
+  {
+   "serial": 261,
+   "name": "Isepamicine",
+   "qualifier": ""
+  },
+  {
+   "serial": 262,
+   "name": "Isocarboxside",
+   "qualifier": ""
+  },
+  {
+   "serial": 263,
+   "name": "Isoflurane",
+   "qualifier": ""
+  },
+  {
+   "serial": 264,
+   "name": "Isonicotnic Acid Hydrazine and other Hydragine Derivatives of Isonicotinic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 265,
+   "name": "Isosorbide Dinitrate/Mononitrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 266,
+   "name": "Isotretinoin",
+   "qualifier": ""
+  },
+  {
+   "serial": 267,
+   "name": "Isoxsuprine",
+   "qualifier": ""
+  },
+  {
+   "serial": 268,
+   "name": "Itopride",
+   "qualifier": ""
+  },
+  {
+   "serial": 270,
+   "name": "Ketoconazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 271,
+   "name": "Ketoprofen",
+   "qualifier": ""
+  },
+  {
+   "serial": 272,
+   "name": "Ketorolac Tromethamine",
+   "qualifier": ""
+  },
+  {
+   "serial": 273,
+   "name": "Labetalol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 274,
+   "name": "Lacidipine",
+   "qualifier": ""
+  },
+  {
+   "serial": 275,
+   "name": "Lamivudine",
+   "qualifier": ""
+  },
+  {
+   "serial": 276,
+   "name": "Lamotrigine",
+   "qualifier": ""
+  },
+  {
+   "serial": 277,
+   "name": "Latanoprost",
+   "qualifier": ""
+  },
+  {
+   "serial": 278,
+   "name": "Lefunomide",
+   "qualifier": ""
+  },
+  {
+   "serial": 279,
+   "name": "Lercanidipine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 280,
+   "name": "Letrozole",
+   "qualifier": ""
+  },
+  {
+   "serial": 281,
+   "name": "Leuprolide Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 282,
+   "name": "Levamesole",
+   "qualifier": ""
+  },
+  {
+   "serial": 283,
+   "name": "Levarterenol",
+   "qualifier": ""
+  },
+  {
+   "serial": 284,
+   "name": "Levobunolol",
+   "qualifier": ""
+  },
+  {
+   "serial": 285,
+   "name": "Levocetirizine",
+   "qualifier": ""
+  },
+  {
+   "serial": 286,
+   "name": "Levodopa",
+   "qualifier": ""
+  },
+  {
+   "serial": 288,
+   "name": "Levovist",
+   "qualifier": ""
+  },
+  {
+   "serial": 289,
+   "name": "Lidoflazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 290,
+   "name": "Linezplid",
+   "qualifier": ""
+  },
+  {
+   "serial": 291,
+   "name": "Lithium Carbonate",
+   "qualifier": ""
+  },
+  {
+   "serial": 292,
+   "name": "Lofepramine Decanoate",
+   "qualifier": ""
+  },
+  {
+   "serial": 293,
+   "name": "Loperamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 294,
+   "name": "Lorazepam",
+   "qualifier": ""
+  },
+  {
+   "serial": 295,
+   "name": "Losartan Potassium",
+   "qualifier": ""
+  },
+  {
+   "serial": 296,
+   "name": "Loteprednol",
+   "qualifier": ""
+  },
+  {
+   "serial": 297,
+   "name": "Lovastatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 298,
+   "name": "Loxapine",
+   "qualifier": ""
+  },
+  {
+   "serial": 299,
+   "name": "Mebendazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 300,
+   "name": "Mebeverine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 301,
+   "name": "Medroxy Progesterone Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 302,
+   "name": "Mefenamic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 303,
+   "name": "Mefloquine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 304,
+   "name": "Megestrol Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 305,
+   "name": "Meglumine Iocarmate",
+   "qualifier": ""
+  },
+  {
+   "serial": 306,
+   "name": "Melagenina",
+   "qualifier": ""
+  },
+  {
+   "serial": 307,
+   "name": "Melitracen Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 308,
+   "name": "Meloxicam",
+   "qualifier": ""
+  },
+  {
+   "serial": 309,
+   "name": "Mephenesin, its Esters",
+   "qualifier": ""
+  },
+  {
+   "serial": 310,
+   "name": "Mephentermine",
+   "qualifier": ""
+  },
+  {
+   "serial": 312,
+   "name": "Mesterolone",
+   "qualifier": ""
+  },
+  {
+   "serial": 313,
+   "name": "Metaxalone",
+   "qualifier": ""
+  },
+  {
+   "serial": 314,
+   "name": "Methicillin Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 315,
+   "name": "Methocarbamol",
+   "qualifier": ""
+  },
+  {
+   "serial": 316,
+   "name": "Methotraxate",
+   "qualifier": ""
+  },
+  {
+   "serial": 317,
+   "name": "Metoclopramide",
+   "qualifier": ""
+  },
+  {
+   "serial": 318,
+   "name": "Metoprolol Tartrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 319,
+   "name": "Metrizamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 320,
+   "name": "Metronidazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 321,
+   "name": "Mexiletine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 322,
+   "name": "Mianserin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 323,
+   "name": "Miconazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 325,
+   "name": "Mifepristone",
+   "qualifier": ""
+  },
+  {
+   "serial": 326,
+   "name": "Milrinone Lactate",
+   "qualifier": ""
+  },
+  {
+   "serial": 327,
+   "name": "Miltefosine",
+   "qualifier": ""
+  },
+  {
+   "serial": 328,
+   "name": "Minocycline",
+   "qualifier": ""
+  },
+  {
+   "serial": 329,
+   "name": "Minoxidil",
+   "qualifier": ""
+  },
+  {
+   "serial": 330,
+   "name": "Mirtazapine",
+   "qualifier": ""
+  },
+  {
+   "serial": 331,
+   "name": "Misoprostol",
+   "qualifier": ""
+  },
+  {
+   "serial": 332,
+   "name": "Mitoxantrone Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 333,
+   "name": "Mizolastine",
+   "qualifier": ""
+  },
+  {
+   "serial": 334,
+   "name": "Moclobemide",
+   "qualifier": ""
+  },
+  {
+   "serial": 335,
+   "name": "Mometasone Furoate",
+   "qualifier": ""
+  },
+  {
+   "serial": 336,
+   "name": "Monteiukast Sodium",
+   "qualifier": ""
+  },
+  {
+   "serial": 337,
+   "name": "Morphazinamide Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 338,
+   "name": "Mosapride",
+   "qualifier": ""
+  },
+  {
+   "serial": 340,
+   "name": "Mycophenolate Mofetil",
+   "qualifier": ""
+  },
+  {
+   "serial": 341,
+   "name": "Nadifloxacin",
+   "qualifier": ""
+  },
+  {
+   "serial": 342,
+   "name": "Nadolol",
+   "qualifier": ""
+  },
+  {
+   "serial": 343,
+   "name": "Nafarelin Acetate",
+   "qualifier": ""
+  },
+  {
+   "serial": 344,
+   "name": "Nalidixic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 345,
+   "name": "Naproxen",
+   "qualifier": ""
+  },
+  {
+   "serial": 346,
+   "name": "Narcotic Drugs listed in Narcotic Drugs & Psychotropic Substances Act, 1985",
+   "qualifier": "Class entry: all NDPS Act narcotic drugs; label NRx per Rule 97(1)(c)."
+  },
+  {
+   "serial": 347,
+   "name": "Natamycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 348,
+   "name": "Nateglinide",
+   "qualifier": ""
+  },
+  {
+   "serial": 349,
+   "name": "N-butyI-2-cyanoacrylate",
+   "qualifier": ""
+  },
+  {
+   "serial": 350,
+   "name": "Nebivolol",
+   "qualifier": ""
+  },
+  {
+   "serial": 351,
+   "name": "Nebumetone",
+   "qualifier": ""
+  },
+  {
+   "serial": 352,
+   "name": "Nelfinavir Mesilate",
+   "qualifier": ""
+  },
+  {
+   "serial": 353,
+   "name": "Netilmicin Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 354,
+   "name": "Nevirapine",
+   "qualifier": ""
+  },
+  {
+   "serial": 355,
+   "name": "Nicergoline",
+   "qualifier": ""
+  },
+  {
+   "serial": 356,
+   "name": "Nicorandil",
+   "qualifier": ""
+  },
+  {
+   "serial": 357,
+   "name": "Nifedipine",
+   "qualifier": ""
+  },
+  {
+   "serial": 358,
+   "name": "Nimesulide",
+   "qualifier": ""
+  },
+  {
+   "serial": 359,
+   "name": "Nimustine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 361,
+   "name": "Nitroglycerin",
+   "qualifier": ""
+  },
+  {
+   "serial": 362,
+   "name": "Noreth Isterone Enanthate",
+   "qualifier": ""
+  },
+  {
+   "serial": 363,
+   "name": "Norfloxacin",
+   "qualifier": ""
+  },
+  {
+   "serial": 364,
+   "name": "Octylonium Biomiae",
+   "qualifier": ""
+  },
+  {
+   "serial": 365,
+   "name": "Ofloxacin",
+   "qualifier": ""
+  },
+  {
+   "serial": 366,
+   "name": "Olanzapine",
+   "qualifier": ""
+  },
+  {
+   "serial": 367,
+   "name": "Omeprazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 368,
+   "name": "Omidazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 369,
+   "name": "Orphenadrine",
+   "qualifier": ""
+  },
+  {
+   "serial": 370,
+   "name": "Orthoclone Sterile",
+   "qualifier": ""
+  },
+  {
+   "serial": 371,
+   "name": "Oxazepam",
+   "qualifier": ""
+  },
+  {
+   "serial": 372,
+   "name": "Oxazolidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 373,
+   "name": "Oxcarbazepine",
+   "qualifier": ""
+  },
+  {
+   "serial": 374,
+   "name": "Oxethazaine Hydrochlorid",
+   "qualifier": ""
+  },
+  {
+   "serial": 375,
+   "name": "Oxiconazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 376,
+   "name": "Oxolinic Acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 377,
+   "name": "Oxprenolol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 378,
+   "name": "Oxybutynin Chloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 379,
+   "name": "Oxyfedrine",
+   "qualifier": ""
+  },
+  {
+   "serial": 380,
+   "name": "Oxymetazoline",
+   "qualifier": ""
+  },
+  {
+   "serial": 381,
+   "name": "Oxyphenbu tazone",
+   "qualifier": ""
+  },
+  {
+   "serial": 383,
+   "name": "Ozothine",
+   "qualifier": ""
+  },
+  {
+   "serial": 384,
+   "name": "Paclitaxel",
+   "qualifier": ""
+  },
+  {
+   "serial": 385,
+   "name": "Pancuronium Bromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 386,
+   "name": "Pantopiazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 387,
+   "name": "Para-Amino Benzene Sulphonamide, its Salts & Derivatives",
+   "qualifier": "Class entry (sulphonamides)."
+  },
+  {
+   "serial": 388,
+   "name": "Parp-Amino Salicylic Acid, its Salts, its Derivatives",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 389,
+   "name": "Parecoxib",
+   "qualifier": ""
+  },
+  {
+   "serial": 390,
+   "name": "Paroxetine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 391,
+   "name": "D-Penicillamine",
+   "qualifier": ""
+  },
+  {
+   "serial": 393,
+   "name": "Pentoxifylline",
+   "qualifier": ""
+  },
+  {
+   "serial": 394,
+   "name": "Pepleomycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 395,
+   "name": "Phenelzineh Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 396,
+   "name": "Phenobarbital",
+   "qualifier": ""
+  },
+  {
+   "serial": 397,
+   "name": "Phenothiazine, Derivatives of and Salts of its Derivatives",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 398,
+   "name": "Phenylbutazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 399,
+   "name": "Pimozide",
+   "qualifier": ""
+  },
+  {
+   "serial": 400,
+   "name": "Pindolol",
+   "qualifier": ""
+  },
+  {
+   "serial": 401,
+   "name": "Pioglitazone Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 402,
+   "name": "Piracetam",
+   "qualifier": ""
+  },
+  {
+   "serial": 403,
+   "name": "Piroxicam",
+   "qualifier": ""
+  },
+  {
+   "serial": 404,
+   "name": "Pituitary Gland, Active Principles of, not otherwise specified in this Schedule and their Salts",
+   "qualifier": ""
+  },
+  {
+   "serial": 405,
+   "name": "Polidocanol",
+   "qualifier": ""
+  },
+  {
+   "serial": 406,
+   "name": "Polyestradiol Phosphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 407,
+   "name": "Poractant Alfa",
+   "qualifier": ""
+  },
+  {
+   "serial": 408,
+   "name": "Praziquantel",
+   "qualifier": ""
+  },
+  {
+   "serial": 409,
+   "name": "Pred nimustine",
+   "qualifier": ""
+  },
+  {
+   "serial": 410,
+   "name": "Prednisolone Stearoylglycoiate",
+   "qualifier": ""
+  },
+  {
+   "serial": 411,
+   "name": "Prenoxdiazin Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 412,
+   "name": "Promazine Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 413,
+   "name": "Promegestone",
+   "qualifier": ""
+  },
+  {
+   "serial": 414,
+   "name": "Propafenon Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 415,
+   "name": "Propanolol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 416,
+   "name": "Propofol",
+   "qualifier": ""
+  },
+  {
+   "serial": 417,
+   "name": "Protristyline Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 419,
+   "name": "Pyrvinium",
+   "qualifier": ""
+  },
+  {
+   "serial": 420,
+   "name": "Quetiapine Fumerate",
+   "qualifier": ""
+  },
+  {
+   "serial": 421,
+   "name": "Quinapril",
+   "qualifier": ""
+  },
+  {
+   "serial": 422,
+   "name": "Quiniaine Sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 423,
+   "name": "Rabeprazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 424,
+   "name": "Racecadotril",
+   "qualifier": ""
+  },
+  {
+   "serial": 425,
+   "name": "Raloxifene Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 426,
+   "name": "Ramipril Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 427,
+   "name": "Ranitidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 428,
+   "name": "Rauwolfia, Alkaloids of, their Salts, Derivatives of the Alkaloids or Rauwolfia",
+   "qualifier": "Class entry."
+  },
+  {
+   "serial": 429,
+   "name": "Reboxetine",
+   "qualifier": ""
+  },
+  {
+   "serial": 430,
+   "name": "Repaglinide",
+   "qualifier": ""
+  },
+  {
+   "serial": 431,
+   "name": "Reproterol Hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 432,
+   "name": "Rilmenidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 433,
+   "name": "Riluzone",
+   "qualifier": ""
+  },
+  {
+   "serial": 434,
+   "name": "Risperidone",
+   "qualifier": ""
+  },
+  {
+   "serial": 435,
+   "name": "Ritonavir",
+   "qualifier": ""
+  },
+  {
+   "serial": 436,
+   "name": "Ritodrine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 437,
+   "name": "Rituximab",
+   "qualifier": ""
+  },
+  {
+   "serial": 438,
+   "name": "Rivastigmine",
+   "qualifier": ""
+  },
+  {
+   "serial": 439,
+   "name": "Rocuronium bromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 440,
+   "name": "Ropinirole",
+   "qualifier": ""
+  },
+  {
+   "serial": 441,
+   "name": "Rosoxacin.",
+   "qualifier": ""
+  },
+  {
+   "serial": 442,
+   "name": "Rosiglitazone meleate",
+   "qualifier": ""
+  },
+  {
+   "serial": 443,
+   "name": "Salbutamol sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 444,
+   "name": "Salicyl-azo-sulphapyridine",
+   "qualifier": ""
+  },
+  {
+   "serial": 445,
+   "name": "Salmon calcitonin",
+   "qualifier": ""
+  },
+  {
+   "serial": 446,
+   "name": "Saquinavir",
+   "qualifier": ""
+  },
+  {
+   "serial": 447,
+   "name": "Satranidazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 448,
+   "name": "Secnidazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 449,
+   "name": "Septopal beads & chains",
+   "qualifier": ""
+  },
+  {
+   "serial": 450,
+   "name": "Serratiopeptidase",
+   "qualifier": ""
+  },
+  {
+   "serial": 451,
+   "name": "Sertraline hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 452,
+   "name": "Sibutramine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 453,
+   "name": "Sildenafil citrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 454,
+   "name": "Simvastatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 455,
+   "name": "Sirolimus",
+   "qualifier": ""
+  },
+  {
+   "serial": 456,
+   "name": "Sisomicin sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 457,
+   "name": "S-neominophagen",
+   "qualifier": ""
+  },
+  {
+   "serial": 458,
+   "name": "Sodiumpico sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 459,
+   "name": "Sodium cromoglycate",
+   "qualifier": ""
+  },
+  {
+   "serial": 460,
+   "name": "Sodium hyaluronate",
+   "qualifier": ""
+  },
+  {
+   "serial": 461,
+   "name": "Sodium valproate",
+   "qualifier": ""
+  },
+  {
+   "serial": 462,
+   "name": "Sodium and maglumine iothalamates",
+   "qualifier": ""
+  },
+  {
+   "serial": 463,
+   "name": "Somatostatin",
+   "qualifier": ""
+  },
+  {
+   "serial": 464,
+   "name": "Somatotropin",
+   "qualifier": ""
+  },
+  {
+   "serial": 465,
+   "name": "Sotalol",
+   "qualifier": ""
+  },
+  {
+   "serial": 466,
+   "name": "Sparfloxacin",
+   "qualifier": "Printed in square brackets with footnote marker '2' in the CDSCO consolidated text (footnote not reproduced). Also listed in Schedule H1 (serial 43); H1 conditions apply."
+  },
+  {
+   "serial": 467,
+   "name": "Spectinomycin hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 468,
+   "name": "Spironolactone",
+   "qualifier": ""
+  },
+  {
+   "serial": 469,
+   "name": "Stavudine",
+   "qualifier": ""
+  },
+  {
+   "serial": 470,
+   "name": "Sucralfate",
+   "qualifier": ""
+  },
+  {
+   "serial": 471,
+   "name": "Sulphadoxine",
+   "qualifier": ""
+  },
+  {
+   "serial": 472,
+   "name": "Sulphamethoxine",
+   "qualifier": ""
+  },
+  {
+   "serial": 473,
+   "name": "Sulphamethoxypyridazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 474,
+   "name": "Sulphaphenazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 475,
+   "name": "Sulpiride",
+   "qualifier": ""
+  },
+  {
+   "serial": 476,
+   "name": "Sulprostone hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 477,
+   "name": "Sumatriptan",
+   "qualifier": ""
+  },
+  {
+   "serial": 478,
+   "name": "Tacrine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 479,
+   "name": "Tamsulosin hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 480,
+   "name": "Trapidil",
+   "qualifier": ""
+  },
+  {
+   "serial": 481,
+   "name": "Tegaserod maleate",
+   "qualifier": ""
+  },
+  {
+   "serial": 482,
+   "name": "Teicoplanin",
+   "qualifier": ""
+  },
+  {
+   "serial": 483,
+   "name": "Telmisartan",
+   "qualifier": ""
+  },
+  {
+   "serial": 484,
+   "name": "Temozolamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 485,
+   "name": "Terazosin",
+   "qualifier": ""
+  },
+  {
+   "serial": 486,
+   "name": "Terbutaline sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 487,
+   "name": "Terfenadine",
+   "qualifier": ""
+  },
+  {
+   "serial": 488,
+   "name": "Terizidone",
+   "qualifier": ""
+  },
+  {
+   "serial": 489,
+   "name": "Terlipressin",
+   "qualifier": ""
+  },
+  {
+   "serial": 490,
+   "name": "Testosteroneun decoanoate",
+   "qualifier": ""
+  },
+  {
+   "serial": 491,
+   "name": "Teratolol hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 492,
+   "name": "Thalidomide",
+   "qualifier": ""
+  },
+  {
+   "serial": 493,
+   "name": "Thiacetazone",
+   "qualifier": "Printed in square brackets with footnote marker '2' in the CDSCO consolidated text (footnote not reproduced). Also listed in Schedule H1 (serial 44); H1 conditions apply."
+  },
+  {
+   "serial": 494,
+   "name": "Thiocolchicoside",
+   "qualifier": ""
+  },
+  {
+   "serial": 495,
+   "name": "Thiopropazate, its salts",
+   "qualifier": ""
+  },
+  {
+   "serial": 496,
+   "name": "Thymogene",
+   "qualifier": ""
+  },
+  {
+   "serial": 497,
+   "name": "Thymosin-alpha1",
+   "qualifier": ""
+  },
+  {
+   "serial": 498,
+   "name": "Tiaprofenic acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 499,
+   "name": "Tibolone",
+   "qualifier": ""
+  },
+  {
+   "serial": 500,
+   "name": "Timolol maleate",
+   "qualifier": ""
+  },
+  {
+   "serial": 501,
+   "name": "Tinidazole",
+   "qualifier": ""
+  },
+  {
+   "serial": 502,
+   "name": "Tizanidine",
+   "qualifier": ""
+  },
+  {
+   "serial": 503,
+   "name": "Tabramycin",
+   "qualifier": ""
+  },
+  {
+   "serial": 504,
+   "name": "Tolfenamic acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 505,
+   "name": "Topiramate",
+   "qualifier": ""
+  },
+  {
+   "serial": 506,
+   "name": "Topotecan hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 507,
+   "name": "Tramadolhydrochloride",
+   "qualifier": "Printed in square brackets with footnote marker '2' in the CDSCO consolidated text (footnote not reproduced). Also listed in Schedule H1 (serial 45); H1 conditions apply."
+  },
+  {
+   "serial": 508,
+   "name": "Tranexamic acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 509,
+   "name": "Tranylcypromine, its salts",
+   "qualifier": ""
+  },
+  {
+   "serial": 510,
+   "name": "Trazodone",
+   "qualifier": ""
+  },
+  {
+   "serial": 511,
+   "name": "Tretinoin",
+   "qualifier": ""
+  },
+  {
+   "serial": 512,
+   "name": "Trifluperazine",
+   "qualifier": ""
+  },
+  {
+   "serial": 513,
+   "name": "Trifluperidol hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 514,
+   "name": "Triflusal",
+   "qualifier": ""
+  },
+  {
+   "serial": 515,
+   "name": "Trimetazidine dihydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 516,
+   "name": "Trimipramine",
+   "qualifier": ""
+  },
+  {
+   "serial": 517,
+   "name": "Tripotassium dicitrate bismuthate",
+   "qualifier": ""
+  },
+  {
+   "serial": 518,
+   "name": "Tromantadine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 519,
+   "name": "Urokinase",
+   "qualifier": ""
+  },
+  {
+   "serial": 520,
+   "name": "Valsartan",
+   "qualifier": ""
+  },
+  {
+   "serial": 521,
+   "name": "Vasopressin",
+   "qualifier": ""
+  },
+  {
+   "serial": 522,
+   "name": "Vecuronium bromide",
+   "qualifier": ""
+  },
+  {
+   "serial": 523,
+   "name": "Venlafaxine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 524,
+   "name": "Verapamil hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 525,
+   "name": "Verteporfin",
+   "qualifier": ""
+  },
+  {
+   "serial": 526,
+   "name": "Vincristine sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 527,
+   "name": "Vinblastine sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 528,
+   "name": "Vindesine sulphate",
+   "qualifier": ""
+  },
+  {
+   "serial": 529,
+   "name": "Vinorelbine tatrate",
+   "qualifier": ""
+  },
+  {
+   "serial": 530,
+   "name": "Xipamide",
+   "qualifier": ""
+  },
+  {
+   "serial": 531,
+   "name": "Zidovudine hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 532,
+   "name": "Ziprasidone hydrochloride",
+   "qualifier": ""
+  },
+  {
+   "serial": 533,
+   "name": "Zoledronic acid",
+   "qualifier": ""
+  },
+  {
+   "serial": 534,
+   "name": "Zolpidem",
+   "qualifier": "Printed in square brackets with footnote marker '2' in the CDSCO consolidated text (footnote not reproduced). Also listed in Schedule H1 (serial 46); H1 conditions apply."
+  },
+  {
+   "serial": 535,
+   "name": "Zopiclone",
+   "qualifier": ""
+  },
+  {
+   "serial": 536,
+   "name": "Zuclopenthixol",
+   "qualifier": ""
+  },
+  {
+   "serial": 537,
+   "name": "Etizolam",
+   "qualifier": "Inserted by G.S.R. 303(E), 30-03-2017 (per CDSCO Drugs Rules amendment index)."
+  },
+  {
+   "serial": 538,
+   "name": "Alclometasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 539,
+   "name": "Beclomethasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 540,
+   "name": "Betamethasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 541,
+   "name": "Desonide",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 542,
+   "name": "Desoximetasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 543,
+   "name": "Dexamethasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 544,
+   "name": "Diflorasone diacetate",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 545,
+   "name": "Fluocinonide",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 546,
+   "name": "Huocinolone acetonide",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 547,
+   "name": "Halobetasol propionate",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 548,
+   "name": "Halometasone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 549,
+   "name": "Methylprednisone",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 550,
+   "name": "Prednicarbate",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 551,
+   "name": "Triamcinolone acetonide",
+   "qualifier": "Inserted by G.S.R. 277(E), 23-03-2018; mandatory from 01-04-2019 (Schedule H Note 5). Topical forms covered via Note 4 (steroids)."
+  },
+  {
+   "serial": 552,
+   "name": "Acitretin",
+   "qualifier": "Inserted by Drugs (Fourth Amendment) Rules, 2022, G.S.R. 357(E) dated 18-05-2022, in force 01-11-2022. Not in the CDSCO consolidated PDF; serial/wording from secondary report (SCC Online) plus CDSCO amendment index title."
+  }
+ ],
+ "G": [
+  {
+   "name": "Aminopterin",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "L-Asparaginase",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Bleomycin",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Also Schedule H entry 65 (H is stricter)."
+  },
+  {
+   "name": "Busulphan; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Carbutamide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorambucil; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorothiazide and other derivatives of 1, 2, 4 benzothiadiazine",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorpropamide; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorthalidone and other derivatives of Chlorobenzene compound",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Cis-Platin",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Cisplatin is also Schedule H entry 114."
+  },
+  {
+   "name": "Cyclophosphamide; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Cytarabine",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Daunorubicin",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Di-Isopropyl Eluorophosphate",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Printed 'Eluorophosphate' (fluorophosphate)."
+  },
+  {
+   "name": "Disodium Stilboestrol Diphosphate",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Doxorubicin Hydrochloride",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Also Schedule H entry 168 (H is stricter)."
+  },
+  {
+   "name": "Ethacrynic Acid, its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Ethosuximide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Glibenclamide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Hydantoin; its salts; its derivatives, their salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Hydroxyurea",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Insulin, all types",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. 'Insulin Human' is also Schedule H entry 250."
+  },
+  {
+   "name": "Lomustine Hydrochloride",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Mannomustine; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Mercaptopurine; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Metformin; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Methsuximide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Mustine, its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Paramethadione",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Phenacemide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Phenformin; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "5-Phenylhydantoin; its alkyl and aryl derivatives; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Primadone",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Spelling as printed (primidone)."
+  },
+  {
+   "name": "Procarpazine Hydrochloride",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Spelling as printed (procarbazine)."
+  },
+  {
+   "name": "Quinthazone",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Sarcolysine",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Sodium-2-Mercaptoethanesulfonate",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Tamoxiten Citrate",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Spelling as printed (tamoxifen)."
+  },
+  {
+   "name": "Testolactone",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Thiotepa",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Tolbutamide",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Tretamine; its salts",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Troxidone",
+   "qualifier": "Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Antazoline",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Bromodiphenhydramine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Buclizine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorcyclizine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Chlorpheniramine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Clemizole",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Cyproheptadine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Diphenhydramine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Diphenylpyraline",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Doxylamine Succinate",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Isothipendyl",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Mebhydrolin Napadisylate",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Meclozine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Phenindamine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Pheniramine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Promethazine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered. Phenothiazine derivatives are also a Schedule H class entry (397); Promethazine is a phenothiazine (pharmacological fact, not stated in the schedule)."
+  },
+  {
+   "name": "Thenalidine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Triprolidine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  },
+  {
+   "name": "Substances being tetra-N-Subs. derivatives of Ethylene Diamine or Prophylenediamine",
+   "qualifier": "Listed under 'Antihistaminic substances the following, their salts, their derivatives, salts of their derivatives'. Schedule G Note: preparations containing these substances, excluding those intended for topical or external use, are covered."
+  }
+ ]
+}
