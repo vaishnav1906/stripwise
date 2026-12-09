@@ -53,3 +53,17 @@ export function cleanQuery(q: unknown): string | null {
   if (s.includes("..") || s.startsWith("/")) return null; // nothing that looks like a path
   return s;
 }
+
+/** A MedPlus product page: "Composition\n\nParacetamol 650 MG", "15 Units/pack", "MRP32.28". */
+export function parseMedplusProduct(pageText: string): { composition?: string; pack?: string; packQty?: number; mrp?: number } {
+  const composition = parseComposition(pageText) ?? undefined;
+  const units = pageText.match(/(\d{1,4})\s*(?:units?|tablets?|capsules?)\s*\/\s*pack/i);
+  const mrp = pageText.match(/\bMRP\s*(?:Rs\.?|₹)?\s*(\d{1,5}(?:\.\d{1,2})?)/i);
+  const packQty = units ? Number(units[1]) : undefined;
+  return {
+    composition,
+    pack: units ? `${units[1]} units/pack` : undefined,
+    packQty,
+    mrp: mrp ? Number(mrp[1]) : undefined,
+  };
+}

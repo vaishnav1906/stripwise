@@ -8,10 +8,11 @@ import { allow, TtlCache } from "./_lib/limits.js";
 import { cleanQuery } from "./_lib/parse.js";
 import { isAllowed } from "./_lib/robots.js";
 import { apollo } from "./_lib/sources/apollo.js";
+import { medplus } from "./_lib/sources/medplus.js";
 import type { Source, SourceResult } from "./_lib/sources/source.js";
 import type { LookupEvent } from "./_lib/types.js";
 
-const ALL_SOURCES: Record<string, Source> = { apollo };
+const ALL_SOURCES: Record<string, Source> = { apollo, medplus };
 const TOTAL_TIME_MS = 40_000;
 const answers = new TtlCache<LookupEvent[]>(6 * 60 * 60 * 1000);
 

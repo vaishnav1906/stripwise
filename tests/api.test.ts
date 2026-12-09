@@ -232,3 +232,15 @@ describe("the lookup endpoint", () => {
     expect(seventh.last).toMatchObject({ status: "busy" });
   });
 });
+
+import { parseMedplusProduct } from "../api/_lib/parse";
+import { medplusSearchUrl } from "../api/_lib/sources/medplus";
+describe("medplus", () => {
+  it("builds the search address", () => {
+    expect(medplusSearchUrl("dolo 650")).toBe("https://www.medplusmart.com/searchAll/QTo6ZG9sbyA2NTA=");
+  });
+  it("reads a product page", () => {
+    const text = "DOLO 650MG TAB\nRxPrescription Required\n\nComposition\n\nParacetamol 650 MG\n\nTherapeutic Class\n\nNon-Opioid\n\n15 Units/pack\n\nMRP32.28\nInclusive of all Taxes";
+    expect(parseMedplusProduct(text)).toEqual({ composition: "Paracetamol 650 MG", pack: "15 units/pack", packQty: 15, mrp: 32.28 });
+  });
+});
