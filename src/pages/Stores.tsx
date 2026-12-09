@@ -1,0 +1,177 @@
+import { Clock, ExternalLink, LocateFixed, MapPin, Navigation, Phone } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useT } from "../lib/i18n";
+import { shards } from "../lib/shards";
+import { currentPosition, kendrasForPin, kendrasNear, osmPharmacies } from "../lib/storeData";
+import { directionsUrl, mapsSearch, sortByDistance, telUrl, validPin, type LatLng, type NearbyStore, type StoreKind } from "../lib/stores";
+import { useAsync } from "../lib/useAsync";
+import { useTitle } from "../lib/useTitle";
+
+type Filter = "all" | StoreKind;
+const FILTERS: Filter[] = ["all", "janaushadhi", "generic-chain", "retail-chain", "local"];
+
+type Where = { kind: "gps"; at: LatLng } | { kind: "pin"; pin: string };
+type Phase =
+  | { kind: "idle"; error?: string }
+  | { kind: "locating" }
+  | { kind: "loading"; where: Where }
+  | { kind: "done"; where: Where; kendras: NearbyStore[]; pharmacies: NearbyStore[]; osmError: boolean };
+
+function StoreCard({ s }: { s: NearbyStore }) {
+  const t = useT();
+  const tel = telUrl(s.phone);
+  return (
+    <li className="card store-card" data-testid="store" data-kind={s.kind} data-source={s.source}>
+      <div className="row between">
+        <h3 style={{ margin: 0 }}>{s.name}</h3>
+        <div className="row" style={{ gap: 6 }}>
+          <span className={`chip kind-${s.kind}`}>{t(`store.filter.${s.kind}`)}</span>
+          {s.open24 && <span className="chip ok-chip" data-testid="badge-24"><Clock size={12} aria-hidden="true" /> {t("store.badge24")}</span>}
+        </div>
+      </div>
+      {s.code && <p className="small" style={{ margin: "4px 0" }} data-testid="store-code">{t("store.code", { code: s.code })}</p>}
+      {(s.address || s.pincode) && <p className="small muted" style={{ margin: "4px 0" }}>{[s.address, s.pincode].filter(Boolean).join(", ")}</p>}
+      {s.distanceKm !== undefined && <p className="small" style={{ margin: "4px 0" }} data-testid="distance">{t("store.kmAway", { km: s.distanceKm.toFixed(1) })}</p>}
+      <div className="row" style={{ marginTop: 6 }}>
+        {tel && (
+          <a className="btn small" href={tel} data-testid="call">
+            <Phone size={14} aria-hidden="true" /> {t("store.call")}
+          </a>
+        )}
+        <a className="btn secondary small" href={directionsUrl(s)} target="_blank" rel="noopener noreferrer" data-testid="directions">
+          <Navigation size={14} aria-hidden="true" /> {t("store.directions")}
+        </a>
+      </div>
+    </li>
+  );
+}
+
+export default function Stores() {
+  const t = useT();
+  useTitle(t("store.title"));
+  const [params, setParams] = useSearchParams();
+  const initial = (params.get("filter") ?? "all") as Filter;
+  const [filter, setFilter] = useState<Filter>(FILTERS.includes(initial) ? initial : "all");
+  const [only24, setOnly24] = useState(false);
+  const [pinText, setPinText] = useState(params.get("pin") ?? "");
+  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const code = params.get("code")?.replace(/\D/g, "").slice(0, 8) || null;
+  const manifest = useAsync(() => shards.manifest().catch(() => null), []);
+  const directoryLoaded = (manifest.data?.counts.kendras ?? 0) > 0;
+
+  const load = async (where: Where) => {
+    setPhase({ kind: "loading", where });
+    if (where.kind === "pin") {
+      const kendras = await kendrasForPin(where.pin).catch(() => []);
+      setPhase({ kind: "done", where, kendras, pharmacies: [], osmError: false });
+      return;
+    }
+    const [kendras, osm] = await Promise.all([
+      kendrasNear(where.at).catch(() => [] as NearbyStore[]),
+      osmPharmacies(where.at).then((s) => ({ s, error: false }), () => ({ s: [] as NearbyStore[], error: true })),
+    ]);
+    const near = sortByDistance(kendras, where.at).filter((s) => (s.distanceKm ?? 0) <= 10);
+    setPhase({ kind: "done", where, kendras: near, pharmacies: sortByDistance(osm.s, where.at), osmError: osm.error });
+  };
+
+  const locateMe = async () => {
+    setPhase({ kind: "locating" });
+    try {
+      await load({ kind: "gps", at: await currentPosition() });
+    } catch (e) {
+      setPhase({ kind: "idle", error: e instanceof Error && e.message === "denied" ? t("store.denied") : t("store.unavailable") });
+    }
+  };
+
+  const submitPin = (e: FormEvent) => {
+    e.preventDefault();
+    const pin = validPin(pinText);
+    if (!pin) return setPhase({ kind: "idle", error: t("store.pinInvalid") });
+    const next = new URLSearchParams(params);
+    next.set("pin", pin);
+    setParams(next, { replace: true });
+    void load({ kind: "pin", pin });
+  };
+
+  // a PIN in the address (shared link, back button) is looked up straight away
+  useEffect(() => {
+    const pin = validPin(params.get("pin") ?? "");
+    if (pin && phase.kind === "idle" && !phase.error) void load({ kind: "pin", pin });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const where = phase.kind === "done" || phase.kind === "loading" ? phase.where : null;
+  const mapsAt: LatLng | string | null = where ? (where.kind === "gps" ? where.at : where.pin) : null;
+  const all = phase.kind === "done" ? [...phase.kendras, ...phase.pharmacies] : [];
+  const shown = all.filter((s) => (filter === "all" || s.kind === filter) && (!only24 || s.open24));
+
+  return (
+    <div className="stack" data-testid="stores-page">
+      <h1>{t("store.title")}</h1>
+      <p className="muted">{t("store.lead")}</p>
+      {code && (
+        <div className="callout" data-testid="ask-code">
+          <span><strong>{t("store.askCode", { code })}</strong></span>
+        </div>
+      )}
+
+      <section className="card stack">
+        <div>
+          <button className="btn" type="button" onClick={() => void locateMe()} disabled={phase.kind === "locating" || phase.kind === "loading"} data-testid="use-location">
+            <LocateFixed size={18} aria-hidden="true" /> {t("store.useLocation")}
+          </button>
+          <p className="small muted" style={{ margin: "6px 0 0" }}>{t("store.locationNote")}</p>
+        </div>
+        <form className="row" onSubmit={submitPin} noValidate>
+          <label className="field" htmlFor="pin" style={{ flex: "1 1 200px" }}>
+            {t("store.pinLabel")}
+            <input id="pin" inputMode="numeric" maxLength={6} autoComplete="postal-code" value={pinText} onChange={(e) => setPinText(e.target.value)} placeholder="411001" data-testid="pin-input" />
+          </label>
+          <button className="btn secondary" type="submit" style={{ alignSelf: "flex-end" }} data-testid="pin-submit">
+            <MapPin size={18} aria-hidden="true" /> {t("store.pinButton")}
+          </button>
+        </form>
+        {phase.kind === "idle" && phase.error && <p role="alert" className="form-error" data-testid="store-error">{phase.error}</p>}
+        {(phase.kind === "locating" || phase.kind === "loading") && (
+          <p role="status" className="muted">{phase.kind === "locating" ? t("store.locating") : t("store.loading")}</p>
+        )}
+      </section>
+
+      {phase.kind === "done" && (
+        <>
+          <div className="row" role="group" aria-label="Filter" data-testid="store-filters">
+            {FILTERS.map((f) => (
+              <button key={f} type="button" className="chip filter-pill" aria-pressed={filter === f} onClick={() => setFilter(f)} data-filter={f}>
+                {t(`store.filter.${f}`)}
+              </button>
+            ))}
+            <button type="button" className="chip filter-pill" aria-pressed={only24} onClick={() => setOnly24((v) => !v)} data-filter="24">
+              <Clock size={12} aria-hidden="true" /> {t("store.only24")}
+            </button>
+          </div>
+          {!directoryLoaded && (filter === "all" || filter === "janaushadhi") && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
+          {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })} · {t("store.pinNoOsm")}</p>}
+          {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}
+          {shown.length === 0 ? (
+            <p className="muted" data-testid="no-stores">{t("store.none")}</p>
+          ) : (
+            <ul className="result-list" data-testid="store-list">
+              {shown.slice(0, 60).map((s) => <StoreCard key={s.id} s={s} />)}
+            </ul>
+          )}
+          {phase.pharmacies.length > 0 && <p className="small muted">{t("store.osmCredit")}</p>}
+        </>
+      )}
+
+      <section className="row" data-testid="maps-links">
+        <a className="btn secondary" href={mapsSearch("Jan Aushadhi Kendra", mapsAt ?? "India")} target="_blank" rel="noopener noreferrer">
+          {t("store.mapsKendra")} <ExternalLink size={14} aria-hidden="true" />
+        </a>
+        <a className="btn secondary" href={mapsSearch("24 hours chemist", mapsAt ?? "India")} target="_blank" rel="noopener noreferrer">
+          {t("store.maps247")} <ExternalLink size={14} aria-hidden="true" />
+        </a>
+      </section>
+    </div>
+  );
+}

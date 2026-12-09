@@ -59,6 +59,7 @@ export function Layout() {
             <NavLink to="/list">
               {t("nav.list")} {list.length > 0 && <span className="badge" aria-label={`${list.length}`}>{list.length}</span>}
             </NavLink>
+            <NavLink to="/stores">{t("nav.stores")}</NavLink>
             <NavLink to="/coverage">{t("nav.coverage")}</NavLink>
             <NavLink to="/about">{t("nav.about")}</NavLink>
           </nav>

@@ -84,6 +84,7 @@ export type Kendra = {
   district?: string;
   state: string;
   pincode: string;
+  phone?: string;
   lat?: number;
   lng?: number;
 };

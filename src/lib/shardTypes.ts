@@ -26,7 +26,7 @@ export type Manifest = {
   v: number;
   pmbi: SourceCredit;
   brands: SourceCredit | null;
-  counts: { skus: number; pmbi: number; brands: number; chains: number; groups: number; shards: number; nameFiles: number };
+  counts: { skus: number; pmbi: number; brands: number; chains: number; groups: number; shards: number; nameFiles: number; kendras?: number };
   /** FNV-1a over every shard's text in name order: the guard recomputes it */
   digest: string;
   /** Build-time check that no quarantined row reached a shard */

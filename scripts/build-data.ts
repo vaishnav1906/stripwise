@@ -10,6 +10,7 @@ import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
 import { buildShards } from "./ingest/shards";
+import { buildKendraShards } from "./ingest/kendraShards";
 import { nameFile } from "../src/lib/shardTypes";
 import { BRANDS_CREDIT } from "../src/lib/sources";
 import type { DataFile } from "../src/lib/types";
@@ -151,6 +152,14 @@ function main() {
   }
   for (const [name, text] of shardBuild.shards) writeFileSync(`public/data/shards/${name}.json`, text);
   for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${nameFile(name)}`, text);
+  // the Kendra directory (only when the official list was supplied: no store is ever made up)
+  rmSync("public/data/kendras", { recursive: true, force: true });
+  const kendraFiles = buildKendraShards(out.kendras);
+  if (kendraFiles.size > 0) {
+    mkdirSync("public/data/kendras", { recursive: true });
+    for (const [name, text] of kendraFiles) writeFileSync(`public/data/kendras/${name}`, text);
+  }
+  shardBuild.manifest.counts.kendras = out.kendras.length;
   writeFileSync("public/data/manifest.json", `${JSON.stringify(shardBuild.manifest, null, 2)}
 `);
   const sizes = [...shardBuild.shards.values()].map((t) => t.length).sort((a, b) => a - b);

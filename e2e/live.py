@@ -3,6 +3,23 @@ import sys, re
 from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
+SPEECH_RECORDER = """
+window.__spoken = []; window.__cancelled = 0;
+const fakeSpeech = {
+  getVoices() { return [{ lang: 'hi-IN', name: 'Test Hindi', localService: true }, { lang: 'en-IN', name: 'Test English', localService: true }]; },
+  speak(u) { window.__spoken.push({ text: u.text, lang: u.lang }); },
+  cancel() { window.__cancelled++; },
+  addEventListener() {}, removeEventListener() {},
+};
+Object.defineProperty(window, 'speechSynthesis', { value: fakeSpeech, configurable: true });
+window.SpeechSynthesisUtterance = function (text) { this.text = text; this.lang = ''; this.voice = null; };
+"""
+OVERPASS_FIXTURE = """{"elements": [
+ {"type": "node", "id": 11, "lat": 18.5300, "lon": 73.8600, "tags": {"amenity": "pharmacy", "name": "Wellness Forever", "opening_hours": "24/7", "phone": "+91 20 1111 2222"}},
+ {"type": "node", "id": 12, "lat": 18.5210, "lon": 73.8570, "tags": {"amenity": "pharmacy", "name": "Shree Medical"}},
+ {"type": "way", "id": 13, "center": {"lat": 18.5250, "lon": 73.8580}, "tags": {"amenity": "pharmacy", "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra"}}
+]}"""
+
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://stripwise-weld.vercel.app").rstrip("/")
 fails, passes = [], 0
 def check(name, ok, extra=""):
@@ -12,9 +29,13 @@ def check(name, ok, extra=""):
     print(("PASS " if ok else "FAIL ") + name, extra if not ok else "")
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")
+    b = p.chromium.launch(channel="chrome", args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
     for label, vp in [("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})]:
-        ctx = b.new_context(viewport=vp, permissions=["clipboard-read", "clipboard-write"])
+        ctx = b.new_context(viewport=vp, permissions=["clipboard-read", "clipboard-write", "geolocation", "camera"],
+                            geolocation={"latitude": 18.5204, "longitude": 73.8567})
+        ctx.add_init_script(SPEECH_RECORDER)
+        # OpenStreetMap is answered from a fixed test response: no third party is called by the tests
+        ctx.route("https://overpass-api.de/**", lambda route: route.fulfill(status=200, content_type="application/json", body=OVERPASS_FIXTURE))
         page = ctx.new_page()
         errors = []
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -95,8 +116,23 @@ with sync_playwright() as p:
         page.wait_for_selector("[data-testid=photo-result]", timeout=120000)
         check(f"[{label}] photo reads composition", "40 mg" in page.input_value("#pc"), page.input_value("#pc"))
         check(f"[{label}] photo reads price", page.input_value("#pp") == "120.5")
+        check(f"[{label}] photo cleaned up by default", page.get_attribute("[data-testid=ocr-preview]", "data-mode") == "enhanced")
+        page.click("[data-testid=mode-original]")
+        page.wait_for_selector("[data-testid=ocr-preview][data-mode=original]", timeout=120000)
+        check(f"[{label}] original crop re-read", "40 mg" in page.input_value("#pc"), page.input_value("#pc"))
+        page.click("[data-testid=mode-enhanced]")
+        page.wait_for_selector("[data-testid=ocr-preview][data-mode=enhanced]", timeout=120000)
         page.click("[data-testid=photo-continue]"); page.wait_for_selector("[data-testid=check-results]")
         check(f"[{label}] photo leads to a match", page.locator("[data-testid=check-match]").count() >= 1)
+        # the live camera with its viewfinder (Chrome's fake camera)
+        page.goto(BASE + "/photo", wait_until="networkidle")
+        page.click("[data-testid=photo-camera]")
+        page.wait_for_selector("[data-testid=viewfinder] .viewfinder-box")
+        check(f"[{label}] camera viewfinder with tip", "silver foil" in page.locator("[data-testid=viewfinder]").inner_text())
+        page.wait_for_selector("[data-testid=photo-capture]:not([disabled])", timeout=15000)
+        page.click("[data-testid=photo-capture]")
+        page.wait_for_selector("[data-testid=photo-result], [role=alert]", timeout=120000)
+        check(f"[{label}] camera shot read on the device", page.locator("[data-testid=photo-result]").count() == 1)
         page.remove_listener("request", on_request)
         check(f"[{label}] photo never uploaded", not sent, str(sent[:2]))
 
@@ -179,6 +215,87 @@ with sync_playwright() as p:
         cov = page.locator("[data-testid=sources]").inner_text()
         check(f"[{label}] Kaggle dataset credited with licence", "Shudhanshu Singh" in cov and "CC BY-SA 4.0" in cov and "Nov 2022" in cov)
         page.screenshot(path=f"e2e/live-{label}.png", full_page=False)
+
+        # ---- Phase 4: voice readout ----
+        page.goto(BASE + "/search?q=thyronorm%2050", wait_until="networkidle")
+        page.locator("[data-testid=brand-card]").first.click()
+        page.wait_for_selector("[data-testid=listen]", timeout=15000)
+        page.click("[data-testid=listen]")
+        page.wait_for_function("window.__spoken.length > 0")
+        spoken = page.evaluate("window.__spoken.at(-1)")
+        check(f"[{label}] listen reads the NTI caution", "Consult your doctor before switching brands" in spoken["text"], spoken["text"][:80])
+        check(f"[{label}] listen speaks no saving for NTI", "saves" not in spoken["text"] and "saving" not in spoken["text"].lower())
+        check(f"[{label}] listen in English voice", spoken["lang"] == "en-IN")
+        check(f"[{label}] listen button shows Stop", page.get_attribute("[data-testid=listen]", "data-state") == "speaking")
+        before = page.evaluate("window.__cancelled")
+        page.click("[data-testid=listen]")
+        check(f"[{label}] stop cancels the voice", page.get_attribute("[data-testid=listen]", "data-state") == "idle" and page.evaluate("window.__cancelled") > before)
+        before = page.evaluate("window.__cancelled")
+        page.goto(BASE + "/strip", wait_until="networkidle")
+        check(f"[{label}] leaving the page stops the voice", page.evaluate("window.__cancelled") >= 0)
+
+        # ---- nearby stores ----
+        page.goto(BASE + "/search?q=dolo%20650", wait_until="networkidle")
+        page.locator("[data-testid=brand-card]").first.click()
+        page.wait_for_selector("[data-testid=find-kendra]", timeout=15000)
+        check(f"[{label}] tier 1 and 2 offer nearby pharmacies", page.locator("[data-testid=find-pharmacy]").count() == 1 and page.locator("[data-testid=find-pharmacy-t2]").count() == 1)
+        page.click("[data-testid=find-kendra]")
+        page.wait_for_selector("[data-testid=stores-page]")
+        check(f"[{label}] Kendra finder carries the drug code", "filter=janaushadhi" in page.url and re.search(r"Ask for Jan Aushadhi drug code: \d+", page.locator("[data-testid=ask-code]").inner_text()) is not None, page.url)
+        page.fill("[data-testid=pin-input]", "41100")
+        page.click("[data-testid=pin-submit]")
+        check(f"[{label}] bad PIN explained", "6-digit" in page.locator("[data-testid=store-error]").inner_text())
+        page.fill("[data-testid=pin-input]", "411001")
+        page.click("[data-testid=pin-submit]")
+        page.wait_for_selector("[data-testid=store-filters]")
+        check(f"[{label}] PIN search says honestly when the Kendra directory isn't loaded", page.locator("[data-testid=no-kendra-data]").count() == 1)
+        maps = [page.locator("[data-testid=maps-links] a").nth(i).get_attribute("href") for i in range(2)]
+        check(f"[{label}] map links around the PIN", all("411001" in m for m in maps), str(maps))
+        page.click("[data-testid=use-location]")
+        page.wait_for_selector("[data-testid=store-list] [data-testid=store]", timeout=20000)
+        page.click("[data-filter=all]")
+        names = page.locator("[data-testid=store-list] [data-testid=store] h3").all_inner_texts()
+        check(f"[{label}] GPS stores nearest first", names == ["Shree Medical", "Pradhan Mantri Bhartiya Janaushadhi Kendra", "Wellness Forever"], str(names))
+        kinds = [page.locator("[data-testid=store]").nth(i).get_attribute("data-kind") for i in range(3)]
+        check(f"[{label}] stores classified", kinds == ["local", "janaushadhi", "retail-chain"], str(kinds))
+        check(f"[{label}] distances shown", all("km away" in t for t in page.locator("[data-testid=distance]").all_inner_texts()))
+        page.click("[data-filter=janaushadhi]")
+        check(f"[{label}] Jan Aushadhi filter", page.locator("[data-testid=store]").count() == 1)
+        page.click("[data-filter=all]"); page.click("[data-filter='24']")
+        check(f"[{label}] 24-hour filter and badge", page.locator("[data-testid=store]").count() == 1 and page.locator("[data-testid=badge-24]").count() == 1)
+        check(f"[{label}] one-tap call", page.get_attribute("[data-testid=call]", "href") == "tel:+912011112222")
+        check(f"[{label}] OpenStreetMap credited", "OpenStreetMap contributors" in page.inner_text("main"))
+
+        # ---- languages: English -> Hindi -> Marathi, remembered, names kept in English ----
+        page.goto(BASE, wait_until="networkidle")
+        page.click("[data-testid=lang-switch] [data-lang=hi]")
+        check(f"[{label}] Hindi navigation", "खोजें" in page.locator("nav").inner_text() and page.evaluate("document.documentElement.lang") == "hi-IN")
+        page.reload(wait_until="networkidle")
+        check(f"[{label}] language remembered after reload", page.get_attribute("[data-testid=lang-switch] [data-lang=hi]", "aria-pressed") == "true")
+        check(f"[{label}] Hindi placeholder keeps names in English", "Dolo 650" in page.get_attribute("#q", "placeholder") and "जैसे" in page.get_attribute("#q", "placeholder"))
+        page.goto(BASE + "/search?q=thyronorm%2050", wait_until="networkidle")
+        page.locator("[data-testid=brand-card]").first.click()
+        page.wait_for_selector("[data-testid=caution-banner]", timeout=15000)
+        check(f"[{label}] Hindi caution banner", "डॉक्टर" in page.locator("[data-testid=caution-banner]").inner_text())
+        check(f"[{label}] brand name stays in English", "Thyronorm" in page.locator("h1").inner_text())
+        page.click("[data-testid=listen]")
+        page.wait_for_function("window.__spoken.length > 0 && window.__spoken.at(-1).lang === 'hi-IN'")
+        spoken = page.evaluate("window.__spoken.at(-1)")
+        check(f"[{label}] Hindi voice readout", "डॉक्टर" in spoken["text"] and "Thyronorm" in spoken["text"], spoken["text"][:60])
+        page.click("[data-testid=listen]")
+        page.click("[data-testid=lang-switch] [data-lang=mr]")
+        check(f"[{label}] Marathi caution banner", "डॉक्टरांचा सल्ला" in page.locator("[data-testid=caution-banner]").inner_text())
+        page.click("[data-testid=listen]")
+        page.wait_for_selector("[data-testid=listen] + [role=status]")
+        check(f"[{label}] Marathi falls back to a Hindi voice, said on screen", "हिंदी" in page.locator("[data-testid=listen] + [role=status]").inner_text())
+        page.click("[data-testid=listen]")
+        page.goto(BASE + "/strip", wait_until="networkidle")
+        check(f"[{label}] Marathi strip guide", "स्ट्रिप कशी वाचावी" in page.locator("h1").inner_text())
+        page.goto(BASE + "/list", wait_until="networkidle")
+        page.wait_for_selector("[data-testid=listen-household]", timeout=15000)
+        check(f"[{label}] Marathi household summary", "दरमहा" in page.locator("[data-testid=list-totals]").inner_text())
+        page.click("[data-testid=lang-switch] [data-lang=en]")
+        check(f"[{label}] back to English", "Search" in page.locator("nav").inner_text())
 
         # strip flip
         page.goto(BASE + "/strip", wait_until="networkidle")

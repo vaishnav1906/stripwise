@@ -2,7 +2,7 @@
 //   - no saving is ever shown between different units (it shows each unit price instead);
 //   - NTI and modified-release medicines get a caution banner and no "best saving" badge;
 //   - every price says where it comes from and when.
-import { AlertTriangle, BadgeCheck, ExternalLink, MessageSquarePlus, Store } from "lucide-react";
+import { AlertTriangle, BadgeCheck, ExternalLink, MapPin, MessageSquarePlus, Store } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { compareGroup, type Alternative, type Comparison } from "../lib/compare";
@@ -178,6 +178,9 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
             <button className="linklike small" type="button" onClick={() => setReporting(c.tier1!.product)} data-testid="report-open">
               <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
             </button>
+            <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy">
+              <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
+            </Link>
           </div>
         </section>
       )}
@@ -196,6 +199,11 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
           <ul className="result-list">{c.tier2.slice(0, 50).map(card)}</ul>
         )}
         {c.tier2.length > 50 && <p className="small muted">{t("tiers.showing", { count: c.tier2.length })}</p>}
+        {c.tier2.length > 0 && (
+          <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy-t2">
+            <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
+          </Link>
+        )}
       </section>
 
       <section data-testid="tier3">
@@ -209,11 +217,13 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
           </ul>
         )}
         {c.tier3.janAushadhi.length > 0 && (
-          <p className="small">
-            <a href="https://www.google.com/maps/search/Jan+Aushadhi+Kendra" target="_blank" rel="noopener noreferrer">
-              {t("tiers.kendra")} <ExternalLink size={12} aria-hidden="true" />
-            </a>
-          </p>
+          <Link
+            className="btn small"
+            to={`/stores?filter=janaushadhi${c.tier3.janAushadhi[0].product.drugCode ? `&code=${c.tier3.janAushadhi[0].product.drugCode}` : ""}`}
+            data-testid="find-kendra"
+          >
+            <MapPin size={14} aria-hidden="true" /> {t("store.findKendra")}
+          </Link>
         )}
       </section>
 

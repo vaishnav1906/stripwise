@@ -16,6 +16,9 @@ import type { Product, ProductGroup } from "../lib/shardTypes";
 import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
+import { useT } from "../lib/i18n";
+import { householdSpeech } from "../lib/speech";
+import { ListenButton } from "../components/ListenButton";
 
 type Resolved = {
   item: ListItem;
@@ -166,7 +169,8 @@ function Row({ r }: { r: Resolved }) {
 }
 
 export default function MyList() {
-  useTitle("My medicines");
+  const t = useT();
+  useTitle(t("household.title"));
   const list = useMyList();
   const [copied, setCopied] = useState(false);
   const [showCard, setShowCard] = useState(false);
@@ -212,23 +216,26 @@ export default function MyList() {
 
       <section className="stat household" data-testid="list-totals" aria-live="polite">
         {summary.counted === 0 ? (
-          <p style={{ margin: 0 }}>Choose how often each medicine is taken to see the household's monthly cost.</p>
+          <p style={{ margin: 0 }}>{t("household.empty")}</p>
         ) : (
           <>
             <div className="big" data-testid="household-saving">
-              {summary.monthlySaving > 0 ? `Save ${rupees(summary.monthlySaving)} a month` : `${rupees(summary.currentMonthly)} a month`}
+              {summary.monthlySaving > 0 ? t("household.save", { amount: rupees(summary.monthlySaving) }) : t("household.perMonth", { amount: rupees(summary.currentMonthly) })}
             </div>
             <p className="small" style={{ margin: "6px 0 0" }}>
-              {summary.monthlySaving > 0 && <>That's {rupees(summary.yearlySaving)} a year with your choices. </>}
-              Now about {rupees(summary.currentMonthly)} a month for {summary.counted} medicine{summary.counted > 1 ? "s" : ""}
-              {summary.monthlySaving > 0 && <>; with your choices about {rupees(summary.chosenMonthly)}</>}.
+              {summary.monthlySaving > 0 && <>{t("household.year", { amount: rupees(summary.yearlySaving) })} </>}
+              {t("household.now", { amount: rupees(summary.currentMonthly), count: summary.counted })}{" "}
+              {summary.monthlySaving > 0 && <>{t("household.choices", { amount: rupees(summary.chosenMonthly) })} </>}
               {summary.potentialMonthlySaving > summary.monthlySaving && (
-                <> Choosing the cheapest exact equivalent for each could save up to {rupees(summary.potentialMonthlySaving)} a month ({rupees(summary.potentialYearlySaving)} a year).</>
+                <>{t("household.potential", { amount: rupees(summary.potentialMonthlySaving), year: rupees(summary.potentialYearlySaving) })} </>
               )}
-              {summary.skipped > 0 && <> {summary.skipped} not counted yet (no amount, no price, or a different unit).</>}
+              {summary.skipped > 0 && <>{t("household.skipped", { count: summary.skipped })}</>}
             </p>
           </>
         )}
+        <div style={{ marginTop: 10 }}>
+          <ListenButton build={(lang) => householdSpeech(lang, summary)} testId="listen-household" />
+        </div>
       </section>
 
       {state.loading && resolved.length === 0 ? <p className="muted" role="status">Loading your medicines…</p> : (

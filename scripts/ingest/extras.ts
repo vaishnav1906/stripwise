@@ -51,6 +51,7 @@ export function kendrasFromCsv(text: string): { kendras: Kendra[]; dropped: numb
     district: column(header, /district/),
     state: column(header, /state/),
     pin: column(header, /pin/),
+    phone: column(header, /phone|mobile|contact/),
     lat: column(header, /^lat/),
     lng: column(header, /^lng|^lon/),
   };
@@ -72,6 +73,7 @@ export function kendrasFromCsv(text: string): { kendras: Kendra[]; dropped: numb
       district: cell(r, i.district) || undefined,
       state: cell(r, i.state),
       pincode,
+      ...(/\d{8,}/.test(cell(r, i.phone).replace(/\D/g, "")) ? { phone: cell(r, i.phone) } : {}),
       ...(inIndia ? { lat, lng } : {}),
     });
   }

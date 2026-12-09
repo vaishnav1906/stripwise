@@ -1,5 +1,6 @@
 import { RotateCw } from "lucide-react";
 import { useState } from "react";
+import { useT } from "../lib/i18n";
 
 const BLISTER = ["#d7e3e1", "#cdd9d7"];
 
@@ -16,6 +17,7 @@ function Blisters({ y }: { y: number }) {
 /** An illustration of a strip, front and back, with what each side tells you. Not a real product. */
 export function StripDiagram() {
   const [back, setBack] = useState(false);
+  const t = useT();
   return (
     <div>
       <div className={`flip ${back ? "back" : ""}`} data-testid="strip" data-side={back ? "back" : "front"}>
@@ -50,11 +52,11 @@ export function StripDiagram() {
       </div>
       <div className="row" style={{ justifyContent: "center", marginTop: 12 }}>
         <button className="btn secondary small" type="button" onClick={() => setBack((b) => !b)} aria-pressed={back} data-testid="flip-strip">
-          <RotateCw size={16} aria-hidden="true" /> {back ? "Show the front" : "Show the back"}
+          <RotateCw size={16} aria-hidden="true" /> {back ? t("strip.showFront") : t("strip.showBack")}
         </button>
       </div>
       <p className="muted small" style={{ textAlign: "center" }}>
-        Illustration, not a real product. Tap the strip to turn it over.
+        {t("strip.illustration")}
       </p>
     </div>
   );

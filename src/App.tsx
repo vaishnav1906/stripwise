@@ -13,6 +13,7 @@ import Print from "./pages/Print";
 import ProductPage from "./pages/Product";
 import ReadStrip from "./pages/ReadStrip";
 import Search from "./pages/Search";
+import Stores from "./pages/Stores";
 
 /** Old or alternative addresses keep working: they forward to the real page (the server does this too). */
 function Forward({ to }: { to: (params: Record<string, string | undefined>) => string }) {
@@ -36,6 +37,7 @@ export const routes = (
       <Route path="list/print" element={<Print />} />
       <Route path="coverage" element={<Coverage />} />
       <Route path="strip" element={<ReadStrip />} />
+      <Route path="stores" element={<Stores />} />
       <Route path="about" element={<About />} />
       <Route path="medicine/:id" element={<Forward to={(p) => `/m/${p.id}`} />} />
       <Route path="compare" element={<Forward to={() => "/check"} />} />

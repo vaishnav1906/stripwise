@@ -119,7 +119,11 @@ export function loadVoices(timeoutMs = 1200): Promise<SpeechSynthesisVoice[]> {
 export function speak(text: string, plan: VoicePlan<SpeechSynthesisVoice>, handlers: { onEnd: () => void }): void {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = plan.tag;
-  if (plan.voice) u.voice = plan.voice;
+  try {
+    if (plan.voice) u.voice = plan.voice;
+  } catch {
+    // some browsers refuse a voice object: the language tag alone still picks a voice
+  }
   u.rate = 0.95;
   u.onend = handlers.onEnd;
   u.onerror = handlers.onEnd;
