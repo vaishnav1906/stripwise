@@ -1,3 +1,4 @@
+import { canonicalKey } from "./canonical";
 import { flagsFor } from "./flags";
 import { parseMedicine, parsePack } from "./normalise";
 import type { DataFile, Medicine } from "./types";
@@ -14,6 +15,7 @@ export function buildCatalog(data: DataFile): Medicine[] {
       name,
       group: data.groups[groupIndex] ?? "Other",
       parsed,
+      canonicalKey: canonicalKey(parsed),
       unitSize,
       packQty: pack.qty,
       packUnit: pack.unit,

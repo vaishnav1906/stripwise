@@ -1,5 +1,6 @@
 // Decides what counts as "the same medicine". Only an EXACT match (same ingredients, strengths, form and release
 // type) is ever offered as an equivalent. Everything else is shown separately and labelled as not interchangeable.
+import { canonicalKey } from "./canonical";
 import { formatStrength, sameStrength, sortedComponents } from "./normalise";
 import type { Medicine, MatchLevel, Parsed, Strength } from "./types";
 
@@ -53,13 +54,23 @@ function bySalts(catalog: Medicine[]): Map<string, Medicine[]> {
   return index;
 }
 
-/** Everything in the catalogue that shares the ingredients of `target`, sorted into match levels. */
+/**
+ * Everything in the catalogue that shares the ingredients of `target`, sorted into match levels.
+ * "exact" comes ONLY from an identical canonical key, so a medicine without a readable strength is never exact.
+ */
 export function findMatches(target: Parsed, catalog: Medicine[], excludeId?: string): Matches {
   const out: Matches = { exact: [], probable: [], similar: [] };
+  const key = canonicalKey(target);
   for (const m of bySalts(catalog).get(saltKey(target)) ?? []) {
     if (m.id === excludeId) continue;
+    if (key !== null && m.canonicalKey === key) {
+      out.exact.push(m);
+      continue;
+    }
     const level = compare(target, m.parsed);
-    if (level) out[level].push(m);
+    // compare() and the key agree (a test checks every pair in the official list); if they ever didn't, be safe
+    if (level === "exact") out.similar.push(m);
+    else if (level) out[level].push(m);
   }
   const cheapest = (a: Medicine, b: Medicine) => (a.perUnit ?? Infinity) - (b.perUnit ?? Infinity);
   out.exact.sort(cheapest);

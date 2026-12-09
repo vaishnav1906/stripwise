@@ -1,15 +1,19 @@
-// Builds src/data/medicines.json from the official Jan Aushadhi product and MRP list.
-//   input: data/raw/janaushadhi.csv  (the portal's own "Download CSV")  or  data/raw/janaushadhi*.json
-//   output: src/data/medicines.json  (compact; the app parses the names when it loads)
-// With no input it builds a clearly marked SAMPLE from data/fixtures/sample.csv, which the deploy guard refuses.
+// Builds the app's data from every available source, all passed through the same normaliser gate.
+//   required: data/raw/pmbi_janaushadhi.csv or data/raw/janaushadhi*.csv|json  (the official Jan Aushadhi list)
+//   optional: data/raw/indian_brands_catalog.csv, generic_chains.csv, nppa_dpco_ceilings.csv, kendra_locations.csv
+//   output:   src/data/medicines.json            (the official list, compact; the app parses names when it loads)
+//             data/build/*.json                  (every SKU that passed the gate, ceilings, kendras: for the shards)
+//             build-reports/ingestion-summary.json, build-reports/quarantined-rows.json
+// With no official list it builds a clearly marked SAMPLE from data/fixtures/sample.csv, which the deploy guard refuses.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseCsv } from "./csv";
+import { runPipeline, type PipelineInput } from "./ingest/pipeline";
 import type { DataFile } from "../src/lib/types";
 
 export type RawRow = { drugCode: number; name: string; unitSize: string; mrp: number; group: string };
 
-const SOURCE = "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)";
+export const SOURCE = "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)";
 const SOURCE_URL = "https://janaushadhi.gov.in/product-portfolio/product-mrp-list";
 
 const num = (v: unknown): number => {
@@ -73,7 +77,7 @@ export function toDataFile(rows: RawRow[], asOf: string, sample: boolean): DataF
 
 function main() {
   const rawDir = "data/raw";
-  const files = existsSync(rawDir) ? readdirSync(rawDir).filter((f) => /^janaushadhi.*\.(csv|json)$/i.test(f)) : [];
+  const files = existsSync(rawDir) ? readdirSync(rawDir).filter((f) => /^(?:pmbi_)?janaushadhi.*\.(csv|json)$/i.test(f)) : [];
   files.sort((a, b) => statSync(path.join(rawDir, b)).mtimeMs - statSync(path.join(rawDir, a)).mtimeMs);
   const asOfArg = process.argv.find((a) => a.startsWith("--as-of="))?.slice(8);
 
@@ -107,6 +111,35 @@ function main() {
   writeFileSync("src/data/medicines.json", JSON.stringify(data));
   const noPrice = data.rows.filter((r) => r[3] <= 0).length;
   console.log(`Built ${data.meta.count} medicines from ${from} (as of ${asOf}); ${data.groups.length} groups; ${noPrice} without a price yet.`);
+
+  // every source through the normaliser gate
+  const optional = (file: string) => (existsSync(path.join(rawDir, file)) ? readFileSync(path.join(rawDir, file), "utf8") : undefined);
+  const dated = (file: string) => statSync(path.join(rawDir, file)).mtime.toISOString().slice(0, 10);
+  const input: PipelineInput = { pmbi: { rows, asOf, sourceName: SOURCE } };
+  const brands = optional("indian_brands_catalog.csv");
+  if (brands) input.brands = { text: brands, sourceName: "Indian branded medicine catalogue", sourceDate: dated("indian_brands_catalog.csv") };
+  const chains = optional("generic_chains.csv");
+  if (chains) input.chains = { text: chains, sourceName: "Generic pharmacy chain catalogue", sourceDate: dated("generic_chains.csv") };
+  const ceilings = optional("nppa_dpco_ceilings.csv");
+  if (ceilings) input.ceilings = { text: ceilings, sourceName: "NPPA ceiling prices (DPCO)" };
+  const kendras = optional("kendra_locations.csv");
+  if (kendras) input.kendras = { text: kendras };
+
+  const out = runPipeline(input);
+  mkdirSync("data/build", { recursive: true });
+  writeFileSync("data/build/skus.json", JSON.stringify(out.skus));
+  writeFileSync("data/build/ceilings.json", JSON.stringify(out.ceilings));
+  writeFileSync("data/build/kendras.json", JSON.stringify(out.kendras));
+  mkdirSync("build-reports", { recursive: true });
+  writeFileSync("build-reports/ingestion-summary.json", `${JSON.stringify({ sample, ...out.summary }, null, 2)}
+`);
+  writeFileSync("build-reports/quarantined-rows.json", `${JSON.stringify(out.quarantined, null, 1)}
+`);
+  const s = out.summary;
+  console.log(`Gate: ${s.acceptedSkus} of ${s.totalRows} rows accepted, ${s.quarantinedRows} quarantined, ${s.canonicalGroups} equivalence groups (${s.groupsWithAlternatives} with alternatives).`);
+  for (const [kind, st] of Object.entries(s.sources)) {
+    console.log(`  ${kind}: ${st.accepted}/${st.rows} accepted, packs read ${st.packParseRate}%, quarantine ${JSON.stringify(st.byReason)}`);
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"))) main();

@@ -1,6 +1,7 @@
 // Turns a medicine name or the composition printed on a strip into a structured, comparable form.
 // Official names look like "Aceclofenac 100mg and Paracetamol 325mg Tablets" or "Pregabalin Capsules IP 75 mg";
 // a strip says things like "PANTOPRAZOLE-40MG" or "Paracetamol 500 mg". Both end up as the same structure.
+import { parsePackSize } from "./pack";
 import type { Component, Form, PackUnit, Parsed, Release, Strength } from "./types";
 
 // ---------------------------------------------------------------- strengths
@@ -46,14 +47,29 @@ export function formatStrength(s: Strength): string {
 
 export function sameStrength(a?: Strength, b?: Strength): boolean {
   if (!a || !b) return false;
-  return formatStrength(a) === formatStrength(b);
+  return comparableStrength(a) === comparableStrength(b);
+}
+
+/** 500 mcg equals 0.5 mg and 125 mg/5 ml equals 25 mg/ml: the same quantity written two ways. */
+export function comparableStrength(s: Strength): string {
+  let value = s.value;
+  let unit = s.unit;
+  if (unit === "mcg") {
+    value /= 1000;
+    unit = "mg";
+  }
+  if (s.per) {
+    value /= s.per.value || 1;
+    unit = `${unit}/${s.per.unit}`;
+  }
+  return `${Math.round(value * 1e9) / 1e9} ${unit}`;
 }
 
 // ---------------------------------------------------------------- names of the active ingredients
 
 const SALT_SYNONYMS: Record<string, string> = {
   amoxycillin: "amoxicillin", acetaminophen: "paracetamol", "clavulanic acid": "potassium clavulanate",
-  clavulanate: "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
+  clavulanate: "potassium clavulanate", "clavulanate potassium": "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
   "vitamin d3": "cholecalciferol", colecalciferol: "cholecalciferol", frusemide: "furosemide",
   albuterol: "salbutamol", glyburide: "glibenclamide", rifampin: "rifampicin", adrenaline: "epinephrine",
   "vitamin c": "ascorbic acid", "vitamin b12": "cyanocobalamin", "vitamin b6": "pyridoxine",
@@ -232,24 +248,9 @@ export function describeComposition(p: Parsed): string {
 
 // ---------------------------------------------------------------- pack sizes
 
-const COUNT_UNIT: Partial<Record<Form, PackUnit>> = {
-  tablet: "tablet", capsule: "capsule", sachet: "sachet", injection: "vial", infusion: "vial",
-  granules: "unit", suppository: "unit", lozenge: "unit", patch: "unit",
-};
-
 export function parsePack(unitSize: string, form: Form): { qty: number | null; unit: PackUnit } {
-  const s = unitSize.toLowerCase().replace(/,/g, "").trim();
-  const measured = s.match(/(\d+(?:\.\d+)?)\s*(ml|l|gm|g|mg)\b/);
-  if (measured) {
-    const n = Number(measured[1]);
-    const unit = measured[2];
-    if (unit === "ml") return { qty: n, unit: "ml" };
-    if (unit === "l") return { qty: n * 1000, unit: "ml" };
-    if (unit === "gm" || unit === "g") return { qty: n, unit: "g" };
-  }
-  const count = s.match(/^(\d+(?:\.\d+)?)\s*(?:'s|’s|s|tabs?|tablets?|caps?|capsules?|vials?|amps?|ampoules?|sachets?|units?|nos?)?\b/);
-  if (count) return { qty: Number(count[1]), unit: COUNT_UNIT[form] ?? "unit" };
-  return { qty: null, unit: COUNT_UNIT[form] ?? "unit" };
+  const { qty, unit } = parsePackSize(unitSize, form);
+  return { qty, unit };
 }
 
 export const UNIT_WORD: Record<PackUnit, string> = {

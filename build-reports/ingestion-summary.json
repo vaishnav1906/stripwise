@@ -1,0 +1,26 @@
+{
+  "sample": false,
+  "pmbiAsOf": "2026-12-09",
+  "sources": {
+    "pmbi": {
+      "sourceName": "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+      "rows": 2453,
+      "accepted": 2073,
+      "quarantined": 380,
+      "byReason": {
+        "MISSING_STRENGTH": 336,
+        "AMBIGUOUS_SALT": 43,
+        "UNPARSED_PACK": 6
+      },
+      "packParsed": 2447,
+      "packParseRate": 99.76
+    }
+  },
+  "totalRows": 2453,
+  "acceptedSkus": 2073,
+  "quarantinedRows": 380,
+  "canonicalGroups": 2042,
+  "groupsWithAlternatives": 30,
+  "ceilings": null,
+  "kendras": null
+}

@@ -39,6 +39,8 @@ export type Medicine = {
   /** The official group, e.g. "Analgesic/Antipyretic/Anti-Inflammatory" */
   group: string;
   parsed: Parsed;
+  /** Same key = same ingredients, strengths, form and release type. null when a strength can't be read. */
+  canonicalKey: string | null;
   unitSize: string;
   packQty: number | null;
   packUnit: PackUnit;

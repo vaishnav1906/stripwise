@@ -1,0 +1,5 @@
+id,name,price(₹),Is_discontinued,manufacturer_name,type,pack_size_label,short_composition1,short_composition2
+1,Telma 40 Tablet,248.5,FALSE,Glenmark Pharmaceuticals Ltd,allopathy,strip of 15 tablets,Telmisartan (40mg),
+2,Telmikind 40 Tablet,86,FALSE,Mankind Pharma Ltd,allopathy,strip of 10 tablets,Telmisartan (40mg),
+3,Pan 40 Tablet,155,FALSE,Alkem Laboratories Ltd,allopathy,strip of 15 tablets,Pantoprazole (40mg),
+4,Augmentin 625 Duo Tablet,201.47,FALSE,GlaxoSmithKline Pharmaceuticals Ltd,allopathy,strip of 10 tablets,Amoxycillin  (500mg) ,Clavulanic Acid (125mg)

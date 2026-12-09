@@ -1,0 +1,4 @@
+kendra_code,kendra_name,address,district,state,pincode,lat,lng
+PMBJK00001,Jan Aushadhi Kendra Test 1,Shop 1 Main Road,Pune,Maharashtra,411001,18.52,73.85
+PMBJK00002,Jan Aushadhi Kendra Test 2,Shop 2 Market,Mumbai,Maharashtra,400001,0,0
+PMBJK00003,Bad Row,,Nowhere,Nowhere,12345,,

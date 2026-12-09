@@ -1,0 +1,13 @@
+brand_name,manufacturer,salt_composition,pack_size_raw,mrp_inr,is_discontinued,source_name,source_date
+Dolo 650 Tablet,Micro Labs Ltd,Paracetamol (650mg),strip of 15 tablets,30.91,FALSE,FIXTURE brands,2026-01-01
+Calpol 650 Tablet,GlaxoSmithKline Pharmaceuticals Ltd,Paracetamol (650mg),strip of 15 tablets,33.50,FALSE,FIXTURE brands,2026-01-01
+Pacimol 650 Tablet,Ipca Laboratories Ltd,Paracetamol (650mg),1x15,29.00,FALSE,FIXTURE brands,2026-01-01
+Paracip 650 Tablet SR,Cipla Ltd,Paracetamol (650mg),strip of 10 tablets,22.00,FALSE,FIXTURE brands,2026-01-01
+Augmentin 625 Duo Tablet,GlaxoSmithKline Pharmaceuticals Ltd,Amoxycillin (500mg) + Clavulanic Acid (125mg),strip of 10 tablets,201.47,FALSE,FIXTURE brands,2026-01-01
+Clavam 625 Tablet,Alkem Laboratories Ltd,Amoxicillin (500mg) + Clavulanate Potassium (125mg),1x10,197.00,FALSE,FIXTURE brands,2026-01-01
+Thyronorm 50mcg Tablet,Abbott,Levothyroxine (50mcg),bottle of 120 tablets,180.00,FALSE,FIXTURE brands,2026-01-01
+Eltroxin 0.05mg Tablet,GlaxoSmithKline Pharmaceuticals Ltd,Thyroxine (0.05mg),bottle of 100 tablets,150.00,FALSE,FIXTURE brands,2026-01-01
+Mystery Syrup,Unknown Pharma,Herbal extract,100 ml,90.00,FALSE,FIXTURE brands,2026-01-01
+Crocin Tablet,GlaxoSmithKline Pharmaceuticals Ltd,Paracetamol,strip of 15 tablets,20.00,FALSE,FIXTURE brands,2026-01-01
+Oldbrand 650 Tablet,Gone Pharma,Paracetamol (650mg),strip of 10 tablets,25.00,TRUE,FIXTURE brands,2026-01-01
+Weird Pack 650 Tablet,Odd Pharma,Paracetamol (650mg),KIT,25.00,FALSE,FIXTURE brands,2026-01-01

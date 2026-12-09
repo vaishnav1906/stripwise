@@ -64,3 +64,24 @@ describe("finding matches in the list", () => {
     expect(findMatches(here.parsed, sampleCatalog, here.id).exact).toEqual([]);
   });
 });
+
+import { data as realData } from "../src/lib/data";
+describe("canonical key and the matcher agree", () => {
+  it("calls two official medicines exact only when their keys are equal, for every pair sharing ingredients", () => {
+    const bySalt = new Map<string, typeof realData.catalog>();
+    for (const m of realData.catalog) {
+      const k = [...m.parsed.components].map((c) => c.salt).sort().join("|");
+      bySalt.set(k, [...(bySalt.get(k) ?? []), m]);
+    }
+    let pairs = 0;
+    for (const group of bySalt.values()) {
+      for (const a of group) for (const b of group) {
+        if (a === b) continue;
+        pairs++;
+        const sameKey = a.canonicalKey !== null && a.canonicalKey === b.canonicalKey;
+        expect(compare(a.parsed, b.parsed) === "exact", `${a.name} vs ${b.name}`).toBe(sameKey);
+      }
+    }
+    expect(pairs).toBeGreaterThan(1000);
+  });
+});
