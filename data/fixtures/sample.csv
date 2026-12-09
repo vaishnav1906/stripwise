@@ -1,0 +1,31 @@
+Sr.No,Drug Code,Generic Name,Unit Size,MRP(in RS.),Group Name
+1,1,Aceclofenac 100mg and Paracetamol 325mg Tablets,10's,10.32,Analgesic/Antipyretic/Anti-Inflammatory
+2,2,Aceclofenac Tablets IP 100 mg,10's,8.25,Analgesic/Antipyretic/Anti-Inflammatory
+3,3,Pregabalin Capsules IP 75 mg,10's,22.69,Central Nervous System (CNS)
+4,4,Aspirin Gastro-resistant Tablets IP 150 mg,14's,5.00,Cardiovascular
+5,5,Paracetamol Tablets IP 500 mg,10's,6.00,Analgesic/Antipyretic/Anti-Inflammatory
+6,6,Paracetamol Tablets IP 650 mg,15's,12.00,Analgesic/Antipyretic/Anti-Inflammatory
+7,7,Paracetamol Oral Suspension IP 125 mg/5 ml,60 ml,15.00,Analgesic/Antipyretic/Anti-Inflammatory
+8,8,Pantoprazole Gastro-resistant Tablets IP 40 mg,10's,10.00,Gastrointestinal
+9,9,Pantoprazole Gastro-resistant Tablets IP 20 mg,10's,7.00,Gastrointestinal
+10,10,Metformin Hydrochloride Tablets IP 500 mg,10's,3.50,Anti-Diabetic
+11,11,Metformin Hydrochloride Prolonged-release Tablets IP 500 mg,10's,5.50,Anti-Diabetic
+12,12,Glimepiride 2mg and Metformin Hydrochloride 500mg Tablets (SR),10's,12.00,Anti-Diabetic
+13,13,Amoxycillin and Potassium Clavulanate Tablets IP 625 mg,6's,60.00,Anti-Infective
+14,14,Amoxycillin Capsules IP 500 mg,10's,18.00,Anti-Infective
+15,15,Levothyroxine Sodium Tablets IP 50 mcg,100's,40.00,Hormones
+16,16,Warfarin Sodium Tablets IP 5 mg,10's,20.00,Cardiovascular
+17,17,Atorvastatin Tablets IP 10 mg,10's,8.00,Cardiovascular
+18,18,Amlodipine Tablets IP 5 mg,10's,3.00,Cardiovascular
+19,19,Cetirizine Tablets IP 10 mg,10's,3.00,Anti-Allergic
+20,20,Ceftriaxone for Injection IP 1 g,1 Vial,25.00,Anti-Infective
+21,21,Oral Rehydration Salts IP (WHO Formula),21.8 g,10.00,Gastrointestinal
+22,22,Zinc Sulphate Dispersible Tablets IP 20 mg,10's,10.00,Vitamins & Minerals
+23,23,Cholecalciferol Granules 60000 IU,1 Sachet,15.00,Vitamins & Minerals
+24,24,Povidone Iodine Ointment USP 5% w/w,15 gm,20.00,Dermatological
+25,25,Ibuprofen 400mg and Paracetamol 325mg Tablets,10's,9.00,Analgesic/Antipyretic/Anti-Inflammatory
+26,26,Diclofenac Sodium Tablets IP 50 mg,10's,4.00,Analgesic/Antipyretic/Anti-Inflammatory
+27,27,Losartan Potassium Tablets IP 50 mg,10's,5.00,Cardiovascular
+28,28,Ondansetron Orally Disintegrating Tablets IP 4 mg,10's,6.00,Gastrointestinal
+29,29,Salbutamol Tablets IP 4 mg,10's,0,Respiratory
+30,30,"Rabeprazole Sodium Gastro-resistant Tablets IP 20 mg",10's,9.00,Gastrointestinal

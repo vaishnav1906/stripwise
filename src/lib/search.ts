@@ -1,0 +1,58 @@
+import MiniSearch from "minisearch";
+import type { Medicine } from "./types";
+
+/** Everyday words people type that the official list spells differently. */
+const QUERY_SYNONYMS: [RegExp, string][] = [
+  [/\bacetaminophen\b/g, "paracetamol"],
+  [/\bamoxycillin\b/g, "amoxicillin"],
+  [/\bvit(?:amin)?\.?\s*d3?\b/g, "cholecalciferol"],
+  [/\bvit(?:amin)?\.?\s*c\b/g, "ascorbic acid"],
+  [/\bvit(?:amin)?\.?\s*b12\b/g, "cyanocobalamin"],
+  [/\bpcm\b/g, "paracetamol"],
+  [/\btabs?\b/g, "tablet"],
+  [/\bcaps\b/g, "capsule"],
+  [/\binj\b/g, "injection"],
+];
+
+/** "Paracetamol500MG tabs" -> "paracetamol 500 mg tablet" */
+export function normaliseQuery(q: string): string {
+  let s = q.toLowerCase().trim();
+  for (const [re, to] of QUERY_SYNONYMS) s = s.replace(re, to);
+  s = s.replace(/(\d)(?=[a-zµμ%])/g, "$1 ").replace(/([a-z])(?=\d)/g, "$1 ");
+  return s.replace(/[^a-z0-9%µμ./ ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+type Doc = { id: string; text: string };
+
+export type SearchIndex = {
+  search: (q: string, limit?: number) => Medicine[];
+};
+
+export function createSearch(catalog: Medicine[]): SearchIndex {
+  const byId = new Map(catalog.map((m) => [m.id, m]));
+  const docs: Doc[] = catalog.map((m) => ({
+    id: m.id,
+    text: normaliseQuery(`${m.name} ${m.parsed.components.map((c) => c.salt).join(" ")} ${m.group}`),
+  }));
+  const mini = new MiniSearch<Doc>({
+    fields: ["text"],
+    storeFields: [],
+    // Short fragments must match whole words: "Pan 40" must not quietly become "Pantoprazole 40 mg".
+    searchOptions: { prefix: (term) => term.length >= 4, fuzzy: (term) => (term.length > 4 ? 0.2 : false) },
+  });
+  mini.addAll(docs);
+
+  return {
+    search(q, limit = 40) {
+      const query = normaliseQuery(q);
+      if (query.length < 2) return [];
+      let hits = mini.search(query, { combineWith: "AND" });
+      if (hits.length === 0) {
+        // be forgiving: any word, but only keep results that match the longest word typed
+        const longest = query.split(" ").sort((a, b) => b.length - a.length)[0];
+        hits = mini.search(query, { combineWith: "OR" }).filter((h) => (h.terms ?? []).some((t) => longest.startsWith(t) || t.startsWith(longest)));
+      }
+      return hits.slice(0, limit).map((h) => byId.get(h.id as string)!).filter(Boolean);
+    },
+  };
+}

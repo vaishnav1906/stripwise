@@ -1,0 +1,60 @@
+# StripWise
+
+**Same medicine. Smaller price.** Search the official Jan Aushadhi generics, or type the composition and price printed on your own strip, and see the official generic with the *exact same* composition and what you could save per tablet and per month.
+
+> Information only, not medical advice. StripWise never tells anyone to change a medicine. It is an independent project and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
+
+Live: _added after the first deploy_
+
+## What it does
+
+- **Search** the official Jan Aushadhi list (generic names, typo tolerant, synonyms such as "vit d3").
+- **Check my strip**: enter the composition, form, pack size and price from your strip. Results are shareable links.
+- **Exact matching only.** A medicine is called equivalent only when active ingredients, each strength, form and release type (ordinary, slow, gastro-resistant) all match. Same ingredient at a different strength is shown separately and labelled *not interchangeable*. "Probable" matches ask you to check each part.
+- **Caution flags** for narrow-therapeutic-index drugs, slow or gastro-resistant release, injections, combinations and missing prices.
+- **Not sure? Check it yourself**: one tap copies a ready-made question (medicine facts only) to paste into any AI, plus short Google search chips.
+- **Look it up live (beta)** for brands not in the list: a headless Chromium on a Vercel Function reads one pharmacy page and returns composition and listed price. It obeys `robots.txt`, identifies as `StripWiseBot`, is rate limited, and stops at the first sign of a block, showing a "Sorry, I couldn't find it" screen with the other ways to check. It never tries to get around a block.
+- **My medicines** (stored only in your browser), a monthly cost view, and a print sheet "Show my pharmacist".
+- Coverage table, a front/back "how to read a strip" illustration, an About page, redirects for old addresses, and an installable web app.
+
+## Data and legal posture
+
+Prices come from the Jan Aushadhi product and MRP list published by PMBI, with the source and "as of" date shown everywhere. PMBI's copyright terms ask for written permission before reproduction; a draft request is in [docs/permission-request.md](docs/permission-request.md). **Do not treat permission as granted until PMBI replies.** The pharmacy site used by the live lookup has not had its terms of service reviewed beyond `robots.txt`; the lookup can be switched off with `LOOKUP_DISABLED=1`.
+
+No accounts, no tracking. The live lookup sends only the medicine name you typed.
+
+## Run it
+
+```bash
+npm install
+npm run data        # builds src/data/medicines.json from data/raw/janaushadhi.csv (sample data if absent)
+npm run dev         # app on :5173
+npx tsx scripts/dev-api.ts   # optional: live lookup on :3001 (needs a local Chrome)
+npm test            # unit and API tests
+npm run build       # refuses sample data on Vercel/CI (scripts/guard-data.ts)
+```
+
+To use real prices, download the official CSV from the Jan Aushadhi "Product MRP list" page and save it as `data/raw/janaushadhi.csv`, then `npm run data -- --as-of=YYYY-MM-DD`.
+
+## Environment toggles
+
+| Variable | Effect |
+| --- | --- |
+| `LOOKUP_DISABLED=1` | turns the live lookup off |
+| `LOOKUP_SOURCES` | comma list of sources, default `apollo` |
+
+## Architecture
+
+React 19 + Vite + TypeScript, MiniSearch for search, a structured normaliser (`src/lib/normalise.ts`) that parses salts, strengths, forms and release types, and a matcher (`src/lib/match.ts`). The live lookup is `api/lookup.ts` (puppeteer-core + `@sparticuz/chromium`) streaming newline-delimited JSON so the UI shows real progress.
+
+## Limitations
+
+Only the official Jan Aushadhi range is covered, not every medicine in India. Brand-to-composition data comes only from the live lookup or your strip. The "caution" list is illustrative, not complete.
+
+## Roadmap
+
+NPPA ceiling prices, more live sources, scheduled data refresh, packaging photos (needs rights clearance).
+
+## License
+
+MIT for the code. The medicine list belongs to PMBI; see above.

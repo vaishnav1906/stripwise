@@ -1,0 +1,112 @@
+// Builds src/data/medicines.json from the official Jan Aushadhi product and MRP list.
+//   input: data/raw/janaushadhi.csv  (the portal's own "Download CSV")  or  data/raw/janaushadhi*.json
+//   output: src/data/medicines.json  (compact; the app parses the names when it loads)
+// With no input it builds a clearly marked SAMPLE from data/fixtures/sample.csv, which the deploy guard refuses.
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { parseCsv } from "./csv";
+import type { DataFile } from "../src/lib/types";
+
+export type RawRow = { drugCode: number; name: string; unitSize: string; mrp: number; group: string };
+
+const SOURCE = "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)";
+const SOURCE_URL = "https://janaushadhi.gov.in/product-portfolio/product-mrp-list";
+
+const num = (v: unknown): number => {
+  const n = Number(String(v ?? "").replace(/[₹,\s]|rs\.?/gi, ""));
+  return Number.isFinite(n) ? n : 0;
+};
+
+/** Read rows from the portal's CSV, matching columns by name so a changed column order doesn't matter. */
+export function rowsFromCsv(text: string): RawRow[] {
+  const table = parseCsv(text);
+  if (table.length < 2) throw new Error("The CSV has no data rows.");
+  const header = table[0].map((h) => h.toLowerCase());
+  const col = (re: RegExp) => header.findIndex((h) => re.test(h));
+  const iCode = col(/drug\s*code/);
+  const iName = [/generic/, /product\s*name/, /^name$/].map((re) => col(re)).find((i) => i >= 0) ?? -1;
+  const iUnit = col(/unit/);
+  const iMrp = col(/mrp|price/);
+  const iGroup = col(/group/);
+  if ([iCode, iName, iUnit, iMrp].some((i) => i < 0)) {
+    throw new Error(`Couldn't find the expected columns (Drug Code, Generic Name, Unit Size, MRP). Found: ${table[0].join(" | ")}`);
+  }
+  return table.slice(1).map((r) => ({
+    drugCode: num(r[iCode]),
+    name: (r[iName] ?? "").replace(/\s+/g, " ").trim(),
+    unitSize: (r[iUnit] ?? "").trim(),
+    mrp: num(r[iMrp]),
+    group: iGroup >= 0 ? (r[iGroup] ?? "").trim() : "",
+  }));
+}
+
+/** Read rows from the portal's JSON (the same list the CSV is made from). */
+export function rowsFromJson(text: string): { rows: RawRow[]; fetchedAt?: string } {
+  const json = JSON.parse(text);
+  const items: Record<string, unknown>[] = Array.isArray(json) ? json : (json.items ?? json.responseBody?.newProductResponsesList ?? []);
+  return {
+    fetchedAt: json.fetchedAt,
+    rows: items.map((i) => ({
+      drugCode: num(i.drugCode),
+      name: String(i.genericName ?? i.name ?? "").replace(/\s+/g, " ").trim(),
+      unitSize: String(i.unitSize ?? "").trim(),
+      mrp: num(i.mrp),
+      group: String(i.groupName ?? i.group ?? "").trim(),
+    })),
+  };
+}
+
+export function toDataFile(rows: RawRow[], asOf: string, sample: boolean): DataFile {
+  const seen = new Set<number>();
+  const groups: string[] = [];
+  const out: DataFile["rows"] = [];
+  for (const r of rows) {
+    if (!r.name || !(r.drugCode > 0) || seen.has(r.drugCode)) continue; // skip blanks and repeats
+    seen.add(r.drugCode);
+    let g = groups.indexOf(r.group || "Other");
+    if (g < 0) g = groups.push(r.group || "Other") - 1;
+    out.push([r.drugCode, r.name, r.unitSize, Math.max(0, Math.round(r.mrp * 100) / 100), g]);
+  }
+  out.sort((a, b) => a[0] - b[0]);
+  return { meta: { source: SOURCE, sourceUrl: SOURCE_URL, asOf, count: out.length, sample }, groups, rows: out };
+}
+
+function main() {
+  const rawDir = "data/raw";
+  const files = existsSync(rawDir) ? readdirSync(rawDir).filter((f) => /^janaushadhi.*\.(csv|json)$/i.test(f)) : [];
+  files.sort((a, b) => statSync(path.join(rawDir, b)).mtimeMs - statSync(path.join(rawDir, a)).mtimeMs);
+  const asOfArg = process.argv.find((a) => a.startsWith("--as-of="))?.slice(8);
+
+  let rows: RawRow[];
+  let asOf: string;
+  let sample = false;
+  let from: string;
+  if (files.length > 0) {
+    from = path.join(rawDir, files[0]);
+    const text = readFileSync(from, "utf8");
+    const mtime = statSync(from).mtime.toISOString().slice(0, 10);
+    if (/\.json$/i.test(from)) {
+      const parsed = rowsFromJson(text);
+      rows = parsed.rows;
+      asOf = asOfArg ?? parsed.fetchedAt?.slice(0, 10) ?? mtime;
+    } else {
+      rows = rowsFromCsv(text);
+      asOf = asOfArg ?? mtime;
+    }
+  } else {
+    from = "data/fixtures/sample.csv";
+    rows = rowsFromCsv(readFileSync(from, "utf8"));
+    asOf = "sample";
+    sample = true;
+    console.warn("\n  ! No official list found in data/raw/. Building the SAMPLE data (not real prices). \n");
+  }
+
+  const data = toDataFile(rows, asOf, sample);
+  if (!sample && data.meta.count < 1000) throw new Error(`Only ${data.meta.count} medicines found: that doesn't look like the full official list.`);
+  mkdirSync("src/data", { recursive: true });
+  writeFileSync("src/data/medicines.json", JSON.stringify(data));
+  const noPrice = data.rows.filter((r) => r[3] <= 0).length;
+  console.log(`Built ${data.meta.count} medicines from ${from} (as of ${asOf}); ${data.groups.length} groups; ${noPrice} without a price yet.`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"))) main();

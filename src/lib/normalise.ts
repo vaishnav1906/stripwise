@@ -1,0 +1,252 @@
+// Turns a medicine name or the composition printed on a strip into a structured, comparable form.
+// Official names look like "Aceclofenac 100mg and Paracetamol 325mg Tablets" or "Pregabalin Capsules IP 75 mg";
+// a strip says things like "PANTOPRAZOLE-40MG" or "Paracetamol 500 mg". Both end up as the same structure.
+import type { Component, Form, PackUnit, Parsed, Release, Strength } from "./types";
+
+// ---------------------------------------------------------------- strengths
+
+const UNIT: Record<string, string> = {
+  mg: "mg", g: "g", gm: "g", mcg: "mcg", "µg": "mcg", "μg": "mcg", ug: "mcg", iu: "iu", "i.u": "iu", "i.u.": "iu",
+  unit: "unit", units: "unit", ml: "ml", "%": "%", meq: "meq", mmol: "mmol",
+};
+
+const STRENGTH_RE = new RegExp(
+  String.raw`(\d+(?:\.\d+)?)\s*(?:(mg|mcg|µg|μg|ug|gm|g|iu|i\.u\.?|units?|ml|meq|mmol)(?![a-z])|(%))` +
+    String.raw`(?:\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|g|mg|dose|puff|actuation|spray|tablet|capsule|sachet)(?![a-z]))?` +
+    String.raw`(?:\s*(w\/w|w\/v|v\/v))?`,
+  "gi",
+);
+
+function strengthFrom(m: RegExpMatchArray): Strength {
+  let value = Number(m[1]);
+  const raw = (m[2] ?? m[3]).toLowerCase();
+  let unit = UNIT[raw] ?? raw;
+  const perUnit = m[5]?.toLowerCase();
+  if (unit === "%" && m[6]) unit = `% ${m[6].toLowerCase()}`;
+  if (unit === "g" && !perUnit) {
+    value = Math.round(value * 1000 * 1e6) / 1e6; // keep every mass in milligrams so 1 g equals 1000 mg
+    unit = "mg";
+  }
+  const strength: Strength = { value, unit };
+  if (perUnit) strength.per = { value: m[4] ? Number(m[4]) : 1, unit: perUnit };
+  return strength;
+}
+
+/** All strengths found in a piece of text, in order. */
+export function findStrengths(text: string): Strength[] {
+  const clean = text.replace(/(?<=\d),(?=\d)/g, ""); // 6,00,000 IU -> 600000 IU
+  return [...clean.matchAll(STRENGTH_RE)].map(strengthFrom);
+}
+
+export function formatStrength(s: Strength): string {
+  const num = (n: number) => String(Math.round(n * 1e6) / 1e6);
+  const per = s.per ? `/${s.per.value === 1 ? "" : num(s.per.value) + " "}${s.per.unit}` : "";
+  return `${num(s.value)} ${s.unit}${per}`;
+}
+
+export function sameStrength(a?: Strength, b?: Strength): boolean {
+  if (!a || !b) return false;
+  return formatStrength(a) === formatStrength(b);
+}
+
+// ---------------------------------------------------------------- names of the active ingredients
+
+const SALT_SYNONYMS: Record<string, string> = {
+  amoxycillin: "amoxicillin", acetaminophen: "paracetamol", "clavulanic acid": "potassium clavulanate",
+  clavulanate: "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
+  "vitamin d3": "cholecalciferol", colecalciferol: "cholecalciferol", frusemide: "furosemide",
+  albuterol: "salbutamol", glyburide: "glibenclamide", rifampin: "rifampicin", adrenaline: "epinephrine",
+  "vitamin c": "ascorbic acid", "vitamin b12": "cyanocobalamin", "vitamin b6": "pyridoxine",
+};
+
+/** Salt words that are dropped for every medicine (they never change what the medicine is). */
+const ALWAYS_DROPPED = /\b(hydrochloride|hcl|dihydrochloride|monohydrate|dihydrate|trihydrate|hemihydrate|anhydrous)\b/g;
+
+/** For these, the salt word on the label (sodium, calcium ...) doesn't change the strength or the medicine. */
+const SALT_INSENSITIVE = new Set([
+  "pantoprazole", "esomeprazole", "rabeprazole", "atorvastatin", "rosuvastatin", "amlodipine", "losartan",
+  "levothyroxine", "montelukast", "telmisartan", "olmesartan", "pitavastatin", "simvastatin", "pravastatin",
+]);
+const SALT_WORDS = /\b(sodium|potassium|calcium|magnesium|besylate|besilate|maleate|sesquihydrate)\b/g;
+
+export function canonicalSalt(raw: string): string {
+  let s = raw.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9+ ]+/g, " ").replace(/\s+/g, " ").trim();
+  s = s.replace(ALWAYS_DROPPED, " ").replace(/\s+/g, " ").trim();
+  const base = s.split(" ")[0];
+  if (SALT_INSENSITIVE.has(base)) s = s.replace(SALT_WORDS, " ").replace(/\s+/g, " ").trim();
+  return SALT_SYNONYMS[s] ?? s;
+}
+
+// ---------------------------------------------------------------- forms and release types
+
+const FORMS: [RegExp, Form][] = [
+  [/\b(?:eye|ear|nasal|oral)?\s*drops?\b/i, "drops"],
+  [/\binjections?\b|\binj\b\.?/i, "injection"],
+  [/\binfusions?\b/i, "infusion"],
+  [/\btablets?\b|\btabs?\b/i, "tablet"],
+  [/\bcapsules?\b|\bcaps?\b/i, "capsule"],
+  [/\bsyrups?\b/i, "syrup"],
+  [/\bsuspensions?\b/i, "suspension"],
+  [/\bsolutions?\b/i, "solution"],
+  [/\bointments?\b/i, "ointment"],
+  [/\bcreams?\b/i, "cream"],
+  [/\bgels?\b/i, "gel"],
+  [/\blotions?\b/i, "lotion"],
+  [/\bsachets?\b/i, "sachet"],
+  [/\bgranules?\b/i, "granules"],
+  [/\boral rehydration salts?\b|\bpowders?\b/i, "powder"],
+  [/\binhal(?:er|ers|ation)\b|\brotacaps?\b|\brespules?\b/i, "inhaler"],
+  [/\bsuppositor(?:y|ies)\b/i, "suppository"],
+  [/\blozenges?\b/i, "lozenge"],
+  [/\bemulsions?\b/i, "emulsion"],
+  [/\bsprays?\b/i, "spray"],
+  [/\bshampoo\b/i, "shampoo"],
+  [/\bmouth\s?wash\b|\bgargle\b/i, "mouthwash"],
+  [/\bpatch(?:es)?\b/i, "patch"],
+  [/\bliquid\b/i, "liquid"],
+];
+
+/** The form named in the text, and where in the text it starts. */
+export function findForm(text: string): { form: Form; index: number } | null {
+  let best: { form: Form; index: number } | null = null;
+  for (const [re, form] of FORMS) {
+    const m = re.exec(text);
+    if (m && (best === null || m.index < best.index)) best = { form, index: m.index };
+  }
+  return best;
+}
+
+const RELEASE: [RegExp, Release][] = [
+  [/\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\((?:sr|er|xr|xl|cr|mr|pr)\)|\b(?:SR|ER|XR|XL|CR|MR)\b|\bretard\b/i, "sustained"],
+  [/\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\((?:dr|ec)\)/i, "delayed"],
+  [/\bchewable\b/i, "chewable"],
+  [/\bdispersible\b|\beffervescent\b|\bsoluble\b/i, "dispersible"],
+  [/\borally[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\bmelt\b|\((?:md|od)\)/i, "dissolving"],
+];
+
+export function findRelease(text: string): Release {
+  for (const [re, release] of RELEASE) if (re.test(text)) return release;
+  return "immediate";
+}
+
+const NOISE =
+  /\b(?:IP|BP|USP|JP|Ph\.?\s?Eur\.?)\b\.?|\bfilm[\s-]*coated\b|\bsugar[\s-]*coated\b|\buncoated\b|\bcoated\b|\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\bchewable\b|\bdispersible\b|\beffervescent\b|\borally[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\(\s*(?:sr|er|xr|xl|cr|mr|pr|dr|ec|md|od)\s*\)|\b(?:SR|ER|XR|XL|CR|MR)\b/gi;
+
+// ---------------------------------------------------------------- parse a name or a composition
+
+const SPLIT_COMBO = /\s+and\s+|\s*\+\s*|\s*&\s*|\s*,\s*|\s+with\s+/i;
+
+function cleanSaltText(chunk: string): string {
+  return chunk
+    .replace(STRENGTH_RE, " ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[-:–]+\s*$/g, " ")
+    .replace(/^\s*[-:–]+/g, " ")
+    .replace(/\b(?:for|of|each|contains?|oral|topical|nasal|eye|ear|external|rectal|vaginal)\b\s*$/i, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Parse an official generic name or a strip's composition text.
+ * `formHint` is used when the text itself doesn't say whether it's a tablet, syrup and so on.
+ */
+export function parseMedicine(text: string, formHint?: Form): Parsed {
+  const source = text.replace(/(?<=\d),(?=\d)/g, "").replace(/\s+/g, " ").trim();
+  const release = findRelease(source);
+  const noBrackets = source.replace(/\(\s*\d[^)]*\)/g, (m) => ` ${m} `); // keep (500 mg + 125 mg) visible
+  const cleaned = noBrackets.replace(NOISE, " ").replace(/\s+/g, " ").trim();
+
+  const found = findForm(cleaned);
+  const form: Form = found?.form ?? formHint ?? "tablet";
+  const left = found ? cleaned.slice(0, found.index) : cleaned;
+  const right = found ? cleaned.slice(found.index) : "";
+
+  const chunks = left.split(SPLIT_COMBO).map((c) => c.trim()).filter(Boolean);
+  let releaseType: Release = release;
+  let components: Component[] = chunks
+    .map((chunk): Component => {
+      const strength = findStrengths(chunk)[0];
+      return { salt: canonicalSalt(cleanSaltText(chunk)), strength };
+    })
+    .filter((c) => c.salt !== "");
+
+  if (components.length === 0) {
+    // names like "Oral Rehydration Salts IP": the whole name is the ingredient
+    const whole = canonicalSalt(cleanSaltText(cleaned));
+    if (whole) components = [{ salt: whole }];
+  }
+
+  // strengths given after the form ("... Tablets IP 100 mg") or in brackets ("(500 mg + 125 mg)")
+  const missing = components.filter((c) => !c.strength);
+  let total: Strength | undefined;
+  if (missing.length > 0) {
+    const outside = findStrengths(right.replace(/\([^)]*\)/g, " "));
+    const bracketed = [...right.matchAll(/\(([^)]*)\)/g)]
+      .map((m) => findStrengths(m[1]))
+      .find((list) => components.length > 1 && list.length === components.length);
+    if (bracketed) {
+      components.forEach((c, i) => (c.strength = c.strength ?? bracketed[i]));
+      total = outside[0];
+    } else {
+      const tail = outside.length > 0 ? outside : findStrengths(right);
+      if (tail.length > 0) {
+        if (components.length === 1) components[0].strength = tail[0];
+        else if (tail.length === components.length) components.forEach((c, i) => (c.strength = c.strength ?? tail[i]));
+        else total = tail[0];
+      }
+    }
+  }
+  // Acid reducers of this family only exist as gastro-resistant tablets and capsules, but pharmacy listings and strips
+  // often just say "tablet". Treat them as gastro-resistant so they can match the official name.
+  if (
+    releaseType === "immediate" &&
+    (form === "tablet" || form === "capsule") &&
+    components.length > 0 &&
+    components.every((c) => ALWAYS_GASTRO_RESISTANT.has(c.salt))
+  ) {
+    releaseType = "delayed";
+  }
+  return { components, total, form, release: releaseType };
+}
+
+const ALWAYS_GASTRO_RESISTANT = new Set(["pantoprazole", "rabeprazole", "esomeprazole", "omeprazole", "lansoprazole"]);
+
+/** Stable order so "paracetamol + aceclofenac" equals "aceclofenac + paracetamol". */
+export function sortedComponents(p: Parsed): Component[] {
+  return [...p.components].sort((a, b) => a.salt.localeCompare(b.salt));
+}
+
+/** A short readable label: "Aceclofenac 100 mg + Paracetamol 325 mg". */
+export function describeComposition(p: Parsed): string {
+  const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+  const parts = p.components.map((c) => (c.strength ? `${title(c.salt)} ${formatStrength(c.strength)}` : title(c.salt)));
+  const base = parts.join(" + ");
+  return p.total ? `${base} (${formatStrength(p.total)} total)` : base;
+}
+
+// ---------------------------------------------------------------- pack sizes
+
+const COUNT_UNIT: Partial<Record<Form, PackUnit>> = {
+  tablet: "tablet", capsule: "capsule", sachet: "sachet", injection: "vial", infusion: "vial",
+  granules: "unit", suppository: "unit", lozenge: "unit", patch: "unit",
+};
+
+export function parsePack(unitSize: string, form: Form): { qty: number | null; unit: PackUnit } {
+  const s = unitSize.toLowerCase().replace(/,/g, "").trim();
+  const measured = s.match(/(\d+(?:\.\d+)?)\s*(ml|l|gm|g|mg)\b/);
+  if (measured) {
+    const n = Number(measured[1]);
+    const unit = measured[2];
+    if (unit === "ml") return { qty: n, unit: "ml" };
+    if (unit === "l") return { qty: n * 1000, unit: "ml" };
+    if (unit === "gm" || unit === "g") return { qty: n, unit: "g" };
+  }
+  const count = s.match(/^(\d+(?:\.\d+)?)\s*(?:'s|’s|s|tabs?|tablets?|caps?|capsules?|vials?|amps?|ampoules?|sachets?|units?|nos?)?\b/);
+  if (count) return { qty: Number(count[1]), unit: COUNT_UNIT[form] ?? "unit" };
+  return { qty: null, unit: COUNT_UNIT[form] ?? "unit" };
+}
+
+export const UNIT_WORD: Record<PackUnit, string> = {
+  tablet: "tablet", capsule: "capsule", ml: "ml", g: "g", vial: "vial", sachet: "sachet", unit: "unit",
+};

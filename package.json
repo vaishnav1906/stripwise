@@ -1,0 +1,43 @@
+{
+  "name": "stripwise",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "data": "tsx scripts/build-data.ts",
+    "prebuild": "tsx scripts/guard-data.ts",
+    "build": "tsc -b && tsc -p tsconfig.api.json && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "typecheck": "tsc -b && tsc -p tsconfig.api.json",
+    "test": "vitest run",
+    "dev:api": "tsx scripts/dev-api.ts"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "@vercel/node": "^38.0.0",
+    "lucide-react": "^1.89.0",
+    "minisearch": "^7.2.0",
+    "puppeteer-core": "^26.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "robots-parser": "^3.1.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.94.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

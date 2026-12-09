@@ -1,0 +1,48 @@
+import type { PackUnit } from "./types";
+
+const inr = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const inrShort = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+/** ₹1,234.50 */
+export function rupees(n: number): string {
+  return `₹${inr.format(round2(n))}`;
+}
+
+/** ₹6 or ₹6.60 (no needless zeros) */
+export function rupeesShort(n: number): string {
+  return `₹${inrShort.format(round2(n))}`;
+}
+
+export const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export function perUnitText(perUnit: number | null, unit: PackUnit): string {
+  if (perUnit === null) return "—";
+  const digits = perUnit < 1 ? 3 : 2;
+  const value = Math.round(perUnit * 10 ** digits) / 10 ** digits;
+  return `₹${value} per ${unit}`;
+}
+
+export type Savings =
+  | { kind: "saving"; yourPerUnit: number; perUnit: number; percent: number; perMonth: number | null; perYear: number | null }
+  | { kind: "none"; yourPerUnit: number; difference: number };
+
+/**
+ * Compares what you pay with the official generic price, per tablet (or per ml ...), so different pack sizes are fair.
+ * `perDay` is optional: how many tablets (or ml) you use each day.
+ */
+export function savings(opts: { yourPrice: number; yourQty: number; officialPerUnit: number; perDay?: number | null }): Savings | null {
+  const { yourPrice, yourQty, officialPerUnit, perDay } = opts;
+  if (!(yourPrice > 0) || !(yourQty > 0) || !(officialPerUnit > 0)) return null;
+  const yourPerUnit = yourPrice / yourQty;
+  const diff = yourPerUnit - officialPerUnit;
+  if (diff <= 0.0001) return { kind: "none", yourPerUnit: round2(yourPerUnit * 1000) / 1000, difference: round2(-diff) };
+  const perMonth = perDay && perDay > 0 ? round2(diff * perDay * 30) : null;
+  return {
+    kind: "saving",
+    yourPerUnit,
+    perUnit: diff,
+    percent: Math.round((diff / yourPerUnit) * 100),
+    perMonth,
+    perYear: perMonth === null ? null : round2(perMonth * 12),
+  };
+}

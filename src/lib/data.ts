@@ -1,0 +1,23 @@
+// The medicines the app knows, loaded once: the official list, parsed, with a search index and quick lookups.
+import raw from "../data/medicines.json";
+import { buildCatalog, groupCounts } from "./catalog";
+import { createSearch } from "./search";
+import type { DataFile, Medicine } from "./types";
+
+const file = raw as unknown as DataFile;
+const catalog = buildCatalog(file);
+
+export const data = {
+  file,
+  meta: file.meta,
+  catalog,
+  byId: new Map<string, Medicine>(catalog.map((m) => [m.id, m])),
+  search: createSearch(catalog),
+  groups: groupCounts(catalog),
+};
+
+/** "9 December 2026" */
+export function asOfText(): string {
+  if (data.meta.sample) return "sample data";
+  return new Date(`${data.meta.asOf}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}

@@ -1,0 +1,37 @@
+import { flagsFor } from "./flags";
+import { parseMedicine, parsePack } from "./normalise";
+import type { DataFile, Medicine } from "./types";
+
+/** Builds the full list of medicines from the compact data file (parses every official name). */
+export function buildCatalog(data: DataFile): Medicine[] {
+  return data.rows.map(([drugCode, name, unitSize, mrp, groupIndex]) => {
+    const parsed = parseMedicine(name);
+    const pack = parsePack(unitSize, parsed.form);
+    const perUnit = mrp > 0 && pack.qty ? Math.round((mrp / pack.qty) * 10000) / 10000 : null;
+    return {
+      id: `ja-${drugCode}`,
+      drugCode,
+      name,
+      group: data.groups[groupIndex] ?? "Other",
+      parsed,
+      unitSize,
+      packQty: pack.qty,
+      packUnit: pack.unit,
+      mrp,
+      perUnit,
+      flags: flagsFor(parsed, mrp),
+    };
+  });
+}
+
+export function groupCounts(catalog: Medicine[]) {
+  const map = new Map<string, { group: string; total: number; priced: number; forms: Map<string, number> }>();
+  for (const m of catalog) {
+    const row = map.get(m.group) ?? { group: m.group, total: 0, priced: 0, forms: new Map() };
+    row.total += 1;
+    if (m.mrp > 0) row.priced += 1;
+    row.forms.set(m.parsed.form, (row.forms.get(m.parsed.form) ?? 0) + 1);
+    map.set(m.group, row);
+  }
+  return [...map.values()].sort((a, b) => b.total - a.total || a.group.localeCompare(b.group));
+}

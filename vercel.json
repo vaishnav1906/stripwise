@@ -1,0 +1,32 @@
+{
+  "functions": {
+    "api/lookup.ts": {
+      "maxDuration": 60,
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    }
+  },
+  "redirects": [
+    { "source": "/how-it-works", "destination": "/about", "permanent": true },
+    { "source": "/medicine/:id", "destination": "/m/:id", "permanent": true },
+    { "source": "/compare", "destination": "/check", "permanent": true },
+    { "source": "/my-medicines", "destination": "/list", "permanent": true },
+    { "source": "/data", "destination": "/about#data", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/|assets/|icons/|sw\\.js|manifest\\.webmanifest|favicon).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

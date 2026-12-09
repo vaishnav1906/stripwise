@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "StripWise",
+  "short_name": "StripWise",
+  "description": "Compare your medicine strip's price with the official Jan Aushadhi generic that has the same composition.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f8f7",
+  "theme_color": "#0f766e",
+  "categories": ["medical", "health", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Check my strip", "short_name": "Check", "url": "/check", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My medicines", "short_name": "My list", "url": "/list", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

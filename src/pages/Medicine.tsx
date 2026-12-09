@@ -1,0 +1,127 @@
+import { Check, ListPlus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { AskAI } from "../components/AskAI";
+import { Flags } from "../components/Flags";
+import { priceText } from "../components/MedicineCard";
+import { SimilarList } from "../components/MatchLists";
+import { SavingsCalculator, type CalcValues } from "../components/SavingsCalculator";
+import { asOfText, data } from "../lib/data";
+import { findMatches } from "../lib/match";
+import { perUnitText } from "../lib/money";
+import { addToList, removeFromList, updateItem } from "../lib/myList";
+import { describeComposition } from "../lib/normalise";
+import { buildPrompt, medicineSearches } from "../lib/prompts";
+import { useMyList } from "../lib/useMyList";
+import { useTitle } from "../lib/useTitle";
+import NotFound from "./NotFound";
+
+export default function MedicinePage() {
+  const { id = "" } = useParams();
+  const m = data.byId.get(id);
+  useTitle(m ? m.name : "Medicine not found");
+  const list = useMyList();
+  const [values, setValues] = useState<CalcValues>({ price: "", qty: m?.packQty ? String(m.packQty) : "", perDay: "" });
+  if (!m) return <NotFound what="medicine" />;
+
+  const inList = list.some((i) => i.id === m.id);
+  const matches = findMatches(m.parsed, data.catalog, m.id);
+  const toNum = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) || Number(s) < 0 ? undefined : Number(s));
+
+  const save = () => {
+    addToList(m.id);
+    updateItem(m.id, { perDay: toNum(values.perDay), yourPrice: toNum(values.price), yourQty: toNum(values.qty) });
+  };
+
+  const composition = describeComposition(m.parsed);
+  const issue = `https://github.com/vaishnav1906/stripwise/issues/new?title=${encodeURIComponent(`Wrong match or price: ${m.name}`)}&body=${encodeURIComponent(`Medicine: ${m.name} (${m.id})\n\nWhat looks wrong:\n`)}`;
+
+  return (
+    <div className="stack">
+      <p className="small">
+        <Link to="/">← Search</Link>
+      </p>
+      <header>
+        <h1 style={{ marginBottom: 8 }}>{m.name}</h1>
+        <div className="row">
+          <span className="chip brand">{m.group}</span>
+          <span className="chip">{m.parsed.form}</span>
+          {m.parsed.release !== "immediate" && <span className="chip">{m.parsed.release} release</span>}
+        </div>
+      </header>
+
+      <Flags flags={m.flags} />
+
+      <section className="card" aria-labelledby="official">
+        <h2 id="official">Official price</h2>
+        <dl className="kv">
+          <dt>Composition</dt>
+          <dd>{composition}</dd>
+          <dt>Pack</dt>
+          <dd>{m.unitSize}</dd>
+          <dt>Price</dt>
+          <dd className="price" data-testid="price">{priceText(m)}</dd>
+          {m.perUnit !== null && (
+            <>
+              <dt>Per {m.packUnit}</dt>
+              <dd className="price" data-testid="per-unit">{perUnitText(m.perUnit, m.packUnit)}</dd>
+            </>
+          )}
+          <dt>Jan Aushadhi code</dt>
+          <dd>{m.drugCode}</dd>
+        </dl>
+        <p className="small muted" style={{ marginBottom: 0 }}>
+          Source: Jan Aushadhi list (PMBI), as of {asOfText()}. Prices change: confirm at the Kendra.
+        </p>
+      </section>
+
+      <SavingsCalculator m={m} values={values} onChange={setValues} />
+
+      <div className="row">
+        {inList ? (
+          <>
+            <span className="chip brand"><Check size={14} aria-hidden="true" /> In My medicines</span>
+            <Link className="btn secondary small" to="/list">View my list</Link>
+            <button className="btn danger small" type="button" onClick={() => removeFromList(m.id)}>
+              <Trash2 size={16} aria-hidden="true" /> Remove
+            </button>
+          </>
+        ) : (
+          <button className="btn" type="button" onClick={save} data-testid="add-to-list">
+            <ListPlus size={18} aria-hidden="true" /> Add to My medicines
+          </button>
+        )}
+      </div>
+
+      {matches.exact.length > 0 && (
+        <section data-testid="exact-others">
+          <h2>Same medicine, other packs</h2>
+          <ul className="result-list">
+            {matches.exact.map((o) => (
+              <li key={o.id}>
+                <Link className="card med" to={`/m/${o.id}`}>
+                  <strong>{o.name}</strong> <span className="muted">· {priceText(o)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <SimilarList items={matches.similar} />
+
+      <AskAI
+        prompt={buildPrompt({ have: `${composition} ${m.parsed.form}`, medicine: m, asOf: asOfText() })}
+        searches={medicineSearches(m)}
+      />
+
+      <p className="small muted">
+        Something looks wrong?{" "}
+        <a href={issue} target="_blank" rel="noopener noreferrer">
+          Tell us
+        </a>
+        . How we match: <Link to="/about#matching">exact means same ingredient, strength, form and release type</Link>.
+      </p>
+    </div>
+  );
+}
