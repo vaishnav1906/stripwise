@@ -479,3 +479,17 @@ main:focus, main:focus-visible { outline: none; }
 }
 /* the search box's entrance animation gives it its own layer: keep that layer (and its dropdown) above what follows */
 .suggest-wrap { z-index: 25; }
+
+/* photo: "Is this your medicine?" */
+.confirm-card { border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; background: var(--surface, var(--bg)); animation: rise 0.5s var(--ease-out) both; }
+.confirm-name { font-family: var(--serif); font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1; margin: 0 0 8px; }
+.confirm-card .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.ingredients { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ingredients li { background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+.confirm-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 16px 0 0; }
+.confirm-facts dt { color: var(--muted); }
+.confirm-facts dd { margin: 2px 0 0; font-weight: 600; }
+.chip-btn { border: 1px solid var(--rule); background: transparent; color: inherit; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.chip-btn.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); }
+.no-alt { border-left: 4px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .confirm-card { animation: none; } }

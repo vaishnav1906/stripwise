@@ -133,12 +133,25 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
 
+      {!anyAlternatives && (
+        <section className="card no-alt stack" data-testid="no-alternatives">
+          <h2 style={{ margin: 0 }}>{t("tiers.noAlt")}</h2>
+          <p className="small muted" style={{ margin: 0 }}>{t("tiers.noAltWhere", { name: ref?.name ?? ingredientsFromDescriptor(group.descriptor).join(" + ") })}</p>
+          <div className="row">
+            <Link className="btn small" to="/stores?filter=all" data-testid="no-alt-stores">
+              <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
+            </Link>
+            {c.tier1?.stores.some((st) => st.url) && <a className="btn secondary small" href="#tier1-stores">{t("tiers.noAltOnline")}</a>}
+          </div>
+        </section>
+      )}
+
       {c.tier1 && (
         <section className="card tier1" data-testid="tier1">
           <h2 className="tier-title"><span className="tier-num">1</span> {t("tiers.t1")}</h2>
           <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.name} · {c.tier1.product.manufacturer}</p>
           <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
-          <ul className="store-rows" data-testid="store-rows">
+          <ul className="store-rows" data-testid="store-rows" id="tier1-stores">
             {c.tier1.stores.map((s) => (
               <li key={s.store} data-store={s.store}>
                 <span className="store-name">{s.store === "local" ? t("tiers.local") : s.name}</span>

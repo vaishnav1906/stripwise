@@ -12,6 +12,7 @@ import { addToList, updateItem } from "../lib/myList";
 import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
 import type { Form, Medicine } from "../lib/types";
+import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
 import { canonicalKey } from "../lib/canonical";
@@ -75,6 +76,7 @@ function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: nu
 }
 
 export default function Check() {
+  const t = useT();
   useTitle("Check my strip");
   const [params, setParams] = useSearchParams();
   const c = (params.get("c") ?? "").trim();
@@ -176,6 +178,9 @@ export default function Check() {
                   We don't have an official generic with exactly this ingredient, strength and form yet. If you typed a brand name rather than a composition,{" "}
                   <Link to={`/lookup?q=${encodeURIComponent(c)}`}>try the brand lookup</Link>.
                 </p>
+                {!tiers.data && (
+                  <Link className="btn secondary small" to="/stores?filter=all" data-testid="no-exact-stores">{t("store.findNearby")}</Link>
+                )}
               </div>
             )
           )}
