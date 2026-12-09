@@ -150,5 +150,6 @@
   "store.findKendra": "Find nearest Jan Aushadhi Kendra",
   "store.kendras": "Jan Aushadhi Kendras",
   "store.pharmacies": "Pharmacies nearby",
-  "store.pinArea": "PIN {pin} area"
+  "store.pinArea": "PIN {pin} area",
+  "store.gpsKendraHint": "Official Jan Aushadhi Kendras are listed by PIN code: type yours above to see them."
 }

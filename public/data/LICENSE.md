@@ -9,6 +9,14 @@ https://janaushadhi.gov.in/product-portfolio/product-mrp-list. Reproduced with c
 affiliated with or endorsed by PMBI. A request for written permission to reproduce the list has been drafted
 (`docs/permission-request.md`).
 
+## Jan Aushadhi Kendra directory (`kendras/`)
+
+The "List of Kendra" published by PMBI on janaushadhi.gov.in (downloaded 9 December 2026), converted with
+`scripts/kendras_from_pdf.py`. Store code, address, district, state and PIN code only: the list's "Name" column
+(often a private individual operating the Kendra) is deliberately not copied. 21,963 Kendras; 24 rows whose
+columns could not be split with confidence are listed in `build-reports/kendra-pdf-rejects.txt`. Credited to PMBI
+under the same terms as the medicine list above.
+
 ## A-Z Medicine Dataset of India
 
 By Shudhanshu Singh, https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india,

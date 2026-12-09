@@ -1,0 +1,24 @@
+PMBJK05930	unsplit	Atta Mohammad Dar Srinagar 190018 Commercial Shop, Chinar Colony Bemina Kashmir
+PMBJK06357	unsplit	Pathan Sajeed Khan Jaleel Khan Maharashtra 431112 Sambhajinagar Dongergaon
+PMBJK08566	unsplit	Nazir Ahmad Bhat Anantnag 192101 01, Opp. General Bus Stand KP Road Kashmir
+PMBJK08927	unsplit	Anju Kumari Bihar 845438 Bhiwani Market, Bairiya Bazar Champaran
+PMBJK09631	unsplit	Hilal Ahmad Malik Srinagar 190001 Chest Disease Hospital Buchwara Dalgate Road Kashmir
+PMBJK12170	unsplit	Kanta Devi (Secretary) Samba 181133 Dhyansar, Bari Brahmana Kashmir
+PMBJK12262	unsplit	Dr Asima Nazir Pulwama 192122 PHC Awantipora Kashmir
+PMBJK13124	unsplit	Abdul Rashid Batt Doda 182202 Kashmir Limited
+PMBJK13156	unsplit	Koppineedi Bala Kanakadurga Andhra Pradesh 533201 Konaseema S.K.B.R Collage Road,Amalapuram Mandal
+PMBJK14414	unsplit	Kumari Neetu Uttar Pradesh 201009 Nagar Vinayak colony, Girdharpur Road Chhapraula
+PMBJK14505	unsplit	Chanda Kumari Uttar Pradesh 201301 Nagar Greenmart Noida Gautam Buddha Nagar
+PMBJK18927	unsplit	Chhattisgarh 493229 Medical Officer) Bhatapara Health Center Vill-Gidhpuri
+PMBJK19641	unsplit	Arik Nabi Shah Budgam 193401 Magam Near HP Gas Agency Magam Kashmir
+PMBJK20244	unsplit	Jyoti Kumari Bihar 845455 Jama Sahab Marriage Bhawan, Dhumnagar Chowk Champaran
+PMBJK22131	unsplit	Andhra Pradesh 533201 Secretary, CEO) Konaseema Nallavantena, Amalapuram
+PMBJK23168	unsplit	Prakriti Chhetri West Bengal Darjeeling null Holding No 135/308/527, N Road, Gurung Busty, Ward No.3 Of Siliguri Municipal, Corporation
+PMBJK23169	unsplit	Smarajit Upadhyay West Bengal Alipurduar null Holding No.853/171, Itkhola Road, Near Bhangapul, Ward No.-13, Ground Floor And 1st Floor Under Alip
+PMBJK23170	unsplit	Meera Devi West Bengal Kolkata null Holding No 10/14 & 10/12, M.A Sarani, Ward No.32, Ground Floor, Birati, Airport,
+PMBJK23171	unsplit	Shrinibas Patra Odisha Sambalpur null Ground Floor Shop No-01, Plot No-58/1978, Khata No 171/458 And 171/348, Mouza Sambalpur Town Unit
+PMBJK23172	unsplit	Inupama Mohanty Odisha Kendrapara null M/S Pradhan Mantri Bhartiya Janaushadhi Kendra, Plot No 6/1242, Khatiyan No 428/196, under Mouza Ath
+PMBJK23173	unsplit	Lopamudra Sahoo Odisha Jajapur null At barada, Po Mahisara Ps- Jenapur Mouza BaradaKhata No-360/130, Plot No-1181/1539, Room No-1, Groun
+PMBJK23174	unsplit	Bikasmini Das Odisha Jagatsinghapur null At Gandakipur Po- Gopikud Ps Kujang Khata No 948/95 Plot No 1794/2395 Ground Floor Room No- 01
+PMBJK23175	unsplit	Jibesh Chandra Samantaray Odisha Jagatsinghapur null Plot No 575, Khatiyan No 307/127 Mouza Pippalmadhaba Ground Floor Room No 1 At/Po/Ps- Pippal Madhaba
+PMBJK24126	unsplit	Snigdha Upadhyay West Bengal 713203 Bardhaman 03, Ward No.-12, Dist- Paschim Bardhaman, Amrai, Dur

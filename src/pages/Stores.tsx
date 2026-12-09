@@ -153,6 +153,9 @@ export default function Stores() {
             </button>
           </div>
           {!directoryLoaded && (filter === "all" || filter === "janaushadhi") && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
+          {phase.where.kind === "gps" && directoryLoaded && phase.kendras.length === 0 && (filter === "all" || filter === "janaushadhi") && (
+            <p className="small" data-testid="gps-kendra-hint">{t("store.gpsKendraHint")}</p>
+          )}
           {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })} · {t("store.pinNoOsm")}</p>}
           {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}
           {shown.length === 0 ? (

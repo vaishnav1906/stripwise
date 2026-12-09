@@ -45,5 +45,8 @@
   "canonicalGroups": 9730,
   "groupsWithAlternatives": 5342,
   "ceilings": null,
-  "kendras": null
+  "kendras": {
+    "loaded": 21963,
+    "dropped": 0
+  }
 }

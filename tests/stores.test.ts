@@ -110,7 +110,7 @@ describe("Kendra directory files", () => {
     const files = buildKendraShards(kendras);
     expect([...files.keys()]).toEqual(["geo-37_147.json", "pin-400.json", "pin-411.json"]);
     const pune = JSON.parse(files.get("pin-411.json")!);
-    expect(pune.k[0]).toEqual(["PMBJK00001", "Jan Aushadhi Kendra Test 1", "Shop 1 Main Road", "411001", "020 2553 1234", 18.52, 73.85]);
+    expect(pune.k[0]).toEqual(["PMBJK00001", "Jan Aushadhi Kendra Test 1", "Shop 1 Main Road, Pune", "411001", "020 2553 1234", 18.52, 73.85]);
     expect(buildKendraShards([]).size).toBe(0); // no directory: no files, never invented ones
   });
 });
