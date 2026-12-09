@@ -68,11 +68,11 @@ function Community({ productId }: { productId: string }) {
   );
 }
 
-function ProductCard({ a, comparison, shard, onReport, refProduct }: { a: Alternative; comparison: Comparison; shard: string; onReport: (p: Product) => void; refProduct: Product | null }) {
+function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: { a: Alternative; comparison: Comparison; shard: string; onReport: (p: Product) => void; refProduct: Product | null; index?: number }) {
   const p = a.product;
   const t = useT();
   return (
-    <li className="tier-card" data-testid="tier-item" data-id={p.id} data-unit-price={p.unitPrice ?? ""}>
+    <li className="tier-card" data-testid="tier-item" data-id={p.id} data-unit-price={p.unitPrice ?? ""} style={{ "--i": index } as React.CSSProperties}>
       <div className="tier-main">
         <h4>
           {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
@@ -113,7 +113,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
   const community = ref ? aggregate(reports, ref.id) : [];
   const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community });
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
-  const card = (a: Alternative) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} />;
+  const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
   return (
     <section className="stack tiers" aria-label="Same medicine, compared" data-testid="tiers">
@@ -187,7 +187,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         {c.tier2.length === 0 ? (
           <p className="muted small">{establishedOnly ? t("tiers.none2est") : t("tiers.none2")}</p>
         ) : (
-          <ul className="result-list">{c.tier2.slice(0, 50).map(card)}</ul>
+          <ul className="result-list stagger">{c.tier2.slice(0, 50).map(card)}</ul>
         )}
         {c.tier2.length > 50 && <p className="small muted">{t("tiers.showing", { count: c.tier2.length })}</p>}
         {c.tier2.length > 0 && (
@@ -202,9 +202,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (
           <p className="muted small">{t("tiers.none3")}</p>
         ) : (
-          <ul className="result-list">
-            {c.tier3.janAushadhi.map(card)}
-            {c.tier3.chains.map(card)}
+          <ul className="result-list stagger">
+            {[...c.tier3.janAushadhi, ...c.tier3.chains].map(card)}
           </ul>
         )}
         {c.tier3.janAushadhi.length > 0 && (

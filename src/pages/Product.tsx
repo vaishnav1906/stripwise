@@ -1,5 +1,6 @@
 import { Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import { CountUp } from "../components/CountUp";
 import { FormBadge } from "../components/FormBadge";
 import { TierView, sourceLabel } from "../components/TierView";
 import { compareGroup } from "../lib/compare";
@@ -22,7 +23,17 @@ export default function ProductPage() {
   useTitle(found ? found.product.name : state.loading ? "Loading…" : "Medicine not found");
   const list = useMyList();
 
-  if (state.loading && !found) return <p className="muted" role="status" data-testid="loading">Loading…</p>;
+  if (state.loading && !found) {
+    return (
+      <div className="skeleton-page" role="status" aria-label="Loading" data-testid="loading">
+        <div className="skeleton title" />
+        <div className="skeleton short" />
+        <div className="skeleton block" />
+        <div className="skeleton" />
+        <div className="skeleton" />
+      </div>
+    );
+  }
   if (state.error) {
     return (
       <div className="callout warn" role="alert">
@@ -68,7 +79,7 @@ export default function ProductPage() {
 
       {best && best.savingPercent !== null && best.product.unitPrice !== null && (
         <section className="best-deal" data-testid="best-deal">
-          <span className="figure">{best.savingPercent}%</span>
+          <CountUp className="figure" value={best.savingPercent} suffix="%" duration={1000} />
           <p><strong>{t("product.less", { unit })}</strong></p>
           <p className="small">
             {t("product.bestWith", { name: best.product.name, price: rupeesShort(best.product.unitPrice), unit })} {t("product.allBelow")}

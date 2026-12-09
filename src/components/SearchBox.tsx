@@ -112,6 +112,7 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
               role="option"
               aria-selected={i === active}
               className={i === active ? "active" : ""}
+              style={{ "--i": i } as React.CSSProperties}
               onMouseDown={(e) => {
                 e.preventDefault();
                 go(s.to);

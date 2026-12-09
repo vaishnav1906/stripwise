@@ -1,5 +1,6 @@
 import { ArrowRight, Camera, MapPin, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CountUp } from "../components/CountUp";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
@@ -19,7 +20,10 @@ export default function Home() {
     <div>
       <section className="hero">
         <h1>
-          {t("home.title1")} <em>{t("home.title2")}</em>
+          <span className="line">{t("home.title1")}</span>
+          <span className="line">
+            <em>{t("home.title2")}</em>
+          </span>
         </h1>
         <p className="lead">{t("home.lead")}</p>
         <SearchBox />
@@ -35,20 +39,20 @@ export default function Home() {
 
       <section className="facts" aria-label="StripWise in numbers">
         <div>
-          <span className="figure">{n(manifest.data?.counts.skus)}</span>
+          {manifest.data ? <CountUp className="figure" value={manifest.data.counts.skus} /> : <span className="figure">{n(undefined)}</span>}
           <span className="small">{t("home.fact.products")}</span>
         </div>
         <div>
-          <span className="figure">{n(manifest.data?.counts.kendras)}</span>
+          {manifest.data?.counts.kendras ? <CountUp className="figure" value={manifest.data.counts.kendras} /> : <span className="figure">{n(undefined)}</span>}
           <span className="small">{t("home.fact.kendras")}</span>
         </div>
         <div>
-          <span className="figure">{n(data.meta.count)}</span>
+          <CountUp className="figure" value={data.meta.count} />
           <span className="small">{t("home.fact.generics")}</span>
         </div>
       </section>
 
-      <section className="ways" aria-label="Ways to use StripWise">
+      <section className="ways reveal" aria-label="Ways to use StripWise">
         <Link to="/photo" data-testid="home-photo">
           <span className="n">01</span>
           <h3><Camera size={20} aria-hidden="true" /> {t("home.way1.title")}</h3>
@@ -71,7 +75,7 @@ export default function Home() {
 
       <hr className="rule" />
 
-      <section className="match-spec">
+      <section className="match-spec reveal">
         <div>
           <p className="eyebrow">{t("home.match.eyebrow")}</p>
           <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>{t("home.match.title")}</h2>
@@ -93,7 +97,7 @@ export default function Home() {
 
       <hr className="rule" />
 
-      <section className="match-spec top">
+      <section className="match-spec top reveal">
         <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.2rem)" }}>{t("home.how")}</h2>
         <div>
           <ol className="steps">

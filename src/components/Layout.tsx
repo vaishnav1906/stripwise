@@ -75,7 +75,10 @@ export function Layout() {
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1} className="wrap">
-        <Outlet />
+        {/* keyed by path: each page arrives with a soft rise */}
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <footer className="site-footer">
         <div className="wrap footer-grid">

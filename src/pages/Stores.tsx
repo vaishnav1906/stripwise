@@ -18,13 +18,16 @@ type Phase =
   | { kind: "loading"; where: Where }
   | { kind: "done"; where: Where; kendras: NearbyStore[]; pharmacies: NearbyStore[]; osmError: boolean };
 
-function StoreCard({ s }: { s: NearbyStore }) {
+function StoreCard({ s, i = 0 }: { s: NearbyStore; i?: number }) {
   const t = useT();
   const tel = telUrl(s.phone);
   return (
-    <li className="card store-card" data-testid="store" data-kind={s.kind} data-source={s.source}>
+    <li className="card store-card" data-testid="store" data-kind={s.kind} data-source={s.source} style={{ "--i": i } as React.CSSProperties}>
       <div className="row between">
-        <h3 style={{ margin: 0 }}>{s.name}</h3>
+        <div>
+          <h3 style={{ margin: 0 }}>{s.source === "pmbjk" ? t("store.filter.janaushadhi") + " Kendra" : s.name}</h3>
+          {s.operator && <p className="operator" data-testid="operator">{s.operator}</p>}
+        </div>
         <div className="row" style={{ gap: 6 }}>
           <span className={`chip kind-${s.kind}`}>{t(`store.filter.${s.kind}`)}</span>
           {s.open24 && <span className="chip ok-chip" data-testid="badge-24"><Clock size={12} aria-hidden="true" /> {t("store.badge24")}</span>}
@@ -161,8 +164,8 @@ export default function Stores() {
           {shown.length === 0 ? (
             <p className="muted" data-testid="no-stores">{t("store.none")}</p>
           ) : (
-            <ul className="result-list" data-testid="store-list">
-              {shown.slice(0, 60).map((s) => <StoreCard key={s.id} s={s} />)}
+            <ul className="result-list stagger" data-testid="store-list">
+              {shown.slice(0, 60).map((s, i) => <StoreCard key={s.id} s={s} i={i} />)}
             </ul>
           )}
           {phase.pharmacies.length > 0 && <p className="small muted">{t("store.osmCredit")}</p>}
