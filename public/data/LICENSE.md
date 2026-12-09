@@ -12,8 +12,8 @@ affiliated with or endorsed by PMBI. A request for written permission to reprodu
 ## Jan Aushadhi Kendra directory (`kendras/`)
 
 The "List of Kendra" published by PMBI on janaushadhi.gov.in (downloaded 9 December 2026), converted with
-`scripts/kendras_from_pdf.py`. Store code, address, district, state and PIN code only: the list's "Name" column
-(often a private individual operating the Kendra) is deliberately not copied. 21,963 Kendras; 24 rows whose
+`scripts/kendras_from_pdf.py`. Store code, operator (the list's "Name" column: the person or institution running the Kendra, as published),
+address, district, state and PIN code. 21,963 Kendras; 24 rows whose
 columns could not be split with confidence are listed in `build-reports/kendra-pdf-rejects.txt`. Credited to PMBI
 under the same terms as the medicine list above.
 

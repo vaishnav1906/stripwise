@@ -3,10 +3,10 @@
 // Nothing about the person is stored on any server; answers are kept 15 minutes in this tab (sessionStorage).
 import { cellFile, cellsAround, overpassUrl, parseOverpass, pinFile, roundPosition, type LatLng, type NearbyStore } from "./stores";
 
-type KendraRow = [string, string, string, string, string, number | null, number | null];
+type KendraRow = [string, string, string, string, string, number | null, number | null, string?];
 
 function kendraStores(rows: KendraRow[]): NearbyStore[] {
-  return rows.map(([code, name, address, pincode, phone, lat, lng]) => ({
+  return rows.map(([code, name, address, pincode, phone, lat, lng, operator]) => ({
     id: `pmbjk-${code || `${pincode}-${name}`}`,
     name,
     kind: "janaushadhi",
@@ -16,6 +16,7 @@ function kendraStores(rows: KendraRow[]): NearbyStore[] {
     ...(lat !== null && lng !== null ? { lat, lng } : {}),
     open24: false,
     code: code || undefined,
+    ...(operator ? { operator } : {}),
     source: "pmbjk",
   }));
 }

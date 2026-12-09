@@ -27,23 +27,6 @@ export function sourceLabel(p: Product): string {
   return p.source === "pmbi" ? `PMBI official list, ${asOfText()}` : LISTED_MRP_LABEL;
 }
 
-function PriceLine({ p }: { p: Product }) {
-  const t = useT();
-  return (
-    <p className="small" style={{ margin: "4px 0" }}>
-      {p.mrp > 0 ? (
-        <>
-          <span className="price">{t("tiers.for", { price: rupees(p.mrp), pack: p.unitSize })}</span>
-          {p.unitPrice !== null && <span className="price"> · {t("tiers.perUnit", { price: rupeesShort(p.unitPrice), unit: unitName(t.lang, unitWord(p)) })}</span>}
-        </>
-      ) : (
-        t("tiers.noListed")
-      )}
-      <span className="muted source"> · {sourceLabel(p)}</span>
-    </p>
-  );
-}
-
 function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product | null; badge: boolean }) {
   const t = useT();
   if (!refProduct) return null;
@@ -89,24 +72,33 @@ function ProductCard({ a, comparison, shard, onReport, refProduct }: { a: Altern
   const p = a.product;
   const t = useT();
   return (
-    <li className="card tier-card" data-testid="tier-item" data-id={p.id}>
-      <div className="row between">
-        <div>
-          <h4 style={{ margin: 0 }}>
-            {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
-          </h4>
-          <p className="small muted" style={{ margin: "2px 0" }}>
-            {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
-          </p>
-        </div>
-        {p.drugCode ? <span className="chip brand drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
+    <li className="tier-card" data-testid="tier-item" data-id={p.id} data-unit-price={p.unitPrice ?? ""}>
+      <div className="tier-main">
+        <h4>
+          {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
+        </h4>
+        <p className="small muted maker">
+          {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
+          {p.drugCode ? <span className="drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
+        </p>
+        <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} />
+        <Community productId={p.id} />
+        <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
+          <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
+        </button>
       </div>
-      <PriceLine p={p} />
-      <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} />
-      <Community productId={p.id} />
-      <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
-        <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
-      </button>
+      <div className="price-col">
+        {p.unitPrice !== null ? (
+          <>
+            <span className="figure unit-figure">{rupeesShort(p.unitPrice)}</span>
+            <span className="small muted">/ {unitName(t.lang, unitWord(p))}</span>
+          </>
+        ) : (
+          <span className="small muted">{t("tiers.noListed")}</span>
+        )}
+        {p.mrp > 0 && <span className="small muted pack">{t("tiers.for", { price: rupees(p.mrp), pack: p.unitSize })}</span>}
+        <span className="source">{sourceLabel(p)}</span>
+      </div>
     </li>
   );
 }
@@ -143,9 +135,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
 
       {c.tier1 && (
         <section className="card tier1" data-testid="tier1">
-          <h2 className="tier-title"><span className="tier-num">1</span> {c.tier1.product.name}</h2>
-          <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.manufacturer}</p>
-          <PriceLine p={c.tier1.product} />
+          <h2 className="tier-title"><span className="tier-num">1</span> {t("tiers.t1")}</h2>
+          <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.name} · {c.tier1.product.manufacturer}</p>
           <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
           <ul className="store-rows" data-testid="store-rows">
             {c.tier1.stores.map((s) => (

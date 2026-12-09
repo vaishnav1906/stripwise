@@ -1,71 +1,111 @@
-import { Camera, FileSearch, Radar, ScanLine } from "lucide-react";
-import { useMemo } from "react";
+import { ArrowRight, Camera, MapPin, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SearchBox } from "../components/SearchBox";
-import { asOfText, data } from "../lib/data";
-import { useTitle } from "../lib/useTitle";
+import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
+import { shards } from "../lib/shards";
+import { useAsync } from "../lib/useAsync";
+import { useTitle } from "../lib/useTitle";
 
-const POPULAR = ["paracetamol", "metformin", "amlodipine", "pantoprazole", "atorvastatin", "cetirizine", "vitamin d3", "amoxicillin", "oral rehydration"];
+const TRIES = ["Dolo 650", "Telma 40", "Pan 40", "Thyronorm 50", "metformin"];
 
 export default function Home() {
   useTitle("");
   const t = useT();
-  // only suggest searches that actually find something
-  const popular = useMemo(() => POPULAR.filter((q) => data.search.search(q, 1).length > 0), []);
+  const manifest = useAsync(() => shards.manifest().catch(() => null), []);
+  const n = (v: number | undefined) => (v ? v.toLocaleString("en-IN") : "—");
 
   return (
-    <div className="stack">
+    <div>
       <section className="hero">
-        <h1>{t("home.title")}</h1>
+        <h1>
+          {t("home.title1")} <em>{t("home.title2")}</em>
+        </h1>
         <p className="lead">{t("home.lead")}</p>
-        <div style={{ maxWidth: 640, marginInline: "auto" }}>
-          <SearchBox />
+        <SearchBox />
+        <div className="tries" data-testid="popular">
+          <span>{t("home.try")}</span>
+          {TRIES.map((q) => (
+            <Link key={q} to={`/search?q=${encodeURIComponent(q)}`}>
+              {q}
+            </Link>
+          ))}
         </div>
-        {popular.length > 0 && (
-          <div className="row" style={{ justifyContent: "center", marginTop: 14 }} data-testid="popular">
-            <span className="muted small">Try:</span>
-            {popular.map((q) => (
-              <Link key={q} className="chip" to={`/search?q=${encodeURIComponent(q)}`}>
-                {q}
-              </Link>
-            ))}
-          </div>
-        )}
       </section>
 
-      <section className="grid two" aria-label="Ways to use StripWise">
-        <Link className="card med" to="/photo" data-testid="home-photo">
-          <h2 className="row" style={{ gap: 8 }}><Camera size={22} aria-hidden="true" /> Take a photo of the strip</h2>
-          <p className="muted" style={{ marginBottom: 0 }}>No typing needed. Point your camera at the strip and we read the composition and price for you, on your phone.</p>
+      <section className="facts" aria-label="StripWise in numbers">
+        <div>
+          <span className="figure">{n(manifest.data?.counts.skus)}</span>
+          <span className="small">{t("home.fact.products")}</span>
+        </div>
+        <div>
+          <span className="figure">{n(manifest.data?.counts.kendras)}</span>
+          <span className="small">{t("home.fact.kendras")}</span>
+        </div>
+        <div>
+          <span className="figure">{n(data.meta.count)}</span>
+          <span className="small">{t("home.fact.generics")}</span>
+        </div>
+      </section>
+
+      <section className="ways" aria-label="Ways to use StripWise">
+        <Link to="/photo" data-testid="home-photo">
+          <span className="n">01</span>
+          <h3><Camera size={20} aria-hidden="true" /> {t("home.way1.title")}</h3>
+          <p>{t("home.way1.text")}</p>
+          <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
-        <Link className="card med" to="/check">
-          <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> Check my strip</h2>
-          <p className="muted" style={{ marginBottom: 0 }}>Type the composition and price printed on your strip. We find the official generic with the same composition and show what you could save.</p>
+        <Link to="/check">
+          <span className="n">02</span>
+          <h3><ScanLine size={20} aria-hidden="true" /> {t("home.way2.title")}</h3>
+          <p>{t("home.way2.text")}</p>
+          <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
-        <Link className="card med" to="/lookup">
-          <h2 className="row" style={{ gap: 8 }}><Radar size={22} aria-hidden="true" /> Only know the brand?</h2>
-          <p className="muted" style={{ marginBottom: 0 }}>Type a brand like “Pan 40”. If it isn't in our list, we can look it up live (beta) or help you check it yourself.</p>
-        </Link>
-        <Link className="card med" to="/strip">
-          <h2 className="row" style={{ gap: 8 }}><FileSearch size={22} aria-hidden="true" /> How to read a strip</h2>
-          <p className="muted" style={{ marginBottom: 0 }}>Where the composition, price, batch and expiry are, front and back.</p>
+        <Link to="/stores">
+          <span className="n">03</span>
+          <h3><MapPin size={20} aria-hidden="true" /> {t("home.way3.title")}</h3>
+          <p>{t("home.way3.text")}</p>
+          <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
       </section>
 
-      <section className="card">
-        <h2>How it works</h2>
-        <ol className="steps">
-          <li><span><strong>Find the composition.</strong> It's printed on every strip: the salt and its strength, like “Pantoprazole 40 mg”.</span></li>
-          <li><span><strong>We match it exactly.</strong> Same ingredient, strength, form and release type. Anything less is never called equivalent.</span></li>
-          <li><span><strong>Compare per tablet.</strong> So different pack sizes are fair. Then ask your pharmacist or doctor before switching.</span></li>
-        </ol>
+      <hr className="rule" />
+
+      <section className="match-spec">
+        <div>
+          <p className="eyebrow">{t("home.match.eyebrow")}</p>
+          <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)" }}>{t("home.match.title")}</h2>
+          <p className="muted" style={{ maxWidth: "48ch" }}>{t("home.match.text")}</p>
+        </div>
+        <figure className="spec-strip" style={{ margin: 0 }} aria-label="Example composition">
+          <p className="eyebrow" style={{ margin: 0 }}>{t("home.spec.on")}</p>
+          <p className="spec-line">
+            Each tablet contains <mark>Paracetamol</mark> IP <mark>650 mg</mark>
+          </p>
+          <ul className="spec-list">
+            <li><b>{t("home.spec.ingredient")}</b><span>Paracetamol</span></li>
+            <li><b>{t("home.spec.strength")}</b><span>650 mg</span></li>
+            <li><b>{t("home.spec.form")}</b><span>Tablet</span></li>
+            <li><b>{t("home.spec.release")}</b><span>Ordinary</span></li>
+          </ul>
+        </figure>
       </section>
 
-      <p className="muted small" style={{ textAlign: "center" }}>
-        {data.meta.count.toLocaleString("en-IN")} official Jan Aushadhi medicines in {data.groups.length} groups · prices as of {asOfText()} ·{" "}
-        <Link to="/coverage">what's covered</Link>
-      </p>
+      <hr className="rule" />
+
+      <section className="match-spec top">
+        <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.2rem)" }}>{t("home.how")}</h2>
+        <div>
+          <ol className="steps">
+            <li><span>{t("home.step1")}</span></li>
+            <li><span>{t("home.step2")}</span></li>
+            <li><span>{t("home.step3")}</span></li>
+          </ol>
+          <p style={{ marginTop: 18 }}>
+            <Link to="/strip">{t("home.readStrip")} →</Link>
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

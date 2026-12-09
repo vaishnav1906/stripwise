@@ -158,9 +158,8 @@ with sync_playwright() as p:
         check(f"[{label}] five store deep-links", hosts == sorted(["www.wellnessforever.com", "pharmeasy.in", "www.1mg.com", "www.apollopharmacy.in", "www.netmeds.com"]), str(hosts))
         check(f"[{label}] store links open safely", all(links.nth(i).get_attribute("rel") == "noopener noreferrer" and links.nth(i).get_attribute("target") == "_blank" for i in range(links.count())))
         check(f"[{label}] no invented store prices", page.locator("[data-testid=store-rows]").inner_text().count("No price known") == 5)
-        tier2_text = " ".join(page.locator("[data-testid=tier2] [data-testid=tier-item]").all_inner_texts()).replace(",", "")
-        # the listed price per unit ("· ₹0.33 per tablet"), not the "Save ₹1.95 per tablet" amounts
-        prices = [float(m) for m in re.findall(r"· ₹([\d.]+) per tablet", tier2_text)]
+        # each row carries its listed price per unit
+        prices = [float(v) for v in page.locator("[data-testid=tier2] [data-testid=tier-item]").evaluate_all("els => els.map(e => e.dataset.unitPrice).filter(Boolean)")]
         check(f"[{label}] tier 2 cheapest per unit first", len(prices) > 5 and prices == sorted(prices), str(prices[:6]))
         check(f"[{label}] best-saving badge shown once", page.locator("[data-testid=best-saving]").count() == 1)
         check(f"[{label}] tier 3 Jan Aushadhi with drug code", page.locator("[data-testid=tier3] [data-testid=drug-code]").count() >= 1)

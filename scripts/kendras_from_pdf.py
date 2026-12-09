@@ -6,8 +6,8 @@ The PDF's columns are Sr.No, Kendra Code, Name, State, District, Pin Code, Addre
 records run across page breaks, so each record is found by its "<number> PMBJK<code>" start, and split by a known
 state / UT name followed by a district and a 6-digit PIN code.
 
-The "Name" column is usually the operator, often a private individual, so it is NOT copied: the store code, district
-and address identify the shop. Rows that can't be split with confidence are written to build-reports/kendra-pdf-rejects.txt.
+The "Name" column is the Kendra's operator (a person or an institution, as published by PMBI); it is kept as
+`operator`. Rows that can't be split with confidence are written to build-reports/kendra-pdf-rejects.txt.
 """
 import csv
 import re
@@ -59,6 +59,7 @@ def main():
         rows.append({
             "kendra_code": code,
             "kendra_name": "Pradhan Mantri Bhartiya Janaushadhi Kendra",
+            "operator": re.sub(r"\s+", " ", (m.group("name") or "")).strip(" ,"),
             "address": (m.group("address") or "").strip(" ,"),
             "district": m.group("district").strip(" ,"),
             "state": state,
@@ -66,7 +67,7 @@ def main():
         })
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["kendra_code", "kendra_name", "address", "district", "state", "pincode"])
+        w = csv.DictWriter(f, fieldnames=["kendra_code", "kendra_name", "operator", "address", "district", "state", "pincode"])
         w.writeheader()
         w.writerows(rows)
     rejects_path.parent.mkdir(parents=True, exist_ok=True)

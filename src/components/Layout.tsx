@@ -1,3 +1,4 @@
+import { ListChecks, MapPin, ScanLine, Search } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
@@ -8,14 +9,15 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const REPO = "https://github.com/vaishnav1906/stripwise";
 
+/** A capsule, half filled: the mark. The wordmark is set in the display serif. */
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label="StripWise home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <rect width="34" height="34" rx="9" fill="var(--brand)" />
-        <rect x="6" y="9" width="22" height="16" rx="4" fill="none" stroke="var(--on-brand)" strokeWidth="2" />
-        <circle cx="12" cy="17" r="3" fill="var(--on-brand)" />
-        <circle cx="22" cy="17" r="3" fill="none" stroke="var(--on-brand)" strokeWidth="2" />
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <g transform="rotate(-40 15 15)">
+          <rect x="4" y="10" width="22" height="10" rx="5" fill="none" stroke="var(--text)" strokeWidth="1.8" />
+          <path d="M15 10h6a5 5 0 0 1 0 10h-6z" fill="var(--brand)" />
+        </g>
       </svg>
       <span>
         Strip<b>Wise</b>
@@ -50,18 +52,24 @@ export function Layout() {
       <header className="site-header no-print">
         <div className="wrap">
           <Logo />
+          {/* one navigation: a top bar on wide screens, an app-style tab bar on phones */}
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>
+              <Search aria-hidden="true" />
               {t("nav.search")}
             </NavLink>
-            <NavLink to="/photo">{t("nav.photo")}</NavLink>
-            <NavLink to="/check">{t("nav.check")}</NavLink>
+            <NavLink to="/check">
+              <ScanLine aria-hidden="true" />
+              {t("nav.check")}
+            </NavLink>
+            <NavLink to="/stores">
+              <MapPin aria-hidden="true" />
+              {t("nav.stores")}
+            </NavLink>
             <NavLink to="/list">
+              <ListChecks aria-hidden="true" />
               {t("nav.list")} {list.length > 0 && <span className="badge" aria-label={`${list.length}`}>{list.length}</span>}
             </NavLink>
-            <NavLink to="/stores">{t("nav.stores")}</NavLink>
-            <NavLink to="/coverage">{t("nav.coverage")}</NavLink>
-            <NavLink to="/about">{t("nav.about")}</NavLink>
           </nav>
           <LanguageSwitcher />
         </div>
@@ -70,30 +78,39 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <div className="wrap">
-          <p data-testid="footer-disclaimer">
-            <strong>{t("footer.disclaimer")}</strong>
-          </p>
-          <p className="small">{t("footer.names")}</p>
-          <p>
-            Prices: Jan Aushadhi product and MRP list, Pharmaceuticals &amp; Medical Devices Bureau of India (PMBI), as of{" "}
-            {asOfText()}.{" "}
-            <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">
-              Source
-            </a>
-            . StripWise is an independent project and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any
-            pharmacy.
-          </p>
-          <p>
-            <Link to="/about">How it works</Link> · <Link to="/strip">How to read a strip</Link> ·{" "}
+        <div className="wrap footer-grid">
+          <div>
+            <p className="footer-brand">StripWise</p>
+            <p className="made-by" data-testid="made-by">
+              Made by{" "}
+              <a href="https://github.com/vaishnav1906" target="_blank" rel="noopener noreferrer">
+                Vaishnav
+              </a>
+            </p>
+            <p data-testid="footer-disclaimer">
+              <strong>{t("footer.disclaimer")}</strong>
+            </p>
+            <p>{t("footer.names")}</p>
+            <p>
+              Prices: Jan Aushadhi product and MRP list, PMBI, as of {asOfText()} (
+              <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">
+                source
+              </a>
+              ). Independent: not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
+            </p>
+          </div>
+          <div className="footer-links">
+            <Link to="/photo">{t("nav.photo")}</Link>
+            <Link to="/strip">{t("strip.title")}</Link>
+            <Link to="/coverage">{t("nav.coverage")}</Link>
+            <Link to="/about">{t("nav.about")}</Link>
             <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">
               Report a problem
-            </a>{" "}
-            ·{" "}
+            </a>
             <a href={REPO} target="_blank" rel="noopener noreferrer">
               Open source
             </a>
-          </p>
+          </div>
         </div>
       </footer>
     </>

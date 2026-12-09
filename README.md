@@ -1,5 +1,7 @@
 # StripWise
 
+Made by [Vaishnav](https://github.com/vaishnav1906).
+
 **Same medicine. Smaller price.** Search the official Jan Aushadhi generics, or type the composition and price printed on your own strip, and see the official generic with the *exact same* composition and what you could save per tablet and per month.
 
 > Information only, not medical advice. StripWise never tells anyone to change a medicine. It is an independent project and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.

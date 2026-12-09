@@ -18,6 +18,8 @@ export type NearbyStore = {
   open24: boolean;
   /** PMBJK store code, for Jan Aushadhi Kendras from the official directory */
   code?: string;
+  /** Who runs the Kendra, as published by PMBI */
+  operator?: string;
   source: "pmbjk" | "osm";
   distanceKm?: number;
 };

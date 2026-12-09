@@ -1,8 +1,12 @@
 import { Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
-import { TierView } from "../components/TierView";
+import { TierView, sourceLabel } from "../components/TierView";
+import { compareGroup } from "../lib/compare";
+import { unitName, useT } from "../lib/i18n";
+import { rupees, rupeesShort } from "../lib/money";
 import { addToList } from "../lib/myList";
+import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
@@ -12,6 +16,7 @@ import NotFound from "./NotFound";
 /** One brand (or chain product) and everything with exactly the same composition, in three tiers. */
 export default function ProductPage() {
   const { shard = "", id = "" } = useParams();
+  const t = useT();
   const state = useAsync(() => shards.product(id, shard), [id, shard]);
   const found = state.data;
   useTitle(found ? found.product.name : state.loading ? "Loading…" : "Medicine not found");
@@ -29,18 +34,47 @@ export default function ProductPage() {
 
   const { product, group } = found;
   const inList = list.some((i) => i.id === product.id);
+  const unit = unitName(t.lang, product.unitType);
+  // the headline saving: only when no caution applies (the engine returns no "best" for NTI / modified release)
+  const c = compareGroup(group, product.id);
+  const best = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2].find((a) => a.product.id === c.bestSavingId) ?? null;
 
   return (
     <div className="stack" data-testid="product-page">
-      <p className="small"><Link to="/">← Search</Link></p>
-      <header>
-        <h1 style={{ marginBottom: 6 }}>{product.name}</h1>
-        <div className="row">
-          <FormBadge form={group.form} release={group.release} />
-          {product.manufacturer && <span className="chip">{product.manufacturer}</span>}
-          {product.source === "chain" && <span className="chip brand">{product.chain} generic</span>}
+      <p className="small"><Link to="/">← {t("nav.search")}</Link></p>
+
+      <header className="product-head">
+        <div>
+          <h1>{product.name}</h1>
+          <div className="meta">
+            <FormBadge form={group.form} release={group.release} />
+            {product.manufacturer && <span>{product.manufacturer}</span>}
+            {product.source === "chain" && <span className="chip brand">{product.chain} generic</span>}
+          </div>
+          <p className="small" style={{ margin: "10px 0 0" }}>{ingredientsFromDescriptor(group.descriptor).join(" + ")}</p>
+        </div>
+        <div className="product-price">
+          {product.unitPrice !== null ? (
+            <>
+              <span className="figure">{rupeesShort(product.unitPrice)}</span>
+              <span className="small">/ {unit} · {rupees(product.mrp)} {t("tiers.for", { price: "", pack: product.unitSize }).trim()}</span>
+            </>
+          ) : (
+            <span className="small">{t("tiers.noListed")}</span>
+          )}
+          <div className="source">{sourceLabel(product)}</div>
         </div>
       </header>
+
+      {best && best.savingPercent !== null && best.product.unitPrice !== null && (
+        <section className="best-deal" data-testid="best-deal">
+          <span className="figure">{best.savingPercent}%</span>
+          <p><strong>{t("product.less", { unit })}</strong></p>
+          <p className="small">
+            {t("product.bestWith", { name: best.product.name, price: rupeesShort(best.product.unitPrice), unit })} {t("product.allBelow")}
+          </p>
+        </section>
+      )}
 
       <div className="row">
         {inList ? (
@@ -49,8 +83,8 @@ export default function ProductPage() {
             <Link className="btn secondary small" to="/list">View my list</Link>
           </>
         ) : (
-          <button className="btn secondary" type="button" onClick={() => addToList(product.id, shard)} data-testid="add-to-list">
-            <ListPlus size={18} aria-hidden="true" /> Add to My medicines
+          <button className="btn secondary small" type="button" onClick={() => addToList(product.id, shard)} data-testid="add-to-list">
+            <ListPlus size={16} aria-hidden="true" /> Add to My medicines
           </button>
         )}
       </div>
