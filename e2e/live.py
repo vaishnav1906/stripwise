@@ -60,7 +60,9 @@ with sync_playwright() as p:
         check(f"[{label}] list persists after reload", page.locator("[data-testid=list-item]").count() == 1)
         check(f"[{label}] list monthly total", page.locator("[data-testid=list-totals]").count() == 1)
         page.click("text=Show my pharmacist")
-        check(f"[{label}] print sheet", page.locator("[data-testid=pharmacist-sheet] li").count() == 1)
+        page.wait_for_selector("[data-testid=pharmacist-sheet]")
+        n = page.locator("[data-testid=pharmacist-sheet] li").count()
+        check(f"[{label}] print sheet", n == 1, f"{n} items")
 
         # check my strip: exact, different strength (not equivalent), no strength
         page.goto(BASE + "/check?c=Pantoprazole+40+mg&f=tablet&n=10&p=120", wait_until="networkidle")
