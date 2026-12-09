@@ -3,7 +3,8 @@
 // Anything less goes to the quarantine log with a reason, and is never offered as an equivalent.
 import { canonicalKey } from "../../src/lib/canonical";
 import { findRelease, parseMedicine } from "../../src/lib/normalise";
-import { parsePackSize } from "../../src/lib/pack";
+import { parsePackSize, unitBasis } from "../../src/lib/pack";
+import { corroborate } from "./corroborate";
 import type { Quarantined, QuarantineReason, Sku, SourceRow } from "./types";
 
 export type GateResult = { ok: true; sku: Sku } | { ok: false; quarantined: Quarantined };
@@ -20,18 +21,39 @@ export function gateRow(row: SourceRow): GateResult {
 
   const parsed = parseMedicine(row.composition || row.name, row.formHint);
   // catalogues often say "SR" or "Gastro-resistant" only in the product name, not in the composition column
+  // (and catalogues put it on the pack label too: "strip of 10 tablet sr")
   if (row.composition && row.composition !== row.name) {
     const fromName = findRelease(row.name);
-    if (fromName !== "immediate") {
-      if (parsed.release === "immediate") parsed.release = fromName;
-      else if (parsed.release !== fromName) reasons.push("AMBIGUOUS_RELEASE");
+    const fromLabel = findRelease(row.unitSize);
+    const stated = fromName !== "immediate" ? fromName : fromLabel;
+    if (fromName !== "immediate" && fromLabel !== "immediate" && fromName !== fromLabel) reasons.push("AMBIGUOUS_RELEASE");
+    else if (stated !== "immediate") {
+      if (parsed.release === "immediate") parsed.release = stated;
+      else if (parsed.release !== stated) reasons.push("AMBIGUOUS_RELEASE");
     }
+    // "OD" (once daily) is often, but not always, an extended-release tablet: we can't tell which
+    if (/\bOD\b/.test(row.name) && parsed.release === "immediate") reasons.push("AMBIGUOUS_RELEASE");
   }
   if (parsed.components.length === 0 || !parsed.components.every((c) => trustworthySalt(c.salt))) reasons.push("AMBIGUOUS_SALT");
+  // a combination from a source that may have dropped a third ingredient must be confirmed by the product name
+  if (row.compositionMaybeTruncated && parsed.components.length >= 2) {
+    const check = corroborate(row.name, parsed);
+    if (check === "truncated") reasons.push("TRUNCATED_COMPOSITION");
+    else if (check === "unverified") reasons.push("UNVERIFIED_COMBINATION");
+  }
+  // "Respik Plus" listed as risperidone alone, while "Sizodon Plus" is risperidone + trihexyphenidyl: a single
+  // ingredient under a "Plus" name may be a combination the source didn't record
+  if (row.composition && row.composition !== row.name && parsed.components.length === 1 && /\bplus\b/i.test(row.name)) {
+    reasons.push("NAME_SUGGESTS_COMBINATION");
+  }
+  // forms the parser has no exact word for (pessaries, gummies, kits, wafers ...) look like tablets but aren't
+  if (/rapitab|\bwafer|pessar|gumm(?:y|ies)|\bkit\b|aplicap|transhaler|transcaps?|respicaps?|diskettes?|diskus|pastilles?|nano\s*shots?|oral\s*jelly/i.test(`${row.name} ${row.unitSize}`)) {
+    reasons.push("AMBIGUOUS_FORM");
+  }
   const key = canonicalKey(parsed);
   if (key === null && !reasons.includes("AMBIGUOUS_SALT")) reasons.push("MISSING_STRENGTH");
 
-  const pack = parsePackSize(row.unitSize, parsed.form);
+  const pack = unitBasis(parsed, parsePackSize(row.unitSize, parsed.form));
   if (pack.qty === null || !(pack.qty > 0)) reasons.push("UNPARSED_PACK");
 
   if (reasons.length > 0 || key === null || pack.qty === null) {

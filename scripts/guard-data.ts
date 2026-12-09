@@ -24,5 +24,5 @@ const pmbi = summary.sources?.pmbi;
 if (!pmbi || pmbi.rows < meta.count || summary.pmbiAsOf !== meta.asOf || Boolean(summary.sample) !== Boolean(meta.sample)) {
   fail(`${report} doesn't match src/data/medicines.json (as of ${meta.asOf}). Run \`npm run data\` again.`);
 }
-if (summary.acceptedSkus + summary.quarantinedRows !== summary.totalRows) fail(`${report} doesn't add up. Run \`npm run data\` again.`);
+if (summary.acceptedSkus + summary.quarantinedRows + (summary.duplicateRows ?? 0) !== summary.totalRows) fail(`${report} doesn't add up. Run \`npm run data\` again.`);
 console.log(`Data OK: ${meta.count} official medicines as of ${meta.asOf}; ${summary.acceptedSkus} SKUs passed the gate, ${summary.quarantinedRows} quarantined; packs read ${pmbi.packParseRate}%.`);

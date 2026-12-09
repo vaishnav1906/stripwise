@@ -23,6 +23,7 @@ describe("pack sizes", () => {
     expect(q("100ml", "syrup")).toMatchObject({ qty: 100, unit: "ml" });
     expect(q("10gm Tube", "cream")).toMatchObject({ qty: 10, unit: "g" });
     expect(q("1kg Jar", "powder")).toMatchObject({ qty: 1000, unit: "g" });
+    expect(q("bottle of 2 Ltr Solution", "solution")).toMatchObject({ qty: 2000, unit: "ml" });
     expect(q("5x2ml Ampoule", "injection")).toMatchObject({ qty: 5, unit: "vial" });
     expect(q("1x1 PFS", "injection")).toMatchObject({ qty: 1, unit: "vial" });
     expect(q("1 Vial", "injection")).toMatchObject({ qty: 1, unit: "vial" });
@@ -45,6 +46,35 @@ describe("pack sizes", () => {
   });
   it("resolves nearly all of the real official list", () => {
     const unreadable = data.catalog.filter((m) => m.packQty === null);
-    expect(unreadable.length).toBeLessThanOrEqual(8); // was 143 before the new parser
+    expect(unreadable.length).toBeLessThanOrEqual(12); // was 143 before the new parser; the rest are devices, kits, injections with no stated volume and sprays with no dose count
+  });
+});
+
+import { unitBasis } from "../src/lib/pack";
+import { parseMedicine } from "../src/lib/normalise";
+describe("catalogue pack labels and comparable units", () => {
+  const basis = (name: string, pack: string) => {
+    const p = parseMedicine(name);
+    return unitBasis(p, parsePackSize(pack, p.form));
+  };
+  it("reads '<container> of N <item>' labels", () => {
+    expect(q("strip of 10 soft gelatin capsules", "capsule")).toMatchObject({ qty: 10, unit: "capsule" });
+    expect(q("bottle of 100 ml Syrup", "syrup")).toMatchObject({ qty: 100, unit: "ml" });
+    expect(q("tube of 15 gm Cream", "cream")).toMatchObject({ qty: 15, unit: "g" });
+    expect(q("packet of 59 suppositories", "suppository")).toMatchObject({ qty: 59, unit: "unit" });
+  });
+  it("compares injections dosed per vial per vial, and concentrations per ml", () => {
+    expect(basis("Ceftriaxone Injection 1000mg", "vial of 1 Injection")).toEqual({ qty: 1, unit: "vial" });
+    expect(basis("Ceftriaxone Injection 1000mg", "box of 5 injection")).toEqual({ qty: 5, unit: "vial" });
+    expect(basis("Amikacin Injection 500mg", "vial of 2 ml Injection")).toEqual({ qty: 1, unit: "vial" });
+    expect(basis("Ondansetron Injection 2mg/ml", "vial of 2 ml Injection")).toEqual({ qty: 2, unit: "ml" });
+    expect(basis("Ondansetron Injection 2mg/ml", "vial of 1 Injection")).toEqual({ qty: null, unit: "ml" }); // volume unknown
+    expect(basis("Ondansetron Injection 2mg/ml", "5x2ml Ampoule")).toEqual({ qty: 10, unit: "ml" });
+  });
+  it("counts inhalers in doses, and refuses an inhaler without a dose count", () => {
+    expect(basis("Salbutamol Inhaler 100mcg", "200 MD")).toEqual({ qty: 200, unit: "dose" });
+    expect(basis("Salbutamol Rotacaps 200mcg", "30's")).toEqual({ qty: 30, unit: "dose" });
+    expect(basis("Budesonide Respules 0.5mg/2ml", "2 ML")).toEqual({ qty: 1, unit: "dose" });
+    expect(basis("Salbutamol Inhaler 100mcg", "packet of 1 mdi inhaler")).toEqual({ qty: null, unit: "unit" });
   });
 });

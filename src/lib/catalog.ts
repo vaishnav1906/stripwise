@@ -1,13 +1,14 @@
 import { canonicalKey } from "./canonical";
 import { flagsFor } from "./flags";
-import { parseMedicine, parsePack } from "./normalise";
+import { parseMedicine } from "./normalise";
+import { parsePackSize, unitBasis } from "./pack";
 import type { DataFile, Medicine } from "./types";
 
 /** Builds the full list of medicines from the compact data file (parses every official name). */
 export function buildCatalog(data: DataFile): Medicine[] {
   return data.rows.map(([drugCode, name, unitSize, mrp, groupIndex]) => {
     const parsed = parseMedicine(name);
-    const pack = parsePack(unitSize, parsed.form);
+    const pack = unitBasis(parsed, parsePackSize(unitSize, parsed.form));
     const perUnit = mrp > 0 && pack.qty ? Math.round((mrp / pack.qty) * 10000) / 10000 : null;
     return {
       id: `ja-${drugCode}`,

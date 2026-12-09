@@ -140,3 +140,15 @@ describe("equivalent-to wording", () => {
     expect(p.components).toHaveLength(1);
   });
 });
+
+describe("oral films and disintegrating strips", () => {
+  it("are their own form, never equal to tablets", async () => {
+    const { parseMedicine } = await import("../src/lib/normalise");
+    const { canonicalKey } = await import("../src/lib/canonical");
+    const strip = parseMedicine("Ondansetron 4mg Oral Disintegrating Strips");
+    expect(strip.form).toBe("film");
+    expect(canonicalKey(strip)).not.toBe(canonicalKey(parseMedicine("Ondansetron Tablets IP 4 mg")));
+    expect(parseMedicine("Donepezil Hydrochloride Orally Disintegrating Strips 10 mg").form).toBe("film");
+    expect(parseMedicine("Ondansetron Orally Disintegrating Tablets 4 mg")).toMatchObject({ form: "tablet", release: "dissolving" });
+  });
+});

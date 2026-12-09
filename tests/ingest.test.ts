@@ -77,7 +77,7 @@ describe("the normaliser gate", () => {
   it("summarises the run", () => {
     const s = out.summary;
     expect(s.totalRows).toBe(pmbi.length + 12 + 2);
-    expect(s.acceptedSkus + s.quarantinedRows).toBe(s.totalRows);
+    expect(s.acceptedSkus + s.quarantinedRows + s.duplicateRows).toBe(s.totalRows);
     expect(s.sources.brand).toMatchObject({ rows: 12, quarantined: 4 });
     expect(s.groupsWithAlternatives).toBeGreaterThan(0);
   });

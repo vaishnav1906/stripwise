@@ -114,12 +114,13 @@ function main() {
 
   // every source through the normaliser gate
   const optional = (file: string) => (existsSync(path.join(rawDir, file)) ? readFileSync(path.join(rawDir, file), "utf8") : undefined);
-  const dated = (file: string) => statSync(path.join(rawDir, file)).mtime.toISOString().slice(0, 10);
   const input: PipelineInput = { pmbi: { rows, asOf, sourceName: SOURCE } };
   const brands = optional("indian_brands_catalog.csv");
-  if (brands) input.brands = { text: brands, sourceName: "Indian branded medicine catalogue", sourceDate: dated("indian_brands_catalog.csv") };
+  // a downloaded catalogue's prices are as of when the DATASET was made, not when the file was saved: never guess
+  const brandsAsOf = process.argv.find((a) => a.startsWith("--brands-as-of="))?.slice(15) ?? "unknown";
+  if (brands) input.brands = { text: brands, sourceName: "Indian branded medicine catalogue (Kaggle A-Z medicines dataset of India)", sourceDate: brandsAsOf };
   const chains = optional("generic_chains.csv");
-  if (chains) input.chains = { text: chains, sourceName: "Generic pharmacy chain catalogue", sourceDate: dated("generic_chains.csv") };
+  if (chains) input.chains = { text: chains, sourceName: "Generic pharmacy chain catalogue", sourceDate: process.argv.find((a) => a.startsWith("--chains-as-of="))?.slice(15) ?? "unknown" };
   const ceilings = optional("nppa_dpco_ceilings.csv");
   if (ceilings) input.ceilings = { text: ceilings, sourceName: "NPPA ceiling prices (DPCO)" };
   const kendras = optional("kendra_locations.csv");

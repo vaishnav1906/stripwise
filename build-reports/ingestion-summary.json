@@ -5,22 +5,45 @@
     "pmbi": {
       "sourceName": "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
       "rows": 2453,
-      "accepted": 2073,
-      "quarantined": 380,
+      "duplicates": 0,
+      "accepted": 2000,
+      "quarantined": 453,
       "byReason": {
-        "MISSING_STRENGTH": 336,
+        "MISSING_STRENGTH": 404,
+        "UNPARSED_PACK": 11,
         "AMBIGUOUS_SALT": 43,
-        "UNPARSED_PACK": 6
+        "AMBIGUOUS_FORM": 10
       },
-      "packParsed": 2447,
-      "packParseRate": 99.76
+      "packParsed": 2442,
+      "packParseRate": 99.55
+    },
+    "brand": {
+      "sourceName": "Indian branded medicine catalogue (Kaggle A-Z medicines dataset of India)",
+      "rows": 253973,
+      "duplicates": 195,
+      "accepted": 174664,
+      "quarantined": 79114,
+      "byReason": {
+        "UNVERIFIED_COMBINATION": 55364,
+        "MISSING_STRENGTH": 22844,
+        "DISCONTINUED": 7895,
+        "UNPARSED_PACK": 1586,
+        "AMBIGUOUS_FORM": 527,
+        "TRUNCATED_COMPOSITION": 6254,
+        "AMBIGUOUS_RELEASE": 570,
+        "NAME_SUGGESTS_COMBINATION": 356,
+        "AMBIGUOUS_SALT": 12
+      },
+      "packParsed": 252387,
+      "packParseRate": 99.38
     }
   },
-  "totalRows": 2453,
-  "acceptedSkus": 2073,
-  "quarantinedRows": 380,
-  "canonicalGroups": 2042,
-  "groupsWithAlternatives": 30,
+  "totalRows": 256426,
+  "acceptedSkus": 176664,
+  "quarantinedRows": 79567,
+  "duplicateRows": 195,
+  "canonicalGroups": 9739,
+  "groupsWithAlternatives": 5342,
   "ceilings": null,
   "kendras": null
 }

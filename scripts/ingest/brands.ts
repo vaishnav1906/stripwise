@@ -30,6 +30,8 @@ export function rowsFromBrandCsv(text: string, opts: CatalogOptions): SourceRow[
   return rows.map((r, i) => {
     const name = cell(r, iName);
     const composition = [cell(r, iComp), cell(r, iComp2)].filter(Boolean).join(" + ");
+    // a dataset with exactly two composition columns cannot show a third ingredient
+    const compositionMaybeTruncated = iComp2 >= 0 && cell(r, iComp) !== "" && cell(r, iComp2) !== "";
     const unitSize = cell(r, iPack);
     const maker = cell(r, iMaker) || undefined;
     const chain = cell(r, iChain) || opts.chain;
@@ -47,6 +49,7 @@ export function rowsFromBrandCsv(text: string, opts: CatalogOptions): SourceRow[
       unitSize,
       mrp: money(cell(r, iMrp)),
       discontinued: iDisc >= 0 ? yes(cell(r, iDisc)) : false,
+      compositionMaybeTruncated,
       sourceName: cell(r, iSourceName) || opts.sourceName,
       sourceDate: cell(r, iSourceDate) || opts.sourceDate,
     };

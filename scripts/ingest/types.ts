@@ -22,6 +22,11 @@ export type SourceRow = {
   /** Printed MRP of the pack in rupees; 0 when the source has none yet */
   mrp: number;
   discontinued?: boolean;
+  /**
+   * True when the source has a fixed number of composition columns and this row fills them all: a three-ingredient
+   * medicine may have been cut down to two. Such a row must be confirmed by its name before it can be matched.
+   */
+  compositionMaybeTruncated?: boolean;
   drugCode?: number;
   group?: string;
   sourceName: string;
@@ -29,7 +34,7 @@ export type SourceRow = {
   sourceDate: string;
 };
 
-export type QuarantineReason = "MISSING_STRENGTH" | "AMBIGUOUS_SALT" | "AMBIGUOUS_RELEASE" | "UNPARSED_PACK" | "MISSING_NAME" | "DISCONTINUED";
+export type QuarantineReason = "MISSING_STRENGTH" | "AMBIGUOUS_SALT" | "AMBIGUOUS_RELEASE" | "TRUNCATED_COMPOSITION" | "UNVERIFIED_COMBINATION" | "NAME_SUGGESTS_COMBINATION" | "AMBIGUOUS_FORM" | "UNPARSED_PACK" | "MISSING_NAME" | "DISCONTINUED";
 
 export type Quarantined = {
   source: SourceKind;

@@ -13,7 +13,7 @@ const UNIT: Record<string, string> = {
 
 const STRENGTH_RE = new RegExp(
   String.raw`(\d+(?:\.\d+)?)\s*(?:(mg|mcg|µg|μg|ug|gm|g|iu|i\.u\.?|units?|ml|meq|mmol)(?![a-z])|(%))` +
-    String.raw`(?:\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|g|mg|dose|puff|actuation|spray|tablet|capsule|sachet)(?![a-z]))?` +
+    String.raw`(?:\s*(?:\/|\bper\b)\s*(\d+(?:\.\d+)?)?\s*(ml|g|mg|dose|puff|actuation|spray|tablet|capsule|sachet)(?![a-z]))?` +
     String.raw`(?:\s*(w\/w|w\/v|v\/v))?`,
   "gi",
 );
@@ -96,6 +96,8 @@ export function canonicalSalt(raw: string): string {
 // ---------------------------------------------------------------- forms and release types
 
 const FORMS: [RegExp, Form][] = [
+  // oral films and mouth-dissolving strips: a different form from tablets ("Ondansetron 4mg Oral Disintegrating Strips")
+  [/\b(?:oral(?:ly)?\s+)?(?:disintegrating|dissolving)\s+(?:strips?|films?)\b|\boral\s+(?:thin\s+)?films?\b/i, "film"],
   [/\b(?:eye|ear|nasal|oral)?\s*drops?\b/i, "drops"],
   [/\binjections?\b|\binj\b\.?/i, "injection"],
   [/\binfusions?\b/i, "infusion"],
@@ -133,11 +135,11 @@ export function findForm(text: string): { form: Form; index: number } | null {
 }
 
 const RELEASE: [RegExp, Release][] = [
-  [/\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\((?:sr|er|xr|xl|cr|mr|pr)\)|\b(?:SR|ER|XR|XL|CR|MR)\b|\bretard\b/i, "sustained"],
-  [/\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\((?:dr|ec)\)/i, "delayed"],
+  [/\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\((?:sr|er|xr|xl|cr|mr|pr)\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR)\b|\bretard\b/i, "sustained"],
+  [/\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\((?:dr|ec)\)|\bEC\b/i, "delayed"],
   [/\bchewable\b/i, "chewable"],
-  [/\bdispersible\b|\beffervescent\b|\bsoluble\b/i, "dispersible"],
-  [/\borally[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\bmelt\b|\((?:md|od)\)/i, "dissolving"],
+  [/\bdispersible\b|\beffervescent\b|\bsoluble\b|\bDT\b/i, "dispersible"],
+  [/\boral(?:ly)?[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\bmelt\b|\((?:md|od)\)|\b(?:MD|ODT)\b/i, "dissolving"],
 ];
 
 export function findRelease(text: string): Release {
@@ -146,7 +148,7 @@ export function findRelease(text: string): Release {
 }
 
 const NOISE =
-  /\b(?:IP|BP|USP|JP|Ph\.?\s?Eur\.?)\b\.?|\bfilm[\s-]*coated\b|\bsugar[\s-]*coated\b|\buncoated\b|\bcoated\b|\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\bchewable\b|\bdispersible\b|\beffervescent\b|\borally[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\(\s*(?:sr|er|xr|xl|cr|mr|pr|dr|ec|md|od)\s*\)|\b(?:SR|ER|XR|XL|CR|MR)\b/gi;
+  /\b(?:IP|BP|USP|JP|Ph\.?\s?Eur\.?)\b\.?|\bfilm[\s-]*coated\b|\bsugar[\s-]*coated\b|\buncoated\b|\bcoated\b|\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\bchewable\b|\bdispersible\b|\beffervescent\b|\boral(?:ly)?[\s-]*disintegrating\b(?![\s-]*(?:strips?|films?))|\bmouth[\s-]*dissolving\b|\bsublingual\b|\(\s*(?:sr|er|xr|xl|cr|mr|pr|dr|ec|md|od)\s*\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR|EC|DT|MD|ODT)\b/gi;
 
 // ---------------------------------------------------------------- parse a name or a composition
 
@@ -254,5 +256,5 @@ export function parsePack(unitSize: string, form: Form): { qty: number | null; u
 }
 
 export const UNIT_WORD: Record<PackUnit, string> = {
-  tablet: "tablet", capsule: "capsule", ml: "ml", g: "g", vial: "vial", sachet: "sachet", unit: "unit",
+  tablet: "tablet", capsule: "capsule", ml: "ml", g: "g", vial: "vial", sachet: "sachet", dose: "dose", unit: "unit",
 };

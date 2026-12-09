@@ -22,10 +22,20 @@ function hash(text: string): string {
   return `${mix(0)}${mix(0x9e3779b9)}`;
 }
 
+// "30 mg" in a syrup could be per 5 ml or per 10 ml, and "1.5 mg" in a gel says nothing about concentration.
+// For these forms a strength only counts when it is a concentration: per volume/weight, or a percentage.
+const LIQUID = new Set(["syrup", "suspension", "solution", "drops", "emulsion", "liquid", "mouthwash"]);
+const TOPICAL = new Set(["cream", "ointment", "gel", "lotion", "shampoo"]);
+const isConcentration = (s?: Strength) => Boolean(s && (s.per || s.unit.startsWith("%")));
+
 /** The readable text the key is made from: handy in reports and tests. null when any strength is missing. */
 export function canonicalDescriptor(p: Parsed): string | null {
   const parts = sortedComponents(p);
   if (parts.length === 0) return null;
+  if (LIQUID.has(p.form) || TOPICAL.has(p.form)) {
+    const strengths = parts.every((c) => c.strength) ? parts.map((c) => c.strength) : [p.total];
+    if (!strengths.every(isConcentration)) return null;
+  }
   const withStrength = parts.every((c) => c.strength);
   let strengths: string;
   if (withStrength) {

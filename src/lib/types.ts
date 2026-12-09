@@ -3,7 +3,7 @@
 export type Form =
   | "tablet" | "capsule" | "syrup" | "suspension" | "solution" | "injection" | "infusion" | "ointment" | "cream"
   | "gel" | "lotion" | "drops" | "powder" | "sachet" | "granules" | "inhaler" | "suppository" | "lozenge"
-  | "emulsion" | "spray" | "shampoo" | "mouthwash" | "patch" | "liquid" | "other";
+  | "emulsion" | "spray" | "shampoo" | "mouthwash" | "patch" | "liquid" | "film" | "other";
 
 /** How the medicine releases: a slow-release tablet is not interchangeable with an ordinary one. */
 export type Release = "immediate" | "sustained" | "delayed" | "chewable" | "dispersible" | "dissolving";
@@ -26,7 +26,7 @@ export type Parsed = {
   release: Release;
 };
 
-export type PackUnit = "tablet" | "capsule" | "ml" | "g" | "vial" | "sachet" | "unit";
+export type PackUnit = "tablet" | "capsule" | "ml" | "g" | "vial" | "sachet" | "dose" | "unit";
 
 export type FlagKind = "nti" | "sustained" | "delayed" | "injection" | "combination" | "no-price";
 export type Flag = { kind: FlagKind; text: string };
