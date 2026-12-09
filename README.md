@@ -4,7 +4,7 @@
 
 > Information only, not medical advice. StripWise never tells anyone to change a medicine. It is an independent project and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
 
-Live: _added after the first deploy_
+Live: https://stripwise-weld.vercel.app
 
 ## What it does
 
@@ -14,6 +14,7 @@ Live: _added after the first deploy_
 - **Caution flags** for narrow-therapeutic-index drugs, slow or gastro-resistant release, injections, combinations and missing prices.
 - **Not sure? Check it yourself**: one tap copies a ready-made question (medicine facts only) to paste into any AI, plus short Google search chips.
 - **Look it up live (beta)** for brands not in the list: a headless Chromium on a Vercel Function reads one pharmacy page and returns composition and listed price. It obeys `robots.txt`, identifies as `StripWiseBot`, is rate limited, and stops at the first sign of a block, showing a "Sorry, I couldn't find it" screen with the other ways to check. It never tries to get around a block.
+- **Photo**: take a picture of the strip and the composition, pack size and price are read **on your device** (Tesseract, served from this site; the image is never uploaded). You always confirm or correct what was read before anything is matched.
 - **My medicines** (stored only in your browser), a monthly cost view, and a print sheet "Show my pharmacist".
 - Coverage table, a front/back "how to read a strip" illustration, an About page, redirects for old addresses, and an installable web app.
 
@@ -31,6 +32,7 @@ npm run data        # builds src/data/medicines.json from data/raw/janaushadhi.c
 npm run dev         # app on :5173
 npx tsx scripts/dev-api.ts   # optional: live lookup on :3001 (needs a local Chrome)
 npm test            # unit and API tests
+python e2e/live.py https://your-deployment   # browser E2E (Playwright): crawl, redirects, flows, photo, live lookup
 npm run build       # refuses sample data on Vercel/CI (scripts/guard-data.ts)
 ```
 
@@ -48,6 +50,9 @@ To use real prices, download the official CSV from the Jan Aushadhi "Product MRP
 React 19 + Vite + TypeScript, MiniSearch for search, a structured normaliser (`src/lib/normalise.ts`) that parses salts, strengths, forms and release types, and a matcher (`src/lib/match.ts`). The live lookup is `api/lookup.ts` (puppeteer-core + `@sparticuz/chromium`) streaming newline-delimited JSON so the UI shows real progress.
 
 ## Limitations
+
+The live lookup runs on Vercel but, as deployed, Apollo currently returns no result from Vercel's servers for the test query (it worked from a home connection), so the app shows the graceful "sorry" screen. Photo reading is only as good as the photo and is always shown for confirmation.
+
 
 Only the official Jan Aushadhi range is covered, not every medicine in India. Brand-to-composition data comes only from the live lookup or your strip. The "caution" list is illustrative, not complete.
 
