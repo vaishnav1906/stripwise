@@ -261,6 +261,7 @@ with sync_playwright() as p:
         check(f"[{label}] real PMBJK store codes", len(codes) >= 10 and all(re.fullmatch(r"Store code PMBJK\d{5,6}", c) for c in codes), str(codes[:3]))
         first = kendras.first.inner_text()
         check(f"[{label}] the exact PIN comes first, with an address", "411001" in first and "Pune" in first, first[:120])
+        check(f"[{label}] Kendra operator shown", kendras.first.locator("[data-testid=operator]").count() == 1 and len(kendras.first.locator("[data-testid=operator]").inner_text().strip()) > 2)
         check(f"[{label}] Kendra directions link", kendras.first.locator("[data-testid=directions]").get_attribute("href").startswith("https://www.google.com/maps/"))
         check(f"[{label}] no 'directory not loaded' note now", page.locator("[data-testid=no-kendra-data]").count() == 0)
         maps = [page.locator("[data-testid=maps-links] a").nth(i).get_attribute("href") for i in range(2)]
