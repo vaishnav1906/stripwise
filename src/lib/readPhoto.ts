@@ -32,46 +32,119 @@ export async function prepareImage(source: Blob, opts: { mode: Mode; frame?: Fra
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("no image"))), "image/png"));
 }
 
-/** The same picture turned a quarter turn clockwise: price stickers and batch panels are often printed sideways. */
-async function rotated(image: Blob): Promise<Blob> {
+/** The picture turned clockwise by `quarters` quarter turns. */
+async function rotated(image: Blob, quarters: number): Promise<Blob> {
   const bmp = await createImageBitmap(image);
+  const swap = quarters % 2 === 1;
   const canvas = document.createElement("canvas");
-  canvas.width = bmp.height;
-  canvas.height = bmp.width;
+  canvas.width = swap ? bmp.height : bmp.width;
+  canvas.height = swap ? bmp.width : bmp.height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("no canvas");
   ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate(Math.PI / 2);
+  ctx.rotate((quarters * Math.PI) / 2);
   ctx.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
   bmp.close();
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("no image"))), "image/png"));
 }
 
+/** Words that show the photo is of a medicine strip at all (even if no medicine could be made out). */
+const STRIP_WORDS = /\b(tablets?|capsules?|mg|mcg|batch|mfg|m\.?\s?r\.?\s?p|schedule|prescription|pharmaceuticals?|manufactured|contains|composition|excipients)\b/gi;
+export function looksLikeStrip(text: string): boolean {
+  return new Set([...text.matchAll(STRIP_WORDS)].map((m) => m[1].toLowerCase())).size >= 2;
+}
+
+/** Extra steps stop being tried after this long: on a slow phone, a stuck photo shouldn't keep people waiting. */
+const EXTRA_STEPS_BUDGET_MS = 45_000;
+
+export type ReadProgress = { fraction: number; retrying: boolean };
+
 /**
- * Reads the photo as it is, then turned sideways (price stickers and batch panels are often printed that way).
- * Returns both readings joined; `image` is the upright picture the reader saw.
+ * Reads the photo in steps, stopping as soon as `good(text so far)` says a medicine was found:
+ *   1. the chosen version, upright and a quarter turn (price stickers are often printed sideways);
+ *   then, only if needed and within the time budget:
+ *   - nothing strip-like read at all: upside down (180 and 270), the way strips are often held; if that also reads
+ *     nothing strip-like, stop: it's probably not a strip;
+ *   - strip words but no medicine: the other version (Enhanced/Original), which rescues blurry and tilted photos,
+ *     then upside down.
+ * A clear photo costs only step 1. `signal` stops reading at once. Returns everything read, joined; `image` is the
+ * chosen version, upright.
  */
-export async function readPhoto(source: Blob, opts: { mode: Mode; frame?: Frame }, onProgress?: (fraction: number) => void): Promise<{ text: string; image: Blob }> {
+export async function readPhoto(
+  source: Blob,
+  opts: { mode: Mode; frame?: Frame; signal?: AbortSignal },
+  onProgress?: (p: ReadProgress) => void,
+  good: (text: string) => boolean = () => true,
+): Promise<{ text: string; image: Blob }> {
+  const started = Date.now();
   const image = await prepareImage(source, opts);
-  const passes = 2;
-  let pass = 0;
-  const { createWorker } = await import("tesseract.js");
-  const worker = await createWorker("eng", 1, {
+  const other: Mode = opts.mode === "enhanced" ? "original" : "enhanced";
+  const upright = async () => [image, await rotated(image, 1)];
+  const otherVersion = async () => {
+    const alt = await prepareImage(source, { ...opts, mode: other });
+    return [alt, await rotated(alt, 1)];
+  };
+  const upsideDown = async () => [await rotated(image, 2), await rotated(image, 3)];
+
+  let planned = 2;
+  let done = 0;
+  let retrying = false;
+  // Stop must work at once: shutting the reader down leaves its pending work unanswered, so everything we wait on
+  // races against this
+  const stopped = new Promise<never>((_, reject) => {
+    const fail = () => reject(new DOMException("stopped", "AbortError"));
+    if (opts.signal?.aborted) fail();
+    opts.signal?.addEventListener("abort", fail);
+  });
+  stopped.catch(() => {});
+  const orStop = <T,>(p: Promise<T>) => (opts.signal ? Promise.race([p, stopped]) : p);
+  const { createWorker } = await orStop(import("tesseract.js"));
+  const starting = createWorker("eng", 1, {
     workerPath: "/ocr/worker.min.js",
     corePath: "/ocr",
     langPath: "/ocr",
     gzip: true,
     workerBlobURL: false,
     logger: (m: { status: string; progress: number }) => {
-      if (m.status === "recognizing text") onProgress?.((pass + m.progress) / passes);
+      if (m.status === "recognizing text") onProgress?.({ fraction: Math.min(1, (done + m.progress) / planned), retrying });
     },
   });
+  // stopped while the reader was still loading: shut it down once it's up, so nothing keeps running
+  starting
+    .then((w) => {
+      if (opts.signal?.aborted) void w.terminate();
+    })
+    .catch(() => {});
+  const worker = await orStop(starting);
+  const stop = () => void worker.terminate();
+  opts.signal?.addEventListener("abort", stop);
+  const texts: string[] = [];
+  const run = async (step: () => Promise<Blob[]>) => {
+    for (const img of await step()) {
+      if (opts.signal?.aborted) throw new DOMException("stopped", "AbortError");
+      texts.push((await orStop(worker.recognize(img))).data.text);
+      done++;
+    }
+    return texts.join("\n");
+  };
   try {
-    const upright = (await worker.recognize(image)).data.text;
-    pass = 1;
-    const sideways = (await worker.recognize(await rotated(image))).data.text;
-    return { text: `${upright}\n${sideways}`, image };
+    let text = await run(upright);
+    const plan = good(text) ? [] : looksLikeStrip(text) ? [otherVersion, upsideDown] : [upsideDown];
+    const stepTime = Date.now() - started;
+    for (const step of plan) {
+      if (Date.now() - started + stepTime > EXTRA_STEPS_BUDGET_MS) break;
+      retrying = true;
+      planned += 2;
+      text = await run(step);
+      if (good(text)) break;
+      if (step === upsideDown && plan.length === 1 && !looksLikeStrip(text)) break;
+    }
+    return { text, image };
+  } catch (e) {
+    if (opts.signal?.aborted) throw new DOMException("stopped", "AbortError");
+    throw e;
   } finally {
-    await worker.terminate();
+    opts.signal?.removeEventListener("abort", stop);
+    await worker.terminate().catch(() => {});
   }
 }

@@ -67,7 +67,7 @@ export function comparableStrength(s: Strength): string {
 
 // ---------------------------------------------------------------- names of the active ingredients
 
-const SALT_SYNONYMS: Record<string, string> = {
+export const SALT_SYNONYMS: Record<string, string> = {
   amoxycillin: "amoxicillin", acetaminophen: "paracetamol", "clavulanic acid": "potassium clavulanate",
   clavulanate: "potassium clavulanate", "clavulanate potassium": "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
   // "Thyroxine Sodium Tablets IP" is the Indian Pharmacopoeia name for levothyroxine sodium

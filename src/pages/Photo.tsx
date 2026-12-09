@@ -12,7 +12,7 @@ import type { Product, ProductGroup } from "../lib/shardTypes";
 import { VIEWFINDER, type Frame, type Mode } from "../lib/ocrPreprocess";
 import { readPhoto } from "../lib/readPhoto";
 import { shards, type NameHit } from "../lib/shards";
-import { guessFromText, saltVocabulary } from "../lib/stripText";
+import { catalogVocabulary, guessFromText } from "../lib/stripText";
 import type { Form } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
 
@@ -20,7 +20,7 @@ type Source = { blob: Blob; frame?: Frame };
 type State =
   | { kind: "idle"; error?: string }
   | { kind: "camera" }
-  | { kind: "reading"; progress: number; preview: string }
+  | { kind: "reading"; progress: number; retrying: boolean; preview: string }
   | { kind: "done"; preview: string; raw: string };
 
 type BrandMatch = { hit: NameHit; product: Product; group: ProductGroup };
@@ -205,26 +205,37 @@ export default function Photo() {
   const [editing, setEditing] = useState(false);
   const previewUrl = useRef<string | null>(null);
   // every salt name in the official list: misread words are corrected against these
-  const vocab = useMemo(() => saltVocabulary(data.catalog.flatMap((m) => m.parsed.components.map((c) => c.salt))), []);
+  const vocab = useMemo(() => catalogVocabulary(data.catalog), []);
 
   useEffect(() => () => {
     if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
   }, []);
 
+  const reading = useRef<AbortController | null>(null);
+  useEffect(() => () => reading.current?.abort(), []); // leaving the page stops the reader
+
   const read = async (src: Source, m: Mode) => {
-    setState({ kind: "reading", progress: 0, preview: previewUrl.current ?? "" });
+    reading.current?.abort();
+    const ctrl = new AbortController();
+    reading.current = ctrl;
+    setState({ kind: "reading", progress: 0, retrying: false, preview: previewUrl.current ?? "" });
     try {
-      const { text, image } = await readPhoto(src.blob, { mode: m, frame: src.frame }, (progress) =>
-        setState((s) => (s.kind === "reading" ? { ...s, progress } : s)),
+      const { text, image } = await readPhoto(
+        src.blob,
+        { mode: m, frame: src.frame, signal: ctrl.signal },
+        (p) => setState((s) => (s.kind === "reading" ? { ...s, progress: p.fraction, retrying: p.retrying } : s)),
+        (soFar) => guessFromText(soFar, vocab).composition !== "", // keep trying other turns/versions until a medicine is found
       );
       if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
       previewUrl.current = URL.createObjectURL(image); // show what the reader actually saw
       const g = guessFromText(text, vocab);
-      setF({ c: g.composition, form: g.form ?? "tablet", n: g.packQty ? String(g.packQty) : "", p: g.price ? String(g.price) : "" });
+      // the form only counts with a composition: in a reading with no medicine it is just a stray word
+      setF({ c: g.composition, form: (g.composition && g.form) || "tablet", n: g.packQty ? String(g.packQty) : "", p: g.price ? String(g.price) : "" });
       setBrands(await findBrands(g.brandWords, g.composition, g.form ?? "tablet", g.packQty));
       setEditing(false);
       setState({ kind: "done", preview: previewUrl.current, raw: text });
     } catch {
+      if (ctrl.signal.aborted) return setState({ kind: "idle", error: t("photo.stopped") });
       setState({ kind: "idle", error: t("photo.failed") });
     }
   };
@@ -288,8 +299,13 @@ export default function Photo() {
       {state.kind === "reading" && (
         <div className="card" role="status" aria-live="polite" data-testid="photo-reading">
           <p className="row" style={{ gap: 8 }}><Loader2 size={18} className="spin" aria-hidden="true" /> <strong>{t("photo.reading")}</strong></p>
-          <p className="small muted">{t("photo.readingNote")}</p>
+          <p className="small muted" data-testid="reading-note">{state.retrying ? t("photo.retrying") : t("photo.readingNote")}</p>
           <progress value={state.progress} max={1} style={{ width: "100%" }} aria-label={t("photo.reading")} />
+          <div className="row" style={{ marginTop: 10 }}>
+            <button className="btn secondary small" type="button" onClick={() => reading.current?.abort()} data-testid="photo-stop">
+              <X size={16} aria-hidden="true" /> {t("photo.stop")}
+            </button>
+          </div>
         </div>
       )}
 
@@ -312,14 +328,19 @@ export default function Photo() {
           ) : (
           <>
           <h2 style={{ margin: 0 }}>{t("photo.confirmComposition")}</h2>
-          <div className="callout warn"><span>{t("photo.checkRead")}</span></div>
+          {!f.c && (
+            <div className="callout warn" role="status" data-testid="photo-nothing">
+              <span>{t("photo.nothingFound")}</span>
+            </div>
+          )}
+          {f.c && <div className="callout warn"><span>{t("photo.checkRead")}</span></div>}
           <label className="field" htmlFor="pc">
-            Composition (salt and strength)
+            {t("photo.fieldComposition")}
             <input id="pc" value={f.c} onChange={(e) => setF({ ...f, c: e.target.value })} placeholder="e.g. Pantoprazole 40 mg" />
           </label>
           <div className="grid two">
-            <label className="field" htmlFor="pn">Number in the pack<input id="pn" type="number" min="1" value={f.n} onChange={(e) => setF({ ...f, n: e.target.value })} /></label>
-            <label className="field" htmlFor="pp">Price (₹)<input id="pp" type="number" min="0" step="0.01" value={f.p} onChange={(e) => setF({ ...f, p: e.target.value })} /></label>
+            <label className="field" htmlFor="pn">{t("photo.fieldPack")}<input id="pn" type="number" min="1" value={f.n} onChange={(e) => setF({ ...f, n: e.target.value })} /></label>
+            <label className="field" htmlFor="pp">{t("photo.fieldPrice")}<input id="pp" type="number" min="0" step="0.01" value={f.p} onChange={(e) => setF({ ...f, p: e.target.value })} /></label>
           </div>
           <div className="row">
             <button className="btn" type="button" onClick={go} disabled={f.c.trim().length < 3} data-testid="photo-continue">{t("photo.continue")}</button>
@@ -327,7 +348,7 @@ export default function Photo() {
           </>
           )}
           <details>
-            <summary>Text read</summary>
+            <summary>{t("photo.textRead")}</summary>
             <pre className="prompt">{state.raw.trim() || "—"}</pre>
           </details>
         </section>

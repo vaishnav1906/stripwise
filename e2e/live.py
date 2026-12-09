@@ -126,6 +126,10 @@ with sync_playwright() as p:
         box.fill("Dolo 650"); box.press("Enter")
         page.wait_for_selector("[data-testid=brand-card], [data-testid=not-listed]", timeout=20000)
         check(f"[{label}] search again from the Search tab finds Dolo 650", page.locator("[data-testid=brand-card]").count() > 0 and "/lookup" not in page.url, page.url)
+        # no product by exactly that name, but the brand exists: similar names, not "isn't in our list"
+        page.goto(BASE + "/search?q=Amlokind%20AT", wait_until="networkidle")
+        page.wait_for_selector("[data-testid=close-results], [data-testid=not-listed]", timeout=20000)
+        check(f"[{label}] 'Amlokind AT' shows similar names", page.locator("[data-testid=close-results] [data-testid=brand-card]").count() > 0, page.url)
 
         # photo: read on device, confirm, match; nothing is uploaded
         page.goto(BASE + "/photo", wait_until="networkidle")
@@ -144,6 +148,16 @@ with sync_playwright() as p:
         page.wait_for_selector("[data-testid=ocr-preview][data-mode=enhanced]", timeout=120000)
         page.click("[data-testid=photo-continue]"); page.wait_for_selector("[data-testid=check-results]")
         check(f"[{label}] photo leads to a match", page.locator("[data-testid=check-match]").count() >= 1)
+        # Stop works at once while reading; a photo with no medicine says so instead of showing an empty form
+        page.goto(BASE + "/photo", wait_until="networkidle")
+        page.set_input_files("[data-testid=photo-input]", "e2e/strip-sample.png")
+        page.wait_for_selector("[data-testid=photo-stop]")
+        page.click("[data-testid=photo-stop]")
+        page.wait_for_selector(".form-error", timeout=5000)
+        check(f"[{label}] Stop stops reading", page.locator("[data-testid=photo-reading]").count() == 0)
+        page.set_input_files("[data-testid=photo-input]", "public/icons/icon-192.png")
+        page.wait_for_selector("[data-testid=photo-result]", timeout=120000)
+        check(f"[{label}] a photo with no medicine says so", page.locator("[data-testid=photo-nothing]").count() == 1)
         # a brand with nothing cheaper of exactly the same composition: say so, and show where to buy it
         page.goto(BASE + "/p/00/br-4f3r51", wait_until="networkidle")
         page.wait_for_selector("[data-testid=no-alternatives]", timeout=20000)

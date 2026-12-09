@@ -4,8 +4,8 @@
 //   - only lines with a recognised salt AND a strength count, and junk after the strength is dropped;
 //   - strips repeat their text, so the reading seen most often wins;
 //   - everything is a SUGGESTION the person confirms before anything is matched.
-import { describeComposition, findStrengths, formatStrength, FORMS, parseMedicine } from "./normalise";
-import type { Form } from "./types";
+import { describeComposition, findStrengths, formatStrength, FORMS, parseMedicine, SALT_SYNONYMS } from "./normalise";
+import type { Form, Parsed } from "./types";
 
 export type StripGuess = {
   composition: string;
@@ -37,7 +37,8 @@ export function editDistance(a: string, b: string, max = 99): number {
   return prev[b.length];
 }
 
-export type SaltVocabulary = { words: Set<string>; byLength: Map<number, string[]> };
+/** `known`: "salt|strength" pairs that exist in the official list ("atorvastatin|10 mg"), to sanity-check readings */
+export type SaltVocabulary = { words: Set<string>; byLength: Map<number, string[]>; known?: Set<string> };
 
 /** Every word (5+ letters) of the salt names we know, e.g. from the official list's parsed components. */
 /** Ordinary label words that slip into a few official names: never treated as salts */
@@ -49,9 +50,24 @@ const NOT_SALT = new Set([
   "product", "products", "authenticity", "registered", "manufactured", "temperature", "moisture", "physician", "directed",
 ]);
 
+/** The vocabulary from the official list: every salt word, and every salt + strength it contains. */
+export function catalogVocabulary(meds: { parsed: Parsed }[]): SaltVocabulary {
+  const v = saltVocabulary(meds.flatMap((m) => m.parsed.components.map((c) => c.salt)));
+  v.known = new Set(meds.flatMap((m) => m.parsed.components.filter((c) => c.strength).map((c) => `${c.salt}|${formatStrength(c.strength!)}`)));
+  return v;
+}
+
 export function saltVocabulary(saltNames: Iterable<string>): SaltVocabulary {
   const words = new Set<string>();
-  for (const name of saltNames) for (const w of name.toLowerCase().split(/[^a-z]+/)) if (w.length >= 5 && !NOT_SALT.has(w)) words.add(w);
+  // label spellings ("thyroxine", "amoxycillin") and salt parts ("hydrochloride", "sodium") are words on strips too
+  const all = [...saltNames, ...Object.keys(SALT_SYNONYMS), ...SALT_PARTS];
+  // misspelt form words inside official names ("Tabelts") must never count as a salt
+  const formLike = (w: string) => ["tablet", "tablets", "capsule", "capsules"].some((f) => editDistance(w, f, 2) <= 2);
+  for (const name of all) {
+    for (const w of name.toLowerCase().split(/[^a-z]+/)) {
+      if ((w.length >= 5 || SALT_PARTS.has(w)) && !NOT_SALT.has(w) && !formLike(w)) words.add(w);
+    }
+  }
   const byLength = new Map<number, string[]>();
   for (const w of words) byLength.set(w.length, [...(byLength.get(w.length) ?? []), w]);
   return { words, byLength };
@@ -143,6 +159,10 @@ const NOT_BRAND = new Set([
   "store", "registered", "trade", "mark", "batch", "room", "floor", "plot", "road", "mumbai", "directed", "physician", "retail",
   "without", "medical", "practitioner", "temperature", "protected", "light", "moisture", "industries", "pharmaceutical",
   "pharmaceuticals", "limited", "private", "titanium", "dioxide", "equivalent", "strip", "galax",
+  "gastro", "resistant", "enteric", "prolonged", "release", "sustained", "extended", "controlled", "modified", "delayed",
+  "uncoated", "hard", "gelatin", "pellets", "laboratories", "pharma", "abbott", "mankind", "alkem", "glenmark", "cipla",
+  "lupin", "torrent", "zydus", "intas", "reddy", "sun", "micro", "labs", "usv", "glaxosmithkline", "pfizer", "sanofi",
+  "for", "per", "and", "the", "with", "tab", "cap", "inj", "syrup", "chewable", "dispersible", "mrp", "incl", "taxes",
 ]);
 
 /**
@@ -151,10 +171,14 @@ const NOT_BRAND = new Set([
  */
 export function findBrandWords(text: string, vocab?: SaltVocabulary): string[] {
   const counts = new Map<string, number>();
-  for (const m of text.matchAll(/\b([A-Z][A-Za-z]{3,14})\b(\s*\d{1,4}(?:\.\d+)?\s*(?:[mM][gG]|[mM][cC][gG])?\b)?/g)) {
+  for (const m of text.matchAll(/\b([A-Z][A-Za-z]{2,14})\b(?:-[A-Za-z]{1,4})?(\s*-?\s*\d{1,4}(?:\.\d+)?\s*(?:[mM][gG]|[mM][cC][gG])?\b)?/g)) {
     const w = m[1].toLowerCase();
+    // a brand's number: 2+ digits ("PAN 40", "Telma 40") or with a unit ("10MG"); a lone digit is usually noise
+    const strong = !!m[2] && (/\d{2}/.test(m[2]) || /[mM][gG]|[mM][cC][gG]/.test(m[2]));
+    // 3-letter names ("PAN 40") only when printed in capitals with such a number right after
+    if (w.length === 3 && !(strong && m[1] === m[1].toUpperCase())) continue;
     if (NOT_BRAND.has(w) || vocab?.words.has(w) || (vocab && correctWord(w, vocab))) continue;
-    const score = (m[2] ? 5 : 1) + (m[1] === m[1].toUpperCase() ? 1 : 0);
+    const score = (strong ? 5 : 1) + (m[1] === m[1].toUpperCase() ? 1 : 0);
     counts.set(w, (counts.get(w) ?? 0) + score);
   }
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w]) => w);
@@ -241,10 +265,17 @@ export function saltAndNearbyStrength(text: string, vocab: SaltVocabulary, form:
     const stem = salt.slice(0, 4);
     for (const line of text.split(/\r?\n/)) {
       if (NOISE.test(line) || !line.toLowerCase().split(/[^a-z]+/).some((w) => w.length >= 4 && w.startsWith(stem))) continue;
-      const st = findStrengths(line)[0];
-      if (!st) continue;
+      // the strength printed right after the stem word (within a few words), and no "%" on a tablet
+      const words = line.split(/\s+/);
+      const at = words.findIndex((w) => w.toLowerCase().replace(/[^a-z]/g, "").startsWith(stem));
+      const near = words.slice(at + 1, at + 5).join(" ");
+      const st = findStrengths(near)[0];
+      if (!st || (st.unit === "%" && !TOPICAL.has(form))) continue;
       const p = parseMedicine(`${salt} ${formatStrength(st)}`, form);
-      if (p.components.length === 1 && p.components[0].strength) return describeComposition(p);
+      const c = p.components[0];
+      if (p.components.length !== 1 || !c.strength) continue;
+      if (vocab.known && !vocab.known.has(`${c.salt}|${formatStrength(c.strength)}`)) continue; // must exist in the official list
+      return describeComposition(p);
     }
   }
   return "";
@@ -256,28 +287,122 @@ const SALT_PARTS = new Set([
   "chloride", "acid", "oxide", "dioxide", "titanium", "trihydrate", "monohydrate", "dihydrate", "anhydrous", "hyclate",
 ]);
 
-export function guessFromText(text: string, vocab?: SaltVocabulary): StripGuess {
-  const lines = findCompositionLines(text, vocab);
-  const form = findStripForm(text);
-  let composition = lines.slice(0, 4).join(" + ");
-  if (vocab && lines.length > 0) {
-    // the same composition is usually printed several times: take the reading seen most often, written cleanly
-    const votes = new Map<string, number>();
-    for (const l of lines) {
-      const p = parseMedicine(l, form ?? "tablet");
-      if (p.components.length === 0 || p.components.some((c) => !c.strength)) continue;
-      const d = describeComposition(p);
-      votes.set(d, (votes.get(d) ?? 0) + 1);
-    }
-    const best = [...votes.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (best) composition = best[0];
+// ---------------------------------------------------------------- ingredients (salt + strength), across all lines
+
+export type Ingredient = { salt: string; strength: string; count: number; first: number };
+
+const FILLER = /^(?:ip|bp|usp|i\.p\.?|b\.p\.?|ph\.?|eur\.?|as|of|each|contains?|:|-|\.)$/i;
+const EQUIV = /^(?:eq|eq\.|equivalent|equiv\.?|equivalent:|to)$/i;
+const TOPICAL = new Set<Form>(["cream", "gel", "ointment", "lotion", "solution", "drops", "spray", "shampoo", "mouthwash"]);
+const STRENGTH_AT = /^(\d{1,5}(?:\.\d{1,3})?)\s*(mg|mcg|µg|gm|g|iu|i\.u\.|ml|%)(?![a-z])/i;
+
+/**
+ * Every "salt (+ salt words) ... strength" pair printed on the strip, merged across lines: a combination's ingredients
+ * are usually on different lines ("Amlodipine ... 5 mg", "Atenolol IP 50 mg"). Rules that keep misreads out:
+ *   - the salt words must be recognised (misreadings corrected), and not only parts like "sodium";
+ *   - the strength must follow within two stray words (OCR junk like "Tabelts" is skipped, nothing further);
+ *   - "X Sodium equivalent to X 40 mg": the strength belongs to what follows "equivalent to";
+ *   - percentages count only for creams, gels, drops and the like.
+ */
+export function findIngredients(text: string, vocab: SaltVocabulary, form: Form | null): Ingredient[] {
+  const raw = text.split(/\r?\n/).map(cleanLine).filter(Boolean);
+  // "Amlodipine Besilate IP" + "eq. to Amlodipine 5 mg" on two lines: read as one
+  const lines: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    if (i + 1 < raw.length && /^[-\s]*(?:eq\b|eq\.|equiv|equivalent)/i.test(raw[i + 1]) && findStrengths(raw[i]).length === 0) {
+      lines.push(`${raw[i]} ${raw[i + 1]}`);
+      i++;
+    } else lines.push(raw[i]);
   }
-  if (vocab && !composition) composition = saltAndNearbyStrength(text, vocab, form ?? "tablet");
+  const found = new Map<string, { display: string; strengths: Map<string, number>; count: number; first: number }>();
+  let order = 0;
+  for (const line of lines) {
+    if (NOISE.test(line) || /m\.?\s?r\.?\s?p/i.test(line)) continue;
+    const tokens = correctLine(line, vocab).text.split(/\s+/).filter(Boolean);
+    let run: string[] = [];
+    let gap = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      const word = tok.toLowerCase().replace(/[^a-z]/g, "");
+      const st = STRENGTH_AT.exec(tokens.slice(i).join(" "));
+      if (st && run.length > 0) {
+        const pct = st[2] === "%";
+        if (!pct || (form && TOPICAL.has(form))) {
+          if (run.some((w) => !SALT_PARTS.has(w))) {
+            const p = parseMedicine(`${run.join(" ")} ${st[1]} ${st[2].toLowerCase()}`, form ?? "tablet");
+            const c = p.components[0];
+            if (p.components.length === 1 && c.strength) {
+              const key = c.salt;
+              const e = found.get(key) ?? { display: describeComposition({ ...p, components: [{ ...c, strength: undefined }] }), strengths: new Map(), count: 0, first: order++ };
+              const s = formatStrength(c.strength);
+              e.strengths.set(s, (e.strengths.get(s) ?? 0) + 1);
+              e.count++;
+              found.set(key, e);
+            }
+          }
+        }
+        run = [];
+        gap = 0;
+        continue;
+      }
+      if (EQUIV.test(tok)) {
+        run = []; // the strength that follows belongs to what comes after "equivalent to"
+        gap = 0;
+      } else if (word && vocab.words.has(word)) {
+        if (gap > 0) run = []; // a salt after stray words starts a new ingredient ("Amlodipine and Atenolol")
+        run.push(word);
+        gap = 0;
+      } else if (FILLER.test(tok) || !word) {
+        // "IP", ":" and the like don't break a run
+      } else if (run.length > 0 && ++gap > 2) {
+        run = [];
+        gap = 0;
+      }
+    }
+  }
+  return [...found.entries()]
+    // read only once, a salt + strength must be one that exists ("Renal 5000 mg" out of noise is dropped)
+    .filter(([key, e]) => e.count >= 2 || !vocab.known || [...e.strengths.keys()].some((st) => vocab.known!.has(`${key}|${st}`)))
+    .map(([, e]) => e)
+    .map((e) => ({
+      salt: e.display.replace(/\s+$/, ""),
+      strength: [...e.strengths.entries()].sort((a, b) => b[1] - a[1])[0][0],
+      count: e.count,
+      first: e.first,
+    }))
+    .sort((a, b) => a.first - b.first);
+}
+
+/** Release type, only from words spelled out in full: two-letter codes ("PR", "ER") turn up in misread noise. */
+export function findStripRelease(text: string): string {
+  if (/\bgastro[\s-]*resistant\b|\benteric[\s-]*coated\b|\bdelayed[\s-]*release\b/i.test(text)) return "gastro-resistant";
+  if (/\b(?:prolonged|sustained|extended|controlled|modified)[\s-]*release\b/i.test(text)) return "prolonged-release";
+  if (/\bmouth[\s-]*dissolving\b|\borally[\s-]*disintegrating\b/i.test(text)) return "mouth dissolving";
+  if (/\bdispersible\b/i.test(text)) return "dispersible";
+  if (/\bchewable\b/i.test(text)) return "chewable";
+  return "";
+}
+
+export function guessFromText(text: string, vocab?: SaltVocabulary): StripGuess {
+  const form = findStripForm(text);
+  if (vocab) {
+    const parts = findIngredients(text, vocab, form).slice(0, 4);
+    let composition = parts.map((p) => `${p.salt} ${p.strength}`).join(" + ");
+    if (!composition) composition = saltAndNearbyStrength(text, vocab, form ?? "tablet");
+    const release = findStripRelease(text);
+    if (composition && release) composition += ` ${release}`;
+    return { composition, form, price: findPrice(text), packQty: findPackQty(text), brandWords: findBrandWords(text, vocab) };
+  }
+  return guessFromTextPlain(text, form);
+}
+
+/** Without a vocabulary (tests, fallbacks): the line that looks most like a composition. */
+function guessFromTextPlain(text: string, form: Form | null): StripGuess {
   return {
-    composition,
+    composition: findCompositionLines(text).slice(0, 4).join(" + "),
     form,
     price: findPrice(text),
     packQty: findPackQty(text),
-    brandWords: findBrandWords(text, vocab),
+    brandWords: findBrandWords(text),
   };
 }

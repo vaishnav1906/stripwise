@@ -14,9 +14,21 @@ export default function Search() {
   useTitle(q ? `Search: ${q}` : "Search");
   const generics = useMemo(() => (q.length >= 2 ? data.search.search(q) : []), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
-  const brands = useAsync(() => (q.length >= 2 ? shards.searchNames(q, 40) : Promise.resolve([])).then((hits) => ({ q, hits })), [q]);
+  const brands = useAsync(async () => {
+    if (q.length < 2) return { q, hits: [], close: false };
+    const hits = await shards.searchNames(q, 40);
+    // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists. Offer the brand's other
+    // products as similar names rather than saying it isn't in our list.
+    const first = q.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
+    if (hits.length === 0 && generics.length === 0 && /\s/.test(q) && first.length >= 3) {
+      const close = await shards.searchNames(first, 40);
+      return { q, hits: close, close: close.length > 0 };
+    }
+    return { q, hits, close: false };
+  }, [q]);
   const current = brands.data?.q === q && !brands.loading;
   const brandHits = brands.data?.q === q ? brands.data.hits : [];
+  const closeOnly = brands.data?.q === q && brands.data.close;
 
   // nothing at all in either list, for THIS query, and the brand search didn't fail: that is when the
   // "not in our list yet" help is needed
@@ -33,11 +45,15 @@ export default function Search() {
       ) : (
         <>
           <p role="status" aria-live="polite" data-testid="result-count">
-            {!current ? "Searching…" : `${brandHits.length + generics.length} result${brandHits.length + generics.length === 1 ? "" : "s"} for “${q}”`}
+            {!current
+              ? "Searching…"
+              : closeOnly
+                ? `No exact match for “${q}”. Similar names:`
+                : `${brandHits.length + generics.length} result${brandHits.length + generics.length === 1 ? "" : "s"} for “${q}”`}
           </p>
           {brandHits.length > 0 && (
-            <section data-testid="brand-results">
-              <h2>Brands</h2>
+            <section data-testid={closeOnly ? "close-results" : "brand-results"}>
+              <h2>{closeOnly ? "Similar names" : "Brands"}</h2>
               <ul className="result-list stagger">
                 {brandHits.map((h, i) => (
                   <li key={h.id} style={{ "--i": i } as React.CSSProperties}>
