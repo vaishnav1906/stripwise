@@ -49,6 +49,7 @@ export function Layout() {
             <NavLink to="/" end>
               Search
             </NavLink>
+            <NavLink to="/photo">Photo</NavLink>
             <NavLink to="/check">Check my strip</NavLink>
             <NavLink to="/list">
               My medicines {list.length > 0 && <span className="badge" aria-label={`${list.length} saved`}>{list.length}</span>}

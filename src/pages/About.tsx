@@ -73,6 +73,7 @@ export default function About() {
         <h2>Privacy</h2>
         <ul>
           <li>No accounts and no tracking. My medicines is saved only in your browser, on this device.</li>
+          <li>Photos of a strip are read on your own device and are never uploaded or saved. The reading engine is served from this site.</li>
           <li>The copy-and-paste question contains only medicine facts, nothing about you.</li>
           <li>The live lookup sends only the medicine name you typed to our server and, from there, to the pharmacy. Our host may keep ordinary server logs.</li>
         </ul>

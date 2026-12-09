@@ -1,4 +1,4 @@
-import { FileSearch, Radar, ScanLine } from "lucide-react";
+import { Camera, FileSearch, Radar, ScanLine } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { SearchBox } from "../components/SearchBox";
@@ -33,6 +33,10 @@ export default function Home() {
       </section>
 
       <section className="grid two" aria-label="Ways to use StripWise">
+        <Link className="card med" to="/photo" data-testid="home-photo">
+          <h2 className="row" style={{ gap: 8 }}><Camera size={22} aria-hidden="true" /> Take a photo of the strip</h2>
+          <p className="muted" style={{ marginBottom: 0 }}>No typing needed. Point your camera at the strip and we read the composition and price for you, on your phone.</p>
+        </Link>
         <Link className="card med" to="/check">
           <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> Check my strip</h2>
           <p className="muted" style={{ marginBottom: 0 }}>Type the composition and price printed on your strip. We find the official generic with the same composition and show what you could save.</p>

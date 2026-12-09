@@ -109,3 +109,34 @@ describe("percent strengths", () => {
     expect(_fs("Xylometazoline 0.1%")).toEqual([{ value: 0.1, unit: "%" }]);
   });
 });
+
+import { guessFromText, findPrice, findPackQty } from "../src/lib/stripText";
+describe("strip photo text", () => {
+  const text = `PANTOCID 40
+Each gastro-resistant tablet contains:
+Pantoprazole Sodium IP ........ 40 mg
+Batch No.: AB1234 Mfg: 08/2026 Exp: 07/2028
+M.R.P. Rs. 120.50 per strip of 10 tablets
+Store below 30 C`;
+  it("finds composition, price and pack", () => {
+    const g = guessFromText(text);
+    expect(g.composition).toMatch(/Pantoprazole.*40 mg/i);
+    expect(g.composition).not.toMatch(/batch|mrp/i);
+    expect(g.price).toBe(120.5);
+    expect(g.packQty).toBe(10);
+  });
+  it("copes with garbage and ₹", () => {
+    expect(guessFromText("###\n~~").composition).toBe("");
+    expect(findPrice("MRP ₹ 30")).toBe(30);
+    expect(findPackQty("15's")).toBe(15);
+  });
+});
+
+describe("equivalent-to wording", () => {
+  it("uses the active part", async () => {
+    const { parseMedicine, describeComposition } = await import("../src/lib/normalise");
+    const p = parseMedicine("Pantoprazole Sodium IP equivalent to Pantoprazole 40 mg", "tablet");
+    expect(describeComposition(p)).toMatch(/pantoprazole 40 mg/i);
+    expect(p.components).toHaveLength(1);
+  });
+});

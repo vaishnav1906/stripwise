@@ -8,6 +8,7 @@ import Lookup from "./pages/Lookup";
 import MedicinePage from "./pages/Medicine";
 import MyList from "./pages/MyList";
 import NotFound from "./pages/NotFound";
+import Photo from "./pages/Photo";
 import Print from "./pages/Print";
 import ReadStrip from "./pages/ReadStrip";
 import Search from "./pages/Search";
@@ -28,6 +29,7 @@ export const routes = (
       <Route path="m/:id" element={<MedicinePage />} />
       <Route path="lookup" element={<Lookup />} />
       <Route path="check" element={<Check />} />
+      <Route path="photo" element={<Photo />} />
       <Route path="list" element={<MyList />} />
       <Route path="list/print" element={<Print />} />
       <Route path="coverage" element={<Coverage />} />

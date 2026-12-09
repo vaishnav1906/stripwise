@@ -47,7 +47,7 @@ export default function Lookup() {
       <section className="card">
         <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> 1. Use your strip</h2>
         <p className="muted">The composition and price are printed on it. Type them in and we'll find the official generic.</p>
-        <Link className="btn" to="/check" data-testid="use-strip">Check my strip</Link>
+        <div className="row"><Link className="btn" to="/photo">Take a photo of it</Link><Link className="btn secondary" to="/check" data-testid="use-strip">Type it in</Link></div>
       </section>
 
       <AskAI title="2. Check it yourself" prompt={buildNotFoundPrompt(q)} searches={notFoundSearches(q)} />

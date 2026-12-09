@@ -27,3 +27,7 @@ dist-ssr
 data/raw/*
 !data/raw/.gitkeep
 .claude/
+
+.vercel
+
+public/ocr/

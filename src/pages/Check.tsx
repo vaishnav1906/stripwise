@@ -111,6 +111,7 @@ export default function Check() {
   return (
     <div className="stack">
       <h1>Check my strip</h1>
+      <p><Link className="btn secondary" to="/photo">Use a photo instead of typing</Link></p>
       <p className="muted">Type what's printed on your strip or box. We look for the official generic with exactly the same composition.</p>
 
       <form className="card" onSubmit={submit} noValidate>

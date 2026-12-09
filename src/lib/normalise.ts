@@ -152,7 +152,12 @@ function cleanSaltText(chunk: string): string {
  * `formHint` is used when the text itself doesn't say whether it's a tablet, syrup and so on.
  */
 export function parseMedicine(text: string, formHint?: Form): Parsed {
-  const source = text.replace(/(?<=\d),(?=\d)/g, "").replace(/\s+/g, " ").trim();
+  // "Pantoprazole Sodium IP equivalent to Pantoprazole 40 mg": the strength belongs to the active part after "equivalent to"
+  const source = text
+    .replace(/(?<=\d),(?=\d)/g, "")
+    .replace(/(?<![a-z])[a-z][a-z-]*(?:\s+[a-z][a-z-]*){0,3}\s+(?:IP|BP|USP)?\s*(?:equivalent|equiv\.?|eq\.?)\s+to\s+/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
   const release = findRelease(source);
   const noBrackets = source.replace(/\(\s*\d[^)]*\)/g, (m) => ` ${m} `); // keep (500 mg + 125 mg) visible
   const cleaned = noBrackets.replace(NOISE, " ").replace(/\s+/g, " ").trim();
