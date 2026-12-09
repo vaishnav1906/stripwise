@@ -54,6 +54,9 @@ describe("salt name correction", () => {
   it("composition lines need a recognised salt and a strength, and drop junk after the strength", () => {
     expect(findCompositionLines("Store below 30°C\nParacetamo1 IP 500 mg xx Ql Zz\nB.No. 12 mg", vocab)).toEqual(["paracetamol IP 500 mg"]);
     expect(guessFromText("Each tablet contains:\nAmlodipine Besylate IP\neq. to Amlodipine 5 mg", vocab).composition).toBe("Amlodipine 5 mg");
+    // the "equivalent (to)" wording never leaks into the composition, even when "to" is misread
+    expect(guessFromText("Pantoprazole\nEquivalent Pantoprazole 40 mg", vocab).composition).toBe("Pantoprazole 40 mg");
+    expect(guessFromText("Pantoprazole Sodium IP equivalent to Pantoprazole 40 mg", vocab).composition).toBe("Pantoprazole 40 mg");
   });
 });
 

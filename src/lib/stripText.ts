@@ -191,6 +191,9 @@ export function findCompositionLines(text: string, vocab?: SaltVocabulary): stri
       text = c.from;
     } else if (!/[a-z]{4,}/i.test(line)) continue;
     if (findStrengths(text).length === 0) continue;
+    // "Pantoprazole Sodium equivalent to Pantoprazole 40 mg": the strength belongs to what follows "equivalent (to)"
+    const eq = text.match(/\b(?:equivalent|equiv\.?|eq\.?)\s*(?:to\b)?\s*:?\s*(.+)$/i);
+    if (eq && findStrengths(eq[1]).length > 0) text = eq[1];
     const clean = cutAfterStrength(text.replace(/^.*?\bcontains?\s*:?/i, "")).replace(/^[\s\-:,.]+/, "").trim();
     if (clean.length >= 5 && !out.includes(clean)) out.push(clean);
   }
