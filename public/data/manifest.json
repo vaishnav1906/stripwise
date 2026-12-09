@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "pmbi": {
+    "name": "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)",
+    "asOf": "2026-12-09",
+    "url": "https://janaushadhi.gov.in/product-portfolio/product-mrp-list"
+  },
+  "brands": {
+    "name": "A-Z Medicine Dataset of India",
+    "author": "Shudhanshu Singh",
+    "licence": "CC BY-SA 4.0",
+    "url": "https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india",
+    "asOf": "2022-11"
+  },
+  "counts": {
+    "skus": 176664,
+    "pmbi": 2000,
+    "brands": 173750,
+    "chains": 914,
+    "groups": 9739,
+    "shards": 1295,
+    "nameFiles": 1229
+  },
+  "digest": "19e7ea8f",
+  "quarantine": {
+    "rows": 79567,
+    "leaked": 0
+  }
+}

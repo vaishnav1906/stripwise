@@ -16,8 +16,13 @@ const ALL_SOURCES: Record<string, Source> = { apollo, medplus };
 const TOTAL_TIME_MS = 40_000;
 const answers = new TtlCache<LookupEvent[]>(6 * 60 * 60 * 1000);
 
+/** The live scraper runs only when ENABLE_LIVE_SCRAPER is exactly "true" (and LOOKUP_DISABLED isn't set). */
+export function liveScraperEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.ENABLE_LIVE_SCRAPER === "true" && env.LOOKUP_DISABLED !== "1";
+}
+
 function enabledSources(): Source[] {
-  const ids = (process.env.LOOKUP_SOURCES ?? "apollo").split(",").map((s) => s.trim()).filter(Boolean);
+  const ids = (process.env.LOOKUP_SOURCES ?? "medplus").split(",").map((s) => s.trim()).filter(Boolean);
   return ids.map((id) => ALL_SOURCES[id]).filter((s): s is Source => Boolean(s));
 }
 
@@ -35,7 +40,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   };
 
   if (req.method !== "GET") return stop(405, { type: "result", status: "error", message: "Use GET." });
-  if (process.env.LOOKUP_DISABLED === "1") {
+  // OFF unless explicitly switched on (ENABLE_LIVE_SCRAPER=true): pharmacy sites' terms ask for written permission
+  if (!liveScraperEnabled()) {
     return stop(200, { type: "result", status: "disabled", message: "Live lookup is switched off right now." });
   }
   const url = new URL(req.url ?? "/", "http://localhost");

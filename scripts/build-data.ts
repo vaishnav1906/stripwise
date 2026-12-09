@@ -5,16 +5,18 @@
 //             data/build/*.json                  (every SKU that passed the gate, ceilings, kendras: for the shards)
 //             build-reports/ingestion-summary.json, build-reports/quarantined-rows.json
 // With no official list it builds a clearly marked SAMPLE from data/fixtures/sample.csv, which the deploy guard refuses.
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
+import { buildShards } from "./ingest/shards";
+import { BRANDS_CREDIT } from "../src/lib/sources";
 import type { DataFile } from "../src/lib/types";
 
 export type RawRow = { drugCode: number; name: string; unitSize: string; mrp: number; group: string };
 
 export const SOURCE = "Jan Aushadhi product and MRP list, Pharmaceuticals & Medical Devices Bureau of India (PMBI)";
-const SOURCE_URL = "https://janaushadhi.gov.in/product-portfolio/product-mrp-list";
+export const SOURCE_URL = "https://janaushadhi.gov.in/product-portfolio/product-mrp-list";
 
 const num = (v: unknown): number => {
   const n = Number(String(v ?? "").replace(/[₹,\s]|rs\.?/gi, ""));
@@ -118,7 +120,8 @@ function main() {
   const brands = optional("indian_brands_catalog.csv");
   // a downloaded catalogue's prices are as of when the DATASET was made, not when the file was saved: never guess
   const brandsAsOf = process.argv.find((a) => a.startsWith("--brands-as-of="))?.slice(15) ?? "unknown";
-  if (brands) input.brands = { text: brands, sourceName: "Indian branded medicine catalogue (Kaggle A-Z medicines dataset of India)", sourceDate: brandsAsOf };
+  if (brands && brandsAsOf !== BRANDS_CREDIT.asOf) console.warn(`  ! --brands-as-of=${brandsAsOf} differs from the dataset's recorded date (${BRANDS_CREDIT.asOf}).`);
+  if (brands) input.brands = { text: brands, sourceName: BRANDS_CREDIT.name, sourceDate: brandsAsOf };
   const chains = optional("generic_chains.csv");
   if (chains) input.chains = { text: chains, sourceName: "Generic pharmacy chain catalogue", sourceDate: process.argv.find((a) => a.startsWith("--chains-as-of="))?.slice(15) ?? "unknown" };
   const ceilings = optional("nppa_dpco_ceilings.csv");
@@ -136,6 +139,23 @@ function main() {
 `);
   writeFileSync("build-reports/quarantined-rows.json", `${JSON.stringify(out.quarantined, null, 1)}
 `);
+  // the on-demand files the app loads: replaced as a whole so no stale shard survives
+  const shardBuild = buildShards(out.skus, out.quarantined, {
+    pmbi: { name: SOURCE, asOf, url: SOURCE_URL },
+    brands: brands ? { name: BRANDS_CREDIT.name, author: BRANDS_CREDIT.author, licence: BRANDS_CREDIT.licence, url: BRANDS_CREDIT.url, asOf: brandsAsOf } : null,
+  });
+  for (const dir of ["public/data/shards", "public/data/names"]) {
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+  }
+  for (const [name, text] of shardBuild.shards) writeFileSync(`public/data/shards/${name}.json`, text);
+  for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${name}.json`, text);
+  writeFileSync("public/data/manifest.json", `${JSON.stringify(shardBuild.manifest, null, 2)}
+`);
+  const sizes = [...shardBuild.shards.values()].map((t) => t.length).sort((a, b) => a - b);
+  const kb = (n: number) => `${Math.round(n / 1024)} KB`;
+  console.log(`Shards: ${sizes.length} files, median ${kb(sizes[sizes.length >> 1])}, largest ${kb(sizes.at(-1) ?? 0)}, total ${kb(sizes.reduce((a, b) => a + b, 0))}; ${shardBuild.names.size} name files.`);
+
   const s = out.summary;
   console.log(`Gate: ${s.acceptedSkus} of ${s.totalRows} rows accepted, ${s.quarantinedRows} quarantined, ${s.canonicalGroups} equivalence groups (${s.groupsWithAlternatives} with alternatives).`);
   for (const [kind, st] of Object.entries(s.sources)) {

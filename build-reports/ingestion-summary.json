@@ -18,7 +18,7 @@
       "packParseRate": 99.55
     },
     "brand": {
-      "sourceName": "Indian branded medicine catalogue (Kaggle A-Z medicines dataset of India)",
+      "sourceName": "A-Z Medicine Dataset of India",
       "rows": 253973,
       "duplicates": 195,
       "accepted": 174664,

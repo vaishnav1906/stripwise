@@ -1,0 +1,177 @@
+// The 3-tier comparison. Every product in a group has the SAME canonical key (same ingredients, strengths, form
+// and release type), so tiers only re-arrange true equivalents. Two rules are hard invariants here:
+//   1. A per-unit comparison or saving is NEVER computed between products priced in different units (g vs ml).
+//   2. For narrow-therapeutic-index and modified-release medicines there is no "best saving" badge, and a caution
+//      banner always comes with the results.
+import { STORES, type StoreId } from "./pharmacyLinks";
+import type { StoreAggregate } from "./priceReports";
+import type { Product, ProductGroup } from "./shardTypes";
+import type { Release } from "./types";
+
+export const ESTABLISHED_MANUFACTURERS = [
+  "Sun Pharma", "Cipla", "Dr. Reddy", "Mankind", "Alkem", "Lupin", "Torrent", "Zydus", "Intas", "Abbott", "GSK",
+  "GlaxoSmithKline", "Pfizer", "Sanofi", "Micro Labs", "Aristo", "MacLeods", "Glenmark", "Ipca", "USV", "Emcure",
+  "Alembic", "Biocon", "AstraZeneca", "Novartis",
+];
+
+const tokens = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const LIST = ESTABLISHED_MANUFACTURERS.map(tokens);
+
+/**
+ * "Sun Pharmaceutical Industries Ltd" is Sun Pharma; "Glaxo SmithKline Pharmaceuticals Ltd" is GlaxoSmithKline;
+ * "Plusvision" is not USV. Words must match in order, each maker word starting with the list word.
+ */
+export function isEstablished(manufacturer: string): boolean {
+  const m = tokens(manufacturer);
+  if (m.length === 0) return false;
+  const joined = m.join("");
+  return LIST.some((want) => {
+    if (want.length === 1 && want[0].length >= 6 && joined.startsWith(want[0])) return true; // "glaxo smithkline"
+    for (let i = 0; i + want.length <= m.length; i++) {
+      if (want.every((w, j) => (j === want.length - 1 ? m[i + j].startsWith(w) : m[i + j] === w))) return true;
+    }
+    return false;
+  });
+}
+
+export const CAUTION_TEXT = "Consult your doctor before switching brands for this medication.";
+const MODIFIED: Release[] = ["sustained", "delayed", "dispersible", "dissolving"];
+
+export type Alternative = {
+  product: Product;
+  /** False when priced in a different unit from the reference: then no saving is ever shown */
+  comparable: boolean;
+  /** Positive when cheaper than the reference, per unit, in rupees */
+  savingPerUnit: number | null;
+  savingPercent: number | null;
+  savingPerMonth: number | null;
+};
+
+export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
+
+export type StoreRow = {
+  store: StoreId | "local";
+  name: string;
+  url: string | null;
+  /** What we know about the price at this store */
+  price:
+    | { kind: "mrp"; value: number; asOf: string }
+    | { kind: "cached"; value: number; observedAt: string; ageDays: number }
+    | { kind: "community"; unitPrice: number; count: number; lastReportedAt: string }
+    | { kind: "unknown" };
+  /** Per-pack saving against the printed MRP, only from an observed or reported price */
+  savingVsMrp: number | null;
+};
+
+export type Comparison = {
+  group: ProductGroup;
+  caution: { nti: boolean; modifiedRelease: boolean; text: string | null };
+  tier1: { product: Product; stores: StoreRow[] } | null;
+  tier2: Alternative[];
+  tier3: { janAushadhi: Alternative[]; chains: Alternative[] };
+  /** The cheapest comparable alternative, when a badge is allowed at all */
+  bestSavingId: string | null;
+};
+
+export type CompareOptions = {
+  /** Tier 2: only the established manufacturers (default: all brands) */
+  establishedOnly?: boolean;
+  /** Units taken per day, for a monthly figure */
+  perDay?: number;
+  /** Date label for catalogue MRPs, e.g. "Nov 2022" */
+  mrpAsOf?: string;
+  cached?: CachedPrice[];
+  community?: StoreAggregate[];
+  now?: Date;
+};
+
+const CACHE_TTL_DAYS = 7;
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+function alternative(p: Product, ref: Product | null, perDay?: number): Alternative {
+  const comparable = Boolean(ref && ref.unitType === p.unitType && ref.unitPrice !== null && p.unitPrice !== null);
+  if (!comparable || !ref || ref.unitPrice === null || p.unitPrice === null) {
+    return { product: p, comparable, savingPerUnit: null, savingPercent: null, savingPerMonth: null };
+  }
+  const per = round2(ref.unitPrice - p.unitPrice);
+  return {
+    product: p,
+    comparable: true,
+    savingPerUnit: per,
+    savingPercent: ref.unitPrice > 0 ? Math.round((per / ref.unitPrice) * 100) : null,
+    savingPerMonth: perDay && perDay > 0 ? round2(per * perDay * 30) : null,
+  };
+}
+
+/** Cheapest first; products without a price go last; ties by name so the order never jumps around. */
+const byUnitPrice = (a: Product, b: Product) => (a.unitPrice ?? Infinity) - (b.unitPrice ?? Infinity) || a.name.localeCompare(b.name);
+
+export function storeRows(product: Product, opts: Pick<CompareOptions, "cached" | "community" | "now" | "mrpAsOf"> = {}): StoreRow[] {
+  const now = opts.now ?? new Date();
+  const rows: StoreRow[] = [
+    {
+      store: "local",
+      name: "Local pharmacy (printed MRP)",
+      url: null,
+      price: product.mrp > 0 ? { kind: "mrp", value: product.mrp, asOf: opts.mrpAsOf ?? "" } : { kind: "unknown" },
+      savingVsMrp: null,
+    },
+  ];
+  for (const store of STORES) {
+    const cached = (opts.cached ?? [])
+      .filter((c) => c.productId === product.id && c.store === store.id)
+      .map((c) => ({ ...c, ageDays: Math.floor((now.getTime() - Date.parse(c.observedAt)) / 86_400_000) }))
+      .filter((c) => c.ageDays >= 0 && c.ageDays <= CACHE_TTL_DAYS && c.sellingPrice > 0)
+      .sort((a, b) => a.ageDays - b.ageDays)[0];
+    const reported = (opts.community ?? []).find((c) => c.store === store.name);
+    let price: StoreRow["price"] = { kind: "unknown" };
+    let saving: number | null = null;
+    if (cached) {
+      price = { kind: "cached", value: cached.sellingPrice, observedAt: cached.observedAt, ageDays: cached.ageDays };
+      saving = product.mrp > 0 ? round2(product.mrp - cached.sellingPrice) : null;
+    } else if (reported) {
+      price = { kind: "community", unitPrice: reported.medianUnitPrice, count: reported.count, lastReportedAt: reported.lastReportedAt };
+      saving = product.unitPrice !== null ? round2((product.unitPrice - reported.medianUnitPrice) * product.unitCount) : null;
+    }
+    rows.push({ store: store.id, name: store.name, url: store.searchUrl(product.name), price, savingVsMrp: saving });
+  }
+  return rows;
+}
+
+/**
+ * Arrange one equivalence group into the three tiers.
+ * `referenceId` is the product the person searched for (a brand, or an official generic); null for a composition.
+ */
+export function compareGroup(group: ProductGroup, referenceId: string | null, opts: CompareOptions = {}): Comparison {
+  const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
+  const others = group.products.filter((p) => p.id !== ref?.id);
+  const alt = (p: Product) => alternative(p, ref, opts.perDay);
+
+  const tier2 = others
+    .filter((p) => p.source === "brand" && (!opts.establishedOnly || isEstablished(p.manufacturer)))
+    .sort(byUnitPrice)
+    .map(alt);
+  const janAushadhi = others.filter((p) => p.source === "pmbi").sort(byUnitPrice).map(alt);
+  const chains = others.filter((p) => p.source === "chain").sort(byUnitPrice).map(alt);
+
+  const nti = group.nti;
+  const modifiedRelease = MODIFIED.includes(group.release);
+  const careful = nti || modifiedRelease;
+
+  let bestSavingId: string | null = null;
+  if (!careful && ref) {
+    const best = [...tier2, ...janAushadhi, ...chains]
+      .filter((a) => a.comparable && a.savingPerUnit !== null && a.savingPerUnit > 0)
+      .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
+    bestSavingId = best?.product.id ?? null;
+  }
+
+  return {
+    group,
+    caution: { nti, modifiedRelease, text: careful ? CAUTION_TEXT : null },
+    tier1: ref && ref.source !== "pmbi" ? { product: ref, stores: storeRows(ref, opts) } : null,
+    tier2,
+    tier3: { janAushadhi, chains },
+    bestSavingId,
+  };
+}

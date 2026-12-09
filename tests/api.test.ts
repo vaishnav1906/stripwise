@@ -167,7 +167,8 @@ describe("the lookup endpoint", () => {
     lookupMock.mockReset();
     resetLimits();
     delete process.env.LOOKUP_DISABLED;
-    delete process.env.LOOKUP_SOURCES;
+    process.env.LOOKUP_SOURCES = "apollo"; // the mocked source
+    process.env.ENABLE_LIVE_SCRAPER = "true";
   });
 
   it("streams steps and then the answer", async () => {
@@ -214,6 +215,21 @@ describe("the lookup endpoint", () => {
     const post = await call("/api/lookup?q=Pan", { method: "POST", ip: "5.5.5.5" });
     expect(post.res.statusCode).toBe(405);
     expect(lookupMock).not.toHaveBeenCalled();
+  });
+
+  it("is OFF unless ENABLE_LIVE_SCRAPER is exactly 'true', and never starts a browser then", async () => {
+    for (const value of [undefined, "false", "1", "TRUE", "yes"]) {
+      if (value === undefined) delete process.env.ENABLE_LIVE_SCRAPER;
+      else process.env.ENABLE_LIVE_SCRAPER = value;
+      const { last, res } = await call("/api/lookup?q=Pan", { ip: `9.9.9.${value?.length ?? 0}` });
+      expect(res.statusCode).toBe(200);
+      expect(last).toMatchObject({ type: "result", status: "disabled" });
+    }
+    expect(lookupMock).not.toHaveBeenCalled();
+    const { liveScraperEnabled } = await import("../api/lookup");
+    expect(liveScraperEnabled({ ENABLE_LIVE_SCRAPER: "true" } as never)).toBe(true);
+    expect(liveScraperEnabled({ ENABLE_LIVE_SCRAPER: "true", LOOKUP_DISABLED: "1" } as never)).toBe(false);
+    expect(liveScraperEnabled({} as never)).toBe(false);
   });
 
   it("can be switched off", async () => {

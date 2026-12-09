@@ -7,6 +7,16 @@ import { findForm } from "../../src/lib/normalise";
 import { cell, column, money, readTable, shortId, yes } from "./columns";
 import type { SourceKind, SourceRow } from "./types";
 
+/** Generic pharmacy chains whose own products appear inside branded catalogues */
+const CHAINS: [RegExp, string][] = [
+  [/davaindia|dava india/i, "DavaIndia"],
+  [/zeelab/i, "Zeelab"],
+  [/stayhappi|stay happi/i, "StayHappi"],
+];
+export function chainOf(text: string): string | undefined {
+  return CHAINS.find(([re]) => re.test(text))?.[1];
+}
+
 export type CatalogOptions = { sourceName: string; sourceDate: string; kind?: SourceKind; chain?: string };
 
 export function rowsFromBrandCsv(text: string, opts: CatalogOptions): SourceRow[] {
@@ -34,12 +44,12 @@ export function rowsFromBrandCsv(text: string, opts: CatalogOptions): SourceRow[
     const compositionMaybeTruncated = iComp2 >= 0 && cell(r, iComp) !== "" && cell(r, iComp2) !== "";
     const unitSize = cell(r, iPack);
     const maker = cell(r, iMaker) || undefined;
-    const chain = cell(r, iChain) || opts.chain;
+    const chain = cell(r, iChain) || opts.chain || chainOf(`${maker ?? ""} ${name}`);
     // the form is in the brand name ("Dolo 650 Tablet") or the pack label ("strip of 15 tablets")
     const formHint = findForm(`${name} ${unitSize} ${cell(r, iType)}`)?.form;
     return {
-      source: kind,
-      id: `${prefix}-${shortId(`${chain ?? ""}|${name}|${maker ?? ""}|${unitSize}`)}`,
+      source: chain ? "chain" : kind,
+      id: `${chain ? "ch" : prefix}-${shortId(`${chain ?? ""}|${name}|${maker ?? ""}|${unitSize}`)}`,
       rowNumber: i + 2,
       name,
       composition,

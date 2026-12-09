@@ -1,0 +1,101 @@
+// Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
+// keeps them for offline use. Nothing here is personal: the files are the same for everyone.
+import { shardOf } from "./canonical";
+import { namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
+
+export type FetchJson = (path: string) => Promise<unknown>;
+
+const defaultFetch: FetchJson = async (path) => {
+  const res = await fetch(path);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Couldn't load ${path} (${res.status})`);
+  return res.json();
+};
+
+export type NameHit = { name: string; id: string; shard: string };
+
+/** A data source: real files in the app, an in-memory map in the tests. */
+export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/data") {
+  const cache = new Map<string, Promise<unknown>>();
+  const load = <T>(path: string): Promise<T | null> => {
+    let p = cache.get(path);
+    if (!p) {
+      p = fetchJson(`${base}/${path}`).catch((err) => {
+        cache.delete(path); // a failed load can be retried
+        throw err;
+      });
+      cache.set(path, p);
+    }
+    return p as Promise<T | null>;
+  };
+
+  async function shard(name: string): Promise<ShardFile | null> {
+    if (!/^[0-9a-z]{2}$/.test(name)) return null;
+    const file = await load<ShardFile>(`shards/${name}.json`);
+    if (file && file.v !== SHARD_VERSION) throw new Error("The medicine data was updated. Please reload the page.");
+    return file;
+  }
+
+  /** Every product with exactly this canonical key, or null when the catalogue has none. */
+  async function group(key: string): Promise<ProductGroup | null> {
+    const file = await shard(shardOf(key));
+    const g = file?.g[key];
+    if (!g) return null;
+    const [descriptor, form, release, nti, items] = g;
+    return { key, descriptor, form, release, nti: nti === 1, products: items.map(toProduct) };
+  }
+
+  /** The product with this id, and its group: the name index says which shard to look in. */
+  async function product(id: string, shardName: string): Promise<{ product: Product; group: ProductGroup } | null> {
+    const file = await shard(shardName);
+    if (!file) return null;
+    for (const key of Object.keys(file.g)) {
+      const item = file.g[key][4].find((i) => i[0] === id);
+      if (item) {
+        const grp = await group(key);
+        return grp ? { product: toProduct(item), group: grp } : null;
+      }
+    }
+    return null;
+  }
+
+  async function namesFor(query: string): Promise<NameEntry[]> {
+    const two = namePrefix(query);
+    if (!two) return [];
+    const file = await load<NamesFile>(`names/${two}.json`);
+    if (!file) return [];
+    if ("n" in file) return file.n;
+    // a big file is split by one more letter
+    const three = namePrefix(query, 3);
+    if (!three || !file.split.includes(three)) return three ? [] : [];
+    const part = await load<NamesFile>(`names/${three}.json`);
+    return part && "n" in part ? part.n : [];
+  }
+
+  /**
+   * Brand and chain names starting with what was typed ("dolo 6" finds "Dolo 650 Tablet").
+   * Matching ignores case, spaces and punctuation, so "pan40" finds "Pan 40".
+   */
+  async function searchNames(query: string, limit = 20): Promise<NameHit[]> {
+    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (q.length < 2) return [];
+    const entries = await namesFor(query);
+    const hits: NameHit[] = [];
+    for (const [name, id, shardName] of entries) {
+      if (name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(q)) {
+        hits.push({ name, id, shard: shardName });
+        if (hits.length >= limit) break;
+      }
+    }
+    return hits;
+  }
+
+  const manifest = () => load<Manifest>("manifest.json");
+
+  return { shard, group, product, searchNames, manifest };
+}
+
+export type ShardReader = ReturnType<typeof createShardReader>;
+
+/** The app's shared reader. */
+export const shards = createShardReader();

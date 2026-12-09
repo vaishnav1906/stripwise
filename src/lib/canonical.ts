@@ -53,3 +53,13 @@ export function canonicalKey(p: Parsed): string | null {
   const d = canonicalDescriptor(p);
   return d === null ? null : hash(d);
 }
+
+/** The key for a descriptor: lets the build guard prove every shard group's key matches its composition. */
+export function keyFromDescriptor(descriptor: string): string {
+  return hash(descriptor);
+}
+
+/** Which shard file holds a key: its last two characters (the low digits of the hash are evenly spread). */
+export function shardOf(key: string): string {
+  return key.slice(-2);
+}

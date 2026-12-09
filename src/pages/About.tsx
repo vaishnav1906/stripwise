@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
+import { BRANDS_CREDIT, LISTED_MRP_LABEL } from "../lib/sources";
 import { useTitle } from "../lib/useTitle";
 
 const REPO = "https://github.com/vaishnav1906/stripwise";
@@ -30,8 +31,15 @@ export default function About() {
           <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">See the official list</a>. We reproduce it as published and
           credit PMBI. StripWise is independent and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
         </p>
+        <p>
+          Brand names, manufacturers and their listed MRPs come from the{" "}
+          <a href={BRANDS_CREDIT.url} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.name}</a> by {BRANDS_CREDIT.author}, licensed{" "}
+          <a href={BRANDS_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.licence}</a>. These are the{" "}
+          <strong>{LISTED_MRP_LABEL}</strong>, not today's shop prices. {BRANDS_CREDIT.changes} Our derived medicine data is shared
+          under the same {BRANDS_CREDIT.licence} licence.
+        </p>
         <p className="small muted" style={{ marginBottom: 0 }}>
-          Prices change. The official price is for Jan Aushadhi Kendras. What other shops charge for brands comes from your own strip.
+          Prices change. The official price is for Jan Aushadhi Kendras. What a shop charges you today is printed on your strip.
         </p>
       </section>
 

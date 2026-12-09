@@ -1,6 +1,6 @@
 // StripWise service worker: makes the app installable and quick to open. It only keeps the app's own files.
 // The live lookup (/api/) and every other site always go straight to the network.
-const CACHE = "stripwise-shell-v1";
+const CACHE = "stripwise-shell-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.ico"];
 
 self.addEventListener("install", (event) => {
@@ -38,6 +38,19 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match("/", { ignoreVary: true })),
+    );
+    return;
+  }
+
+  // medicine data files: the newest copy when online (the data is rebuilt under the same names), the saved one offline
+  if (url.pathname.startsWith("/data/")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          keep(event, req, res);
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreVary: true })),
     );
     return;
   }

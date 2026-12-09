@@ -18,6 +18,26 @@ Live: https://stripwise-weld.vercel.app
 - **My medicines** (stored only in your browser), a monthly cost view, and a print sheet "Show my pharmacist".
 - Coverage table, a front/back "how to read a strip" illustration, an About page, redirects for old addresses, and an installable web app.
 
+## Data
+
+| Source | What | Date | Licence |
+| --- | --- | --- | --- |
+| [Jan Aushadhi product and MRP list](https://janaushadhi.gov.in/product-portfolio/product-mrp-list), PMBI | official generics and prices | download date | PMBI terms (permission requested) |
+| [A-Z Medicine Dataset of India](https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india), Shudhanshu Singh | brands, manufacturers, listed MRPs | Nov 2022 | CC BY-SA 4.0 |
+
+Every row passes the same normaliser gate as the app. Rows it can't read with confidence are quarantined with a
+reason and never offered as equivalents (`build-reports/ingestion-summary.json`). The catalogue has only two
+composition columns, so a two-ingredient row is used only when the product name confirms it.
+
+The result is published as small static files the app fetches on demand: `public/data/shards/*.json` (products
+grouped by exact composition, ~1,300 files, median ~2 KB gzipped), `public/data/names/*.json` (brand search index)
+and `public/data/manifest.json`. **The branded data in `public/data/` is CC BY-SA 4.0** (derived from the Kaggle
+dataset; see `public/data/LICENSE.md`); the code is MIT. The raw CSVs stay out of git.
+
+```bash
+npm run data -- --as-of=YYYY-MM-DD --brands-as-of=2022-11
+```
+
 ## Data and legal posture
 
 Prices come from the Jan Aushadhi product and MRP list published by PMBI, with the source and "as of" date shown everywhere. PMBI's copyright terms ask for written permission before reproduction; a draft request is in [docs/permission-request.md](docs/permission-request.md). **Do not treat permission as granted until PMBI replies.** The pharmacy site used by the live lookup has not had its terms of service reviewed beyond `robots.txt`; the lookup can be switched off with `LOOKUP_DISABLED=1`.
@@ -42,8 +62,9 @@ To use real prices, download the official CSV from the Jan Aushadhi "Product MRP
 
 | Variable | Effect |
 | --- | --- |
-| `LOOKUP_DISABLED=1` | turns the live lookup off |
-| `LOOKUP_SOURCES` | comma list of sources (`medplus`, `apollo`); production uses `medplus` |
+| `ENABLE_LIVE_SCRAPER=true` | turns the live lookup ON (off by default; e.g. in `.env.local` for a local demo) |
+| `LOOKUP_DISABLED=1` | forces the live lookup off |
+| `LOOKUP_SOURCES` | comma list of sources (`medplus`, `apollo`); default `medplus` |
 
 ## Architecture
 

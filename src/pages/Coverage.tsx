@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
+import { BRANDS_CREDIT, LISTED_MRP_LABEL, PMBI_CREDIT } from "../lib/sources";
 import { useTitle } from "../lib/useTitle";
 
 export default function Coverage() {
@@ -45,6 +46,25 @@ export default function Coverage() {
         </div>
         <p className="small muted" style={{ marginBottom: 0 }}>
           “Without a price” means the official list says the price is still being processed. Groups are the official Jan Aushadhi groups.
+        </p>
+      </section>
+
+      <section className="card" id="sources" data-testid="sources">
+        <h2>Sources and licences</h2>
+        <ul>
+          <li>
+            <strong>Official generics and prices:</strong>{" "}
+            <a href={PMBI_CREDIT.url} target="_blank" rel="noopener noreferrer">{PMBI_CREDIT.name}</a>, {PMBI_CREDIT.author}, as of {asOfText()}.
+          </li>
+          <li>
+            <strong>Brands and manufacturers:</strong>{" "}
+            <a href={BRANDS_CREDIT.url} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.name}</a> by {BRANDS_CREDIT.author},{" "}
+            <a href={BRANDS_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.licence}</a>. Prices shown from it are the{" "}
+            {LISTED_MRP_LABEL}. {BRANDS_CREDIT.changes} The derived data is shared under {BRANDS_CREDIT.licence}.
+          </li>
+        </ul>
+        <p className="small muted" style={{ marginBottom: 0 }}>
+          StripWise is independent and not affiliated with any of these sources or with any pharmacy.
         </p>
       </section>
     </div>
