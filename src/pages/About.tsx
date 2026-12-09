@@ -63,7 +63,7 @@ export default function About() {
         </p>
         <ul>
           <li>It first reads the site's <code>robots.txt</code> and obeys it, identifies itself as <code>StripWiseBot</code>, and stops at the first sign of a block. It never tries to get around one.</li>
-          <li>Prices read live are the pharmacy's listing and are <strong>not verified</strong>. Right now one source is used: Apollo Pharmacy.</li>
+          <li>Prices read live are the pharmacy's listing and are <strong>not verified</strong>. Right now one source is used: MedPlus Mart.</li>
           <li>If it can't find the medicine, you get a “sorry” message and other ways to check: short Google searches, a question you can paste into any AI, or your own strip.</li>
           <li>Answers are kept for a few hours to avoid asking the pharmacy again and again.</li>
         </ul>

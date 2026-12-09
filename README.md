@@ -43,7 +43,7 @@ To use real prices, download the official CSV from the Jan Aushadhi "Product MRP
 | Variable | Effect |
 | --- | --- |
 | `LOOKUP_DISABLED=1` | turns the live lookup off |
-| `LOOKUP_SOURCES` | comma list of sources, default `apollo` |
+| `LOOKUP_SOURCES` | comma list of sources (`medplus`, `apollo`); production uses `medplus` |
 
 ## Architecture
 
@@ -51,7 +51,7 @@ React 19 + Vite + TypeScript, MiniSearch for search, a structured normaliser (`s
 
 ## Limitations
 
-The live lookup runs on Vercel (Mumbai region), but Apollo's search page shows its menu and no products to our server-side visit (HTTP 200, no block page), while the same search from a home connection returns products. We treat that as "no result" and show the graceful "sorry" screen; we do not disguise the visit to get around it. Options: another source, an official data feed, or running the lookup from a different host. Photo reading is only as good as the photo and is always shown for confirmation.
+The live lookup uses **MedPlus Mart** (its `robots.txt` allows search and product pages). Apollo Pharmacy is also built in, but its search page shows no products to a server-side visit, so it is off by default; 1mg, PharmEasy and Netmeds disallow their search pages for robots, so they are not used. **MedPlus's terms say content may not be reproduced without written authorization**: a written request for permission should be sent before relying on this feature publicly, and it can be turned off with `LOOKUP_DISABLED=1`. Photo reading is only as good as the photo and is always shown for confirmation.
 
 
 Only the official Jan Aushadhi range is covered, not every medicine in India. Brand-to-composition data comes only from the live lookup or your strip. The "caution" list is illustrative, not complete.

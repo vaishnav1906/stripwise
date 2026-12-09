@@ -31,7 +31,7 @@ describe("formatting", () => {
     expect(rupees(1234.5)).toBe("₹1,234.50");
     expect(rupees(1234567.8)).toBe("₹12,34,567.80");
     expect(rupeesShort(6)).toBe("₹6");
-    expect(rupeesShort(6.6)).toBe("₹6.6");
+    expect(rupeesShort(6.6)).toBe("₹6.60");
     expect(perUnitText(0.6, "tablet")).toBe("₹0.6 per tablet");
     expect(perUnitText(null, "tablet")).toBe("—");
   });

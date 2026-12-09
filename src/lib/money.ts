@@ -1,6 +1,7 @@
 import type { PackUnit } from "./types";
 
 const inr = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const inr2 = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const inrShort = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
 /** ₹1,234.50 */
@@ -8,9 +9,10 @@ export function rupees(n: number): string {
   return `₹${inr.format(round2(n))}`;
 }
 
-/** ₹6 or ₹6.60 (no needless zeros) */
+/** ₹6 for whole rupees, otherwise always two decimals: ₹6.60 */
 export function rupeesShort(n: number): string {
-  return `₹${inrShort.format(round2(n))}`;
+  const v = round2(n);
+  return Number.isInteger(v) ? `₹${inrShort.format(v)}` : `₹${inr2.format(v)}`;
 }
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
