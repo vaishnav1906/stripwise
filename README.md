@@ -51,7 +51,7 @@ React 19 + Vite + TypeScript, MiniSearch for search, a structured normaliser (`s
 
 ## Limitations
 
-The live lookup runs on Vercel but, as deployed, Apollo currently returns no result from Vercel's servers for the test query (it worked from a home connection), so the app shows the graceful "sorry" screen. Photo reading is only as good as the photo and is always shown for confirmation.
+The live lookup runs on Vercel (Mumbai region), but Apollo's search page shows its menu and no products to our server-side visit (HTTP 200, no block page), while the same search from a home connection returns products. We treat that as "no result" and show the graceful "sorry" screen; we do not disguise the visit to get around it. Options: another source, an official data feed, or running the lookup from a different host. Photo reading is only as good as the photo and is always shown for confirmation.
 
 
 Only the official Jan Aushadhi range is covered, not every medicine in India. Brand-to-composition data comes only from the live lookup or your strip. The "caution" list is illustrative, not complete.

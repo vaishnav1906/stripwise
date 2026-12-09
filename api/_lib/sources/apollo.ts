@@ -51,8 +51,7 @@ export const apollo: Source = {
       }
       if (found.length === 0) {
         ctx.emit({ type: "step", id: "search", label: `Searching ${NAME}`, state: "done", detail: "No results" });
-        const peek = text.replace(/\s+/g, " ").trim().slice(0, 140);
-        return { status: "not_found", message: `${NAME} has no result for that name. [diag: http ${response?.status() ?? "?"}, title "${title}", text "${peek}"]` };
+        return { status: "not_found", message: `${NAME} showed no results for that name to this automated visit.` };
       }
       ctx.emit({ type: "step", id: "search", label: `Searching ${NAME}`, state: "done", detail: `${found.length} result${found.length > 1 ? "s" : ""}` });
 
