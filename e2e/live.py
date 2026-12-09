@@ -112,6 +112,21 @@ with sync_playwright() as p:
         check(f"[{label}] live box hidden while live lookup is off", page.locator("[data-testid=live-lookup]").count() == 0)
         check(f"[{label}] other ways to check still shown", page.locator("[data-testid=ask-ai]").count() == 1 and page.locator("[data-testid=use-strip]").count() == 1)
 
+        # every example on the home page finds something, and searching again from the Search tab never jumps to
+        # "isn't in our list yet" while the brand search is still running
+        page.goto(BASE + "/", wait_until="networkidle")
+        examples = page.locator(".tries a").all_inner_texts()
+        for ex in examples:
+            page.goto(BASE + "/", wait_until="networkidle")
+            page.click(f".tries a:has-text('{ex}')")
+            page.wait_for_function("() => !/Searching/.test(document.querySelector('[data-testid=result-count]')?.textContent || 'Searching') || location.pathname !== '/search'", timeout=20000)
+            check(f"[{label}] home example '{ex}' has results", page.url.split("?")[0].endswith("/search") and page.locator("[data-testid=brand-card], [data-testid=generic-results] li").count() > 0, page.url)
+        page.goto(BASE + "/search", wait_until="networkidle")
+        box = page.locator("main form[role=search] input").first
+        box.fill("Dolo 650"); box.press("Enter")
+        page.wait_for_selector("[data-testid=brand-card], [data-testid=not-listed]", timeout=20000)
+        check(f"[{label}] search again from the Search tab finds Dolo 650", page.locator("[data-testid=brand-card]").count() > 0 and "/lookup" not in page.url, page.url)
+
         # photo: read on device, confirm, match; nothing is uploaded
         page.goto(BASE + "/photo", wait_until="networkidle")
         sent = []

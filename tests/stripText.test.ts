@@ -9,6 +9,8 @@ import {
   findCompositionLines,
   findPackQty,
   findPrice,
+  findStripForm,
+  saltAndNearbyStrength,
   guessFromText,
   saltVocabulary,
 } from "../src/lib/stripText";
@@ -77,5 +79,26 @@ describe("price and pack", () => {
 
   it("brand candidates favour a word printed with a strength", () => {
     expect(findBrandWords("Scan QR code\nSTORVAS 10MG 15T\nManufactured in India", vocab)[0]).toBe("storvas");
+  });
+});
+
+describe("camera shots (blurrier than a photo)", () => {
+  // what the reader produced from a 1080p video frame of the same strip
+  const camera = readFileSync("tests/fixtures/ocr-storvas-10-camera.txt", "utf8");
+
+  it("salt read most often + the strength next to it, when no line reads cleanly", () => {
+    expect(guessFromText(camera, vocab).composition).toBe("Atorvastatin 10 mg");
+    expect(saltAndNearbyStrength(camera, vocab, "tablet")).toBe("Atorvastatin 10 mg");
+  });
+
+  it("a stray form word in the noise doesn't beat the form printed again and again", () => {
+    expect(findStripForm("Gel xx\nfilm coated tablet\nAtorvastatin Tablets\nper 15 Tablets")).toBe("tablet");
+    expect(findStripForm("Diclofenac Gel 1% w/w\n30 g gel tube")).toBe("gel");
+    expect(findStripForm("tab cap inj")).toBeNull(); // short words are too easy to misread
+    expect(guessFromText(camera, vocab).form).toBe("tablet");
+  });
+
+  it("label words never count as a salt", () => {
+    expect(correctWord("products", vocab)).toBeNull();
   });
 });

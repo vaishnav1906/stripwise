@@ -4,7 +4,7 @@
 //   - only lines with a recognised salt AND a strength count, and junk after the strength is dropped;
 //   - strips repeat their text, so the reading seen most often wins;
 //   - everything is a SUGGESTION the person confirms before anything is matched.
-import { describeComposition, findForm, findStrengths, parseMedicine } from "./normalise";
+import { describeComposition, findStrengths, formatStrength, FORMS, parseMedicine } from "./normalise";
 import type { Form } from "./types";
 
 export type StripGuess = {
@@ -46,6 +46,7 @@ const NOT_SALT = new Set([
   "extended", "sustained", "modified", "delayed", "resistant", "gastro", "dispersible", "chewable", "syrup", "suspension",
   "solution", "injection", "infusion", "drops", "cream", "ointment", "lotion", "powder", "sachet", "granules", "spray",
   "inhaler", "excipients", "colour", "flavour", "flavoured", "water", "sugar", "base", "plain", "strip", "bottle", "oral",
+  "product", "products", "authenticity", "registered", "manufactured", "temperature", "moisture", "physician", "directed",
 ]);
 
 export function saltVocabulary(saltNames: Iterable<string>): SaltVocabulary {
@@ -200,9 +201,64 @@ export function findCompositionLines(text: string, vocab?: SaltVocabulary): stri
   return out.slice(0, 6);
 }
 
+/**
+ * The form printed on a strip, by vote: photos of foil produce stray words ("Gel" out of noise), but the real form
+ * is printed several times ("film coated tablet", "Atorvastatin Tablets", "per 15 Tablets"). Abbreviations ("tab",
+ * "cap", "inj") don't count: they are too easy to produce by misreading. Tablets and capsules (nearly every strip)
+ * win over another form unless that form is clearly printed more often.
+ */
+export function findStripForm(text: string): Form | null {
+  const votes = new Map<Form, number>();
+  for (const [re, form] of FORMS) {
+    const g = new RegExp(re.source, "gi");
+    for (const m of text.matchAll(g)) if (!/^\s*(?:tabs?|caps?|inj)\.?\s*$/i.test(m[0])) votes.set(form, (votes.get(form) ?? 0) + 1);
+  }
+  if (votes.size === 0) return null;
+  const ranked = [...votes.entries()].sort((a, b) => b[1] - a[1]);
+  const solid = ranked.find(([f]) => f === "tablet" || f === "capsule");
+  if (solid && ranked[0][1] < solid[1] * 2) return solid[0];
+  return ranked[0][0];
+}
+
+/**
+ * Fallback for blurry photos where no line reads cleanly as "salt + strength": the salt read most often anywhere on
+ * the strip ("Atorvastatin Tablet" is usually printed big, several times), with the strength from a line that starts
+ * like that salt ("Ator IS; 10mg"). Single-ingredient only; the person still confirms it before anything is matched.
+ */
+export function saltAndNearbyStrength(text: string, vocab: SaltVocabulary, form: Form): string {
+  const votes = new Map<string, number>();
+  for (const line of text.split(/\r?\n/)) {
+    if (NOISE.test(line)) continue;
+    for (const tok of line.split(/[^A-Za-z]+/)) {
+      const w = correctWord(tok, vocab);
+      if (w) votes.set(w, (votes.get(w) ?? 0) + 1);
+    }
+  }
+  // generic words that are part of many salt names ("calcium", "sodium", "hydrochloride") don't name a medicine
+  const ranked = [...votes.entries()].filter(([w]) => !SALT_PARTS.has(w)).sort((a, b) => b[1] - a[1]);
+  // the top few, in order: the first with a strength printed next to it wins
+  for (const [salt] of ranked.slice(0, 3)) {
+    const stem = salt.slice(0, 4);
+    for (const line of text.split(/\r?\n/)) {
+      if (NOISE.test(line) || !line.toLowerCase().split(/[^a-z]+/).some((w) => w.length >= 4 && w.startsWith(stem))) continue;
+      const st = findStrengths(line)[0];
+      if (!st) continue;
+      const p = parseMedicine(`${salt} ${formatStrength(st)}`, form);
+      if (p.components.length === 1 && p.components[0].strength) return describeComposition(p);
+    }
+  }
+  return "";
+}
+
+const SALT_PARTS = new Set([
+  "calcium", "sodium", "potassium", "magnesium", "hydrochloride", "hydrobromide", "sulphate", "sulfate", "phosphate",
+  "acetate", "citrate", "maleate", "tartrate", "besylate", "besilate", "mesylate", "succinate", "fumarate", "bromide",
+  "chloride", "acid", "oxide", "dioxide", "titanium", "trihydrate", "monohydrate", "dihydrate", "anhydrous", "hyclate",
+]);
+
 export function guessFromText(text: string, vocab?: SaltVocabulary): StripGuess {
   const lines = findCompositionLines(text, vocab);
-  const form = findForm(text)?.form ?? null;
+  const form = findStripForm(text);
   let composition = lines.slice(0, 4).join(" + ");
   if (vocab && lines.length > 0) {
     // the same composition is usually printed several times: take the reading seen most often, written cleanly
@@ -216,6 +272,7 @@ export function guessFromText(text: string, vocab?: SaltVocabulary): StripGuess 
     const best = [...votes.entries()].sort((a, b) => b[1] - a[1])[0];
     if (best) composition = best[0];
   }
+  if (vocab && !composition) composition = saltAndNearbyStrength(text, vocab, form ?? "tablet");
   return {
     composition,
     form,

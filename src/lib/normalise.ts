@@ -97,7 +97,7 @@ export function canonicalSalt(raw: string): string {
 
 // ---------------------------------------------------------------- forms and release types
 
-const FORMS: [RegExp, Form][] = [
+export const FORMS: [RegExp, Form][] = [
   // oral films and mouth-dissolving strips: a different form from tablets ("Ondansetron 4mg Oral Disintegrating Strips")
   [/\b(?:oral(?:ly)?\s+)?(?:disintegrating|dissolving)\s+(?:strips?|films?)\b|\boral\s+(?:thin\s+)?films?\b/i, "film"],
   [/\b(?:eye|ear|nasal|oral)?\s*drops?\b/i, "drops"],

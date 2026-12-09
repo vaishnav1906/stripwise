@@ -10,8 +10,11 @@
 export type Frame = { x: number; y: number; w: number; h: number };
 export type Rect = { x: number; y: number; w: number; h: number };
 
-/** The viewfinder drawn on the camera: a wide band across the middle, where a strip's composition line fits. */
-export const VIEWFINDER: Frame = { x: 0.06, y: 0.3, w: 0.88, h: 0.4 };
+/**
+ * The viewfinder drawn on the camera: a large box the whole strip fits in. Only the background around it is cropped
+ * away: the brand, composition and price sticker can be anywhere on a strip, so all of it is read.
+ */
+export const VIEWFINDER: Frame = { x: 0.04, y: 0.12, w: 0.92, h: 0.76 };
 
 /** Pixel rectangle for a frame, grown by `margin` (fraction of the frame) on each side and kept inside the image. */
 export function cropRect(width: number, height: number, frame: Frame, margin = 0.06): Rect {

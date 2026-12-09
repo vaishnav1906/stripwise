@@ -113,10 +113,13 @@ function Viewfinder({ onCapture, onCancel, onError }: { onCapture: (s: Source) =
     let stream: MediaStream | null = null;
     let stopped = false;
     navigator.mediaDevices
-      ?.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
+      ?.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false })
       .then((s) => {
         if (stopped) return s.getTracks().forEach((tr) => tr.stop());
         stream = s;
+        // keep the strip in focus where the camera allows it
+        const track = s.getVideoTracks()[0];
+        void track?.applyConstraints({ advanced: [{ focusMode: "continuous" } as MediaTrackConstraintSet] }).catch(() => {});
         if (video.current) {
           video.current.srcObject = s;
           void video.current.play().then(() => setReady(true), () => setReady(true));
@@ -129,9 +132,23 @@ function Viewfinder({ onCapture, onCancel, onError }: { onCapture: (s: Source) =
     };
   }, [onError]);
 
-  const capture = () => {
+  const [busy, setBusy] = useState(false);
+  const capture = async () => {
     const v = video.current;
-    if (!v || !v.videoWidth) return;
+    if (!v || !v.videoWidth || busy) return;
+    setBusy(true);
+    // a real still photo (full sensor resolution, focused) where the browser can take one: a frame of the video
+    // preview is much smaller and blurrier, and small print on foil doesn't survive it
+    const track = (v.srcObject as MediaStream | null)?.getVideoTracks()[0];
+    const IC = (window as unknown as { ImageCapture?: new (t: MediaStreamTrack) => { takePhoto(): Promise<Blob> } }).ImageCapture;
+    if (IC && track) {
+      try {
+        const still = await new IC(track).takePhoto();
+        if (still.size > 0) return onCapture({ blob: still, frame: VIEWFINDER });
+      } catch {
+        // fall back to the video frame
+      }
+    }
     const canvas = document.createElement("canvas");
     canvas.width = v.videoWidth;
     canvas.height = v.videoHeight;
@@ -160,7 +177,7 @@ function Viewfinder({ onCapture, onCancel, onError }: { onCapture: (s: Source) =
       </div>
       <p className="small viewfinder-tip">{t("photo.tip")}</p>
       <div className="row">
-        <button className="btn" type="button" onClick={capture} disabled={!ready} data-testid="photo-capture">
+        <button className="btn" type="button" onClick={() => void capture()} disabled={!ready || busy} data-testid="photo-capture">
           <Camera size={18} aria-hidden="true" /> {t("photo.capture")}
         </button>
         <button className="btn secondary" type="button" onClick={onCancel}>
@@ -176,6 +193,10 @@ export default function Photo() {
   useTitle(t("photo.title"));
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
+  const cameraInput = useRef<HTMLInputElement>(null);
+  // phones: the phone's own camera app takes a full-resolution, focused photo, far better for small print on foil than
+  // a frame of a live video preview; computers (webcams) get the in-page viewfinder
+  const phone = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
   const [state, setState] = useState<State>({ kind: "idle" });
   const [source, setSource] = useState<Source | null>(null);
   const [mode, setMode] = useState<Mode>("enhanced");
@@ -237,7 +258,8 @@ export default function Photo() {
       <h1>{t("photo.title")}</h1>
       <p className="muted">{t("photo.lead")}</p>
 
-      <input ref={input} type="file" accept="image/*" capture="environment" className="sr-only" id="photo" data-testid="photo-input" onChange={(e) => onFile(e.target.files?.[0])} />
+      <input ref={input} type="file" accept="image/*" className="sr-only" id="photo" data-testid="photo-input" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
+      <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="sr-only" data-testid="photo-camera-input" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} tabIndex={-1} aria-hidden="true" />
 
       {state.kind === "camera" ? (
         <Viewfinder
@@ -250,7 +272,7 @@ export default function Photo() {
           <>
             <p className="small muted">{t("photo.tip")}</p>
             <div className="row">
-              <button className="btn" type="button" onClick={() => setState({ kind: "camera" })} data-testid="photo-camera">
+              <button className="btn" type="button" onClick={() => (phone ? cameraInput.current?.click() : setState({ kind: "camera" }))} data-testid="photo-camera">
                 <Camera size={18} aria-hidden="true" /> {t("photo.camera")}
               </button>
               <button className="btn secondary" type="button" onClick={() => input.current?.click()} data-testid="photo-pick">

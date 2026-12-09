@@ -48,12 +48,12 @@ async function rotated(image: Blob): Promise<Blob> {
 }
 
 /**
- * Reads the photo as it is, then turned sideways (whole photos only: a camera shot is already cropped to the
- * composition line). Returns both readings joined; `image` is the upright picture the reader saw.
+ * Reads the photo as it is, then turned sideways (price stickers and batch panels are often printed that way).
+ * Returns both readings joined; `image` is the upright picture the reader saw.
  */
 export async function readPhoto(source: Blob, opts: { mode: Mode; frame?: Frame }, onProgress?: (fraction: number) => void): Promise<{ text: string; image: Blob }> {
   const image = await prepareImage(source, opts);
-  const passes = opts.frame ? 1 : 2;
+  const passes = 2;
   let pass = 0;
   const { createWorker } = await import("tesseract.js");
   const worker = await createWorker("eng", 1, {
@@ -68,7 +68,6 @@ export async function readPhoto(source: Blob, opts: { mode: Mode; frame?: Frame 
   });
   try {
     const upright = (await worker.recognize(image)).data.text;
-    if (passes === 1) return { text: upright, image };
     pass = 1;
     const sideways = (await worker.recognize(await rotated(image))).data.text;
     return { text: `${upright}\n${sideways}`, image };

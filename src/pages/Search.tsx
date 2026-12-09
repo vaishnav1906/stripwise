@@ -13,11 +13,14 @@ export default function Search() {
   const q = (params.get("q") ?? "").trim();
   useTitle(q ? `Search: ${q}` : "Search");
   const generics = useMemo(() => (q.length >= 2 ? data.search.search(q) : []), [q]);
-  const brands = useAsync(() => (q.length >= 2 ? shards.searchNames(q, 40) : Promise.resolve([])), [q]);
-  const brandHits = brands.data ?? [];
+  // each answer carries the query it was for: right after the query changes, the previous answer is still in state
+  const brands = useAsync(() => (q.length >= 2 ? shards.searchNames(q, 40) : Promise.resolve([])).then((hits) => ({ q, hits })), [q]);
+  const current = brands.data?.q === q && !brands.loading;
+  const brandHits = brands.data?.q === q ? brands.data.hits : [];
 
-  // nothing at all in either list: that is when the "not in our list yet" help is needed
-  if (q.length >= 2 && !brands.loading && generics.length === 0 && brandHits.length === 0) {
+  // nothing at all in either list, for THIS query, and the brand search didn't fail: that is when the
+  // "not in our list yet" help is needed
+  if (q.length >= 2 && current && !brands.error && generics.length === 0 && brandHits.length === 0) {
     return <Navigate to={`/lookup?q=${encodeURIComponent(q)}`} replace />;
   }
 
@@ -30,7 +33,7 @@ export default function Search() {
       ) : (
         <>
           <p role="status" aria-live="polite" data-testid="result-count">
-            {brands.loading ? "Searching…" : `${brandHits.length + generics.length} result${brandHits.length + generics.length === 1 ? "" : "s"} for “${q}”`}
+            {!current ? "Searching…" : `${brandHits.length + generics.length} result${brandHits.length + generics.length === 1 ? "" : "s"} for “${q}”`}
           </p>
           {brandHits.length > 0 && (
             <section data-testid="brand-results">
