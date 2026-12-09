@@ -1,10 +1,14 @@
 import { Camera, ImageUp, Loader2, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { canonicalDescriptor } from "../lib/canonical";
+import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
+import { parseMedicine } from "../lib/normalise";
 import { VIEWFINDER, type Frame, type Mode } from "../lib/ocrPreprocess";
 import { readPhoto } from "../lib/readPhoto";
-import { guessFromText } from "../lib/stripText";
+import { shards, type NameHit } from "../lib/shards";
+import { guessFromText, saltVocabulary } from "../lib/stripText";
 import type { Form } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
 
@@ -14,6 +18,27 @@ type State =
   | { kind: "camera" }
   | { kind: "reading"; progress: number; preview: string }
   | { kind: "done"; preview: string; raw: string };
+
+/**
+ * The brand on the strip, if a word read from it is a brand we know. To avoid naming the wrong medicine from a
+ * misread word, the brand's first word must be exactly that word, and its composition must be EXACTLY the one read
+ * (so "Storvas 10 CP", atorvastatin + clopidogrel, is never offered for atorvastatin alone). The pack size read
+ * picks between packs of the same brand.
+ */
+async function findBrand(words: string[], composition: string, form: Form, packQty: number | null): Promise<NameHit | null> {
+  const wanted = canonicalDescriptor(parseMedicine(composition, form));
+  if (!wanted) return null;
+  for (const w of words.slice(0, 8)) {
+    const hits = (await shards.searchNames(w, 60).catch(() => [])).filter((h) => h.name.toLowerCase().split(/[^a-z0-9]+/)[0] === w);
+    const same: NameHit[] = [];
+    for (const h of hits.slice(0, 12)) {
+      const found = await shards.product(h.id, h.shard).catch(() => null);
+      if (found?.group.descriptor === wanted) same.push(h);
+    }
+    if (same.length) return same.find((h) => packQty && new RegExp(`\\b${packQty}\\b`).test(h.pack)) ?? same[0];
+  }
+  return null;
+}
 
 /** A live camera with a box to line the composition up in. The picture never leaves the phone. */
 function Viewfinder({ onCapture, onCancel, onError }: { onCapture: (s: Source) => void; onCancel: () => void; onError: () => void }) {
@@ -94,7 +119,10 @@ export default function Photo() {
   const [source, setSource] = useState<Source | null>(null);
   const [mode, setMode] = useState<Mode>("enhanced");
   const [f, setF] = useState({ c: "", form: "tablet" as Form, n: "", p: "" });
+  const [brand, setBrand] = useState<NameHit | null>(null);
   const previewUrl = useRef<string | null>(null);
+  // every salt name in the official list: misread words are corrected against these
+  const vocab = useMemo(() => saltVocabulary(data.catalog.flatMap((m) => m.parsed.components.map((c) => c.salt))), []);
 
   useEffect(() => () => {
     if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
@@ -108,8 +136,9 @@ export default function Photo() {
       );
       if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
       previewUrl.current = URL.createObjectURL(image); // show what the reader actually saw
-      const g = guessFromText(text);
+      const g = guessFromText(text, vocab);
       setF({ c: g.composition, form: g.form ?? "tablet", n: g.packQty ? String(g.packQty) : "", p: g.price ? String(g.price) : "" });
+      setBrand(await findBrand(g.brandWords, g.composition, g.form ?? "tablet", g.packQty));
       setState({ kind: "done", preview: previewUrl.current, raw: text });
     } catch {
       setState({ kind: "idle", error: t("photo.failed") });
@@ -188,6 +217,11 @@ export default function Photo() {
           <img src={state.preview} alt="" className="ocr-preview" data-testid="ocr-preview" data-mode={mode} />
           <p className="small muted" style={{ margin: 0 }}>{t("photo.modeHelp")}</p>
           <div className="callout warn"><span>{t("photo.checkRead")}</span></div>
+          {brand && (
+            <p className="small" data-testid="photo-brand" style={{ margin: 0 }}>
+              {t("photo.brandSeen")} <Link to={`/p/${brand.shard}/${brand.id}`}><strong>{brand.name}</strong></Link> <span className="muted">({brand.pack})</span>
+            </p>
+          )}
           <label className="field" htmlFor="pc">
             Composition (salt and strength)
             <input id="pc" value={f.c} onChange={(e) => setF({ ...f, c: e.target.value })} placeholder="e.g. Pantoprazole 40 mg" />
