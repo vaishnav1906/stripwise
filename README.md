@@ -6,7 +6,7 @@ Made by [Vaishnav](https://github.com/vaishnav1906).
 
 > Information only, not medical advice. StripWise never tells anyone to change a medicine. It is an independent project and is not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
 
-Live: https://stripwise-weld.vercel.app
+Live: https://stripwise-info.vercel.app
 
 ## What it does
 

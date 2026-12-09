@@ -1,6 +1,6 @@
 # StripWise v2.0: milestone brief
 
-**Live:** https://stripwise-weld.vercel.app · **Code:** https://github.com/vaishnav1906/stripwise · December 2026
+**Live:** https://stripwise-info.vercel.app · **Code:** https://github.com/vaishnav1906/stripwise · December 2026
 
 ## The problem
 

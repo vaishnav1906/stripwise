@@ -1,4 +1,4 @@
-"""Browser E2E against a deployed StripWise: python e2e/live.py https://stripwise-weld.vercel.app"""
+"""Browser E2E against a deployed StripWise: python e2e/live.py https://stripwise-info.vercel.app"""
 import sys, re
 from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
@@ -20,7 +20,7 @@ OVERPASS_FIXTURE = """{"elements": [
  {"type": "way", "id": 13, "center": {"lat": 18.5250, "lon": 73.8580}, "tags": {"amenity": "pharmacy", "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra"}}
 ]}"""
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://stripwise-weld.vercel.app").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://stripwise-info.vercel.app").rstrip("/")
 fails, passes = [], 0
 def check(name, ok, extra=""):
     global passes

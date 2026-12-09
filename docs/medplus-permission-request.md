@@ -6,7 +6,7 @@ Not sent. For the project owner to review and send. MedPlus's terms of use say c
 
 Dear MedPlus Mart team,
 
-StripWise (https://stripwise-weld.vercel.app) is a free, non-commercial, open-source tool that helps people compare the price on their medicine strip with the official Jan Aushadhi generic that has the same composition.
+StripWise (https://stripwise-info.vercel.app) is a free, non-commercial, open-source tool that helps people compare the price on their medicine strip with the official Jan Aushadhi generic that has the same composition.
 
 When a person types a brand name we don't list, the tool can look the brand up on medplusmart.com once, on request, and show them its composition, pack size and MRP, with a clear link and credit to MedPlus Mart. It follows your robots.txt, identifies itself as StripWiseBot, loads at most a few pages per request, rate-limits itself, and never stores or republishes your catalogue.
 
