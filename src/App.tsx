@@ -11,6 +11,7 @@ import MyList from "./pages/MyList";
 import NotFound from "./pages/NotFound";
 import Photo from "./pages/Photo";
 import Print from "./pages/Print";
+import Privacy from "./pages/Privacy";
 import ProductPage from "./pages/Product";
 import ReadStrip from "./pages/ReadStrip";
 import Search from "./pages/Search";
@@ -42,6 +43,7 @@ export const routes = (
       <Route path="conditions" element={<ConditionsIndex />} />
       <Route path="conditions/:id" element={<ConditionPage />} />
       <Route path="about" element={<About />} />
+      <Route path="privacy" element={<Privacy />} />
       <Route path="medicine/:id" element={<Forward to={(p) => `/m/${p.id}`} />} />
       <Route path="compare" element={<Forward to={() => "/check"} />} />
       <Route path="my-medicines" element={<Forward to={() => "/list"} />} />

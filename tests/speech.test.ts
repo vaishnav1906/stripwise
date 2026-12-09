@@ -18,14 +18,14 @@ describe("spoken comparison", () => {
     const text = comparisonSpeech("en", compareGroup(G([dolo, ja]), "dolo"), 3);
     expect(text).toContain("Dolo 650 Tablet costs about 34 rupees for strip of 15 tablets, which is 2.28 rupees per tablet.");
     expect(text).toContain("Paracetamol Tablets IP 650 mg has exactly the same composition and costs 1.03 rupees per tablet");
-    expect(text).toContain("saves about 1.25 rupees per tablet");
+    expect(text).toContain("about 1.25 rupees less per tablet");
     expect(text).toContain("about 113 rupees a month");
     expect(text).toMatch(/information only, not medical advice/);
   });
   it("speaks the doctor caution and NO saving for NTI and modified-release medicines", () => {
     for (const over of [{ nti: true }, { release: "sustained" as const }]) {
       const text = comparisonSpeech("en", compareGroup(G([dolo, ja], over), "dolo"));
-      expect(text).toContain("Consult your doctor before switching brands for this medication.");
+      expect(text).toContain("Ask your doctor before switching brands of this medicine.");
       expect(text).not.toMatch(/saves|saving/i);
       expect(text).not.toContain("1.03");
     }
@@ -44,7 +44,7 @@ describe("spoken comparison", () => {
     expect(hi).toContain("रुपये");
     expect(hi).toContain("गोली");
     const mr = comparisonSpeech("mr", compareGroup(G([dolo, ja], { nti: true }), "dolo"));
-    expect(mr).toContain("डॉक्टरांचा सल्ला घ्या");
+    expect(mr).toContain("डॉक्टरांना विचारा");
     expect(mr).not.toContain("वाचतात");
   });
   it("rounds rupees for speech", () => {

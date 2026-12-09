@@ -25,6 +25,17 @@ export type Condition = {
   doctor: L;
 };
 
+/**
+ * Conditions on the Schedule of the Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 (diabetes, high or
+ * low blood pressure, fevers in general, heart diseases, goitre, ulcers of the gastro-intestinal tract, disorders of the
+ * eye, brain and nervous system ...), plus long-term prescription-only conditions. Publishing anything that puts a
+ * medicine forward for these is an offence, so their pages list NO medicines and link to no prices: they give "see a
+ * doctor" advice and say how to compare the price of a medicine already prescribed, by its name. Asthma and
+ * dizziness are included to be safe. A lawyer should confirm the list and the approach.
+ */
+export const RESTRICTED = new Set(["fever", "diabetes", "blood-pressure", "cholesterol", "thyroid", "asthma", "migraine", "mouth-ulcer", "dry-eyes", "dizziness"]);
+export const isRestricted = (c: { id: string }) => RESTRICTED.has(c.id);
+
 export const REVIEW_STATUS = "Draft: to be reviewed by a registered pharmacist before this section is presented as final.";
 
 const L = (en: string, hi: string, mr: string): L => ({ en, hi, mr });
@@ -50,7 +61,7 @@ export const CONDITIONS: Condition[] = [
     id: "acidity",
     kind: "everyday",
     name: L("Acidity and heartburn", "एसिडिटी और सीने में जलन", "आम्लपित्त आणि छातीत जळजळ"),
-    words: ["acidity", "acid", "heartburn", "gastric", "gas acidity", "reflux", "gerd", "एसिडिटी", "जलन", "seene mein jalan", "pitt", "पित्त", "आम्लपित्त", "khatte dakar"],
+    words: ["acidity", "acid", "heartburn", "gastric", "gas acidity", "reflux", "gerd", "एसिडिटी", "सीने में जलन", "seene mein jalan", "pitt", "पित्त", "आम्लपित्त", "khatte dakar"],
     ingredients: [
       { query: "pantoprazole", name: L("Pantoprazole", "पैंटोप्राज़ोल", "पॅन्टोप्राझोल"), note: L("reduces stomach acid", "पेट का एसिड कम करता है", "पोटातील आम्ल कमी करते") },
       { query: "omeprazole", name: L("Omeprazole", "ओमेप्राज़ोल", "ओमेप्राझोल"), note: L("reduces stomach acid", "पेट का एसिड कम करता है", "पोटातील आम्ल कमी करते") },
@@ -67,9 +78,7 @@ export const CONDITIONS: Condition[] = [
     kind: "everyday",
     name: L("Fever", "बुख़ार", "ताप"),
     words: ["fever", "temperature", "bukhar", "bukhaar", "बुखार", "बुख़ार", "ताप", "taap", "tap"],
-    ingredients: [
-      { query: "paracetamol", name: L("Paracetamol", "पैरासिटामोल", "पॅरासिटामॉल"), note: L("lowers fever and eases pain", "बुख़ार और दर्द कम करता है", "ताप आणि वेदना कमी करते") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "it is above 103°F (39.4°C), lasts more than 3 days, comes with a stiff neck, rash, confusion or difficulty breathing, or a baby under 3 months has any fever.",
       "103°F (39.4°C) से ज़्यादा हो, 3 दिन से ज़्यादा रहे, गर्दन अकड़े, दाने निकलें, भ्रम हो या साँस लेने में तकलीफ़ हो, या 3 महीने से छोटे बच्चे को ज़रा भी बुख़ार हो।",
@@ -82,7 +91,7 @@ export const CONDITIONS: Condition[] = [
     name: L("Headache and body pain", "सिरदर्द और बदन दर्द", "डोकेदुखी आणि अंगदुखी"),
     words: ["pain", "headache", "body pain", "body ache", "toothache", "period pain", "sir dard", "sardard", "badan dard", "dard", "सिरदर्द", "दर्द", "बदन दर्द", "डोकेदुखी", "अंगदुखी", "dukhne"],
     ingredients: [
-      { query: "paracetamol", name: L("Paracetamol", "पैरासिटामोल", "पॅरासिटामॉल"), note: L("for pain and fever; gentle on the stomach", "दर्द और बुख़ार के लिए; पेट पर हल्का", "वेदना आणि तापासाठी; पोटाला सौम्य") },
+      { query: "paracetamol", name: L("Paracetamol", "पैरासिटामोल", "पॅरासिटामॉल"), note: L("for pain; gentle on the stomach", "दर्द के लिए; पेट पर हल्का", "वेदनेसाठी; पोटाला सौम्य") },
       { query: "ibuprofen", name: L("Ibuprofen", "आइबुप्रोफ़ेन", "आयबुप्रोफेन"), note: L("eases pain and swelling; take after food", "दर्द और सूजन कम करता है; खाने के बाद लें", "वेदना आणि सूज कमी करते; जेवणानंतर घ्या") },
     ],
     doctor: L(
@@ -172,7 +181,7 @@ export const CONDITIONS: Condition[] = [
     id: "sprain",
     kind: "everyday",
     name: L("Sprain and muscle pain", "मोच और मांसपेशियों में दर्द", "मुरगळा आणि स्नायूदुखी"),
-    words: ["sprain", "muscle pain", "back pain", "joint pain", "moch", "मोच", "kamar dard", "कमर दर्द", "मुरगळा", "स्नायूदुखी", "pith dukhi"],
+    words: ["sprain", "muscle pain", "back pain", "neck pain", "twisted ankle", "moch", "मोच", "kamar dard", "कमर दर्द", "मुरगळा", "स्नायूदुखी", "pith dukhi"],
     ingredients: [
       { query: "diclofenac gel", name: L("Diclofenac gel", "डाइक्लोफ़ेनाक जेल", "डायक्लोफेनाक जेल"), note: L("rubbed on the skin over the pain", "दर्द वाली जगह त्वचा पर लगाएँ", "दुखणाऱ्या जागी त्वचेवर लावा") },
       { query: "paracetamol", name: L("Paracetamol", "पैरासिटामोल", "पॅरासिटामॉल"), note: L("for pain, by mouth", "दर्द के लिए, खाने वाली", "वेदनेसाठी, तोंडाने") },
@@ -204,7 +213,7 @@ export const CONDITIONS: Condition[] = [
     name: L("Worms (deworming)", "पेट के कीड़े", "जंत (कृमी)"),
     words: ["worms", "deworming", "deworm", "stomach worms", "pet ke keede", "keede", "कीड़े", "पेट के कीड़े", "जंत", "कृमी", "jant"],
     ingredients: [
-      { query: "albendazole", name: L("Albendazole", "एल्बेंडाज़ोल", "अल्बेंडाझोल"), note: L("treats common intestinal worms", "आँत के आम कीड़ों का इलाज", "आतड्यातील सामान्य जंतांवर उपचार") },
+      { query: "albendazole", name: L("Albendazole", "एल्बेंडाज़ोल", "अल्बेंडाझोल"), note: L("a deworming medicine for common intestinal worms", "आँत के आम कीड़ों की दवा", "आतड्यातील सामान्य जंतांचे औषध") },
     ],
     doctor: L(
       "it is for a child under 2, during pregnancy, or symptoms continue after treatment.",
@@ -247,13 +256,195 @@ export const CONDITIONS: Condition[] = [
     kind: "everyday",
     name: L("Mouth ulcers", "मुँह के छाले", "तोंड येणे (तोंडातील व्रण)"),
     words: ["mouth ulcer", "mouth ulcers", "ulcer", "canker sore", "chhale", "chale", "छाले", "मुँह के छाले", "तोंड येणे", "व्रण"],
-    ingredients: [
-      { query: "triamcinolone", name: L("Triamcinolone mouth ulcer gel", "ट्रायमसिनोलोन माउथ अल्सर जेल", "ट्रायॅम्सिनोलोन तोंडातील व्रणाचे जेल"), note: L("applied on the ulcer", "छाले पर लगाएँ", "व्रणावर लावा") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "an ulcer lasts more than 2–3 weeks, keeps coming back, or is painless and hard: those need checking.",
       "छाला 2–3 हफ़्ते से ज़्यादा रहे, बार-बार हो, या दर्द रहित और सख़्त हो: इनकी जाँच ज़रूरी है।",
       "व्रण 2–3 आठवड्यांपेक्षा जास्त राहिला, पुन्हा पुन्हा होत असेल, किंवा वेदनारहित आणि कडक असेल: त्यांची तपासणी गरजेची आहे.",
+    ),
+  },
+  {
+    id: "stomach-cramps",
+    kind: "everyday",
+    name: L("Stomach cramps", "पेट में मरोड़", "पोटात मुरडा"),
+    words: ["stomach cramps", "stomach pain", "abdominal pain", "colic", "cramps", "pet dard", "pet me dard", "marod", "पेट दर्द", "मरोड़", "पोटदुखी", "मुरडा", "pot dukhi"],
+    ingredients: [
+      { query: "dicyclomine", name: L("Dicyclomine", "डाइसाइक्लोमीन", "डायसायक्लोमीन"), note: L("relaxes the gut for cramping pain", "मरोड़ वाले दर्द में आँत को ढीला करता है", "मुरड्याच्या वेदनेत आतडे शिथिल करते") },
+      { query: "drotaverine", name: L("Drotaverine", "ड्रोटावेरिन", "ड्रोटाव्हेरिन"), note: L("relaxes the gut for cramping pain", "मरोड़ वाले दर्द में आँत को ढीला करता है", "मुरड्याच्या वेदनेत आतडे शिथिल करते") },
+      { query: "hyoscine", name: L("Hyoscine butylbromide", "हायोसीन ब्यूटाइलब्रोमाइड", "हायोसीन ब्युटिलब्रोमाइड"), note: L("relaxes the gut for cramping pain", "मरोड़ वाले दर्द में आँत को ढीला करता है", "मुरड्याच्या वेदनेत आतडे शिथिल करते") },
+    ],
+    doctor: L(
+      "the pain is severe or constant, is low on the right side, comes with fever, vomiting or blood, you are pregnant, or it keeps coming back.",
+      "दर्द तेज़ या लगातार हो, दाईं ओर नीचे हो, बुख़ार, उल्टी या खून के साथ हो, आप गर्भवती हों, या बार-बार लौटे।",
+      "वेदना तीव्र किंवा सतत असेल, उजव्या बाजूला खाली असेल, ताप, उलटी किंवा रक्तासोबत असेल, तुम्ही गर्भवती असाल, किंवा पुन्हा पुन्हा होत असेल.",
+    ),
+  },
+  {
+    id: "gas",
+    kind: "everyday",
+    name: L("Gas and bloating", "गैस और पेट फूलना", "गॅस आणि पोट फुगणे"),
+    words: ["gas", "bloating", "flatulence", "wind", "gas problem", "pet phoolna", "pet fulna", "गैस", "पेट फूलना", "गॅस", "पोट फुगणे", "afara", "अफारा"],
+    ingredients: [
+      { query: "simethicone", name: L("Simethicone (with an antacid)", "सिमेथिकोन (एंटासिड के साथ)", "सिमेथिकोन (अँटासिडसोबत)"), note: L("breaks up gas bubbles", "गैस के बुलबुले तोड़ता है", "गॅसचे बुडबुडे फोडते") },
+    ],
+    doctor: L(
+      "bloating lasts weeks, comes with weight loss, vomiting, blood in the stool or a change in bowel habits.",
+      "पेट फूलना हफ़्तों तक रहे, वज़न घटे, उल्टी हो, मल में खून हो या शौच की आदत बदले।",
+      "पोट फुगणे आठवडे राहिले, वजन घटले, उलटी, मलात रक्त किंवा शौचाच्या सवयीत बदल झाला.",
+    ),
+  },
+  {
+    id: "dehydration",
+    kind: "everyday",
+    name: L("Dehydration and heat", "पानी की कमी और लू", "पाणी कमी होणे आणि उष्माघात"),
+    words: ["dehydration", "heat stroke", "heat exhaustion", "sunstroke", "loo", "loo lagna", "लू", "पानी की कमी", "उष्माघात", "डिहायड्रेशन", "weakness in heat"],
+    ingredients: [
+      { query: "oral rehydration salts", name: L("ORS (oral rehydration salts)", "ओआरएस (घोल)", "ओआरएस (द्रावण)"), note: L("replaces lost water and salts", "शरीर का खोया पानी और नमक लौटाता है", "शरीरातून गेलेले पाणी आणि क्षार भरून काढते") },
+    ],
+    doctor: L(
+      "there is confusion, fainting, very high body temperature, no urine for many hours, or the person can't drink: heat stroke is an emergency, call 108.",
+      "भ्रम हो, बेहोशी हो, शरीर बहुत गर्म हो, कई घंटों से पेशाब न आए, या व्यक्ति पी न पाए: लू लगना आपात स्थिति है, 108 पर कॉल करें।",
+      "गोंधळ, बेशुद्धी, शरीर खूप गरम, अनेक तास लघवी नाही, किंवा व्यक्ती पिऊ शकत नसेल: उष्माघात ही आणीबाणी आहे, 108 वर कॉल करा.",
+    ),
+  },
+  {
+    id: "acne",
+    kind: "everyday",
+    name: L("Acne (pimples)", "मुँहासे", "मुरुमे (पुटकुळ्या)"),
+    words: ["acne", "pimples", "pimple", "muhase", "muhaase", "मुँहासे", "मुहांसे", "मुरुमे", "पुटकुळ्या", "breakouts"],
+    ingredients: [
+      { query: "benzoyl peroxide", name: L("Benzoyl peroxide gel", "बेंज़ॉयल पेरॉक्साइड जेल", "बेंझॉइल पेरॉक्साइड जेल"), note: L("applied thinly on the spots; can dry the skin", "दानों पर पतला लगाएँ; त्वचा सूख सकती है", "पुटकुळ्यांवर पातळ लावा; त्वचा कोरडी होऊ शकते") },
+      { query: "adapalene", name: L("Adapalene gel", "एडापेलीन जेल", "ॲडापलीन जेल"), note: L("applied at night; not in pregnancy", "रात में लगाएँ; गर्भावस्था में नहीं", "रात्री लावा; गर्भारपणात नाही") },
+    ],
+    doctor: L(
+      "there are deep painful lumps, scarring, or no improvement after 2–3 months of regular use.",
+      "गहरी दर्द वाली गाँठें हों, निशान पड़ें, या 2–3 महीने नियमित इस्तेमाल के बाद भी सुधार न हो।",
+      "खोल वेदनादायक गाठी असतील, व्रण पडत असतील, किंवा 2–3 महिने नियमित वापरानंतरही सुधारणा नसेल.",
+    ),
+  },
+  {
+    id: "dandruff",
+    kind: "everyday",
+    name: L("Dandruff", "रूसी", "कोंडा"),
+    words: ["dandruff", "itchy scalp", "flaky scalp", "roosi", "rusi", "रूसी", "कोंडा", "konda", "seborrhoea"],
+    ingredients: [
+      { query: "ketoconazole", name: L("Ketoconazole lotion or shampoo", "कीटोकोनाज़ोल लोशन या शैम्पू", "किटोकोनाझोल लोशन किंवा शॅम्पू"), note: L("an antifungal for the scalp", "सिर की त्वचा के लिए फंगसरोधी", "डोक्याच्या त्वचेसाठी बुरशीविरोधी") },
+      { query: "selenium sulphide", name: L("Selenium sulphide shampoo", "सेलेनियम सल्फ़ाइड शैम्पू", "सेलेनियम सल्फाइड शॅम्पू"), note: L("reduces flaking", "पपड़ी कम करता है", "खपल्या कमी करते") },
+    ],
+    doctor: L(
+      "the scalp is red, swollen, oozing or losing hair in patches, or it doesn't improve in a month.",
+      "सिर की त्वचा लाल, सूजी, रिसती हो या जगह-जगह बाल झड़ें, या एक महीने में सुधार न हो।",
+      "डोक्याची त्वचा लाल, सुजलेली, पाझरणारी असेल किंवा ठिकठिकाणी केस गळत असतील, किंवा एका महिन्यात सुधारणा नसेल.",
+    ),
+  },
+  {
+    id: "scabies-lice",
+    kind: "everyday",
+    name: L("Scabies and head lice", "खुजली वाली खारिश और जूँ", "खरूज आणि उवा"),
+    words: ["scabies", "lice", "head lice", "khaj", "kharish", "joon", "jooein", "जूँ", "जुएँ", "खारिश", "खरूज", "उवा", "uva"],
+    ingredients: [
+      { query: "permethrin", name: L("Permethrin cream", "परमेथ्रिन क्रीम", "पर्मेथ्रिन क्रीम"), note: L("for scabies; everyone at home is usually treated together", "खारिश के लिए; आमतौर पर घर के सभी लोगों का साथ में इलाज", "खरजेसाठी; सहसा घरातील सर्वांवर एकत्र उपचार") },
+    ],
+    doctor: L(
+      "it is for a baby, during pregnancy or breastfeeding, the skin is infected, or itching continues 2–4 weeks after treatment.",
+      "बच्चे के लिए हो, गर्भावस्था या स्तनपान में हो, त्वचा में संक्रमण हो, या इलाज के 2–4 हफ़्ते बाद भी खुजली रहे।",
+      "बाळासाठी असेल, गर्भारपणात किंवा स्तनपान करताना असेल, त्वचेला संसर्ग झाला असेल, किंवा उपचारानंतर 2–4 आठवडे खाज राहिली.",
+    ),
+  },
+  {
+    id: "cuts-wounds",
+    kind: "everyday",
+    name: L("Cuts and small wounds", "कटना और छोटे घाव", "कापणे आणि लहान जखमा"),
+    words: ["cut", "cuts", "wound", "wounds", "scrape", "chot", "ghav", "घाव", "चोट", "जखम", "jakham", "kat gaya"],
+    ingredients: [
+      { query: "povidone iodine", name: L("Povidone iodine ointment", "पोविडोन आयोडीन मरहम", "पोव्हिडोन आयोडीन मलम"), note: L("an antiseptic for small cuts", "छोटे कटों के लिए एंटीसेप्टिक", "लहान जखमांसाठी जंतुनाशक") },
+      { query: "mupirocin", name: L("Mupirocin ointment", "म्यूपिरोसिन मरहम", "म्युपिरोसिन मलम"), note: L("an antibiotic ointment, on a doctor's advice", "एंटीबायोटिक मरहम, डॉक्टर की सलाह पर", "प्रतिजैविक मलम, डॉक्टरांच्या सल्ल्याने") },
+    ],
+    doctor: L(
+      "the cut is deep or gaping, won't stop bleeding, is from an animal bite (rabies risk: go the same day), is dirty or from rusty metal (tetanus), or becomes red, hot and swollen.",
+      "कट गहरा या खुला हो, खून न रुके, जानवर के काटने से हो (रेबीज़ का ख़तरा: उसी दिन जाएँ), गंदा हो या जंग लगे लोहे से हो (टिटनेस), या लाल, गर्म और सूजा हो जाए।",
+      "जखम खोल किंवा उघडी असेल, रक्त थांबत नसेल, प्राण्याच्या चाव्यामुळे असेल (रेबीजचा धोका: त्याच दिवशी जा), घाण किंवा गंजलेल्या लोखंडामुळे असेल (धनुर्वात), किंवा लाल, गरम आणि सुजली.",
+    ),
+  },
+  {
+    id: "skin-itch",
+    kind: "everyday",
+    name: L("Skin rash and itching", "त्वचा पर दाने और खुजली", "त्वचेवर पुरळ आणि खाज"),
+    words: ["rash", "skin rash", "itchy skin", "prickly heat", "ghamoriyan", "ghamori", "घमौरी", "dane", "दाने", "पुरळ", "ghamola", "घामोळ्या"],
+    ingredients: [
+      { query: "calamine", name: L("Calamine lotion", "कैलामाइन लोशन", "कॅलामाइन लोशन"), note: L("soothes itching and prickly heat", "खुजली और घमौरी में आराम", "खाज आणि घामोळ्यांमध्ये आराम") },
+      { query: "cetirizine", name: L("Cetirizine", "सेटिरिज़िन", "सेटिरिझिन"), note: L("an antihistamine for itching; can cause drowsiness", "खुजली के लिए एंटीहिस्टामिन; नींद ला सकता है", "खाजेसाठी अँटिहिस्टामिन; झोप येऊ शकते") },
+    ],
+    doctor: L(
+      "the rash spreads fast, comes with fever, blisters, or sores in the mouth or eyes, or the face or lips swell (go to a hospital at once).",
+      "दाने तेज़ी से फैलें, बुख़ार, फफोले, या मुँह या आँखों में घाव हों, या चेहरा या होंठ सूजें (तुरंत अस्पताल जाएँ)।",
+      "पुरळ झपाट्याने पसरले, ताप, फोड, किंवा तोंडात किंवा डोळ्यांत जखमा असतील, किंवा चेहरा किंवा ओठ सुजले (लगेच रुग्णालयात जा).",
+    ),
+  },
+  {
+    id: "dry-eyes",
+    kind: "everyday",
+    name: L("Dry or tired eyes", "सूखी या थकी आँखें", "कोरडे किंवा थकलेले डोळे"),
+    words: ["dry eyes", "tired eyes", "eye strain", "burning eyes", "aankh", "aankhon mein jalan", "आँखों में जलन", "सूखी आँखें", "डोळे", "डोळ्यांची जळजळ"],
+    ingredients: [], // no medicines listed: see RESTRICTED
+    doctor: L(
+      "the eye is red and painful, vision changes, there is discharge, light hurts, or something hit or got into the eye.",
+      "आँख लाल और दर्द वाली हो, नज़र बदले, कीचड़ आए, रोशनी चुभे, या आँख में चोट लगी हो या कुछ चला गया हो।",
+      "डोळा लाल आणि दुखरा असेल, दृष्टी बदलली, चिपड येत असेल, प्रकाश सहन होत नसेल, किंवा डोळ्याला मार लागला किंवा काही गेले.",
+    ),
+  },
+  {
+    id: "dizziness",
+    kind: "everyday",
+    name: L("Dizziness and motion sickness", "चक्कर और सफ़र में जी मिचलाना", "चक्कर आणि प्रवासात मळमळ"),
+    words: ["dizziness", "dizzy", "vertigo", "motion sickness", "travel sickness", "car sickness", "chakkar", "चक्कर", "safar mein ulti", "प्रवासात मळमळ"],
+    ingredients: [], // no medicines listed: see RESTRICTED
+    doctor: L(
+      "dizziness is sudden and comes with weakness, numbness, slurred speech, a bad headache or chest pain (call 108 at once), or you faint, or it keeps coming back.",
+      "चक्कर अचानक आए और कमज़ोरी, सुन्नपन, लड़खड़ाती बोली, तेज़ सिरदर्द या सीने में दर्द के साथ हो (तुरंत 108 पर कॉल करें), या बेहोशी हो, या बार-बार हो।",
+      "चक्कर अचानक येऊन अशक्तपणा, बधिरपणा, अडखळते बोलणे, तीव्र डोकेदुखी किंवा छातीत दुखण्यासोबत असेल (लगेच 108 वर कॉल करा), किंवा बेशुद्ध पडलात, किंवा पुन्हा पुन्हा होत असेल.",
+    ),
+  },
+  {
+    id: "vitamin-b12",
+    kind: "everyday",
+    name: L("Low vitamin B12", "विटामिन B12 की कमी", "व्हिटॅमिन B12 ची कमतरता"),
+    words: ["vitamin b12", "b12", "b 12", "low b12", "विटामिन बी12", "बी12", "व्हिटॅमिन बी12"],
+    ingredients: [
+      { query: "methylcobalamin", name: L("Methylcobalamin (vitamin B12)", "मिथाइलकोबालामिन (विटामिन B12)", "मिथाइलकोबालामिन (व्हिटॅमिन B12)"), note: L("a form of vitamin B12", "विटामिन B12 का एक रूप", "व्हिटॅमिन B12 चे एक रूप") },
+    ],
+    doctor: L(
+      "first, for a blood test: tiredness, tingling and numbness have many causes.",
+      "पहले, खून की जाँच के लिए: थकान, झनझनाहट और सुन्नपन के कई कारण होते हैं।",
+      "आधी रक्त तपासणीसाठी: थकवा, मुंग्या येणे आणि बधिरपणाची अनेक कारणे असतात.",
+    ),
+  },
+  {
+    id: "quit-smoking",
+    kind: "everyday",
+    name: L("Quitting smoking", "धूम्रपान छोड़ना", "धूम्रपान सोडणे"),
+    words: ["quit smoking", "stop smoking", "smoking", "cigarette", "nicotine", "tobacco", "बीड़ी", "सिगरेट", "धूम्रपान", "तंबाखू", "tambaku", "gutkha"],
+    ingredients: [
+      { query: "nicotine", name: L("Nicotine replacement", "निकोटीन रिप्लेसमेंट", "निकोटीन रिप्लेसमेंट"), note: L("eases cravings while you stop", "छोड़ते समय तलब कम करता है", "सोडताना तल्लफ कमी करते") },
+    ],
+    doctor: L(
+      "you have heart disease, are pregnant, or want more help: India's free quitline is 1800-112-356.",
+      "आपको दिल की बीमारी हो, आप गर्भवती हों, या और मदद चाहिए: भारत की मुफ़्त क्विटलाइन 1800-112-356 है।",
+      "तुम्हाला हृदयविकार असेल, तुम्ही गर्भवती असाल, किंवा अधिक मदत हवी असेल: भारताची मोफत क्विटलाइन 1800-112-356 आहे.",
+    ),
+  },
+  {
+    id: "cold-sores",
+    kind: "everyday",
+    name: L("Cold sores (fever blisters)", "होंठ पर छाले (फीवर ब्लिस्टर)", "ओठांवरील फोड (ताप फोड)"),
+    words: ["cold sore", "cold sores", "fever blister", "herpes lip", "lip blister", "होंठ पर छाले", "ओठांवर फोड"],
+    ingredients: [
+      { query: "acyclovir", name: L("Acyclovir", "एसाइक्लोविर", "ॲसायक्लोव्हिर"), note: L("an antiviral, best started early", "एंटीवायरल, जल्दी शुरू करना बेहतर", "विषाणूविरोधी, लवकर सुरू करणे चांगले") },
+    ],
+    doctor: L(
+      "sores are near the eye, widespread, very frequent, or you have a weak immune system.",
+      "छाले आँख के पास हों, बहुत फैले हों, बार-बार हों, या आपकी रोग-प्रतिरोधक क्षमता कमज़ोर हो।",
+      "फोड डोळ्याजवळ असतील, खूप पसरलेले असतील, वारंवार होत असतील, किंवा तुमची रोगप्रतिकारशक्ती कमकुवत असेल.",
     ),
   },
   // ---------------------------------------------------------------- long-term: prescription only
@@ -262,10 +453,7 @@ export const CONDITIONS: Condition[] = [
     kind: "doctor",
     name: L("Diabetes (high blood sugar)", "डायबिटीज़ (शुगर)", "मधुमेह (साखर)"),
     words: ["diabetes", "sugar", "blood sugar", "madhumeh", "शुगर", "डायबिटीज", "डायबिटीज़", "मधुमेह", "साखर", "sakhar"],
-    ingredients: [
-      { query: "metformin", name: L("Metformin", "मेटफ़ॉर्मिन", "मेटफॉर्मिन"), note: L("the most common first medicine", "सबसे आम पहली दवा", "सर्वात सामान्य पहिले औषध") },
-      { query: "glimepiride", name: L("Glimepiride", "ग्लिमेपिराइड", "ग्लिमेपिराइड"), note: L("increases insulin release", "इंसुलिन बढ़ाता है", "इन्सुलिन वाढवते") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "always: the medicine and dose depend on your tests. Never start, stop or switch without your doctor.",
       "हमेशा: दवा और खुराक आपकी जाँच पर निर्भर करती है। डॉक्टर के बिना कभी शुरू, बंद या बदलें नहीं।",
@@ -277,10 +465,7 @@ export const CONDITIONS: Condition[] = [
     kind: "doctor",
     name: L("High blood pressure", "हाई ब्लड प्रेशर (बीपी)", "उच्च रक्तदाब (बीपी)"),
     words: ["blood pressure", "bp", "high bp", "hypertension", "बीपी", "ब्लड प्रेशर", "उच्च रक्तदाब", "रक्तदाब", "raktdab"],
-    ingredients: [
-      { query: "amlodipine", name: L("Amlodipine", "एम्लोडिपिन", "अम्लोडिपिन"), note: L("relaxes blood vessels", "नसों को ढीला करता है", "रक्तवाहिन्या शिथिल करते") },
-      { query: "telmisartan", name: L("Telmisartan", "टेल्मिसार्टन", "टेल्मिसार्टन"), note: L("lowers blood pressure", "ब्लड प्रेशर कम करता है", "रक्तदाब कमी करते") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "always: the medicine and dose depend on you. Never start, stop or switch without your doctor.",
       "हमेशा: दवा और खुराक आप पर निर्भर करती है। डॉक्टर के बिना कभी शुरू, बंद या बदलें नहीं।",
@@ -292,10 +477,7 @@ export const CONDITIONS: Condition[] = [
     kind: "doctor",
     name: L("High cholesterol", "हाई कोलेस्ट्रॉल", "उच्च कोलेस्टेरॉल"),
     words: ["cholesterol", "high cholesterol", "lipid", "कोलेस्ट्रॉल", "कोलेस्टेरॉल"],
-    ingredients: [
-      { query: "atorvastatin", name: L("Atorvastatin", "एटोरवास्टेटिन", "अटोरव्हास्टॅटिन"), note: L("a statin", "एक स्टैटिन", "एक स्टॅटिन") },
-      { query: "rosuvastatin", name: L("Rosuvastatin", "रोसुवास्टेटिन", "रोसुव्हास्टॅटिन"), note: L("a statin", "एक स्टैटिन", "एक स्टॅटिन") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "always: the medicine and dose depend on your tests. Never start, stop or switch without your doctor.",
       "हमेशा: दवा और खुराक आपकी जाँच पर निर्भर करती है। डॉक्टर के बिना कभी शुरू, बंद या बदलें नहीं।",
@@ -307,18 +489,42 @@ export const CONDITIONS: Condition[] = [
     kind: "doctor",
     name: L("Underactive thyroid", "थायरॉइड (हाइपोथायरॉइडिज़्म)", "थायरॉइड (हायपोथायरॉइडिझम)"),
     words: ["thyroid", "hypothyroid", "hypothyroidism", "थायरॉइड", "थायराइड", "thyroid problem"],
-    ingredients: [
-      { query: "levothyroxine", name: L("Levothyroxine (thyroxine)", "लेवोथायरॉक्सिन (थायरॉक्सिन)", "लेव्होथायरॉक्सिन (थायरॉक्सिन)"), note: L("replaces thyroid hormone; the dose is exact to the microgram", "थायरॉइड हार्मोन की जगह लेता है; खुराक माइक्रोग्राम तक सटीक", "थायरॉइड हार्मोनची जागा घेते; डोस मायक्रोग्रॅमपर्यंत अचूक") },
-    ],
+    ingredients: [], // no medicines listed: see RESTRICTED
     doctor: L(
       "always: the dose is set from your blood tests. Never change it without your doctor, even between brands.",
       "हमेशा: खुराक आपकी खून की जाँच से तय होती है। डॉक्टर के बिना कभी न बदलें, ब्रांड बदलते समय भी।",
       "नेहमी: डोस तुमच्या रक्त तपासणीवरून ठरतो. डॉक्टरांशिवाय कधीही बदलू नका, ब्रँड बदलतानाही.",
     ),
   },
+  {
+    id: "asthma",
+    kind: "doctor",
+    name: L("Asthma and breathing trouble", "दमा और साँस की तकलीफ़", "दमा आणि श्वासाचा त्रास"),
+    words: ["asthma", "wheezing", "breathlessness", "inhaler", "dama", "saans", "सांस", "साँस फूलना", "दमा", "श्वास", "dham"],
+    ingredients: [], // no medicines listed: see RESTRICTED
+    doctor: L(
+      "always, for the right inhalers. If breathing is very hard, lips turn blue, or the reliever isn't helping: call 108 at once.",
+      "हमेशा, सही इनहेलर के लिए। अगर साँस लेना बहुत कठिन हो, होंठ नीले पड़ें, या तुरंत आराम वाला इनहेलर काम न करे: तुरंत 108 पर कॉल करें।",
+      "नेहमी, योग्य इनहेलरसाठी. श्वास घेणे खूप कठीण झाले, ओठ निळे पडले, किंवा तात्काळ आराम देणारा इनहेलर काम करत नसेल: लगेच 108 वर कॉल करा.",
+    ),
+  },
+  {
+    id: "migraine",
+    kind: "doctor",
+    name: L("Migraine", "माइग्रेन", "मायग्रेन"),
+    words: ["migraine", "migrane", "माइग्रेन", "मायग्रेन", "adhasisi", "आधासीसी", "one side headache"],
+    ingredients: [], // no medicines listed: see RESTRICTED
+    doctor: L(
+      "always, to confirm it is migraine. Call 108 for a sudden \"worst ever\" headache, or one with weakness, confusion or a stiff neck.",
+      "हमेशा, यह पक्का करने के लिए कि यह माइग्रेन है। अचानक \"अब तक का सबसे बुरा\" सिरदर्द हो, या कमज़ोरी, भ्रम या गर्दन अकड़ने के साथ हो, तो 108 पर कॉल करें।",
+      "नेहमी, हा मायग्रेनच आहे याची खात्री करण्यासाठी. अचानक \"आजवरची सर्वात वाईट\" डोकेदुखी, किंवा अशक्तपणा, गोंधळ किंवा मान ताठ होण्यासोबत असेल तर 108 वर कॉल करा.",
+    ),
+  },
 ];
 
-const norm = (s: string) => s.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+// \p{M} keeps Devanagari vowel signs and the virama: without them "कब्ज" (constipation) and other words collapse
+// into the same letters and match the wrong condition
+const norm = (s: string) => s.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
 
 /** Conditions that a search matches, by any of their words or names ("kabz", "कब्ज", "constipation"). */
 export function conditionsFor(query: string): Condition[] {
@@ -326,8 +532,10 @@ export function conditionsFor(query: string): Condition[] {
   if (q.length < 2) return [];
   return CONDITIONS.filter((c) => {
     const words = [...c.words, ...Object.values(c.name)].map(norm);
-    // exact word ("bp", "kabz"), or for 4+ letters the start of one ("consti"), or a phrase around it ("bp medicine")
-    return words.some((w) => w === q || (q.length >= 4 && (w.startsWith(q) || q.startsWith(w + " ") || q.endsWith(" " + w))));
+    // exact word ("bp", "kabz"), or for 4+ letters a word being typed ("consti", but not a whole word inside a phrase:
+    // "fever" must not open "fever blister"), or a phrase around it ("bp medicine")
+    const typing = (w: string) => w.startsWith(q) && !w.startsWith(q + " ");
+    return words.some((w) => w === q || (q.length >= 4 && (typing(w) || q.startsWith(w + " ") || q.endsWith(" " + w))));
   });
 }
 

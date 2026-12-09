@@ -77,13 +77,34 @@ export default function About() {
         </ul>
       </section>
 
+      <section className="card" id="accessibility">
+        <h2>Accessibility</h2>
+        <p>
+          StripWise aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, the standard behind India's
+          GIGW 3.0. Pages work with a keyboard and screen readers, prices have text labels, colour is never the only signal,
+          motion is turned off when your device asks for reduced motion, and the site works in English, Hindi and Marathi.
+          Known gaps: some medicine names and compositions are only in English, as printed on strips; the Hindi and Marathi
+          pages have not yet been tested with a screen reader. If something doesn't work for you,{" "}
+          <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">tell us</a>.
+        </p>
+      </section>
+
       <section className="card" id="privacy">
         <h2>Privacy</h2>
+        <p><Link to="/privacy">Read the full privacy notice</Link> (English, हिन्दी, मराठी).</p>
         <ul>
           <li>No accounts and no tracking. My medicines is saved only in your browser, on this device.</li>
           <li>Photos of a strip are read on your own device and are never uploaded or saved. The reading engine is served from this site.</li>
           <li>The copy-and-paste question contains only medicine facts, nothing about you.</li>
           <li>The live lookup sends only the medicine name you typed to our server and, from there, to the pharmacy. Our host may keep ordinary server logs.</li>
+          <li>
+            Nearby stores: your location is used only when you tap "Use my location", and only after your browser asks you.
+            It is rounded to about 1 km, then sent to OpenStreetMap's public map service (Overpass API) to list pharmacies
+            near you. Results are kept for 15 minutes in this browser tab, then forgotten. A PIN code you type stays on this
+            device: we look it up in our own Kendra list. Directions and calls open Google Maps or your phone app, which have
+            their own privacy terms.
+          </li>
+          <li>Also saved only in this browser: your language choice, and any prices you report. Clearing your browser data removes them.</li>
         </ul>
       </section>
 

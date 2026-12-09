@@ -1,4 +1,5 @@
 import { Clock, ExternalLink, LocateFixed, MapPin, Navigation, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useT } from "../lib/i18n";
@@ -126,7 +127,9 @@ export default function Stores() {
           <button className="btn" type="button" onClick={() => void locateMe()} disabled={phase.kind === "locating" || phase.kind === "loading"} data-testid="use-location">
             <LocateFixed size={18} aria-hidden="true" /> {t("store.useLocation")}
           </button>
-          <p className="small muted" style={{ margin: "6px 0 0" }}>{t("store.locationNote")}</p>
+          <p className="small muted" style={{ margin: "6px 0 0" }} data-testid="location-notice">
+            {t("store.locationNote")} <Link to="/privacy#location">{t("nav.privacy")}</Link>
+          </p>
         </div>
         <form className="row" onSubmit={submitPin} noValidate>
           <label className="field" htmlFor="pin" style={{ flex: "1 1 200px" }}>

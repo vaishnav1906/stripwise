@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { scheduleFor, type ScheduleInfo } from "../src/lib/schedules";
 
-const code = (i: ScheduleInfo) => (i.kind === "unlisted" ? "none" : i.kind === "external-exempt" ? `exempt-${i.schedule}` : i.schedule);
+const code = (i: ScheduleInfo) => (i.kind === "unlisted" ? "none" : i.kind === "injection" ? "injection" : i.kind === "external-exempt" ? `exempt-${i.schedule}` : i.schedule);
 const s = (salts: string[], form: Parameters<typeof scheduleFor>[1] = "tablet") => code(scheduleFor(salts, form));
 
 describe("prescription schedules (Drugs Rules, 1945)", () => {
@@ -46,5 +46,31 @@ describe("prescription schedules (Drugs Rules, 1945)", () => {
   it("not named on any schedule: 'unlisted', never 'no prescription needed'", () => {
     expect(s(["paracetamol"])).toBe("none");
     expect(s(["dapagliflozin"])).toBe("none"); // a newer medicine: prescription-only through its approval
+  });
+});
+
+describe("found while checking against the retail rules", () => {
+  it("ORS is not Schedule H (no key may be a bare salt word like 'sodium')", () => {
+    expect(s(["sodium chloride", "potassium chloride", "sodium citrate", "dextrose"], "powder")).toBe("none");
+    expect(s(["sodium valproate"])).toBe("H"); // a real Schedule H entry that starts with "sodium" still matches
+  });
+
+  it("antacids, vitamins and minerals are not scheduled", () => {
+    expect(s(["dried aluminium hydroxide", "magnesium hydroxide"])).toBe("none");
+    expect(s(["ferrous fumarate", "folic acid"])).toBe("none");
+    expect(s(["calcium carbonate", "cholecalciferol"])).toBe("none");
+  });
+
+  it("H1 covers the newer antibiotics and anti-TB medicines; X the strictly controlled ones", () => {
+    expect(s(["cefixime"])).toBe("H1");
+    expect(s(["moxifloxacin"])).toBe("H1");
+    expect(s(["rifampicin"])).toBe("H1");
+    expect(s(["methylphenidate"])).toBe("X");
+  });
+
+  it("injections and biologicals need a doctor, even when listed only as G (insulin) or not by name", () => {
+    expect(s(["insulin glargine"], "injection")).toBe("injection");
+    expect(s(["ondansetron"], "injection")).toBe("injection");
+    expect(s(["insulin human"], "injection")).toBe("H"); // named on H: the stricter answer stays
   });
 });

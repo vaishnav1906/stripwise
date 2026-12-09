@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { kendrasFromCsv } from "../scripts/ingest/extras";
 import { buildKendraShards } from "../scripts/ingest/kendraShards";
 import {
-  cellOf, cellsAround, classifyStore, directionsUrl, haversineKm, isOpen24, mapsSearch, overpassQuery, overpassUrl,
+  cellOf, cellsAround, classifyStore, directionsUrl, haversineKm, isOpen24, mapsSearch, overpassQuery, overpassRequest,
   parseOverpass, roundPosition, sortByDistance, telUrl, validPin, type NearbyStore,
 } from "../src/lib/stores";
 
@@ -59,7 +59,10 @@ describe("OpenStreetMap (Overpass)", () => {
     expect(q).toContain('node["amenity"="pharmacy"](around:3000,18.52,73.86)');
     expect(q).toContain('way["amenity"="pharmacy"](around:3000,18.52,73.86)');
     expect(q).toContain("out center");
-    expect(overpassUrl(at)).toMatch(/^https:\/\/overpass-api\.de\/api\/interpreter\?data=/);
+    const req = overpassRequest(at);
+    expect(req.url).toBe("https://overpass-api.de/api/interpreter"); // no position in the web address
+    expect(req.init.method).toBe("POST");
+    expect(String(req.init.body)).toContain(encodeURIComponent(`around:3000,${at.lat},${at.lng}`).replace(/%20/g, "+"));
   });
   it("parses points and buildings, phones, opening hours and kinds; skips elements without a position", () => {
     const json = {

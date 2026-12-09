@@ -17,6 +17,8 @@ export type ScheduleInfo =
   | { kind: "scheduled"; schedule: Schedule; byClass?: "antibiotic" | "corticosteroid"; salts: string[] }
   /** the ingredient is scheduled, but creams, gels and drops for external use are exempt (Schedule H Note 2, G Note) */
   | { kind: "external-exempt"; schedule: Schedule; salts: string[] }
+  /** an injection or biological (insulin, vaccines: Schedules C and C(1)) not on a stricter schedule: needs a doctor */
+  | { kind: "injection" }
   /** not named on H, H1, X or G: check the label */
   | { kind: "unlisted" };
 
@@ -28,14 +30,22 @@ export const SCHEDULES_SOURCE_URL = "https://cdsco.gov.in/opencms/resources/Uplo
 /** Spelling slips in the published schedule text (kept as printed in the source file). */
 const TYPOS: Record<string, string> = { pantopiazole: "pantoprazole", aliopurinol: "allopurinol", cerdinir: "cefdinir", tniacetazone: "thiacetazone" };
 const RANK: Record<Schedule, number> = { X: 4, H1: 3, H: 2, G: 1 };
+/** Words that name a salt part or a kind of preparation, never a medicine on their own */
+const GENERIC_WORDS = new Set([
+  "sodium", "potassium", "calcium", "magnesium", "disodium", "dipotassium", "citrate", "chloride", "acetate", "sulphate",
+  "sulfate", "phosphate", "maleate", "tartrate", "bromide", "hydrochloride", "acid", "salts", "salt", "all", "types", "type",
+  "preparations", "preparation", "its", "their", "derivatives", "esters", "oral", "injectable", "forms", "form",
+]);
 
-const keys = new Map<string, Schedule>();
+export const keys = new Map<string, Schedule>();
 for (const s of ["G", "H", "H1", "X"] as Schedule[]) {
   for (const name of lists[s]) {
     for (const part of name.split(/\s+and\s+|,|;/)) {
       let k = canonicalSalt(part.replace(/\(.*?\)/g, " ").replace(/\binjection\b/gi, " "));
       k = k.split(" ").map((w) => TYPOS[w] ?? w).join(" ");
-      if (k.length < 4) continue;
+      // a key must name a substance: "sodium" (left from "Sodium and meglumine iothalamates") or "all types" (from
+      // "Insulin, all types") would otherwise make ORS's sodium chloride "Schedule H"
+      if (k.length < 4 || k.split(" ").every((w) => GENERIC_WORDS.has(w))) continue;
       const had = keys.get(k);
       if (!had || RANK[s] > RANK[had]) keys.set(k, s);
     }
@@ -50,8 +60,12 @@ const CORTICOSTEROID = /(sone$|solone|olone$|^budesonide|^fluticasone|^beclomet|
 
 function forSalt(salt: string): { schedule: Schedule; byClass?: "antibiotic" | "corticosteroid" } | null {
   const s = salt.toLowerCase();
-  const direct = keys.get(s) ?? [...keys.entries()].find(([k]) => s.startsWith(k + " ") || k.startsWith(s + " "))?.[1];
-  if (direct) return { schedule: direct };
+  // the exact name, else every listed name it starts with (or that starts with it): the strictest of those counts
+  // ("insulin glargine": "Insulin, all types" is G, but no stricter entry names it)
+  const exact = keys.get(s);
+  if (exact) return { schedule: exact };
+  const partial = [...keys.entries()].filter(([k]) => s.startsWith(k + " ") || k.startsWith(s + " ")).map(([, v]) => v);
+  if (partial.length) return { schedule: partial.reduce((a, b) => (RANK[b] > RANK[a] ? b : a)) };
   // a long name one letter off a listed one is the same substance spelt differently
   if (s.length >= 8) {
     for (const [k, v] of keys) if (Math.abs(k.length - s.length) <= 1 && editDistance(k, s, 1) <= 1) return { schedule: v };
@@ -62,14 +76,18 @@ function forSalt(salt: string): { schedule: Schedule; byClass?: "antibiotic" | "
   return null;
 }
 
+const INJECTED: Form[] = ["injection", "infusion"];
 const EXTERNAL: Form[] = ["cream", "gel", "ointment", "lotion", "shampoo", "drops", "spray", "mouthwash"];
 
 /** The strictest schedule among a medicine's ingredients, with the external-use exemption applied. */
 export function scheduleFor(salts: string[], form: Form): ScheduleInfo {
   const found = salts.map((s) => ({ salt: s, hit: forSalt(s) })).filter((x) => x.hit) as { salt: string; hit: NonNullable<ReturnType<typeof forSalt>> }[];
-  if (found.length === 0) return { kind: "unlisted" };
+  if (found.length === 0) return INJECTED.includes(form) ? { kind: "injection" } : { kind: "unlisted" };
   const top = found.reduce((a, b) => (RANK[b.hit.schedule] > RANK[a.hit.schedule] ? b : a));
   const sameTop = found.filter((x) => x.hit.schedule === top.hit.schedule).map((x) => x.salt);
+  // injections, and biologicals such as insulin and vaccines (Schedules C and C(1)), are given on a doctor's
+  // prescription even where a schedule lists them only as G (insulin) or not by name
+  if (INJECTED.includes(form) && RANK[top.hit.schedule] < RANK.H) return { kind: "injection" };
   // creams, gels and drops for external use are exempt from H and G, EXCEPT antibiotics and steroids
   // (Schedule H Notes 2 and 4); H1 and X have no such exemption
   if (EXTERNAL.includes(form) && (top.hit.schedule === "H" || top.hit.schedule === "G")) {

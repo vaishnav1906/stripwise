@@ -35,7 +35,7 @@ describe("translations", () => {
   it("fills placeholders and falls back to English, then to the key", () => {
     expect(translate("hi", "tiers.drugCode", { code: 511 })).toBe("ड्रग कोड 511");
     expect(translate("mr", "tiers.checkStore", { store: "PharmEasy" })).toBe("PharmEasy वर आजची किंमत पहा");
-    expect(translate("en", "saving.save", { amount: "₹1.95", unit: "tablet", percent: 85, name: "Dolo 650 Tablet" })).toBe("Save ₹1.95 per tablet (85%) vs Dolo 650 Tablet");
+    expect(translate("en", "saving.save", { amount: "₹1.95", unit: "tablet", percent: 85, name: "Dolo 650 Tablet" })).toBe("₹1.95 less per tablet (85%) than Dolo 650 Tablet, at listed MRPs");
     expect(translate("hi", "no.such.key")).toBe("no.such.key");
   });
 

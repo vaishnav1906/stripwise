@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { rowsFromBrandCsv } from "../scripts/ingest/brands";
 import { gateRow } from "../scripts/ingest/gate";
-import { CONDITIONS, conditionsFor } from "../src/lib/conditions";
+import { CONDITIONS, conditionsFor, isRestricted } from "../src/lib/conditions";
 import { data } from "../src/lib/data";
 import { LANGS } from "../src/lib/i18n";
 
@@ -15,7 +15,7 @@ describe("find by condition", () => {
 
   it("every condition has a name, ingredients and 'see a doctor' advice in every language", () => {
     for (const c of CONDITIONS) {
-      expect(c.ingredients.length).toBeGreaterThan(0);
+      if (!isRestricted(c)) expect(c.ingredients.length).toBeGreaterThan(0);
       for (const { code } of LANGS) {
         expect(c.name[code], `${c.id} ${code}`).toBeTruthy();
         expect(c.doctor[code], `${c.id} ${code}`).toBeTruthy();
@@ -24,8 +24,17 @@ describe("find by condition", () => {
     }
   });
 
-  it("long-term conditions are marked as prescription only", () => {
-    for (const id of ["diabetes", "blood-pressure", "cholesterol", "thyroid"]) expect(CONDITIONS.find((c) => c.id === id)?.kind).toBe("doctor");
+  it("conditions on the Drugs and Magic Remedies Act list, and long-term ones, list no medicines at all", () => {
+    for (const id of ["fever", "diabetes", "blood-pressure", "cholesterol", "thyroid", "mouth-ulcer", "dry-eyes", "migraine"]) {
+      const c = CONDITIONS.find((x) => x.id === id)!;
+      expect(isRestricted(c), id).toBe(true);
+      expect(c.ingredients, id).toEqual([]);
+    }
+    for (const c of CONDITIONS) if (c.kind === "doctor") expect(isRestricted(c), c.id).toBe(true);
+  });
+
+  it("no wording that puts a medicine forward for fever (paracetamol is described for pain only)", () => {
+    for (const c of CONDITIONS) for (const i of c.ingredients) expect(i.note.en, `${c.id}/${i.query}`).not.toMatch(/fever|cure|treats? |relief/i);
   });
 
   it("matches the words people type, in English, Hindi, Marathi and Hinglish", () => {

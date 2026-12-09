@@ -3,7 +3,7 @@ import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeartPulse } from "lucide-react";
 import { MedicineCard } from "../components/MedicineCard";
-import { conditionsFor } from "../lib/conditions";
+import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
@@ -58,7 +58,7 @@ export default function Search() {
                   <HeartPulse size={20} aria-hidden="true" />
                   <span>
                     <strong>{t("cond.searchHit", { name: c.name[lang] })}</strong>
-                    <span className="small muted" style={{ display: "block" }}>{c.ingredients.map((i) => i.name[lang]).join(" · ")}</span>
+                    {!isRestricted(c) && <span className="small muted" style={{ display: "block" }}>{c.ingredients.map((i) => i.name[lang]).join(" · ")}</span>}
                   </span>
                 </Link>
               ))}

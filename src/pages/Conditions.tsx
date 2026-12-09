@@ -4,7 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { MedicineKinds } from "../components/MedicineKinds";
 import { ScheduleNote } from "../components/ScheduleNote";
 import { canonicalSalt, findForm } from "../lib/normalise";
-import { CONDITIONS, conditionById, type Condition } from "../lib/conditions";
+import { CONDITIONS, conditionById, isRestricted, type Condition } from "../lib/conditions";
+import { SearchBox } from "../components/SearchBox";
 import { useLang, useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
@@ -23,11 +24,12 @@ function Disclaimer() {
 
 function Card({ c }: { c: Condition }) {
   const lang = useLang();
+  const t = useT();
   return (
     <li>
       <Link to={`/conditions/${c.id}`} className="card cond-card" data-testid="condition-card" data-id={c.id}>
         <h3>{c.name[lang]}</h3>
-        <p className="small muted" style={{ margin: 0 }}>{c.ingredients.map((i) => i.name[lang]).join(" · ")}</p>
+        <p className="small muted" style={{ margin: 0 }}>{isRestricted(c) ? t("cond.restricted.card") : c.ingredients.map((i) => i.name[lang]).join(" · ")}</p>
         <ArrowRight size={16} aria-hidden="true" className="cond-go" />
       </Link>
     </li>
@@ -37,8 +39,8 @@ function Card({ c }: { c: Condition }) {
 export function ConditionsIndex() {
   const t = useT();
   useTitle(t("cond.title"));
-  const everyday = CONDITIONS.filter((c) => c.kind === "everyday");
-  const doctor = CONDITIONS.filter((c) => c.kind === "doctor");
+  const everyday = CONDITIONS.filter((c) => !isRestricted(c));
+  const doctor = CONDITIONS.filter((c) => isRestricted(c));
   return (
     <div className="stack" data-testid="conditions-page">
       <h1>{t("cond.title")}</h1>
@@ -49,8 +51,8 @@ export function ConditionsIndex() {
         <ul className="cond-grid stagger">{everyday.map((c) => <Card key={c.id} c={c} />)}</ul>
       </section>
       <section>
-        <h2><Stethoscope size={20} aria-hidden="true" /> {t("cond.longTerm")}</h2>
-        <p className="small muted">{t("cond.longTermNote")}</p>
+        <h2><Stethoscope size={20} aria-hidden="true" /> {t("cond.restricted.section")}</h2>
+        <p className="small muted">{t("cond.restricted.sectionNote")}</p>
         <ul className="cond-grid stagger">{doctor.map((c) => <Card key={c.id} c={c} />)}</ul>
       </section>
       <hr className="rule" />
@@ -71,12 +73,18 @@ export function ConditionPage() {
       <p className="small"><Link to="/conditions">← {t("cond.title")}</Link></p>
       <h1>{c.name[lang]}</h1>
       <Disclaimer />
-      {c.kind === "doctor" && (
-        <div className="callout" role="note" data-testid="prescription-only">
-          <Stethoscope size={20} aria-hidden="true" />
-          <span>{t("cond.prescriptionOnly")}</span>
-        </div>
-      )}
+      {isRestricted(c) ? (
+        <section className="stack" data-testid="restricted-condition" style={{ gap: 12 }}>
+          <div className="callout" role="note" data-testid="prescription-only">
+            <Stethoscope size={20} aria-hidden="true" />
+            <span>
+              <strong>{t("cond.restricted.title")}</strong> {t("cond.restricted.text")}
+            </span>
+          </div>
+          <p className="small muted" style={{ margin: 0 }}>{t("cond.restricted.compare")}</p>
+          <SearchBox />
+        </section>
+      ) : (
       <section>
         <h2>{t("cond.commonlyUsed")}</h2>
         <p className="small muted">{t("cond.commonlyUsedNote")}</p>
@@ -93,6 +101,7 @@ export function ConditionPage() {
           ))}
         </ul>
       </section>
+      )}
       <section className="callout danger" data-testid="see-doctor">
         <Stethoscope size={20} aria-hidden="true" />
         <span>

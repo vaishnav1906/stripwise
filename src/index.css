@@ -529,6 +529,9 @@ h2 svg { vertical-align: -3px; }
 .sched-note.rx { border-color: var(--danger); background: var(--danger-bg); }
 .sched-note.rx > svg { color: var(--danger); }
 .sched-note.ok > svg { color: var(--brand); }
+.sched-note.care { border-color: var(--accent); }
+.sched-note.care > svg { color: var(--accent); }
+.sched-chip.care { color: var(--accent); border-color: var(--accent); }
 .sched-note.unknown > svg { color: var(--accent); }
 .sched-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); width: fit-content; margin-top: 6px; }
 .sched-chip.rx { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }

@@ -73,8 +73,18 @@ export function overpassQuery(p: LatLng, radius = 3000): string {
   return `[out:json][timeout:20];(node["amenity"="pharmacy"](around:${at});way["amenity"="pharmacy"](around:${at}););out center tags 80;`;
 }
 
-export function overpassUrl(p: LatLng, radius = 3000): string {
-  return `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery(p, radius))}`;
+/** The public Overpass API server (it answers questions about OpenStreetMap's map data). */
+export const OVERPASS_ENDPOINT = "https://overpass-api.de/api/interpreter";
+
+/**
+ * The request for pharmacies near a (rounded) position. Sent as POST, so the position travels in the request body
+ * rather than in the web address, where it would end up in ordinary server and proxy logs.
+ */
+export function overpassRequest(p: LatLng, radius = 3000): { url: string; init: RequestInit } {
+  return {
+    url: OVERPASS_ENDPOINT,
+    init: { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: overpassQuery(p, radius) }).toString() },
+  };
 }
 
 type OsmElement = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };

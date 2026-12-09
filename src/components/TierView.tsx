@@ -136,6 +136,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         <span data-testid="descriptor">{ingredientsFromDescriptor(group.descriptor).join(" + ")}</span>
       </p>
 
+      <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}</p>
+
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
 
       {!anyAlternatives && (

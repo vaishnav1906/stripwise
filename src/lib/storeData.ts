@@ -1,7 +1,7 @@
 // Loads nearby stores. Kendras come from our own data files; pharmacies come from OpenStreetMap's free Overpass
 // service, asked only when the person taps "Use my current location", with the position rounded to ~1 km.
 // Nothing about the person is stored on any server; answers are kept 15 minutes in this tab (sessionStorage).
-import { cellFile, cellsAround, overpassUrl, parseOverpass, pinFile, roundPosition, type LatLng, type NearbyStore } from "./stores";
+import { cellFile, cellsAround, overpassRequest, parseOverpass, pinFile, roundPosition, type LatLng, type NearbyStore } from "./stores";
 
 type KendraRow = [string, string, string, string, string, number | null, number | null, string?];
 
@@ -55,7 +55,8 @@ export async function osmPharmacies(p: LatLng, fetchFn: typeof fetch = fetch): P
   } catch {
     // no cache in private mode: just ask
   }
-  const res = await fetchFn(overpassUrl(at), { signal: AbortSignal.timeout?.(25_000) });
+  const req = overpassRequest(at);
+  const res = await fetchFn(req.url, { ...req.init, signal: AbortSignal.timeout?.(25_000) });
   if (!res.ok) throw new Error(`overpass ${res.status}`);
   const stores = parseOverpass(await res.json());
   try {

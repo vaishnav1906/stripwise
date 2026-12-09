@@ -94,6 +94,7 @@ export function Layout() {
               <strong>{t("footer.disclaimer")}</strong>
             </p>
             <p>{t("footer.names")}</p>
+            <p className="small" data-testid="footer-affiliation">{t("footer.affiliation")}</p>
             <p>
               Prices: Jan Aushadhi product and MRP list, PMBI, as of {asOfText()} (
               <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">
@@ -108,6 +109,7 @@ export function Layout() {
             <Link to="/conditions">{t("cond.title")}</Link>
             <Link to="/coverage">{t("nav.coverage")}</Link>
             <Link to="/about">{t("nav.about")}</Link>
+            <Link to="/privacy" data-testid="footer-privacy">{t("nav.privacy")}</Link>
             <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">
               Report a problem
             </a>

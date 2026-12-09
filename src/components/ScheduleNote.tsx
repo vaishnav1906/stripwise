@@ -11,6 +11,7 @@ export function saltsFromDescriptor(descriptor: string): string[] {
 
 function headline(t: ReturnType<typeof useT>, info: ScheduleInfo): string {
   if (info.kind === "unlisted") return t("sched.unlisted.title");
+  if (info.kind === "injection") return t("sched.injection.title");
   if (info.kind === "external-exempt") return t("sched.exempt.title");
   return t(`sched.${info.schedule}.title`);
 }
@@ -19,14 +20,14 @@ function headline(t: ReturnType<typeof useT>, info: ScheduleInfo): string {
 export function ScheduleNote({ salts, form, compact = false }: { salts: string[]; form: Form; compact?: boolean }) {
   const t = useT();
   const info = scheduleFor(salts, form);
-  const tone = info.kind === "scheduled" && info.schedule !== "G" ? "rx" : info.kind === "unlisted" ? "unknown" : "ok";
+  const tone = (info.kind === "scheduled" && info.schedule !== "G") || info.kind === "injection" ? "rx" : info.kind === "unlisted" ? "unknown" : info.kind === "scheduled" ? "care" : "ok";
   const Icon = tone === "rx" ? ShieldAlert : tone === "unknown" ? ShieldQuestion : info.kind === "scheduled" ? FileWarning : ShieldCheck;
-  const code = info.kind === "unlisted" ? "none" : info.kind === "external-exempt" ? `exempt-${info.schedule}` : info.schedule;
+  const code = info.kind === "unlisted" ? "none" : info.kind === "injection" ? "injection" : info.kind === "external-exempt" ? `exempt-${info.schedule}` : info.schedule;
 
   if (compact) {
     return (
       <span className={`sched-chip ${tone}`} data-testid="schedule-chip" data-schedule={code}>
-        <Icon size={13} aria-hidden="true" /> {info.kind === "scheduled" ? t(`sched.${info.schedule}.chip`) : info.kind === "external-exempt" ? t("sched.exempt.chip") : t("sched.unlisted.chip")}
+        <Icon size={13} aria-hidden="true" /> {info.kind === "scheduled" ? t(`sched.${info.schedule}.chip`) : info.kind === "external-exempt" ? t("sched.exempt.chip") : info.kind === "injection" ? t("sched.injection.chip") : t("sched.unlisted.chip")}
       </span>
     );
   }
@@ -39,6 +40,8 @@ export function ScheduleNote({ salts, form, compact = false }: { salts: string[]
         <p className="sched-text">
           {info.kind === "unlisted"
             ? t("sched.unlisted.text")
+            : info.kind === "injection"
+              ? t("sched.injection.text")
             : info.kind === "external-exempt"
               ? t("sched.exempt.text", { schedule: info.schedule })
               : t(`sched.${info.schedule}.text`)}
