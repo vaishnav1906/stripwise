@@ -14,7 +14,7 @@
     { "source": "/data", "destination": "/about#data", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/((?!api/|assets/|icons/|sw\\.js|manifest\\.webmanifest|favicon).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|icons/|data/|ocr/|sw\\.js|manifest\\.webmanifest|favicon).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

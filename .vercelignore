@@ -1,0 +1,10 @@
+# local-only data: never uploaded (the deploy uses the committed public/data shards)
+data/raw
+data/build
+build-reports/quarantined-rows.json
+# not needed to build
+e2e
+dist
+node_modules
+.claude
+.env*
