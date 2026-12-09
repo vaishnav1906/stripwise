@@ -48,6 +48,11 @@ with sync_playwright() as p:
             seen.add(path)
             r = page.goto(BASE + path, wait_until="networkidle")
             check(f"[{label}] {path} loads", r.status < 400, str(r.status))
+            # some pages fetch their data after loading: give the heading a moment to appear
+            try:
+                page.wait_for_selector("h1", timeout=10000)
+            except Exception:
+                pass
             check(f"[{label}] {path} has h1", page.locator("h1").count() >= 1)
             for a in page.locator("a[href]").evaluate_all("els=>els.map(e=>e.getAttribute('href'))"):
                 if a.startswith("/") and not a.startswith("//") and not a.startswith("/api"):
@@ -129,6 +134,8 @@ with sync_playwright() as p:
         page.click("[data-testid=photo-camera]")
         page.wait_for_selector("[data-testid=viewfinder] .viewfinder-box")
         check(f"[{label}] camera viewfinder with tip", "silver foil" in page.locator("[data-testid=viewfinder]").inner_text())
+        page.wait_for_selector("[data-testid=photo-capture]:not([disabled]), [role=alert]", timeout=15000)
+        check(f"[{label}] camera allowed by the site's permissions policy", page.locator("[role=alert]").count() == 0, page.locator("[role=alert]").all_inner_texts()[:1].__str__())
         page.wait_for_selector("[data-testid=photo-capture]:not([disabled])", timeout=15000)
         page.click("[data-testid=photo-capture]")
         page.wait_for_selector("[data-testid=photo-result], [role=alert]", timeout=120000)
