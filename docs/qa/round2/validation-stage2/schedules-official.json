@@ -1,0 +1,894 @@
+{
+ "note": "frozen before any Stage 2 fix; official text = CDSCO Drugs Rules, 1945 PDF",
+ "cases": [
+  {
+   "set": "A-adjudicated",
+   "salt": "clopidogrel",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 128 \"Clopidogre! Bisulphate\" (misprint)"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "isosorbide mononitrate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 265 \"Isosorbide Dinitrate/Mononitrate\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "isosorbide dinitrate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 265 \"Isosorbide Dinitrate/Mononitrate\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "danazol",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 139 \"Danazole\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "digoxin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 152 \"Digoxine\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "penicillamine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 391 \"D-Penicillamine\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "fluorouracil",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 200 \"5-Fluorouracil\""
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "montelukast",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 336 \"Monteiukast Sodium\" (misprint)"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "montelukast sodium",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 336"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "ciclopirox olamine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 110 \"Ciclopirox Olamine\" (number printed as \"no.\")"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "metoprolol succinate",
+   "form": "tablet",
+   "expected": "H-review",
+   "evidence": "H 318 names \"Metoprolol Tartrate\" only"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "s metoprolol succinate",
+   "form": "tablet",
+   "expected": "H-review",
+   "evidence": "H 318 names metoprolol tartrate only"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "mycophenolate sodium",
+   "form": "tablet",
+   "expected": "H-review",
+   "evidence": "H 340 names \"Mycophenolate Mofetil\" only"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "valproic acid",
+   "form": "tablet",
+   "expected": "H-review",
+   "evidence": "H names \"Sodium valproate\" only"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "alendronic acid",
+   "form": "tablet",
+   "expected": "H-review",
+   "evidence": "H names \"Alendronate Sodium\" only"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "progesterone",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "only \"Medroxy Progesterone Acetate\" is named: a different drug"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "loratadine",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "only \"Desloratadine\" is named: a different drug"
+  },
+  {
+   "set": "A-adjudicated",
+   "salt": "phenytoin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "only \"Fossphenytoin Sodium\" is named: a different drug"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Lithium Carbonate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 291 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Octylonium Biomiae",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 364 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Loperamide",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 293 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Alclometasone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 538 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Teicoplanin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 482 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Sulpiride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 475 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "****",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 123 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Aminoglu tethimide",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 22 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Netilmicin Sulphate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 353 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Fossphenytoin Sodium",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 215 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Mifepristone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 325 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Clidinium Bromide",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 118 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Benazepril Hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 52 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Adenosine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 10 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Biclotymol",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 59 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Chlormezanone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 106 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Fotemustine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 216 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "****",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 360 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Vindesine sulphate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 528 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Artemether",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 37 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Lercanidipine Hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 279 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Bulaquine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 70 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Cotrimoxazole",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 135 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Alendronate Sodium",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 12 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Ceftizoxime",
+   "form": "tablet",
+   "expected": "H1",
+   "evidence": "H1 16 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Tapentadol",
+   "form": "tablet",
+   "expected": "H1",
+   "evidence": "H1 48 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Ranitidine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 427 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Buspirone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 73 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "N-butyI-2-cyanoacrylate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 349 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Clarithromycin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 116 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Gugulipid",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 235 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Clofibrate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 124 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Alprostadil",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 16 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Fenofibrate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 196 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Reboxetine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 429 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Triamcinolone acetonide",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 551 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Vasopressin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 521 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Amikacin Sulphate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 19 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Bitoscanate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 64 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Pioglitazone Hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 401 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Nateglinide",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 348 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Isotretinoin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 266 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Cycloserine",
+   "form": "tablet",
+   "expected": "H1",
+   "evidence": "H1 21 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Donepezil Hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 162 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Aclarubicin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 5 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Celecoxib",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 100 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Tramadolhydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 507 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Bromocriptine Mesylate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 68 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Milrinone Lactate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 326 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Cefadroxyl",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 89 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Pred nimustine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 409 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Carboplatin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 83 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Ritodrine hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 436 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Flufenamic Acids",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 202 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Dapsone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 140 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Alprazolam",
+   "form": "tablet",
+   "expected": "H1",
+   "evidence": "H1 1 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Saquinavir",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 446 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Aztreonam",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 45 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Irbesartan",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 258 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Sulphamethoxine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 472 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Quinapril",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 421 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Idebenone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 245 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Quiniaine Sulphate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 422 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Phenobarbital",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 396 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Zopiclone",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 535 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Feropenem",
+   "form": "tablet",
+   "expected": "H1",
+   "evidence": "H1 28 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Oxcarbazepine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 373 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Ketoprofen",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 271 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Terfenadine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 487 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Oxprenolol Hydrochloride",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 377 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Norfloxacin",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 363 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Calciumdobesilate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 77 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Cefazolin Sodium",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 91 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Ciclopirox Olamine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 110 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Prednicarbate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 550 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Sotalol",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 465 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Etomidate",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 190 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Sulphamethoxypyridazine",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 473 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "Haloperidol",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 237 as printed"
+  },
+  {
+   "set": "B-official-random",
+   "salt": "****",
+   "form": "tablet",
+   "expected": "H",
+   "evidence": "H 95 as printed"
+  },
+  {
+   "set": "C-control",
+   "salt": "paracetamol",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "aceclofenac",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "etoricoxib",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "rosuvastatin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "febuxostat",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "levetiracetam",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "voglibose",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "olmesartan medoxomil",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "cilnidipine",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "ursodeoxycholic acid",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "dapagliflozin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "teneligliptin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "vildagliptin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "duloxetine",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "torasemide",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "drotaverine",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "citicoline",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "aripiprazole",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "tadalafil",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "lornoxicam",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "acebrophylline",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "doxofylline",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "norethisterone",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "divalproex",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "amisulpride",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "sitagliptin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "linagliptin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "empagliflozin",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  },
+  {
+   "set": "C-control",
+   "salt": "bilastine",
+   "form": "tablet",
+   "expected": "not-H",
+   "evidence": "no official H/H1 entry within edit distance 2"
+  }
+ ]
+}

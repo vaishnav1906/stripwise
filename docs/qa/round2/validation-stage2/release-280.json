@@ -1,0 +1,1535 @@
+{
+ "note": "expected = the release type stated in the product's own name; 'source: catalogue label' cases come from the brand catalogue (the label text is the ground truth), the rest from the held-out independent data; controls state none",
+ "cases": [
+  {
+   "name": "Altraday Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Lamez 25 Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Oxring OD 300 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Bupron XL 300 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Vogli Trio 0.2 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Imacin-SR 75 Capsule",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Arreno Capsule ER",
+   "pack": "strip of 10 capsule er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tribetrol 1 Forte Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Oleptal DT 300 Tablet",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Rospitril Plus 3 Tablet MD",
+   "pack": "strip of 10 tablet md",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Nupenta CP Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Rekool-IT Capsule PR",
+   "pack": "strip of 15 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ventophylin XL Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "sustained"
+  },
+  {
+   "name": "Junior Lanzol 30mg Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Pramirol SR 2.1 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tenepride M  500 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ventab DXT 25 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Acenac-N Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimisave M 2 Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Zoryl M 0.5 Tablet PR",
+   "pack": "strip of 20 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Mesacol CR 500mg Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ranolaz OD Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Depaxil CR 25 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Monit GTN 6.4 Tablet CR",
+   "pack": "bottle of 30 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Minotas 45mg Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tenali M 500 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ethione CR 15 Tablet",
+   "pack": "strip of 10 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Emefilm Orally Disintegrating Strip",
+   "pack": "packet of 30 disintegrating strips",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Telsar Beta 50 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Divaa -OD 500 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Veniz XR 75 Capsule",
+   "pack": "strip of 10 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gluconorm SR 500mg Tablet",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Liz-M Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Vogli-GM 2 Forte Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Starpress R XL 25 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Metspot XL 25 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Laveta Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Lupin Mira 50 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Migitus 5mg Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Scodia SR 500 Tablet",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gluconorm SR 850 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Voglibite-GM 2 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glucoryl-MV1 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Olimelt 2.5 Tablet MD",
+   "pack": "strip of 10 tablet md",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Zoryl M 1 Forte Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pramirol SR 3.15 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Advent 457mg Tablet DT",
+   "pack": "strip of 6 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Axogurd-SR Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glycomet-GP 1 Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gesterol 200mg Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ondem-MD 8 Tablet",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Glimaday 2 Tablet PR",
+   "pack": "strip of 14 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Lorsaid OD Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Voglikem-M 0.2 Forte Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Merosure O ER 300 Tablet",
+   "pack": "strip of 6 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Accept-XL Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "sustained"
+  },
+  {
+   "name": "Telista MT 50 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Olsar-M 50 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Nifnext SR Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimisave M1 750 Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Q-Mind SR 200 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Fusys DT Tablet",
+   "pack": "strip of 4 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Cyra-LS Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Algest SR 300 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "GTN Sorbitrate CR 2.6 Tablet",
+   "pack": "bottle of 30 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Metride 1 Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Eprisan SR Capsule",
+   "pack": "strip of 5 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Bigbro OD Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tripride 1 LV Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "K-Pio-Gm Tablet ER",
+   "pack": "strip of 15 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Arophyll-SR 200 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Nexpro L Capsule ER",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "sustained"
+  },
+  {
+   "name": "Omidec-ES Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Smoquit 150mg Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glucoryl-MV 2/0.3 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Anglit 2.6 Tablet CR",
+   "pack": "strip of 30 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Imdur 60mg Tablet PR",
+   "pack": "strip of 30 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Axogurd NT Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimestar-M2 Forte Tablet PR",
+   "pack": "strip of 30 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Eternex-M 500 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Smartinor CR 10mg Tablet",
+   "pack": "strip of 10 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pioplus 1 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Magprol CR 500 Tablet",
+   "pack": "strip of 10 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Etogesic ER Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimiprex MF 1/500 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Lifepill 3 Capsule ER",
+   "pack": "strip of 10 capsule er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gravitor SR Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Isonorm 30 SR Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Alersin-Total Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Riomet OD 1000mg Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Migrabeta-TR 20 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Licab XL Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Moza Plus Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gramocef-O 200mg Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Tamsukem Plus Capsule PR",
+   "pack": "strip of 10 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Valrate CR 300 Tablet",
+   "pack": "strip of 10 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Riomet OD 850mg Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Terol LA 2 Capsule ER",
+   "pack": "strip of 10 capsule er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimison-M 2 Tablet PR",
+   "pack": "strip of 15 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Met XL 12.5 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tripride 1 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimison-MP 1 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Metzok 12.5 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Twinblok Trio Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pioplus 2 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Minonil ER 65 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Naturogest SR 300 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Beta-Nicardia Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Urisurge Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "D-Veniz 50 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Rekool 40-D Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pepcia-L Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Voglinorm-GM2 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Izra-L Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Montemac-L Kid  Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Pantocid L  Capsule SR",
+   "pack": "strip of 10 capsule sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pantofix D Capsule PR",
+   "pack": "strip of 10 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Palip XR 3 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Pre Aldonil 75 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Prolomet XL 100 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Kimet XL 12.5 Tablet",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Rancv 500 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Depakote XR 500 Tablet",
+   "pack": "strip of 15 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Lamitor DT 50 Tablet",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Instaflex P Tablet SR",
+   "pack": "strip of 10 tablet ir",
+   "expected": "sustained"
+  },
+  {
+   "name": "Mefomin GZ  80 Tablet SR",
+   "pack": "strip of 15 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Triglynase 2 Forte Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Tolaz DT 2.5 Tablet",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Candid-V 6 Tablet ER",
+   "pack": "packet of 6 tablet vt",
+   "expected": "sustained"
+  },
+  {
+   "name": "Zevert MD 16 Tablet",
+   "pack": "strip of 15 tablet md",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Desveren 100 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Amnuring 10 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Mirbeg 50 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Starpress-AM XL 25 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Oleptiss 180mg Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Glimiprex MF Forte 1 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Synaptol SR 300 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Trimetaday V 2 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Vinicor XL 50 Tablet",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Meva SR Capsule",
+   "pack": "strip of 15 capsule mr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Mecobion-NP Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Voglitab MD 0.3 Tablet",
+   "pack": "strip of 10 tablet md",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Zobid D 50 Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Pantin D Capsule PR",
+   "pack": "strip of 10 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Padup Capsule PR",
+   "pack": "strip of 10 capsule pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Ovisterone SR Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Starvog 0.3 Tablet MD",
+   "pack": "strip of 10 tablet md",
+   "expected": "dissolving"
+  },
+  {
+   "name": "Encorate Chrono 600 Tablet CR",
+   "pack": "strip of 10 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "GTN Sorbitrate -CR 6.4 Tablet",
+   "pack": "bottle of 30 tablet cr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Buproban 150mg Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Lametec 100 DT Tablet",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Velfu Tablet PR",
+   "pack": "strip of 7 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Piopar-MF 15 Tablet ER",
+   "pack": "strip of 10 tablet er",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimestar-M 3 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Gemer Forte 1 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Minipress XL 5mg Tablet",
+   "pack": "strip of 30 tablets",
+   "expected": "sustained"
+  },
+  {
+   "name": "Inderal F 10 Tablet SR",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Oleanz RT 20 Tablet DT",
+   "pack": "strip of 10 tablet dt",
+   "expected": "dispersible"
+  },
+  {
+   "name": "Microgest SR 200 Tablet",
+   "pack": "strip of 10 tablet sr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Glimiprex MF 2/500 Tablet PR",
+   "pack": "strip of 10 Tablet pr",
+   "expected": "sustained"
+  },
+  {
+   "name": "Mycoral 360 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Sclerifuma 120 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Panstal Plus 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Doxypal 100mg Capsule DR",
+   "pack": "strip of 8 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Sclerifuma 240 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Salazar Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "MS 240 Capsule DR",
+   "pack": "strip of 14 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Dulane 30 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Mycofit-S 180mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Esole Delayed Release Granules",
+   "pack": "sachet of 1 gm Granules",
+   "expected": "delayed"
+  },
+  {
+   "name": "Adilip 45 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Arvast-CF Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Duzela 20 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Agna 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed"
+  },
+  {
+   "name": "Nova-D 50 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Flutop-LA Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Namspas Dr Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Dololsac 50mg Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mycophate-S 360 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Divotek 500mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Maxdulin 75/30 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Duzela M 20 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mac Rabonik Capsule DR",
+   "pack": "strip of 15 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Aspirin  50mg Tablet DR",
+   "pack": "strip of 14 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Dyfira 240 Capsule DR",
+   "pack": "bottle of 60 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Doxyrek 100mg Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Panstal Forte Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Agna 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "MS 120 Capsule DR",
+   "pack": "strip of 14 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mesacol 800 Tablet DR",
+   "pack": "strip of 15 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Dalazosaz 500mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Lipcerna 25000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Moficept-S 360 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mycofit-S 180mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Arvast-CF Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mesacol Tablet DR",
+   "pack": "strip of 15 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Conisazz 500mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Zylin D 50/20 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Aceplee-DR Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "PR 1mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Creact 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Roetric 500mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mosart 400mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Esole Delayed Release Granules Gluten Free",
+   "pack": "sachet of 0.75 gm Granules",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mosart Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Maxdulin 75/20 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Adilip 135 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Dulet 30mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Leoquin P EC Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Immutil-S 180 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Thermodol 650mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mesloc 1200 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "SSN 500 Tablet DR",
+   "pack": "strip of 15 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Enzelo 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Vent EC  Capsule",
+   "pack": "strip of 30 capsules",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Naprosyn ES Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Meslataj 1200mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "PR 5mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Dulet 20mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mycoten-S 360mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Synapse-EC Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mefnabet-DR Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Saaz Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Mycoral 360 Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Duliva 20mg Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Doxypal 100mg Capsule DR",
+   "pack": "strip of 8 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Supra 20mg Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Pregabid D 75/20 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Pregaba-D 75/30 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Megazole-DR Capsule",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Quinoquin P EC Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Sclerifuma 120 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Panstal Plus 10000 Capsule DR",
+   "pack": "strip of 10 Capsule DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Roetric 250mg Tablet DR",
+   "pack": "strip of 10 Tablet DR",
+   "expected": "delayed",
+   "source": "catalogue label"
+  },
+  {
+   "name": "Virovir 250 Tablet",
+   "pack": "strip of 6 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Norflox 400 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Loxof 750mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Soliact 10 Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Stamlo 2.5 Tablet",
+   "pack": "strip of 30 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Tolol AM 25mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Thalitel 80 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Oxcarb 300 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Oabf 25mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Vertigen Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Zenoxa 150 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Epinext 500 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Terapress 2 Tablet",
+   "pack": "strip of 7 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Telma-CT 40/6.25 Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Systroin 20 Capsule",
+   "pack": "strip of 10 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Telmiget 40mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Olsar-A 40 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Eurepa-V 1/0.2 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Roles 20 Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Fexocet 180mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "LR Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Ramilace 5mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Joten 20mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Aldigesic Spas 80mg/100mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Meganerv G 300mg/500mcg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Endogest 100 Capsule",
+   "pack": "strip of 10 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Lysoflam Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Olmark CT 20 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Etowin 90 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Sicriptin 1.25 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Valembic 40mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Hepbest Tablet",
+   "pack": "bottle of 30 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Nftor 100mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Exenta 50 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Sensiclav 375 Tablet",
+   "pack": "strip of 6 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Xet 10 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Rosuva Gold 20 Capsule",
+   "pack": "strip of 10 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Sumo Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Escipra 15mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Torvigress 40 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Aztor 40 Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Gabantip AT 100 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Predace 16 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Olmat 40 AM Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Fungiset 150mg Tablet",
+   "pack": "strip of 1 Tablet",
+   "expected": "immediate"
+  },
+  {
+   "name": "Warf 5 Tablet",
+   "pack": "strip of 30 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Zipod CV 200mg/125mg Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Crisanta LS Tablet",
+   "pack": "strip of 24 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Tacstead  1.0 Capsule",
+   "pack": "strip of 10 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Esmozole DSR Capsule",
+   "pack": "strip of 10 capsule sr",
+   "expected": "immediate"
+  },
+  {
+   "name": "Lupisera D Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Arip MT 15 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Omen CT 40 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Maxtra Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Zorem 5 Capsule",
+   "pack": "strip of 15 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Olsertain-CT 40 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Torcoxia BCD 90 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Sevelam 400 Tablet",
+   "pack": "strip of 10 tablets",
+   "expected": "immediate"
+  },
+  {
+   "name": "Glacitret 25mg Capsule",
+   "pack": "strip of 10 capsules",
+   "expected": "immediate"
+  },
+  {
+   "name": "Febutaz 40 Tablet",
+   "pack": "strip of 15 tablets",
+   "expected": "immediate"
+  }
+ ]
+}

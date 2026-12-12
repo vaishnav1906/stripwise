@@ -1,0 +1,2403 @@
+{
+"source": "CDSCO, Drugs Rules, 1945 (cdsco.gov.in .../2022/drug_rules/Drugs Rules, 1945.pdf), text extracted with PyMuPDF",
+"H": [
+{
+"no": 1,
+"name": "Abacavir"
+},
+{
+"no": 2,
+"name": "Abciximab"
+},
+{
+"no": 3,
+"name": "Acamprosate Calcium"
+},
+{
+"no": 4,
+"name": "Acebutol Hydrochloride"
+},
+{
+"no": 5,
+"name": "Aclarubicin"
+},
+{
+"no": 6,
+"name": "Albendazole"
+},
+{
+"no": 7,
+"name": "Alclometasone Dipropionate"
+},
+{
+"no": 8,
+"name": "Actilyse"
+},
+{
+"no": 9,
+"name": "Acyclovir"
+},
+{
+"no": 10,
+"name": "Adenosine"
+},
+{
+"no": 11,
+"name": "Adrenocorticotrophic Hormone (Acth)"
+},
+{
+"no": 12,
+"name": "Alendronate Sodium"
+},
+{
+"no": 13,
+"name": "Aliopurinol"
+},
+{
+"no": 14,
+"name": "Alphachymotrypsin"
+},
+{
+"no": 15,
+"name": "****"
+},
+{
+"no": 16,
+"name": "Alprostadil"
+},
+{
+"no": 17,
+"name": "Amantadine Hydrochloride"
+},
+{
+"no": 18,
+"name": "Amifostine"
+},
+{
+"no": 19,
+"name": "Amikacin Sulphate"
+},
+{
+"no": 20,
+"name": "Amiloride Hydrochloride"
+},
+{
+"no": 21,
+"name": "Aminepline"
+},
+{
+"no": 22,
+"name": "Aminoglu tethimide"
+},
+{
+"no": 23,
+"name": "Aminosalicylic Acid"
+},
+{
+"no": 24,
+"name": "Amiodarone Hydrochloride"
+},
+{
+"no": 25,
+"name": "Amitriptyline"
+},
+{
+"no": 26,
+"name": "Amlodipine Besylate"
+},
+{
+"no": 27,
+"name": "Amoscanate"
+},
+{
+"no": 28,
+"name": "Amoxopine"
+},
+{
+"no": 29,
+"name": "Amrinone Lactate"
+},
+{
+"no": 30,
+"name": "Analgin"
+},
+{
+"no": 31,
+"name": "Androgenic Anabolic, Oestrogenic &"
+},
+{
+"no": 32,
+"name": "Antibiotics"
+},
+{
+"no": 33,
+"name": "Apraclonidine"
+},
+{
+"no": 34,
+"name": "Aprotinin"
+},
+{
+"no": 35,
+"name": "Organic Compound of Arsenic"
+},
+{
+"no": 36,
+"name": "Arteether"
+},
+{
+"no": 37,
+"name": "Artemether"
+},
+{
+"no": 38,
+"name": "Artesunate"
+},
+{
+"no": 39,
+"name": "Articaine Hydrochloride"
+},
+{
+"no": 40,
+"name": "Atenolol"
+},
+{
+"no": 41,
+"name": "Atracurium Besylate Injection"
+},
+{
+"no": 42,
+"name": "Atorvastatin"
+},
+{
+"no": 43,
+"name": "Auranofin"
+},
+{
+"no": 44,
+"name": "Azathioprine"
+},
+{
+"no": 45,
+"name": "Aztreonam"
+},
+{
+"no": 46,
+"name": "Bacampicillin"
+},
+{
+"no": 47,
+"name": "Baclofen"
+},
+{
+"no": 48,
+"name": "Balsalazide"
+},
+{
+"no": 49,
+"name": "Bambuterol"
+},
+{
+"no": 50,
+"name": "Barbituric Acid"
+},
+{
+"no": 51,
+"name": "Basiliximab"
+},
+{
+"no": 52,
+"name": "Benazepril Hydrochloride"
+},
+{
+"no": 53,
+"name": "Benidipine Hydrochloride"
+},
+{
+"no": 54,
+"name": "Benserazide Hydrochloride"
+},
+{
+"no": 55,
+"name": "Betahistine Dihydrochloride"
+},
+{
+"no": 56,
+"name": "Bethanidine Sulphate"
+},
+{
+"no": 57,
+"name": "Bezafibrate"
+},
+{
+"no": 58,
+"name": "Bicalutamide"
+},
+{
+"no": 59,
+"name": "Biclotymol"
+},
+{
+"no": 60,
+"name": "Bifonazole"
+},
+{
+"no": 61,
+"name": "Bimatoprost"
+},
+{
+"no": 62,
+"name": "Biperiden Hydrochloride"
+},
+{
+"no": 63,
+"name": "Biphenyl Acetic Acid"
+},
+{
+"no": 64,
+"name": "Bitoscanate"
+},
+{
+"no": 65,
+"name": "Bleomycin"
+},
+{
+"no": 66,
+"name": "Primonidine Tartrate"
+},
+{
+"no": 67,
+"name": "Bromhexine Hydrochloride"
+},
+{
+"no": 68,
+"name": "Bromocriptine Mesylate"
+},
+{
+"no": 69,
+"name": "Budesomde"
+},
+{
+"no": 70,
+"name": "Bulaquine"
+},
+{
+"no": 71,
+"name": "Bupivacaine Hydrochloride"
+},
+{
+"no": 72,
+"name": "Bupropion"
+},
+{
+"no": 73,
+"name": "Buspirone"
+},
+{
+"no": 74,
+"name": "Butenafine Hydrochloride"
+},
+{
+"no": 75,
+"name": "Butorphanol Tartrate"
+},
+{
+"no": 76,
+"name": "Cabergoline"
+},
+{
+"no": 77,
+"name": "Calciumdobesilate"
+},
+{
+"no": 78,
+"name": "Candesartan"
+},
+{
+"no": 79,
+"name": "Capecitabine"
+},
+{
+"no": 80,
+"name": "Captopril"
+},
+{
+"no": 81,
+"name": "Carbidopa"
+},
+{
+"no": 82,
+"name": "Carbocisteine"
+},
+{
+"no": 83,
+"name": "Carboplatin"
+},
+{
+"no": 84,
+"name": "Carboquone"
+},
+{
+"no": 85,
+"name": "Carisoprodol"
+},
+{
+"no": 86,
+"name": "L-Camitine"
+},
+{
+"no": 87,
+"name": "Carteolol Hydrochloride"
+},
+{
+"no": 88,
+"name": "Carvedilol"
+},
+{
+"no": 89,
+"name": "Cefadroxyl"
+},
+{
+"no": 90,
+"name": "Cefatoxime Sodium"
+},
+{
+"no": 91,
+"name": "Cefazolin Sodium"
+},
+{
+"no": 92,
+"name": "****"
+},
+{
+"no": 93,
+"name": "****"
+},
+{
+"no": 94,
+"name": "****"
+},
+{
+"no": 95,
+"name": "****"
+},
+{
+"no": 96,
+"name": "****"
+},
+{
+"no": 97,
+"name": "****"
+},
+{
+"no": 98,
+"name": "****"
+},
+{
+"no": 99,
+"name": "Cefuroxime"
+},
+{
+"no": 100,
+"name": "Celecoxib"
+},
+{
+"no": 101,
+"name": "Centchroman"
+},
+{
+"no": 102,
+"name": "Centbutindole"
+},
+{
+"no": 103,
+"name": "Centpropazine"
+},
+{
+"no": 104,
+"name": "Cetirizine Hydrochloride"
+},
+{
+"no": 105,
+"name": "****"
+},
+{
+"no": 106,
+"name": "Chlormezanone"
+},
+{
+"no": 107,
+"name": "****"
+},
+{
+"no": 108,
+"name": "Chlorpromazine"
+},
+{
+"no": 109,
+"name": "Chlorzoxazone"
+},
+{
+"no": 110,
+"name": "Ciclopirox Olamine"
+},
+{
+"no": 111,
+"name": "Cimetidine"
+},
+{
+"no": 112,
+"name": "Cinnarizine"
+},
+{
+"no": 113,
+"name": "Ciprofloxacin Hydrochloride"
+},
+{
+"no": 114,
+"name": "Cisplatin"
+},
+{
+"no": 115,
+"name": "Citalopram Hydrobromide"
+},
+{
+"no": 116,
+"name": "Clarithromycin"
+},
+{
+"no": 117,
+"name": "Clavulanic Acid"
+},
+{
+"no": 118,
+"name": "Clidinium Bromide"
+},
+{
+"no": 119,
+"name": "Clindamycin"
+},
+{
+"no": 120,
+"name": "Clobazam"
+},
+{
+"no": 121,
+"name": "Clobetasol Propenate"
+},
+{
+"no": 122,
+"name": "Clobetasone 17-Butyrate"
+},
+{
+"no": 123,
+"name": "****"
+},
+{
+"no": 124,
+"name": "Clofibrate"
+},
+{
+"no": 125,
+"name": "Clonazepam"
+},
+{
+"no": 126,
+"name": "Clonidine Hydrochloride"
+},
+{
+"no": 127,
+"name": "Clopamide"
+},
+{
+"no": 128,
+"name": "Clopidogre! Bisulphate"
+},
+{
+"no": 129,
+"name": "Clostebol Acetate"
+},
+{
+"no": 130,
+"name": "Clotrimazole"
+},
+{
+"no": 131,
+"name": "Clozapine"
+},
+{
+"no": 132,
+"name": "****"
+},
+{
+"no": 133,
+"name": "Colchicine"
+},
+{
+"no": 134,
+"name": "Corticosteroids"
+},
+{
+"no": 135,
+"name": "Cotrimoxazole"
+},
+{
+"no": 136,
+"name": "Cyclandelate"
+},
+{
+"no": 137,
+"name": "Cyclosporins"
+},
+{
+"no": 138,
+"name": "Daclizumab"
+},
+{
+"no": 139,
+"name": "Danazole"
+},
+{
+"no": 140,
+"name": "Dapsone"
+},
+{
+"no": 141,
+"name": "Desloratadine"
+},
+{
+"no": 142,
+"name": "Desogestrol"
+},
+{
+"no": 143,
+"name": "Dexrazoxane"
+},
+{
+"no": 144,
+"name": "Dextranomer"
+},
+{
+"no": 145,
+"name": "****"
+},
+{
+"no": 146,
+"name": "Dextropropoxyphene"
+},
+{
+"no": 147,
+"name": "****"
+},
+{
+"no": 148,
+"name": "Diazoxide"
+},
+{
+"no": 149,
+"name": "Diclofenac Sodium/Potassium/Acid"
+},
+{
+"no": 150,
+"name": "Dicyclomin Hydrochloride"
+},
+{
+"no": 151,
+"name": "Didanosine"
+},
+{
+"no": 152,
+"name": "Digoxine"
+},
+{
+"no": 153,
+"name": "Dilazep Hydrochloride"
+},
+{
+"no": 154,
+"name": "Diltiazem"
+},
+{
+"no": 155,
+"name": "Dinoprostone"
+},
+{
+"no": 156,
+"name": "****"
+},
+{
+"no": 157,
+"name": "Dipivefrin Hydrochloride"
+},
+{
+"no": 158,
+"name": "Di-sodium Pamidronate"
+},
+{
+"no": 159,
+"name": "Disopyramide"
+},
+{
+"no": 160,
+"name": "Docetaxel"
+},
+{
+"no": 161,
+"name": "Domperidone"
+},
+{
+"no": 162,
+"name": "Donepezil Hydrochloride"
+},
+{
+"no": 163,
+"name": "Dopamine Hydrochloride"
+},
+{
+"no": 164,
+"name": "Dothiepin Hydrochloride"
+},
+{
+"no": 165,
+"name": "Doxapram Hydrochloride"
+},
+{
+"no": 166,
+"name": "Doxazosin Mesylate"
+},
+{
+"no": 167,
+"name": "Doxepin Hydrochloride"
+},
+{
+"no": 168,
+"name": "Doxorubicin Hydrochloride"
+},
+{
+"no": 169,
+"name": "Drotrecogin-Alpha"
+},
+{
+"no": 170,
+"name": "Ebastine"
+},
+{
+"no": 171,
+"name": "Econozole"
+},
+{
+"no": 172,
+"name": "Efavirenz"
+},
+{
+"no": 173,
+"name": "Enalapril Meleate"
+},
+{
+"no": 174,
+"name": "Enfenamic Acid"
+},
+{
+"no": 175,
+"name": "Epinephrine"
+},
+{
+"no": 176,
+"name": "Epirubicine"
+},
+{
+"no": 177,
+"name": "Eptifibatide"
+},
+{
+"no": 178,
+"name": "Ergot, Alkaloids of whether"
+},
+{
+"no": 179,
+"name": "Esomeprazole"
+},
+{
+"no": 180,
+"name": "Estradiol Succinate"
+},
+{
+"no": 181,
+"name": "Estramustine Phosphate"
+},
+{
+"no": 182,
+"name": "Etanercept"
+},
+{
+"no": 183,
+"name": "Ethacridine Lactate"
+},
+{
+"no": 184,
+"name": "****"
+},
+{
+"no": 185,
+"name": "Ethamsylate"
+},
+{
+"no": 186,
+"name": "Ethinyloestradiol"
+},
+{
+"no": 187,
+"name": "T**"
+},
+{
+"no": 188,
+"name": "Etidronate Disodium"
+},
+{
+"no": 189,
+"name": "Etodolac"
+},
+{
+"no": 190,
+"name": "Etomidate"
+},
+{
+"no": 191,
+"name": "Etoposide"
+},
+{
+"no": 192,
+"name": "Exemestane"
+},
+{
+"no": 193,
+"name": "Famciclovir"
+},
+{
+"no": 194,
+"name": "Famotidine"
+},
+{
+"no": 195,
+"name": "Fenbendazole"
+},
+{
+"no": 196,
+"name": "Fenofibrate"
+},
+{
+"no": 197,
+"name": "Fexofenadine"
+},
+{
+"no": 198,
+"name": "Finasteride"
+},
+{
+"no": 199,
+"name": "Flavoxate Hydrochloride"
+},
+{
+"no": 200,
+"name": "5-Fluorouracil"
+},
+{
+"no": 201,
+"name": "Fludarabine"
+},
+{
+"no": 202,
+"name": "Flufenamic Acids"
+},
+{
+"no": 203,
+"name": "Flunarizine Hydrochloride"
+},
+{
+"no": 204,
+"name": "Fluoxetine Hydrochloride"
+},
+{
+"no": 205,
+"name": "Flupenthixol"
+},
+{
+"no": 206,
+"name": "Fluphenazine Enanthate and Decanoate"
+},
+{
+"no": 207,
+"name": "Flurazepam"
+},
+{
+"no": 208,
+"name": "Flurbiprofen"
+},
+{
+"no": 209,
+"name": "Flutamide"
+},
+{
+"no": 210,
+"name": "Fluticasone Propionate"
+},
+{
+"no": 211,
+"name": "Fluvoxamine Maleate"
+},
+{
+"no": 212,
+"name": "Formestane"
+},
+{
+"no": 213,
+"name": "Fosfestril Sodium"
+},
+{
+"no": 214,
+"name": "Fosinopril Sodium"
+},
+{
+"no": 215,
+"name": "Fossphenytoin Sodium"
+},
+{
+"no": 216,
+"name": "Fotemustine"
+},
+{
+"no": 217,
+"name": "Gabapentin"
+},
+{
+"no": 218,
+"name": "Galanthamine Hydrobromide"
+},
+{
+"no": 219,
+"name": "Gallamine, its Salts, its Quaternary"
+},
+{
+"no": 220,
+"name": "Gancyclovir"
+},
+{
+"no": 221,
+"name": "Ganirelix"
+},
+{
+"no": 222,
+"name": "Gatifloxacin"
+},
+{
+"no": 223,
+"name": "Gemcitabine"
+},
+{
+"no": 224,
+"name": "Gemfibrozil"
+},
+{
+"no": 225,
+"name": "Gemtuzumab"
+},
+{
+"no": 226,
+"name": "Genodeoxycholic Acid"
+},
+{
+"no": 227,
+"name": "Gliclazide"
+},
+{
+"no": 228,
+"name": "Glimepiride"
+},
+{
+"no": 229,
+"name": "Glucagon"
+},
+{
+"no": 230,
+"name": "Glycopyrrolate"
+},
+{
+"no": 231,
+"name": "Glydiazinamide"
+},
+{
+"no": 232,
+"name": "Goserelin Acetate"
+},
+{
+"no": 233,
+"name": "Granisetron"
+},
+{
+"no": 234,
+"name": "Guanethidine"
+},
+{
+"no": 235,
+"name": "Gugulipid"
+},
+{
+"no": 236,
+"name": "Halogenated Hydroxyquinolines"
+},
+{
+"no": 237,
+"name": "Haloperidol"
+},
+{
+"no": 238,
+"name": "Heparin"
+},
+{
+"no": 239,
+"name": "Hepatitis B. Vaccine"
+},
+{
+"no": 240,
+"name": "Hyaluronidase"
+},
+{
+"no": 241,
+"name": "Hydrocorisone 17-Butyrate"
+},
+{
+"no": 242,
+"name": "Hydrotalcite"
+},
+{
+"no": 243,
+"name": "Hydroxizine"
+},
+{
+"no": 244,
+"name": "Ibuprofen"
+},
+{
+"no": 245,
+"name": "Idebenone"
+},
+{
+"no": 246,
+"name": "Iindapamide"
+},
+{
+"no": 247,
+"name": "Imipramine"
+},
+{
+"no": 248,
+"name": "Indinavir Sulphate"
+},
+{
+"no": 249,
+"name": "Indomethacin"
+},
+{
+"no": 250,
+"name": "Insulin Human"
+},
+{
+"no": 251,
+"name": "Interferon"
+},
+{
+"no": 252,
+"name": "Intravenous Fat Emulsion"
+},
+{
+"no": 253,
+"name": "Iobitridol"
+},
+{
+"no": 254,
+"name": "Iohexol"
+},
+{
+"no": 255,
+"name": "Iopamidol"
+},
+{
+"no": 256,
+"name": "Iomeprol"
+},
+{
+"no": 257,
+"name": "Iopromide"
+},
+{
+"no": 258,
+"name": "Irbesartan"
+},
+{
+"no": 259,
+"name": "Irinotecan Hydrochloride"
+},
+{
+"no": 260,
+"name": "Iron Preparation for Parenteral use"
+},
+{
+"no": 261,
+"name": "Isepamicine"
+},
+{
+"no": 262,
+"name": "Isocarboxside"
+},
+{
+"no": 263,
+"name": "Isoflurane"
+},
+{
+"no": 264,
+"name": "Isonicotnic Acid Hydrazine and other"
+},
+{
+"no": 265,
+"name": "Isosorbide Dinitrate/Mononitrate"
+},
+{
+"no": 266,
+"name": "Isotretinoin"
+},
+{
+"no": 267,
+"name": "Isoxsuprine"
+},
+{
+"no": 268,
+"name": "Itopride"
+},
+{
+"no": 269,
+"name": "****"
+},
+{
+"no": 270,
+"name": "Ketoconazole"
+},
+{
+"no": 271,
+"name": "Ketoprofen"
+},
+{
+"no": 272,
+"name": "Ketorolac Tromethamine"
+},
+{
+"no": 273,
+"name": "Labetalol Hydrochloride"
+},
+{
+"no": 274,
+"name": "Lacidipine"
+},
+{
+"no": 275,
+"name": "Lamivudine"
+},
+{
+"no": 276,
+"name": "Lamotrigine"
+},
+{
+"no": 277,
+"name": "Latanoprost"
+},
+{
+"no": 278,
+"name": "Lefunomide"
+},
+{
+"no": 279,
+"name": "Lercanidipine Hydrochloride"
+},
+{
+"no": 280,
+"name": "Letrozole"
+},
+{
+"no": 281,
+"name": "Leuprolide Acetate"
+},
+{
+"no": 282,
+"name": "Levamesole"
+},
+{
+"no": 283,
+"name": "Levarterenol"
+},
+{
+"no": 284,
+"name": "Levobunolol"
+},
+{
+"no": 285,
+"name": "Levocetirizine"
+},
+{
+"no": 286,
+"name": "Levodopa"
+},
+{
+"no": 287,
+"name": "****"
+},
+{
+"no": 288,
+"name": "Levovist"
+},
+{
+"no": 289,
+"name": "Lidoflazine"
+},
+{
+"no": 290,
+"name": "Linezplid"
+},
+{
+"no": 291,
+"name": "Lithium Carbonate"
+},
+{
+"no": 292,
+"name": "Lofepramine Decanoate"
+},
+{
+"no": 293,
+"name": "Loperamide"
+},
+{
+"no": 294,
+"name": "Lorazepam"
+},
+{
+"no": 295,
+"name": "Losartan Potassium"
+},
+{
+"no": 296,
+"name": "Loteprednol"
+},
+{
+"no": 297,
+"name": "Lovastatin"
+},
+{
+"no": 298,
+"name": "Loxapine"
+},
+{
+"no": 299,
+"name": "Mebendazole"
+},
+{
+"no": 300,
+"name": "Mebeverine Hydrochloride"
+},
+{
+"no": 301,
+"name": "Medroxy Progesterone Acetate"
+},
+{
+"no": 302,
+"name": "Mefenamic Acid"
+},
+{
+"no": 303,
+"name": "Mefloquine Hydrochloride"
+},
+{
+"no": 304,
+"name": "Megestrol Acetate"
+},
+{
+"no": 305,
+"name": "Meglumine Iocarmate"
+},
+{
+"no": 306,
+"name": "Melagenina"
+},
+{
+"no": 307,
+"name": "Melitracen Hydrochloride"
+},
+{
+"no": 308,
+"name": "Meloxicam"
+},
+{
+"no": 309,
+"name": "Mephenesin, its Esters"
+},
+{
+"no": 310,
+"name": "Mephentermine"
+},
+{
+"no": 311,
+"name": "****"
+},
+{
+"no": 312,
+"name": "Mesterolone"
+},
+{
+"no": 313,
+"name": "Metaxalone"
+},
+{
+"no": 314,
+"name": "Methicillin Sodium"
+},
+{
+"no": 315,
+"name": "Methocarbamol"
+},
+{
+"no": 316,
+"name": "Methotraxate"
+},
+{
+"no": 317,
+"name": "Metoclopramide"
+},
+{
+"no": 318,
+"name": "Metoprolol Tartrate"
+},
+{
+"no": 319,
+"name": "Metrizamide"
+},
+{
+"no": 320,
+"name": "Metronidazole"
+},
+{
+"no": 321,
+"name": "Mexiletine Hydrochloride"
+},
+{
+"no": 322,
+"name": "Mianserin Hydrochloride"
+},
+{
+"no": 323,
+"name": "Miconazole"
+},
+{
+"no": 324,
+"name": "****"
+},
+{
+"no": 325,
+"name": "Mifepristone"
+},
+{
+"no": 326,
+"name": "Milrinone Lactate"
+},
+{
+"no": 327,
+"name": "Miltefosine"
+},
+{
+"no": 328,
+"name": "Minocycline"
+},
+{
+"no": 329,
+"name": "Minoxidil"
+},
+{
+"no": 330,
+"name": "Mirtazapine"
+},
+{
+"no": 331,
+"name": "Misoprostol"
+},
+{
+"no": 332,
+"name": "Mitoxantrone Hydrochloride"
+},
+{
+"no": 333,
+"name": "Mizolastine"
+},
+{
+"no": 334,
+"name": "Moclobemide"
+},
+{
+"no": 335,
+"name": "Mometasone Furoate"
+},
+{
+"no": 336,
+"name": "Monteiukast Sodium"
+},
+{
+"no": 337,
+"name": "Morphazinamide Hydrochloride"
+},
+{
+"no": 338,
+"name": "Mosapride"
+},
+{
+"no": 339,
+"name": "****"
+},
+{
+"no": 340,
+"name": "Mycophenolate Mofetil"
+},
+{
+"no": 341,
+"name": "Nadifloxacin"
+},
+{
+"no": 342,
+"name": "Nadolol"
+},
+{
+"no": 343,
+"name": "Nafarelin Acetate"
+},
+{
+"no": 344,
+"name": "Nalidixic Acid"
+},
+{
+"no": 345,
+"name": "Naproxen"
+},
+{
+"no": 346,
+"name": "Narcotic Drugs listed in Narcotic Drugs & Psychotropic Substances Act,"
+},
+{
+"no": 347,
+"name": "Natamycin"
+},
+{
+"no": 348,
+"name": "Nateglinide"
+},
+{
+"no": 349,
+"name": "N-butyI-2-cyanoacrylate"
+},
+{
+"no": 350,
+"name": "Nebivolol"
+},
+{
+"no": 351,
+"name": "Nebumetone"
+},
+{
+"no": 352,
+"name": "Nelfinavir Mesilate"
+},
+{
+"no": 353,
+"name": "Netilmicin Sulphate"
+},
+{
+"no": 354,
+"name": "Nevirapine"
+},
+{
+"no": 355,
+"name": "Nicergoline"
+},
+{
+"no": 356,
+"name": "Nicorandil"
+},
+{
+"no": 357,
+"name": "Nifedipine"
+},
+{
+"no": 358,
+"name": "Nimesulide"
+},
+{
+"no": 359,
+"name": "Nimustine Hydrochloride"
+},
+{
+"no": 360,
+"name": "****"
+},
+{
+"no": 361,
+"name": "Nitroglycerin"
+},
+{
+"no": 362,
+"name": "Noreth Isterone Enanthate"
+},
+{
+"no": 363,
+"name": "Norfloxacin"
+},
+{
+"no": 364,
+"name": "Octylonium Biomiae"
+},
+{
+"no": 365,
+"name": "Ofloxacin"
+},
+{
+"no": 366,
+"name": "Olanzapine"
+},
+{
+"no": 367,
+"name": "Omeprazole"
+},
+{
+"no": 368,
+"name": "Omidazole"
+},
+{
+"no": 369,
+"name": "Orphenadrine"
+},
+{
+"no": 370,
+"name": "Orthoclone Sterile"
+},
+{
+"no": 371,
+"name": "Oxazepam"
+},
+{
+"no": 372,
+"name": "Oxazolidine"
+},
+{
+"no": 373,
+"name": "Oxcarbazepine"
+},
+{
+"no": 374,
+"name": "Oxethazaine Hydrochlorid"
+},
+{
+"no": 375,
+"name": "Oxiconazole"
+},
+{
+"no": 376,
+"name": "Oxolinic Acid"
+},
+{
+"no": 377,
+"name": "Oxprenolol Hydrochloride"
+},
+{
+"no": 378,
+"name": "Oxybutynin Chloride"
+},
+{
+"no": 379,
+"name": "Oxyfedrine"
+},
+{
+"no": 380,
+"name": "Oxymetazoline"
+},
+{
+"no": 381,
+"name": "Oxyphenbu tazone"
+},
+{
+"no": 382,
+"name": "****"
+},
+{
+"no": 383,
+"name": "Ozothine"
+},
+{
+"no": 384,
+"name": "Paclitaxel"
+},
+{
+"no": 385,
+"name": "Pancuronium Bromide"
+},
+{
+"no": 386,
+"name": "Pantopiazole"
+},
+{
+"no": 387,
+"name": "Para-Amino Benzene Sulphonamide, its"
+},
+{
+"no": 388,
+"name": "Parp-Amino Salicylic Acid, its Salts, its"
+},
+{
+"no": 389,
+"name": "Parecoxib"
+},
+{
+"no": 390,
+"name": "Paroxetine Hydrochloride"
+},
+{
+"no": 391,
+"name": "D-Penicillamine"
+},
+{
+"no": 392,
+"name": "****"
+},
+{
+"no": 393,
+"name": "Pentoxifylline"
+},
+{
+"no": 394,
+"name": "Pepleomycin"
+},
+{
+"no": 395,
+"name": "Phenelzineh Sulphate"
+},
+{
+"no": 396,
+"name": "Phenobarbital"
+},
+{
+"no": 397,
+"name": "Phenothiazine, Derivatives of and Salts of"
+},
+{
+"no": 398,
+"name": "Phenylbutazine"
+},
+{
+"no": 399,
+"name": "Pimozide"
+},
+{
+"no": 400,
+"name": "Pindolol"
+},
+{
+"no": 401,
+"name": "Pioglitazone Hydrochloride"
+},
+{
+"no": 402,
+"name": "Piracetam"
+},
+{
+"no": 403,
+"name": "Piroxicam"
+},
+{
+"no": 404,
+"name": "Pituitary Gland, Active Principles of, not"
+},
+{
+"no": 405,
+"name": "their Salts"
+},
+{
+"no": 406,
+"name": "Polyestradiol Phosphate"
+},
+{
+"no": 407,
+"name": "Poractant Alfa"
+},
+{
+"no": 408,
+"name": "Praziquantel"
+},
+{
+"no": 409,
+"name": "Pred nimustine"
+},
+{
+"no": 410,
+"name": "Prednisolone Stearoylglycoiate"
+},
+{
+"no": 411,
+"name": "Prenoxdiazin Hydrochloride"
+},
+{
+"no": 412,
+"name": "Promazine Hydrochloride"
+},
+{
+"no": 413,
+"name": "Promegestone"
+},
+{
+"no": 414,
+"name": "Propafenon Hydrochloride"
+},
+{
+"no": 415,
+"name": "Propanolol Hydrochloride"
+},
+{
+"no": 416,
+"name": "Propofol"
+},
+{
+"no": 417,
+"name": "Protristyline Hydrochloride"
+},
+{
+"no": 418,
+"name": "****"
+},
+{
+"no": 419,
+"name": "Pyrvinium"
+},
+{
+"no": 420,
+"name": "Quetiapine Fumerate"
+},
+{
+"no": 421,
+"name": "Quinapril"
+},
+{
+"no": 422,
+"name": "Quiniaine Sulphate"
+},
+{
+"no": 423,
+"name": "Rabeprazole"
+},
+{
+"no": 424,
+"name": "Racecadotril"
+},
+{
+"no": 425,
+"name": "Raloxifene Hydrochloride"
+},
+{
+"no": 426,
+"name": "Ramipril Hydrochloride"
+},
+{
+"no": 427,
+"name": "Ranitidine"
+},
+{
+"no": 428,
+"name": "Rauwolfia, Alkaloids of, their Salts,"
+},
+{
+"no": 429,
+"name": "Reboxetine"
+},
+{
+"no": 430,
+"name": "Repaglinide"
+},
+{
+"no": 431,
+"name": "Reproterol Hydrochloride"
+},
+{
+"no": 432,
+"name": "Rilmenidine"
+},
+{
+"no": 433,
+"name": "Riluzone"
+},
+{
+"no": 434,
+"name": "Risperidone"
+},
+{
+"no": 435,
+"name": "Ritonavir"
+},
+{
+"no": 436,
+"name": "Ritodrine hydrochloride"
+},
+{
+"no": 437,
+"name": "Rituximab"
+},
+{
+"no": 438,
+"name": "Rivastigmine"
+},
+{
+"no": 439,
+"name": "Rocuronium bromide"
+},
+{
+"no": 440,
+"name": "Ropinirole"
+},
+{
+"no": 441,
+"name": "Rosoxacin."
+},
+{
+"no": 442,
+"name": "Rosiglitazone meleate"
+},
+{
+"no": 443,
+"name": "Salbutamol sulphate"
+},
+{
+"no": 444,
+"name": "Salicyl-azo-sulphapyridine"
+},
+{
+"no": 445,
+"name": "Salmon calcitonin"
+},
+{
+"no": 446,
+"name": "Saquinavir"
+},
+{
+"no": 447,
+"name": "Satranidazole"
+},
+{
+"no": 448,
+"name": "Secnidazole"
+},
+{
+"no": 449,
+"name": "Septopal beads & chains"
+},
+{
+"no": 450,
+"name": "Serratiopeptidase"
+},
+{
+"no": 451,
+"name": "Sertraline hydrochloride"
+},
+{
+"no": 452,
+"name": "Sibutramine hydrochloride"
+},
+{
+"no": 453,
+"name": "Sildenafil citrate"
+},
+{
+"no": 454,
+"name": "Simvastatin"
+},
+{
+"no": 455,
+"name": "Sirolimus"
+},
+{
+"no": 456,
+"name": "Sisomicin sulphate"
+},
+{
+"no": 457,
+"name": "S-neominophagen"
+},
+{
+"no": 458,
+"name": "Sodiumpico sulphate"
+},
+{
+"no": 459,
+"name": "Sodium cromoglycate"
+},
+{
+"no": 460,
+"name": "Sodium hyaluronate"
+},
+{
+"no": 461,
+"name": "Sodium valproate"
+},
+{
+"no": 462,
+"name": "Sodium and maglumine"
+},
+{
+"no": 463,
+"name": "Somatostatin"
+},
+{
+"no": 464,
+"name": "Somatotropin"
+},
+{
+"no": 465,
+"name": "Sotalol"
+},
+{
+"no": 466,
+"name": "Sparfloxacin"
+},
+{
+"no": 467,
+"name": "Spectinomycin hydrochloride"
+},
+{
+"no": 468,
+"name": "Spironolactone"
+},
+{
+"no": 469,
+"name": "Stavudine"
+},
+{
+"no": 470,
+"name": "Sucralfate"
+},
+{
+"no": 471,
+"name": "Sulphadoxine"
+},
+{
+"no": 472,
+"name": "Sulphamethoxine"
+},
+{
+"no": 473,
+"name": "Sulphamethoxypyridazine"
+},
+{
+"no": 474,
+"name": "Sulphaphenazole"
+},
+{
+"no": 475,
+"name": "Sulpiride"
+},
+{
+"no": 476,
+"name": "Sulprostone hydrochloride"
+},
+{
+"no": 477,
+"name": "Sumatriptan"
+},
+{
+"no": 478,
+"name": "Tacrine hydrochloride"
+},
+{
+"no": 479,
+"name": "Tamsulosin hydrochloride"
+},
+{
+"no": 480,
+"name": "Trapidil"
+},
+{
+"no": 481,
+"name": "Tegaserod maleate"
+},
+{
+"no": 482,
+"name": "Teicoplanin"
+},
+{
+"no": 483,
+"name": "Telmisartan"
+},
+{
+"no": 484,
+"name": "Temozolamide"
+},
+{
+"no": 485,
+"name": "Terazosin"
+},
+{
+"no": 486,
+"name": "Terbutaline sulphate"
+},
+{
+"no": 487,
+"name": "Terfenadine"
+},
+{
+"no": 488,
+"name": "Terizidone"
+},
+{
+"no": 489,
+"name": "Terlipressin"
+},
+{
+"no": 490,
+"name": "Testosteroneun decoanoate"
+},
+{
+"no": 491,
+"name": "Teratolol hydrochloride"
+},
+{
+"no": 492,
+"name": "Thalidomide"
+},
+{
+"no": 493,
+"name": "Thiacetazone"
+},
+{
+"no": 494,
+"name": "Thiocolchicoside"
+},
+{
+"no": 495,
+"name": "Thiopropazate, its salts"
+},
+{
+"no": 496,
+"name": "Thymogene"
+},
+{
+"no": 497,
+"name": "Thymosin-alpha1"
+},
+{
+"no": 498,
+"name": "Tiaprofenic acid"
+},
+{
+"no": 499,
+"name": "Tibolone"
+},
+{
+"no": 500,
+"name": "Timolol maleate"
+},
+{
+"no": 501,
+"name": "Tinidazole"
+},
+{
+"no": 502,
+"name": "Tizanidine"
+},
+{
+"no": 503,
+"name": "Tabramycin"
+},
+{
+"no": 504,
+"name": "Tolfenamic acid"
+},
+{
+"no": 505,
+"name": "Topiramate"
+},
+{
+"no": 506,
+"name": "Topotecan hydrochloride"
+},
+{
+"no": 507,
+"name": "Tramadolhydrochloride"
+},
+{
+"no": 508,
+"name": "Tranexamic acid"
+},
+{
+"no": 509,
+"name": "Tranylcypromine, its salts"
+},
+{
+"no": 510,
+"name": "Trazodone"
+},
+{
+"no": 511,
+"name": "Tretinoin"
+},
+{
+"no": 512,
+"name": "Trifluperazine"
+},
+{
+"no": 513,
+"name": "Trifluperidol hydrochloride"
+},
+{
+"no": 514,
+"name": "Triflusal"
+},
+{
+"no": 515,
+"name": "Trimetazidine dihydrochloride"
+},
+{
+"no": 516,
+"name": "Trimipramine"
+},
+{
+"no": 517,
+"name": "Tripotassium dicitrate bismuthate"
+},
+{
+"no": 518,
+"name": "Tromantadine hydrochloride"
+},
+{
+"no": 519,
+"name": "Urokinase"
+},
+{
+"no": 520,
+"name": "Valsartan"
+},
+{
+"no": 521,
+"name": "Vasopressin"
+},
+{
+"no": 522,
+"name": "Vecuronium bromide"
+},
+{
+"no": 523,
+"name": "Venlafaxine hydrochloride"
+},
+{
+"no": 524,
+"name": "Verapamil hydrochloride"
+},
+{
+"no": 525,
+"name": "Verteporfin"
+},
+{
+"no": 526,
+"name": "Vincristine sulphate"
+},
+{
+"no": 527,
+"name": "Vinblastine sulphate"
+},
+{
+"no": 528,
+"name": "Vindesine sulphate"
+},
+{
+"no": 529,
+"name": "Vinorelbine tatrate"
+},
+{
+"no": 530,
+"name": "Xipamide"
+},
+{
+"no": 531,
+"name": "Zidovudine hydrochloride"
+},
+{
+"no": 532,
+"name": "Ziprasidone hydrochloride"
+},
+{
+"no": 533,
+"name": "Zoledronic acid"
+},
+{
+"no": 534,
+"name": "Zolpidem"
+},
+{
+"no": 535,
+"name": "Zopiclone"
+},
+{
+"no": 536,
+"name": "Zuclopenthixol"
+},
+{
+"no": 537,
+"name": "Etizolam"
+},
+{
+"no": 538,
+"name": "Alclometasone"
+},
+{
+"no": 539,
+"name": "Beclomethasone"
+},
+{
+"no": 540,
+"name": "Betamethasone"
+},
+{
+"no": 541,
+"name": "Desonide"
+},
+{
+"no": 542,
+"name": "Desoximetasone"
+},
+{
+"no": 543,
+"name": "Dexamethasone"
+},
+{
+"no": 544,
+"name": "Diflorasone diacetate"
+},
+{
+"no": 545,
+"name": "Fluocinonide"
+},
+{
+"no": 546,
+"name": "Huocinolone acetonide"
+},
+{
+"no": 547,
+"name": "Halobetasol propionate"
+},
+{
+"no": 548,
+"name": "Halometasone"
+},
+{
+"no": 549,
+"name": "Methylprednisone"
+},
+{
+"no": 550,
+"name": "Prednicarbate"
+},
+{
+"no": 551,
+"name": "Triamcinolone acetonide"
+}
+],
+"H1": [
+{
+"no": 1,
+"name": "Alprazolam"
+},
+{
+"no": 2,
+"name": "Balofloxacin"
+},
+{
+"no": 3,
+"name": "Buprenorphine"
+},
+{
+"no": 4,
+"name": "Capreomycin"
+},
+{
+"no": 5,
+"name": "Cerdinir"
+},
+{
+"no": 6,
+"name": "Cefditoren"
+},
+{
+"no": 7,
+"name": "Cefepime"
+},
+{
+"no": 8,
+"name": "Cefetamet"
+},
+{
+"no": 9,
+"name": "Cefixime"
+},
+{
+"no": 10,
+"name": "Cefoperazone"
+},
+{
+"no": 11,
+"name": "Cefotaxime"
+},
+{
+"no": 12,
+"name": "Cefpirome"
+},
+{
+"no": 13,
+"name": "Cefpodoxime"
+},
+{
+"no": 14,
+"name": "Ceftazidime"
+},
+{
+"no": 15,
+"name": "Ceftibuten"
+},
+{
+"no": 16,
+"name": "Ceftizoxime"
+},
+{
+"no": 17,
+"name": "Ceftriaxone"
+},
+{
+"no": 18,
+"name": "Chlordiazepoxide"
+},
+{
+"no": 19,
+"name": "Clofazimine"
+},
+{
+"no": 20,
+"name": "Codeine"
+},
+{
+"no": 21,
+"name": "Cycloserine"
+},
+{
+"no": 22,
+"name": "Diazepam"
+},
+{
+"no": 23,
+"name": "Diphenoxylate"
+},
+{
+"no": 24,
+"name": "Doripenem"
+},
+{
+"no": 25,
+"name": "Ertapenem"
+},
+{
+"no": 26,
+"name": "Ethambutol Hydrochloride"
+},
+{
+"no": 27,
+"name": "Ethionamide"
+},
+{
+"no": 28,
+"name": "Feropenem"
+},
+{
+"no": 29,
+"name": "Gemifloxacin"
+},
+{
+"no": 30,
+"name": "Imipenem"
+},
+{
+"no": 31,
+"name": "lsoniazid"
+},
+{
+"no": 32,
+"name": "Levofloxacin"
+},
+{
+"no": 33,
+"name": "Meropenem"
+},
+{
+"no": 34,
+"name": "Midazolam"
+},
+{
+"no": 35,
+"name": "Moxifloxacin"
+},
+{
+"no": 36,
+"name": "Nitrazepam"
+},
+{
+"no": 37,
+"name": "Pentazocine"
+},
+{
+"no": 38,
+"name": "Prulifloxacin"
+},
+{
+"no": 39,
+"name": "Pyrazinamide"
+},
+{
+"no": 40,
+"name": "Rifabutin"
+},
+{
+"no": 41,
+"name": "Rifampicin"
+},
+{
+"no": 42,
+"name": "SodiumPara-aminosalicylate"
+},
+{
+"no": 43,
+"name": "Sparfloxacin"
+},
+{
+"no": 44,
+"name": "Tniacetazone"
+},
+{
+"no": 45,
+"name": "Tramadol"
+},
+{
+"no": 46,
+"name": "Zolpidem"
+},
+{
+"no": 47,
+"name": "Oxytocin"
+},
+{
+"no": 48,
+"name": "Tapentadol"
+}
+]
+}

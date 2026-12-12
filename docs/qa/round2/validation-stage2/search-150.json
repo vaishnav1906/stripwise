@@ -1,0 +1,659 @@
+{
+ "note": "pass rule: first result has the target ingredient, OR the page says no match / did you mean; never an unrelated medicine first. Indic queries are developer-written (not independent).",
+ "indic_hinglish": [
+  {
+   "query": "पैन 40",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "पैन ४०",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "डोलो 650",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "डोलो",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "क्रोसिन",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "कालपोल",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "पैरासिटामोल",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "पैरासिटामोल 500",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "मेटफॉर्मिन",
+   "target_salt": "metformin"
+  },
+  {
+   "query": "मेटफॉर्मिन 500",
+   "target_salt": "metformin"
+  },
+  {
+   "query": "ग्लाइकोमेट",
+   "target_salt": "metformin"
+  },
+  {
+   "query": "टेल्मा 40",
+   "target_salt": "telmisartan"
+  },
+  {
+   "query": "टेल्मिसार्टन",
+   "target_salt": "telmisartan"
+  },
+  {
+   "query": "अम्लोडिपिन",
+   "target_salt": "amlodipine"
+  },
+  {
+   "query": "अमलोडिपिन 5",
+   "target_salt": "amlodipine"
+  },
+  {
+   "query": "एटोरवास्टेटिन",
+   "target_salt": "atorvastatin"
+  },
+  {
+   "query": "एज़िथ्रोमाइसिन",
+   "target_salt": "azithromycin"
+  },
+  {
+   "query": "अज़िथ्रल 500",
+   "target_salt": "azithromycin"
+  },
+  {
+   "query": "सेट्रिज़िन",
+   "target_salt": "cetirizine"
+  },
+  {
+   "query": "सिट्रीज़िन 10",
+   "target_salt": "cetirizine"
+  },
+  {
+   "query": "ओमेप्राज़ोल",
+   "target_salt": "omeprazole"
+  },
+  {
+   "query": "पैंटोप्राज़ोल",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "थायरोनॉर्म 50",
+   "target_salt": "levothyroxine"
+  },
+  {
+   "query": "थायरॉक्सिन",
+   "target_salt": "levothyroxine"
+  },
+  {
+   "query": "आइबुप्रोफेन",
+   "target_salt": "ibuprofen"
+  },
+  {
+   "query": "कॉम्बिफ्लेम",
+   "target_salt": "ibuprofen"
+  },
+  {
+   "query": "अमोक्सिसिलिन",
+   "target_salt": "amoxicillin"
+  },
+  {
+   "query": "ऑगमेंटिन",
+   "target_salt": "amoxicillin"
+  },
+  {
+   "query": "मोंटेलुकास्ट",
+   "target_salt": "montelukast"
+  },
+  {
+   "query": "डोमपेरिडोन",
+   "target_salt": "domperidone"
+  },
+  {
+   "query": "पॅरासिटामॉल",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "मेटफॉर्मिन ५००",
+   "target_salt": "metformin"
+  },
+  {
+   "query": "टेल्मा ४०",
+   "target_salt": "telmisartan"
+  },
+  {
+   "query": "ॲमलोडिपिन",
+   "target_salt": "amlodipine"
+  },
+  {
+   "query": "पॅन ४०",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "बुखार की दवा",
+   "target_salt": null
+  },
+  {
+   "query": "सर दर्द",
+   "target_salt": null
+  },
+  {
+   "query": "पेट दर्द की गोली",
+   "target_salt": null
+  },
+  {
+   "query": "खांसी की दवा",
+   "target_salt": null
+  },
+  {
+   "query": "जुकाम",
+   "target_salt": null
+  },
+  {
+   "query": "dolo ki goli",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "pan 40 tablet",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "metformin goli",
+   "target_salt": "metformin"
+  },
+  {
+   "query": "bukhar ki dawa",
+   "target_salt": null
+  },
+  {
+   "query": "sar dard ki goli",
+   "target_salt": null
+  },
+  {
+   "query": "pet dard",
+   "target_salt": null
+  },
+  {
+   "query": "sugar ki dawa",
+   "target_salt": null
+  },
+  {
+   "query": "bp ki goli",
+   "target_salt": null
+  },
+  {
+   "query": "khansi ki dawai",
+   "target_salt": null
+  },
+  {
+   "query": "acidity ki goli",
+   "target_salt": null
+  },
+  {
+   "query": "40",
+   "target_salt": null
+  },
+  {
+   "query": "500",
+   "target_salt": null
+  },
+  {
+   "query": "650",
+   "target_salt": null
+  },
+  {
+   "query": "10 mg",
+   "target_salt": null
+  },
+  {
+   "query": "२०",
+   "target_salt": null
+  },
+  {
+   "query": "५००",
+   "target_salt": null
+  },
+  {
+   "query": "tablet",
+   "target_salt": null
+  },
+  {
+   "query": "goli",
+   "target_salt": null
+  },
+  {
+   "query": "dawa",
+   "target_salt": null
+  },
+  {
+   "query": "mg",
+   "target_salt": null
+  }
+ ],
+ "alias": [
+  {
+   "query": "ORS",
+   "target_salt": "oral rehydration salts"
+  },
+  {
+   "query": "ors powder",
+   "target_salt": "oral rehydration salts"
+  },
+  {
+   "query": "PCM",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "pcm 650",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "B12",
+   "target_salt": "methylcobalamin|cyanocobalamin"
+  },
+  {
+   "query": "vit b12",
+   "target_salt": "methylcobalamin|cyanocobalamin"
+  },
+  {
+   "query": "D3",
+   "target_salt": "cholecalciferol"
+  },
+  {
+   "query": "vitamin d3",
+   "target_salt": "cholecalciferol"
+  },
+  {
+   "query": "vit c",
+   "target_salt": "ascorbic acid"
+  },
+  {
+   "query": "HCQ",
+   "target_salt": "hydroxychloroquine"
+  },
+  {
+   "query": "CPM",
+   "target_salt": "chlorpheniramine"
+  },
+  {
+   "query": "ASA",
+   "target_salt": "aspirin"
+  },
+  {
+   "query": "MTX",
+   "target_salt": "methotrexate"
+  },
+  {
+   "query": "INH",
+   "target_salt": "isoniazid"
+  },
+  {
+   "query": "TMP SMX",
+   "target_salt": "sulfamethoxazole|trimethoprim"
+  },
+  {
+   "query": "cotrimoxazole",
+   "target_salt": "sulfamethoxazole|trimethoprim"
+  },
+  {
+   "query": "PPI",
+   "target_salt": null
+  },
+  {
+   "query": "BP",
+   "target_salt": null
+  },
+  {
+   "query": "sugar",
+   "target_salt": null
+  },
+  {
+   "query": "thyroid",
+   "target_salt": null
+  },
+  {
+   "query": "iron",
+   "target_salt": "ferrous|iron"
+  },
+  {
+   "query": "calcium",
+   "target_salt": "calcium"
+  },
+  {
+   "query": "folic",
+   "target_salt": "folic acid"
+  },
+  {
+   "query": "zinc",
+   "target_salt": "zinc"
+  },
+  {
+   "query": "ORS sachet",
+   "target_salt": "oral rehydration salts"
+  },
+  {
+   "query": "paracetamol",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "amoxyclav",
+   "target_salt": "amoxicillin"
+  },
+  {
+   "query": "augmentin",
+   "target_salt": "amoxicillin"
+  },
+  {
+   "query": "ecosprin",
+   "target_salt": "aspirin"
+  },
+  {
+   "query": "disprin",
+   "target_salt": "aspirin"
+  },
+  {
+   "query": "eno",
+   "target_salt": null
+  },
+  {
+   "query": "digene",
+   "target_salt": null
+  },
+  {
+   "query": "gelusil",
+   "target_salt": null
+  },
+  {
+   "query": "vicks",
+   "target_salt": null
+  },
+  {
+   "query": "crocin",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "dolo",
+   "target_salt": "paracetamol"
+  },
+  {
+   "query": "pan d",
+   "target_salt": "pantoprazole"
+  },
+  {
+   "query": "telma h",
+   "target_salt": "telmisartan"
+  },
+  {
+   "query": "shelcal",
+   "target_salt": "calcium"
+  },
+  {
+   "query": "liv 52",
+   "target_salt": null
+  }
+ ],
+ "typo": [
+  {
+   "query": "Nicadia XL",
+   "target_brand": "Nicardia XL 30 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Supitac 50",
+   "target_brand": "Sulpitac 50 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "EsokemL Capsule",
+   "target_brand": "Esokem-L Capsule SR",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Guconorm-G 1",
+   "target_brand": "Gluconorm-G 1 Forte Tablet PR",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "KPot 150mg",
+   "target_brand": "K-Pot 150mg Injection",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Iran 5mg",
+   "target_brand": "Irban 5mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Ginosan VP",
+   "target_brand": "Ginkosan VP 60mg/800mg/5mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Olokem 2mg",
+   "target_brand": "Oflokem 2mg Infusion",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Glciphage Tablet",
+   "target_brand": "Glyciphage Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Ambolite Cold",
+   "target_brand": "Ambrolite Cold Syrup",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Sortin 25mg",
+   "target_brand": "Soretin 25mg Capsule",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Acnesl 1%",
+   "target_brand": "Acnesol 1% solution",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Acioc RD",
+   "target_brand": "Aciloc RD 20 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Staace Capsule",
+   "target_brand": "Stamace Capsule",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Fusial B",
+   "target_brand": "Fusiwal B Cream",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Fric 80mg",
+   "target_brand": "Furic 80mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Flonia 5%",
+   "target_brand": "Flonida 5% Cream",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Doinate -G",
+   "target_brand": "Doxinate -G Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Amlpres AT",
+   "target_brand": "Amlopres AT 25 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Piot M",
+   "target_brand": "Pilot M 10mg/120mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Mnoz 50",
+   "target_brand": "Minoz 50 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Okeon 0.1mg",
+   "target_brand": "Okeron 0.1mg Injection",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Popynate NF",
+   "target_brand": "Propynate NF Lotion",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Repilite Tablet",
+   "target_brand": "Respilite Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Febutz 40",
+   "target_brand": "Febutaz 40 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Glycign Tablet",
+   "target_brand": "Glycigon Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Nizal Cream",
+   "target_brand": "Nizral Cream",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Lnvima 4mg",
+   "target_brand": "Lenvima 4mg Capsule",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Viaga 50mg",
+   "target_brand": "Viagra 50mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Qutiin SR",
+   "target_brand": "Qutipin SR 50 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Aceac SP",
+   "target_brand": "Acenac SP 100mg/325mg/15mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Netilmc 50mg",
+   "target_brand": "Netilmac 50mg Injection",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Rvatol G",
+   "target_brand": "Revatol G 10gm/10gm Infusion",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Pregaanyl Capsule",
+   "target_brand": "Pregabanyl Capsule",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Kelfr 500",
+   "target_brand": "Kelfer 500 Capsule",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Teneace Tablet",
+   "target_brand": "Tenepace Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Rosl Eye",
+   "target_brand": "Rosal Eye Drop",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Dyslitin 20",
+   "target_brand": "Dysliptin 20 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Cpon Syrup",
+   "target_brand": "Cypon Syrup",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Seno Cream",
+   "target_brand": "Steno Cream",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Prozacin 1000mg",
+   "target_brand": "Prozactin 1000mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Simu-Let 5mg",
+   "target_brand": "Stimu-Let 5mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Dicovs-GM Tablet",
+   "target_brand": "Dicovis-GM Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Avibast 20mg",
+   "target_brand": "Amvibast 20mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Telisa MT",
+   "target_brand": "Telista MT 50 Tablet SR",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Aibact 100",
+   "target_brand": "Azibact 100 Readymix Oral Suspension",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Dozp 75mg",
+   "target_brand": "Dozep 75mg Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Abiol Tablet",
+   "target_brand": "Abitol Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Penir 500",
+   "target_brand": "Penvir 500 Tablet",
+   "kind": "one-letter deletion"
+  },
+  {
+   "query": "Pataay Ophthalmic",
+   "target_brand": "Pataday Ophthalmic Solution",
+   "kind": "one-letter deletion"
+  }
+ ]
+}

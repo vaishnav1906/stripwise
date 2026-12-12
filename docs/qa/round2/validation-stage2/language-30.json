@@ -1,0 +1,125 @@
+{
+ "note": "each page in hi and mr after a reload",
+ "cases": [
+  {
+   "path": "/",
+   "lang": "hi"
+  },
+  {
+   "path": "/",
+   "lang": "mr"
+  },
+  {
+   "path": "/search?q=Dolo%20650",
+   "lang": "hi"
+  },
+  {
+   "path": "/search?q=Dolo%20650",
+   "lang": "mr"
+  },
+  {
+   "path": "/search?q=xqzv",
+   "lang": "hi"
+  },
+  {
+   "path": "/search?q=xqzv",
+   "lang": "mr"
+  },
+  {
+   "path": "/check",
+   "lang": "hi"
+  },
+  {
+   "path": "/check",
+   "lang": "mr"
+  },
+  {
+   "path": "/check?c=Paracetamol%20500%20mg&f=tablet",
+   "lang": "hi"
+  },
+  {
+   "path": "/check?c=Paracetamol%20500%20mg&f=tablet",
+   "lang": "mr"
+  },
+  {
+   "path": "/list",
+   "lang": "hi"
+  },
+  {
+   "path": "/list",
+   "lang": "mr"
+  },
+  {
+   "path": "/photo",
+   "lang": "hi"
+  },
+  {
+   "path": "/photo",
+   "lang": "mr"
+  },
+  {
+   "path": "/stores",
+   "lang": "hi"
+  },
+  {
+   "path": "/stores",
+   "lang": "mr"
+  },
+  {
+   "path": "/conditions",
+   "lang": "hi"
+  },
+  {
+   "path": "/conditions",
+   "lang": "mr"
+  },
+  {
+   "path": "/conditions/acidity",
+   "lang": "hi"
+  },
+  {
+   "path": "/conditions/acidity",
+   "lang": "mr"
+  },
+  {
+   "path": "/kinds",
+   "lang": "hi"
+  },
+  {
+   "path": "/kinds",
+   "lang": "mr"
+  },
+  {
+   "path": "/lookup?q=xqzv",
+   "lang": "hi"
+  },
+  {
+   "path": "/lookup?q=xqzv",
+   "lang": "mr"
+  },
+  {
+   "path": "/m/ja-1",
+   "lang": "hi"
+  },
+  {
+   "path": "/m/ja-1",
+   "lang": "mr"
+  },
+  {
+   "path": "/does-not-exist",
+   "lang": "hi"
+  },
+  {
+   "path": "/does-not-exist",
+   "lang": "mr"
+  },
+  {
+   "path": "/privacy",
+   "lang": "hi"
+  },
+  {
+   "path": "/privacy",
+   "lang": "mr"
+  }
+ ]
+}
