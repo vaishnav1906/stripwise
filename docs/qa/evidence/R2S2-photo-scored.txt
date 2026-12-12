@@ -1,0 +1,8 @@
+PER FIELD (27 images: 1 real photo x 14 conditions + 13 synthetic mock-ups; NOT real-world accuracy)
+  composition                    23/27 =  85.2%  [67.5, 94.1]
+  pack                           22/27 =  81.5%  [63.3, 91.8]
+  price                          20/27 =  74.1%  [55.3, 86.8]
+  brand_confirmed_correctly      9/20 =  45.0%  [25.8, 65.8]
+  wrong_brand_confirmed          0/27 =   0.0%  [0.0, 12.5]
+  end_to_end_correct_medicine    23/27 =  85.2%  [67.5, 94.1]
+  junk inputs with no invented medicine: 5/5; uploads: 0

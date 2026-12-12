@@ -1,0 +1,4 @@
+41/41 agree (* pregabalin: H1 by G.S.R. 377(E) 2026, after the 2022 text)
+FAIL mupirocin                            ointment  expected exempt-H  app H         (Note 2: skin antibiotic is external use, not eye/ear/nose)
+FAIL fusidic acid                         cream     expected exempt-H  app H         (Note 2: skin antibiotic)
+8/10 external-use cases agree
