@@ -80,6 +80,31 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   }
 
   /**
+   * Every name a one-letter slip in the first word could have come from. A slip after the second letter keeps the
+   * two-letter file but may change the third letter, so all its parts are read; a slip IN the second letter ("Mnoz"
+   * for "Minoz") moves the file, so the other files for the same first letter are read, only the part the typed
+   * letters point to. Fetched only when a search found nothing exact; capped, and cached like every other file.
+   */
+  async function nearCandidates(query: string): Promise<NameEntry[]> {
+    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (q.length < 4) return [];
+    const m = await manifest().catch(() => null);
+    const prefixes = (m?.namePrefixes ?? [q.slice(0, 2)]).filter((p) => p[0] === q[0]);
+    const files: string[] = [];
+    for (const p of prefixes) {
+      const file = await load<NamesFile>(`names/${nameFile(p)}`).catch(() => null);
+      if (!file) continue;
+      if ("n" in file) files.push(p);
+      else if (p === q.slice(0, 2)) files.push(...file.split);
+      else files.push(...file.split.filter((s) => s === p + q[1] || s === p + q[2]));
+    }
+    const parts = await Promise.all(
+      files.slice(0, 40).map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)),
+    );
+    return parts.flatMap((f) => (f && "n" in f ? f.n : []));
+  }
+
+  /**
    * Brand and chain names starting with what was typed ("dolo 6" finds "Dolo 650 Tablet").
    * Matching ignores case, spaces and punctuation, so "pan40" finds "Pan 40".
    */
@@ -100,7 +125,7 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   /** Names one letter away from the first word typed ("Relide" -> "Relidep"), for "Did you mean…?" only. Searches the
    *  same name file, so a slip in the first two letters isn't found (a known limit). */
   async function nearNames(query: string, limit = 10): Promise<NameHit[]> {
-    const entries = await namesFor(query);
+    const entries = await nearCandidates(query);
     const hits: NameHit[] = [];
     for (const [name, id, shardName, pack, form, release] of entries) {
       if (isNearMiss(name, query)) {

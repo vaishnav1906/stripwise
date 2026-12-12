@@ -22,6 +22,8 @@ export function normaliseQuery(q: string): string {
   return s.replace(/[^a-z0-9%µμ./ ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
+const FORM_OR_UNIT = /^(?:tablets?|capsules?|syrup|suspension|injection|infusion|drops?|cream|gel|ointment|lotion|solution|sachet|powder|granules|spray|oral|eye|ear|nasal|strip|bottle|vial|mg|mcg|ml|gm|units?|forte|plus)$/;
+
 type Doc = { id: string; text: string };
 
 export type SearchIndex = {
@@ -48,9 +50,14 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
       if (query.length < 2) return [];
       let hits = mini.search(query, { combineWith: "AND" });
       if (hits.length === 0) {
-        // be forgiving: any word, but only keep results that match the longest word typed
-        const longest = query.split(" ").sort((a, b) => b.length - a.length)[0];
-        hits = mini.search(query, { combineWith: "OR" }).filter((h) => (h.terms ?? []).some((t) => longest.startsWith(t) || t.startsWith(longest)));
+        // be forgiving: any word, but only keep results that match the longest NAME word typed. A form or unit word
+        // ("capsule", "syrup", "mg") or a single letter must never decide the answer: "Staace Capsule" is not any capsule.
+        const nameWords = query.split(" ").filter((w) => w.length >= 4 && !FORM_OR_UNIT.test(w));
+        if (nameWords.length === 0) return [];
+        const longest = nameWords.sort((a, b) => b.length - a.length)[0];
+        hits = mini
+          .search(query, { combineWith: "OR" })
+          .filter((h) => (h.terms ?? []).some((t) => t.length >= 4 && !FORM_OR_UNIT.test(t) && (longest.startsWith(t) || t.startsWith(longest))));
       }
       return hits.slice(0, limit).map((h) => byId.get(h.id as string)!).filter(Boolean);
     },

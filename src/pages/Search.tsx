@@ -56,12 +56,13 @@ export default function Search() {
     // only names where every word typed is a whole word of the name are answers; the rest start the same way
     const exact = hits.filter((h) => isWholeWordMatch(h.name, pq.text));
     let similar = hits.filter((h) => !isWholeWordMatch(h.name, pq.text));
-    if (exact.length === 0 && similar.length === 0) {
+    if (exact.length === 0) {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
-      if (/\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
-      // a one-letter slip ("Relide", "Tlma"): names one letter away
-      if (similar.length === 0) similar = await withTimeout(shards.nearNames(pq.text, 10));
+      if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
+      // a one-letter slip ("Relide", "Mnoz"): names one letter away come first
+      const near = await withTimeout(shards.nearNames(pq.text, 10));
+      similar = [...near, ...similar.filter((h) => !near.some((n) => n.id === h.id))];
     }
     return { q, exact, similar };
   }, [q, pq, attempt]);

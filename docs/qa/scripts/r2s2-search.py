@@ -62,9 +62,17 @@ with sync_playwright() as p:
         out["typo"][0] += ok; out["typo"][1] += 1
         if not ok: fails.append(f"typo | {c['query']} (target {c['target_brand']}) -> {kind}: {text[:50]} offered={offered}")
     # identification (held-out): exact brand found as an answer, and its page shows the independent composition's first ingredient
-    idok = idn = 0; idf = []
+    import glob
+    present = set()
+    for f in glob.glob(f"{ROOT}/public/data/shards/*.json"):
+        for g in json.load(open(f, encoding="utf-8"))["g"].values():
+            for it in g[4]: present.add(norm(it[2]))
+    idok = idn = 0; idf = []; absent = 0
     for c in I:
-        q = c["query"]; idn += 1
+        q = c["query"]
+        if norm(q) not in present:
+            absent += 1; continue  # held back or never accepted: a coverage question, scored separately
+        idn += 1
         go(q); kind, text = first_answer(pg)
         found = kind == "answer" and norm(text) == norm(q)
         if not found:
@@ -77,6 +85,6 @@ with sync_playwright() as p:
         if not ok: idf.append(f"{q} -> composition shown '{d[:60]}' vs independent '{c['expected_composition'][:60]}'")
     b.close()
 for k, (a, n) in out.items(): print(f"SEARCH {k:15} {wilson(a, n)}")
-print(f"IDENTIFICATION (held-out 250): {wilson(idok, idn)}")
+print(f"IDENTIFICATION (held-out 250): in the comparison data {len(I) - absent}/{len(I)} (coverage); of those, found by exact name with the independent composition: {wilson(idok, idn)}")
 print("\nSEARCH FAILURES:"); [print("  " + f) for f in fails]
 print("\nIDENTIFICATION FAILURES:"); [print("  " + f) for f in idf[:60]]

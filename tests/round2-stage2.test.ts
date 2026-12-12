@@ -172,3 +172,16 @@ describe("F-21: a brand is offered from the strip's pack and price only when exa
     expect(onlyProductWithPackAndPrice([...ps, prod("Other 650", 34.27, 15)], 15, 34.27)).toBeNull();
   });
 });
+
+describe("F-13: a form or unit word never decides a search result", () => {
+  it("a misspelt brand plus a form word finds no generic just because it is a capsule or a syrup", () => {
+    const s = createSearch(data.catalog);
+    expect(s.search("Staace Capsule")).toEqual([]);
+    expect(s.search("Cpon Syrup")).toEqual([]);
+    expect(s.search("Guconorm-G 1")).toEqual([]);
+  });
+  it("a misspelt generic name is still forgiven", () => {
+    expect(s2("paracetamoll 500").length).toBeGreaterThan(0);
+  });
+});
+const s2 = (q: string) => createSearch(data.catalog).search(q);
