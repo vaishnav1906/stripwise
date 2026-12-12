@@ -1,0 +1,12 @@
+TYPO (not blind: this is the 3rd run, after fixes) 39/50 = 78.0% [64.8, 87.2]
+   Ginosan VP (target Ginkosan VP 60mg/800mg/5mg Tablet) offered=False first=''
+   Staace Capsule (target Stamace Capsule) offered=False first=''
+   Doinate -G (target Doxinate -G Tablet) offered=False first=''
+   Repilite Tablet (target Respilite Tablet) offered=False first=''
+   Aceac SP (target Acenac SP 100mg/325mg/15mg Tablet) offered=False first=''
+   Rosl Eye (target Rosal Eye Drop) offered=False first=''
+   Cpon Syrup (target Cypon Syrup) offered=False first=''
+   Seno Cream (target Steno Cream) offered=False first=''
+   Dicovs-GM Tablet (target Dicovis-GM Tablet) offered=False first=''
+   Dozp 75mg (target Dozep 75mg Tablet) offered=False first=''
+   Pataay Ophthalmic (target Pataday Ophthalmic Solution) offered=True first='Bimatoprost Ophthalmic Solution 0.01% w/'

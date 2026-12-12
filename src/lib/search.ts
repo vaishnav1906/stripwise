@@ -22,7 +22,7 @@ export function normaliseQuery(q: string): string {
   return s.replace(/[^a-z0-9%µμ./ ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
-const FORM_OR_UNIT = /^(?:tablets?|capsules?|syrup|suspension|injection|infusion|drops?|cream|gel|ointment|lotion|solution|sachet|powder|granules|spray|oral|eye|ear|nasal|strip|bottle|vial|mg|mcg|ml|gm|units?|forte|plus)$/;
+const FORM_OR_UNIT = /^(?:tablets?|capsules?|syrup|suspension|injection|infusion|drops?|cream|gel|ointment|lotion|solution|sachet|powder|granules|spray|oral|eye|ear|nasal|ophthalmic|opthalmic|otic|topical|vaginal|dental|paediatric|pediatric|kid|junior|strip|bottle|vial|mg|mcg|ml|gm|units?|forte|plus|sr|er|xr|dt|md)$/;
 
 type Doc = { id: string; text: string };
 

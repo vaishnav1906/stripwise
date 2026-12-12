@@ -89,7 +89,8 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
     if (q.length < 4) return [];
     const m = await manifest().catch(() => null);
-    const prefixes = (m?.namePrefixes ?? [q.slice(0, 2)]).filter((p) => p[0] === q[0]);
+    // the typed two-letter file first, then the files a slip in the second letter points to
+    const prefixes = (m?.namePrefixes ?? [q.slice(0, 2)]).filter((p) => p[0] === q[0]).sort((a, b) => Number(b === q.slice(0, 2)) - Number(a === q.slice(0, 2)));
     const files: string[] = [];
     for (const p of prefixes) {
       const file = await load<NamesFile>(`names/${nameFile(p)}`).catch(() => null);
@@ -99,7 +100,7 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
       else files.push(...file.split.filter((s) => s === p + q[1] || s === p + q[2]));
     }
     const parts = await Promise.all(
-      files.slice(0, 40).map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)),
+      files.slice(0, 60).map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)),
     );
     return parts.flatMap((f) => (f && "n" in f ? f.n : []));
   }
@@ -128,12 +129,15 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     const entries = await nearCandidates(query);
     const hits: NameHit[] = [];
     for (const [name, id, shardName, pack, form, release] of entries) {
-      if (isNearMiss(name, query)) {
-        hits.push({ name, id, shard: shardName, pack, form, release });
-        if (hits.length >= limit) break;
-      }
+      if (isNearMiss(name, query)) hits.push({ name, id, shard: shardName, pack, form, release });
     }
-    return hits;
+    // the closest first: names that also contain the other words typed ("Cpon Syrup" -> "Cypon Syrup")
+    const rest = query.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean).slice(1);
+    const score = (h: NameHit) => {
+      const words = h.name.toLowerCase().split(/[^a-z0-9.]+/);
+      return rest.filter((w) => words.some((x) => x === w || (w.length >= 3 && x.startsWith(w)))).length;
+    };
+    return hits.map((h, i) => ({ h, s: score(h), i })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.h);
   }
 
 
