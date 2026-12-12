@@ -15,6 +15,7 @@ import type { Form, Medicine } from "../lib/types";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
+import { BannedWarning, useBanned } from "../components/BannedWarning";
 import { canonicalKey } from "../lib/canonical";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
@@ -112,6 +113,8 @@ export default function Check() {
   const key = parsed ? canonicalKey(parsed) : null;
   const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
   const matches = parsed ? findMatches(parsed, data.catalog) : null;
+  // a combination prohibited in India: warn, and offer no "equivalents" for it
+  const banned = useBanned(parsed);
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
   const qtyLabel = FORMS.find((x) => x.value === form.f)?.qty ?? "Pack size";
   const havePack = Number.isFinite(qty) ? `${qty} per pack` : undefined;
@@ -159,6 +162,10 @@ export default function Check() {
           <p>
             We read: <strong>{describeComposition(parsed)}</strong> <span className="muted">({parsed.form}{parsed.release !== "immediate" ? `, ${parsed.release} release` : ""})</span>
           </p>
+          {banned ? (
+            <BannedWarning rule={banned} />
+          ) : (
+          <>
           {noStrength && (
             <div className="callout warn" role="alert">
               <span>I couldn't find a strength (like “500 mg”) in that text, so I can't call anything an equivalent. Add the strength printed on the strip.</span>
@@ -199,6 +206,8 @@ export default function Check() {
             prompt={buildPrompt({ have: `${describeComposition(parsed)} ${parsed.form}`, havePack, havePrice: Number.isFinite(price) ? price : undefined, medicine: matches.exact[0] ?? matches.probable[0], asOf: asOfText() })}
             searches={[`${describeComposition(parsed)} price`, `${parsed.components.map((x) => x.salt).join(" ")} Jan Aushadhi`]}
           />
+          </>
+          )}
         </section>
       )}
     </div>

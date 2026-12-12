@@ -5,6 +5,10 @@ import { canonicalKey } from "../../src/lib/canonical";
 import { findRelease, parseMedicine } from "../../src/lib/normalise";
 import { parsePackSize, unitBasis } from "../../src/lib/pack";
 import { corroborate } from "./corroborate";
+import { bannedRuleFor, loadBanned, type BannedRule } from "./banned";
+
+/** Fixed-dose combinations prohibited in India: never let into any comparison (loaded once) */
+let BANNED: BannedRule[] | null = null;
 import type { Quarantined, QuarantineReason, Sku, SourceRow } from "./types";
 
 export type GateResult = { ok: true; sku: Sku } | { ok: false; quarantined: Quarantined };
@@ -50,6 +54,8 @@ export function gateRow(row: SourceRow): GateResult {
   if (/rapitab|\bwafer|pessar|gumm(?:y|ies)|\bkit\b|aplicap|transhaler|transcaps?|respicaps?|diskettes?|diskus|pastilles?|nano\s*shots?|oral\s*jelly/i.test(`${row.name} ${row.unitSize}`)) {
     reasons.push("AMBIGUOUS_FORM");
   }
+  BANNED ??= loadBanned();
+  if (bannedRuleFor(parsed, BANNED)) reasons.push("BANNED_FDC");
   const key = canonicalKey(parsed);
   if (key === null && !reasons.includes("AMBIGUOUS_SALT")) reasons.push("MISSING_STRENGTH");
 

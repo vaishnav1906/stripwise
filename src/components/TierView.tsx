@@ -21,6 +21,7 @@ import { PharmacistCardButton } from "./PharmacistCard";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { ReportPrice } from "./ReportPrice";
 import { ScheduleNote, saltsFromDescriptor } from "./ScheduleNote";
+import { scheduleFor } from "../lib/schedules";
 
 const unitWord = (p: Product) => p.unitType;
 
@@ -115,6 +116,11 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   const community = ref ? aggregate(reports, ref.id) : [];
   const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community });
+  // prescription-only medicines (Schedule H, H1, X, injections) are never linked to online sellers: only the printed MRP
+  // and nearby pharmacies are shown for them
+  const sched = scheduleFor(saltsFromDescriptor(group.descriptor), group.form);
+  const rxOnly = sched.kind === "injection" || (sched.kind === "scheduled" && sched.schedule !== "G");
+  const stores = c.tier1 ? c.tier1.stores.filter((s) => !rxOnly || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
@@ -148,7 +154,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
             <Link className="btn small" to="/stores?filter=all" data-testid="no-alt-stores">
               <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
             </Link>
-            {c.tier1?.stores.some((st) => st.url) && <a className="btn secondary small" href="#tier1-stores">{t("tiers.noAltOnline")}</a>}
+            {stores.some((st) => st.url) && <a className="btn secondary small" href="#tier1-stores">{t("tiers.noAltOnline")}</a>}
           </div>
         </section>
       )}
@@ -159,7 +165,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
           <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.name} · {c.tier1.product.manufacturer}</p>
           <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
           <ul className="store-rows" data-testid="store-rows" id="tier1-stores">
-            {c.tier1.stores.map((s) => (
+            {stores.map((s) => (
               <li key={s.store} data-store={s.store}>
                 <span className="store-name">{s.store === "local" ? t("tiers.local") : s.name}</span>
                 <span className="store-price">

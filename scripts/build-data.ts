@@ -10,6 +10,7 @@ import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
 import { buildShards, CURATED_SOURCE } from "./ingest/shards";
+import { loadBanned } from "./ingest/banned";
 import { buildKendraShards } from "./ingest/kendraShards";
 import { nameFile } from "../src/lib/shardTypes";
 import { BRANDS_CREDIT } from "../src/lib/sources";
@@ -135,6 +136,8 @@ function main() {
   if (kendras) input.kendras = { text: kendras };
 
   const out = runPipeline(input);
+  // the prohibited-combination rules, for the app's warnings (small: a few hundred rules)
+  writeFileSync("public/data/banned.json", JSON.stringify({ v: 1, asOf: "2026-12", rules: loadBanned() }));
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/skus.json", JSON.stringify(out.skus));
   writeFileSync("data/build/ceilings.json", JSON.stringify(out.ceilings));

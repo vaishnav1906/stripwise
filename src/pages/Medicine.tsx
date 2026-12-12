@@ -17,6 +17,7 @@ import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
 import { TierView } from "../components/TierView";
 import { ScheduleNote } from "../components/ScheduleNote";
+import { BannedWarning, useBanned } from "../components/BannedWarning";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 
@@ -28,6 +29,7 @@ export default function MedicinePage() {
   const [values, setValues] = useState<CalcValues>({ price: "", qty: m?.packQty ? String(m.packQty) : "", perDay: "" });
   const key = m?.canonicalKey ?? null;
   const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
+  const banned = useBanned(m?.parsed ?? null);
   if (!m) return <NotFound what="medicine" />;
 
   const inList = list.some((i) => i.id === m.id);
@@ -57,6 +59,8 @@ export default function MedicinePage() {
       </header>
 
       <Flags flags={m.flags} />
+
+      {banned && <BannedWarning rule={banned} />}
 
       <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
 
