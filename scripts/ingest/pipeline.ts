@@ -99,6 +99,8 @@ export function runPipeline(input: PipelineInput): PipelineOutput {
   const quarantined: Quarantined[] = [];
   const sources: IngestionSummary["sources"] = {};
   const seen = new Set<string>();
+  // the same product under two ids: same medicine, name, pack and price from the same kind of source
+  const seenContent = new Set<string>();
   for (const batch of batches) {
     const ok: Sku[] = [];
     const bad: Quarantined[] = [];
@@ -110,8 +112,16 @@ export function runPipeline(input: PipelineInput): PipelineOutput {
       }
       seen.add(row.id);
       const result = gateRow(row);
-      if (result.ok) ok.push(result.sku);
-      else bad.push(result.quarantined);
+      if (result.ok) {
+        const s = result.sku;
+        const content = `${s.canonicalKey}|${s.name.toLowerCase()}|${s.unitSize.toLowerCase()}|${s.mrp}|${s.source}`;
+        if (seenContent.has(content)) {
+          duplicates += 1;
+          continue;
+        }
+        seenContent.add(content);
+        ok.push(s);
+      } else bad.push(result.quarantined);
     }
     // a loop, not push(...list): spreading 200,000 items overflows the call stack
     for (const s of ok) skus.push(s);

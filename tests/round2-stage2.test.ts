@@ -116,3 +116,35 @@ describe("F-24: duplicates and missing prices", () => {
     expect((items[4] as unknown[]).length).toBe(1);
   });
 });
+
+import { isNearMiss, isWholeWordMatch, productQuery } from "../src/lib/searchIntent";
+import { createSearch } from "../src/lib/search";
+import { data } from "../src/lib/data";
+
+describe("F-11/F-12/F-13: a query never matches medicines by strength alone, or by a look-alike name", () => {
+  it("Devanagari stripped to a number, or a number or strength alone, names no medicine", () => {
+    for (const q of ["पैन 40", "मेटफॉर्मिन 500", "40", "500", "10 mg", "२०", "goli"]) expect(productQuery(q).kind).toBe("none");
+  });
+  it("condition questions in Hinglish are about the condition, not products with that word", () => {
+    expect(productQuery("sugar ki dawa")).toEqual({ kind: "none", reason: "condition-only" });
+    expect(productQuery("bp ki goli")).toEqual({ kind: "none", reason: "condition-only" });
+    expect(productQuery("dolo ki goli")).toEqual({ kind: "name", text: "dolo" });
+  });
+  it("abbreviations search their ingredient, never brands that start with the same letters (ORS is not Orsacot)", () => {
+    expect(productQuery("ORS")).toEqual({ kind: "alias", text: "oral rehydration salts" });
+    expect(productQuery("HCQ")).toEqual({ kind: "alias", text: "hydroxychloroquine" });
+    const hits = createSearch(data.catalog).search("oral rehydration salts");
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.every((m) => m.parsed.components.some((c) => c.salt.includes("oral rehydration")))).toBe(true);
+  });
+  it("only whole-word name matches are answers; look-alikes go to 'Did you mean'", () => {
+    expect(isWholeWordMatch("Dolo 650 Tablet", "dolo 650")).toBe(true);
+    expect(isWholeWordMatch("Dolo 650 Tablet", "dolo 65")).toBe(true);
+    expect(isWholeWordMatch("Pan 40 Tablet", "pan40")).toBe(true);
+    expect(isWholeWordMatch("Relidep 10mg Tablet", "relide")).toBe(false);
+    expect(isWholeWordMatch("Orsacot 6mg Tablet", "ors")).toBe(false);
+    expect(isNearMiss("Relidep 10mg Tablet", "relide")).toBe(true);
+    expect(isNearMiss("Telma 40 Tablet", "tlma")).toBe(true);
+    expect(isNearMiss("Telma 40 Tablet", "telma")).toBe(false);
+  });
+});

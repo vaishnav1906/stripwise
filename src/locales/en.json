@@ -273,5 +273,18 @@
   "tiers.t1": "Where it's sold",
   "product.less": "less per {unit}",
   "product.bestWith": "{name} has exactly the same composition and costs {price} per {unit}.",
-  "product.allBelow": "Every option is listed below, cheapest first."
+  "product.allBelow": "Every option is listed below, cheapest first.",
+  "search.title": "Search",
+  "search.typeTwo": "Type at least two letters: a brand like “Dolo 650” or a generic like “paracetamol”.",
+  "search.searching": "Searching…",
+  "search.count": "{n} results for “{q}”",
+  "search.noExact": "No exact match for “{q}”.",
+  "search.brands": "Brands",
+  "search.generics": "Jan Aushadhi generics",
+  "search.first40": "Showing the first 40 brands: add a strength to narrow it down.",
+  "search.didYouMean": "Did you mean…?",
+  "search.didYouMeanNote": "These names only look like what you typed. Check the name and strength on your strip before choosing one.",
+  "search.noLetters": "We search medicine names in English letters, as printed on the strip (for example “Pan 40”, “metformin”). A number or a strength alone doesn't name a medicine. You can also search a problem, like “बुखार” or “acidity”.",
+  "search.offline": "We couldn't load the medicine list: you may be offline. Searches you've done before still work.",
+  "search.retry": "Try again"
 }

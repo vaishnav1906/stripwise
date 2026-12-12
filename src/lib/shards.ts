@@ -1,5 +1,6 @@
 // Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
 // keeps them for offline use. Nothing here is personal: the files are the same for everyone.
+import { isNearMiss } from "./searchIntent";
 import { shardOf } from "./canonical";
 import type { Form, Release } from "./types";
 import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
@@ -96,8 +97,22 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     return hits;
   }
 
+  /** Names one letter away from the first word typed ("Relide" -> "Relidep"), for "Did you mean…?" only. Searches the
+   *  same name file, so a slip in the first two letters isn't found (a known limit). */
+  async function nearNames(query: string, limit = 10): Promise<NameHit[]> {
+    const entries = await namesFor(query);
+    const hits: NameHit[] = [];
+    for (const [name, id, shardName, pack, form, release] of entries) {
+      if (isNearMiss(name, query)) {
+        hits.push({ name, id, shard: shardName, pack, form, release });
+        if (hits.length >= limit) break;
+      }
+    }
+    return hits;
+  }
 
-  return { shard, group, product, searchNames, manifest };
+
+  return { shard, group, product, searchNames, nearNames, manifest };
 }
 
 export type ShardReader = ReturnType<typeof createShardReader>;
