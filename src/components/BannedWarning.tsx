@@ -1,5 +1,5 @@
-import { Ban } from "lucide-react";
-import { bannedRuleFor, type BannedRule } from "../lib/banned";
+import { Ban, Scale } from "lucide-react";
+import { banFor, type BanMatch, type BannedRule } from "../lib/banned";
 import { useT } from "../lib/i18n";
 import type { Parsed } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
@@ -14,22 +14,38 @@ export function bannedRules(): Promise<BannedRule[]> {
   return rules;
 }
 
-/** The ban this composition falls under, or null; undefined while the rules are loading. */
-export function useBanned(parsed: Parsed | null): BannedRule | null | undefined {
-  const key = parsed ? JSON.stringify([parsed.components, parsed.form, parsed.release]) : "";
-  const s = useAsync(() => (parsed ? bannedRules().then((r) => bannedRuleFor(parsed, r)) : Promise.resolve(null)), [key]);
+/** The ban (or the category ban awaiting review) this composition falls under, or null; undefined while loading. */
+export function useBanned(parsed: Parsed | null): BanMatch | null | undefined {
+  const key = parsed ? JSON.stringify([parsed.components, parsed.form, parsed.release, parsed.route ?? null]) : "";
+  const s = useAsync(() => (parsed ? bannedRules().then((r) => banFor(parsed, r)) : Promise.resolve(null)), [key]);
   return s.loading ? undefined : (s.data ?? null);
 }
 
-/** A clear warning: this exact combination is prohibited in India. */
-export function BannedWarning({ rule }: { rule: BannedRule }) {
+/** A clear warning: this combination is prohibited in India; or, for a category ban that needs a qualified
+ *  reviewer's judgement, a neutral note that StripWise doesn't compare it until that is settled. */
+export function BannedWarning({ ban }: { ban: BanMatch }) {
   const t = useT();
+  const { rule } = ban;
+  if (ban.kind === "review") return <ReviewNote notification={`${rule.notification} (${rule.date})`} />;
   return (
     <div className="callout danger" role="alert" data-testid="banned-warning">
       <Ban size={22} aria-hidden="true" />
       <span>
         <strong>{t("banned.title")}</strong> {t("banned.text", { notification: rule.notification, date: rule.date })}{" "}
         <a href="https://cdsco.gov.in/opencms/opencms/en/Drugs/Banned-Drugs/" target="_blank" rel="noopener noreferrer">CDSCO</a>
+      </span>
+    </div>
+  );
+}
+
+/** "Under review": shown on a comparison or check of a composition a category ban may cover. */
+export function ReviewNote({ notification }: { notification: string }) {
+  const t = useT();
+  return (
+    <div className="callout warn" role="note" data-testid="review-warning">
+      <Scale size={22} aria-hidden="true" />
+      <span>
+        <strong>{t("banned.reviewTitle")}</strong> {t("banned.reviewText", { notification })}
       </span>
     </div>
   );

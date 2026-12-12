@@ -9,16 +9,18 @@
   - `docs/qa/evidence/R2-reverify-code.txt` (script `docs/qa/scripts/r2-reverify.ts`)
   - `docs/qa/evidence/R2-reverify-live.txt`
 
+Stage 1 (P0) results: `p0-stage-report.md`.
+
 Status values: **OPEN** (reproduced, not fixed) · FIXED (fixed and verified) · NEEDS REVIEW (needs a pharmacist or regulatory opinion) · BLOCKED (needs something only the owner can supply).
 
 | ID | Sev | Area | Re-check today | Status | Blocked on / needs |
 |---|---|---|---|---|---|
-| F-01 | P0 | Route equivalence | Denicol **ear** drop still grouped with Opticol, Bentocin, Andrecin and Ocuchlor **eye** drops. "Ciprofloxacin 0.3% Ear Drops" and "... Eye Drops" give the identical descriptor. | OPEN | |
-| F-02 | P0 | Truncated combinations | A Rosutor Gold (20/150) group still has 2 ingredients (aspirin + rosuvastatin; clopidogrel missing) | OPEN | Independent composition source for verification |
-| F-03 | P0 | Specific bans | Syrup, infusion and "Chlorphenamine" variants all miss. 26 ofloxacin + ornidazole infusion products are live. | OPEN | |
-| F-04 | P0 | Category bans | 13 haloperidol + trihexyphenidyl products are live and no rule matches | OPEN | Status of flupentixol + melitracen, B1+B6+B12 injection, and cinnarizine + dimenhydrinate: **NEEDS REVIEW** |
-| F-05 | P0 | Schedule H Note 2 | Loteprednol and amikacin drops → "external-exempt" | OPEN | Rule wording for pharmacist sign-off |
-| F-06 | P1 | Schedules | Hydroquinone cream → "unlisted" | OPEN | |
+| F-01 | P0 | Route equivalence | Denicol **ear** drop still grouped with Opticol, Bentocin, Andrecin and Ocuchlor **eye** drops. "Ciprofloxacin 0.3% Ear Drops" and "... Eye Drops" give the identical descriptor. | FIXED (stage 1) | |
+| F-02 | P0 | Truncated combinations | A Rosutor Gold (20/150) group still has 2 ingredients (aspirin + rosuvastatin; clopidogrel missing) | FIXED (stage 1); Telmispa H in review package | Independent composition source for verification |
+| F-03 | P0 | Specific bans | Syrup, infusion and "Chlorphenamine" variants all miss. 26 ofloxacin + ornidazole infusion products are live. | FIXED (stage 1) | |
+| F-04 | P0 | Category bans | 13 haloperidol + trihexyphenidyl products are live and no rule matches | FIXED (stage 1); uncertain categories NEEDS REVIEW | Status of flupentixol + melitracen, B1+B6+B12 injection, and cinnarizine + dimenhydrinate: **NEEDS REVIEW** |
+| F-05 | P0 | Schedule H Note 2 | Loteprednol and amikacin drops → "external-exempt" | FIXED (stage 1); wording NEEDS REVIEW | Rule wording for pharmacist sign-off |
+| F-06 | P1 | Schedules | Hydroquinone cream → "unlisted" | FIXED (stage 1) | |
 | F-07 | P1 | Schedules | Metoprolol succinate, isosorbide mononitrate and mycophenolate sodium → "unlisted". The montelukast key itself resolves to H, but the live journey D3-08 still shows "not listed", so the root cause needs re-diagnosing. Fluorouracil injection shows "injection"; topical fluorouracil still to check. | OPEN | |
 | F-08 | P1 | Combination suffixes | Telmispa H is still in the single-ingredient telmisartan group | OPEN | Independent composition evidence for each suffixed product |
 | F-09 | P1 | Release type | 126 products named "DR" or "delayed-release" are grouped as immediate (a broader pattern than Round 1's count of 114) | OPEN | |

@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { compareGroup } from "C:/Users/Admin/Documents/stripwise/src/lib/compare";
-import { toProduct, type ProductGroup, type ShardItem } from "C:/Users/Admin/Documents/stripwise/src/lib/shardTypes";
+import { compareGroup } from "../../../src/lib/compare";
+import { toProduct, type ProductGroup, type ShardItem } from "../../../src/lib/shardTypes";
 const ROOT = "C:/Users/Admin/Documents/stripwise";
 let seed = 4242; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 const groups: ProductGroup[] = [];

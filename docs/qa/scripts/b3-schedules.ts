@@ -4,8 +4,8 @@
 // 2. Every external-form product the app calls "exempt": checked with an independent, wider list of corticosteroids and
 //    antibiotics (Schedule H Notes 2 and 4 keep those covered) -> wrongly exempted = serious misclassification.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { scheduleFor } from "C:/Users/Admin/Documents/stripwise/src/lib/schedules";
-import type { Form } from "C:/Users/Admin/Documents/stripwise/src/lib/types";
+import { scheduleFor } from "../../../src/lib/schedules";
+import type { Form } from "../../../src/lib/types";
 const ROOT = "C:/Users/Admin/Documents/stripwise";
 const OUT = process.argv[2];
 const rec = JSON.parse(readFileSync(`${ROOT}/data/curated/drug-schedules.json`, "utf8")) as Record<"X" | "H1" | "H" | "G", { name: string; status?: string; qualifier?: string }[]>;

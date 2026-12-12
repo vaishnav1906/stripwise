@@ -53,7 +53,7 @@ def comparable(st):
 
 def parse_desc(desc):
     """StripWise descriptor 'ibuprofen=400 mg; paracetamol=325 mg | tablet | immediate'"""
-    comps, form, rel = desc.split(" | ")
+    comps, form, rel = desc.split(" | ")[:3]  # a 4th part (route) may follow
     out = {}
     for c in comps.split("; "):
         salt, _, st = c.partition("=")
@@ -78,7 +78,7 @@ gt = {k: v for k, v in gt.items() if v[1] != "CONFLICT"}
 matched = []  # (key, desc, name, gtcomp, gtparsed)
 group_members = collections.defaultdict(list)
 for f in glob.glob(f"{ROOT}/public/data/shards/*.json"):
-    for key, (desc, form, rel, nti, items) in json.load(open(f, encoding="utf-8"))["g"].items():
+    for key, (desc, form, rel, nti, items, *_) in json.load(open(f, encoding="utf-8"))["g"].items():
         for it in items:
             if it[1] == 0: continue  # official PMBI rows aren't in the GT sets by brand name
             k = norm_name(it[2])

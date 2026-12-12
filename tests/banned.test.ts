@@ -37,7 +37,8 @@ describe("prohibited fixed-dose combinations (Section 26A)", () => {
   it("every rule cites its notification and date", () => {
     expect(rules.length).toBeGreaterThan(500);
     for (const r of rules) {
-      expect(r.notification).toMatch(/^(S\.O\.|G\.S\.R\.)/);
+      // official citations, including amendments the CDSCO list writes as "Substituted vide G.S.R. ..."
+      expect(r.notification).toMatch(/^(Substituted vide )?(S\.O\.|G\.S\.R\.)/);
       expect(r.date).toMatch(/\d{2}\.\d{2}\.\d{4}/);
     }
   });

@@ -53,10 +53,12 @@ for (const s of ["G", "H", "H1", "X"] as Schedule[]) {
 }
 // hydroxychloroquine: sold under Schedule H1 conditions by a Section 26B order (G.S.R. 219(E), 2020)
 keys.set("hydroxychloroquine", "H1");
+// Schedule H Note 4: preparations of steroids or hydroquinone for topical or external use are covered by Schedule H
+if (!keys.has("hydroquinone")) keys.set("hydroquinone", "H");
 
 /** Schedule H class entries, recognised by the drug-name patterns of their members. */
-const ANTIBIOTIC = /(cillin|mycin|micin|cycline|floxacin|^cef|^ceph|penem|bactam|^sulfa|sulfameth|trimethoprim|linezolid|vancomycin|teicoplanin|colistin|polymyxin|nitrofurantoin|fosfomycin|clavulan|rifa(mpicin|ximin)|fusidic|mupirocin|chloramphenicol|tigecycline|aztreonam)/;
-const CORTICOSTEROID = /(sone$|solone|olone$|^budesonide|^fluticasone|^beclomet|^mometasone|^clobetasol|^ciclesonide|cortisone|^cortisol|^hydrocortisone|^deflazacort|^triamcinolone|^fluocinolone|^fluocinonide|^halobetasol|^desonide)/;
+const ANTIBIOTIC = /(cillin|mycin|micin|cycline|floxacin|^cef|^ceph|penem|bactam|^sulfa|sulfameth|trimethoprim|linezolid|vancomycin|teicoplanin|colistin|polymyxin|nitrofurantoin|fosfomycin|clavulan|rifa(mpicin|ximin)|fusidic|mupirocin|chloramphenicol|tigecycline|aztreonam|^amikacin|^framycetin|^bacitracin|^gramicidin|^ozenoxacin|^retapamulin|^natamycin)/;
+const CORTICOSTEROID = /(sone$|solone|olone$|^budesonide|^fluticasone|^beclomet|^mometasone|^clobetasol|^ciclesonide|cortisone|^cortisol|^hydrocortisone|^deflazacort|^triamcinolone|^fluocinolone|^fluocinonide|^halobetasol|^desonide|^loteprednol|^difluprednate|^fluorometholone|^flunisolide|^halcinonide|^rimexolone)/;
 
 function forSalt(salt: string): { schedule: Schedule; byClass?: "antibiotic" | "corticosteroid" } | null {
   const s = salt.toLowerCase();
@@ -88,11 +90,13 @@ export function scheduleFor(salts: string[], form: Form): ScheduleInfo {
   // injections, and biologicals such as insulin and vaccines (Schedules C and C(1)), are given on a doctor's
   // prescription even where a schedule lists them only as G (insulin) or not by name
   if (INJECTED.includes(form) && RANK[top.hit.schedule] < RANK.H) return { kind: "injection" };
-  // creams, gels and drops for external use are exempt from H and G, EXCEPT antibiotics and steroids
-  // (Schedule H Notes 2 and 4); H1 and X have no such exemption
+  // creams, gels and drops for external use are exempt from H and G (Schedule H Note 2), EXCEPT eye, ear and nose
+  // preparations containing antibiotics and/or steroids (Note 2), and topical steroids and hydroquinone (Note 4).
+  // Skin antibiotics are also kept covered here until a pharmacist confirms the Note 2 exemption for them (F-18).
+  // H1 and X have no such exemption.
   if (EXTERNAL.includes(form) && (top.hit.schedule === "H" || top.hit.schedule === "G")) {
     // any antibiotic or steroid, whether named on the list or recognised by class, keeps the preparation covered
-    const stillCovered = salts.some((s) => ANTIBIOTIC.test(s.split(" ")[0]) || CORTICOSTEROID.test(s.split(" ")[0]));
+    const stillCovered = salts.some((s) => ANTIBIOTIC.test(s.split(" ")[0]) || CORTICOSTEROID.test(s.split(" ")[0]) || s.startsWith("hydroquinone"));
     if (!stillCovered) return { kind: "external-exempt", schedule: top.hit.schedule, salts: sameTop };
   }
   return { kind: "scheduled", schedule: top.hit.schedule, byClass: top.hit.byClass, salts: sameTop };

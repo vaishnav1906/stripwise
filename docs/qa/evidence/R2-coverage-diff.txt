@@ -1,0 +1,8 @@
+baseline qa-round1-baseline: 175004 products; now 174267; left 737; joined 0
+     466  UNVERIFIED_COMBINATION
+          e.g. Bactimox LB 250 mg/250 mg Tablet {ampicillin=250 mg; cloxacillin=250 mg | tablet | immediate} | RACLOX-LB 250MG/250MG TABLET {ampicillin=250 mg; cloxacillin=250 mg | tablet | immediate} | Bigfun Gold 10mg/30mg Tablet {dapoxetine=30 mg; tadalafil=10 mg | tablet | immediate} | Rosutor Gold 20/150 Capsule {aspirin=150 mg; rosuvastatin=20 mg | capsule | immediate}
+     187  BANNED_FDC
+          e.g. Haltix Forte 5mg/2mg Tablet {haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate} | Benzydol 5 mg/2 mg Tablet {haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate} | Cizoren Plus 5mg/2mg Tablet {haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate} | Hexidol Plus 5 mg/2 mg Tablet {haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate}
+      84  AMBIGUOUS_ROUTE
+          e.g. Sefliv Drop {cefixime=10 mg/ml | drops | immediate} | Emol 150 Drop {paracetamol=150 mg/ml | drops | immediate} | Xtrapred 0.25% Drop {prednisolone=0.25 % | drops | immediate} | Medomol Drop {paracetamol=100 mg/ml | drops | immediate}
+joined e.g.: []

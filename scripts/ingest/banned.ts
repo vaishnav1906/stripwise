@@ -1,20 +1,32 @@
-// Fixed-dose combinations prohibited under Section 26A of the Drugs and Cosmetics Act, 1940 (data/curated/banned-fdcs.json,
-// compiled from CDSCO's lists and the Gazette notifications, each entry with its notification and source). A product
-// whose ingredients are EXACTLY a banned combination (and, where the ban names them, its strengths and dosage form) is
-// never offered as an alternative. Only bans in force count: stayed or quashed ones are skipped. Broad category bans
-// ("type": "class") can't be matched by ingredient list and are left to review.
+// Fixed-dose combinations prohibited under Section 26A of the Drugs and Cosmetics Act, 1940.
+//   Specific bans: data/curated/banned-fdcs.json (compiled from CDSCO's lists and the Gazette notifications, each entry
+//   with its notification and source). Only bans in force count: stayed or quashed ones are skipped.
+//   Category bans: data/curated/banned-classes.json makes the category entries of the same list machine-checkable, with
+//   members by WHO ATC class. Its notification and date always come from the official entry it names.
 import { readFileSync } from "node:fs";
 import { canonicalSalt, findForm, findRelease } from "../../src/lib/normalise";
-import type { BannedRule } from "../../src/lib/banned";
-export { bannedRuleFor, type BannedRule } from "../../src/lib/banned";
+import { formFamily, INTERNAL_FAMILIES, ORAL_FAMILIES, type BannedRule } from "../../src/lib/banned";
+export { banFor, bannedRuleFor, type BannedRule, type BanMatch } from "../../src/lib/banned";
 
 type Fdc = { ingredients: string[]; notification: string; date: string; status: string; type: string; as_notified?: string };
+type ClassRule = {
+  entry: string;
+  kind: "banned" | "review";
+  positions: string[][];
+  extra: BannedRule["extra"];
+  forms: null | "internal" | "oral" | string[];
+  except?: string[][];
+  allowedVariants?: number[][];
+};
+type ClassFile = { groups: Record<string, string[]>; rules: ClassRule[] };
 
 const TYPOS: Record<string, string> = { chlopheniramine: "chlorpheniramine", terfinadine: "terfenadine", cefadroxyl: "cefadroxil", paracetamole: "paracetamol" };
 
 /** "Glimepiride 1mg/2mg/3mg" -> name "glimepiride", strengths in mg [1, 2, 3]; "Metformin1000mg/1000mg" works too */
 function parseIngredient(text: string): { salt: string; mg: number[] } {
-  const m = text.match(/^(.*?)(\d[\d.]*\s*(?:mg|mcg|g|iu|%)?(?:\s*\/\s*\d[\d.]*\s*(?:mg|mcg|g|iu|%)?)*)\s*$/i);
+  let m = text.match(/^(.*?)(\d[\d.]*\s*(?:mg|mcg|g|iu|%)?(?:\s*\/\s*\d[\d.]*\s*(?:mg|mcg|g|iu|%)?)*)\s*$/i);
+  // a bare number glued to the name is part of it ("Vitamin D3", "Vitamin K1", "Vitamin B12"), not a strength
+  if (m && /[a-z]$/i.test(m[1]) && !/(?:mg|mcg|g|iu|%)/i.test(m[2])) m = null;
   const name = (m ? m[1] : text).replace(/\(.*?\)/g, " ").trim();
   const mg = m
     ? m[2].split("/").map((x) => {
@@ -27,11 +39,9 @@ function parseIngredient(text: string): { salt: string; mg: number[] } {
   return { salt, mg };
 }
 
-
-export function loadBanned(path = "data/curated/banned-fdcs.json"): BannedRule[] {
-  const data = JSON.parse(readFileSync(path, "utf8")) as { fdcs: Fdc[] };
+function specificRules(fdcs: Fdc[]): BannedRule[] {
   const rules: BannedRule[] = [];
-  for (const f of data.fdcs) {
+  for (const f of fdcs) {
     if (f.status !== "in force" || f.type !== "specific" || f.ingredients.length < 2) continue;
     const parts = f.ingredients.map(parseIngredient);
     if (parts.some((p) => p.salt.length < 3)) continue;
@@ -41,8 +51,50 @@ export function loadBanned(path = "data/curated/banned-fdcs.json"): BannedRule[]
     const text = `${f.as_notified ?? ""} ${f.ingredients.join(" ")}`;
     const form = findForm(text)?.form ?? null;
     const rel = findRelease(text);
-    rules.push({ salts: parts.map((p) => p.salt), variants, form, release: rel === "immediate" ? null : rel, notification: f.notification, date: f.date });
+    rules.push({
+      kind: "banned",
+      salts: parts.map((p) => [p.salt]),
+      extra: "exact",
+      variants,
+      forms: form ? [formFamily(form)] : null,
+      release: rel === "immediate" ? null : rel,
+      notification: f.notification,
+      date: f.date,
+    });
   }
   return rules;
 }
 
+function classRules(fdcs: Fdc[], file: ClassFile): BannedRule[] {
+  const classes = fdcs.filter((f) => f.type === "class" && f.status === "in force");
+  const expand = (list: string[]) =>
+    list.flatMap((m) => {
+      if (!m.startsWith("@")) return [m];
+      const g = file.groups[m.slice(1)];
+      if (!g) throw new Error(`banned-classes.json: unknown group ${m}`);
+      return g;
+    });
+  return file.rules.map((r) => {
+    const official = classes.find((f) => f.ingredients.join(" ").toLowerCase().includes(r.entry.toLowerCase()));
+    if (!official) throw new Error(`banned-classes.json: no official category entry contains "${r.entry}"`);
+    return {
+      kind: r.kind,
+      salts: r.positions.map(expand),
+      extra: r.extra,
+      variants: [],
+      ...(r.allowedVariants ? { allowedVariants: r.allowedVariants } : {}),
+      forms: r.forms === "internal" ? INTERNAL_FAMILIES : r.forms === "oral" ? ORAL_FAMILIES : r.forms,
+      release: null,
+      ...(r.except ? { except: r.except } : {}),
+      notification: official.notification,
+      date: official.date,
+      label: official.ingredients.join(" "),
+    };
+  });
+}
+
+export function loadBanned(path = "data/curated/banned-fdcs.json", classPath = "data/curated/banned-classes.json"): BannedRule[] {
+  const fdcs = (JSON.parse(readFileSync(path, "utf8")) as { fdcs: Fdc[] }).fdcs;
+  const file = JSON.parse(readFileSync(classPath, "utf8")) as ClassFile;
+  return [...specificRules(fdcs), ...classRules(fdcs, file)];
+}

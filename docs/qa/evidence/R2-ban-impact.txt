@@ -1,0 +1,54 @@
+
+=== BANNED: 197 live products in 31 groups
+   85 products    4 groups | banned G.S.R. 377(E) and G.S.R. 498(E) [category] Fixed dose combination of Flupenthixol + Melitracen for human use
+        e.g. Anxifit AM 50mg/10mg Tablet {flupenthixol=50 mg; melitracen=10 mg | tablet | immediate}
+             Quik IN 5mg/1mg Tablet {flupenthixol=5 mg; melitracen=1 mg | tablet | immediate}
+             Anxisure 0.5mg/10mg Tablet {flupenthixol=0.5 mg; melitracen=10 mg | tablet | immediate}
+   28 products    2 groups | banned S.O. 4462(E) flupentixol + escitalopram
+        e.g. Escepam FL 0.5mg/5mg Tablet {escitalopram oxalate=5 mg; flupenthixol=0.5 mg | tablet | immediate}
+             Fuljoy 0.5mg/10mg Tablet {escitalopram oxalate=10 mg; flupenthixol=0.5 mg | tablet | immediate}
+   26 products    2 groups | banned S.O. 4703(E) ofloxacin + ornidazole
+        e.g. Mebatic 50 mg/125 mg Infusion {ofloxacin=50 mg; ornidazole=125 mg | infusion | immediate}
+             Ofcard OZ 200mg/500mg Infusion {ofloxacin=200 mg; ornidazole=500 mg | infusion | immediate}
+   17 products    1 groups | banned S.O. 4684(E) ofloxacin + ornidazole
+        e.g. Oflotas-OZ 50mg/5ml/125mg/5ml Syrup {ofloxacin=10 mg/ml; ornidazole=25 mg/ml | syrup | immediate}
+   13 products    3 groups | banned G.S.R. 170(E) [category] Fixed dose combination of Haloperidol with any anti-cholinergic agent 
+        e.g. Haltix Forte 5mg/2mg Tablet {haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate}
+             Hexidol Forte 10mg/2mg Tablet {haloperidol=10 mg; trihexyphenidyl=2 mg | tablet | immediate}
+             Ziplan DS 1.5mg/2mg Tablet {haloperidol=1.5 mg; trihexyphenidyl=2 mg | tablet | immediate}
+    9 products    9 groups | banned Substituted vide G.S.R. 255(E) [category] Fixed dose combinations of Corticosteroids with any other drug [exclud
+        e.g. Betamethasone Sodium Phosphate 0.1% w/v and Neomycin Sulphate 0.5% w/v Eye/Ear Drops {betamethasone sodium phosphate=0.1 % w/v; neomycin sulphate eye=0.5 % }
+             Gentamicin 0.3% w/v and Dexamethasone 0.1% w/v Eye Drops {dexamethasone=0.1 % w/v; gentamicin=0.3 % w/v | drops | immediate}
+             Gatifloxacin 0.3% w/v and Dexamethasone 0.1% w/v Eye Drops {dexamethasone=0.1 % w/v; gatifloxacin=0.3 % w/v | drops | immediate}
+    6 products    2 groups | banned S.O. 3408(E) aceclofenac + paracetamol
+        e.g. Aldigesic P 50mg/125mg Oral Suspension {aceclofenac=10 mg/ml; paracetamol=25 mg/ml | suspension | immediate}
+             Aloo 50mg/5ml/125mg/5ml Syrup {aceclofenac=10 mg/ml; paracetamol=25 mg/ml | syrup | immediate}
+    6 products    1 groups | banned G.S.R. 170(E) [category] Fixed dose combination of Nalidixic Acid with any anti-amoebic includi
+        e.g. Abicon 300mg/200mg Tablet {metronidazole=200 mg; nalidixic acid=300 mg | tablet | immediate}
+    2 products    2 groups | banned G.S.R. 170(E) [category] Fixed dose combination of Loperamide Hydrochloride with Furazolidone
+        e.g. Neostep 1mg/100mg Tablet {furazolidone=100 mg; loperamide=1 mg | tablet | immediate}
+             Avistep 2mg/100mg Capsule {furazolidone=100 mg; loperamide=2 mg | capsule | immediate}
+    1 products    1 groups | banned Substituted vide G.S.R. 793(E) [category] Fixed dose combinations of Hydroxyquinoline group of drugs with any ot
+        e.g. Metrodin 200mg/250mg Tablet {clioquinol=250 mg; metronidazole=200 mg | tablet | immediate}
+    1 products    1 groups | banned G.S.R. 69(E) [category] Fixed dose combination of Ethambutol with INH other than the following
+        e.g. Combunex 300 mg/600 mg Tablet {ethambutol=600 mg; isoniazid=300 mg | tablet | immediate}
+    1 products    1 groups | banned Substituted vide G.S.R. 290(E) [category] Fixed dose combination of Salbutamol or any other bronchodilator with 
+        e.g. Drkuff 2 mg/2 mg Tablet {chlorpheniramine maleate=2 mg; salbutamol=2 mg | tablet | immediate}
+    1 products    1 groups | banned G.S.R. 578(E) [category] Fixed dose combinations of any other Tetracycline with Vitamin C.
+        e.g. D Cycline 100mg/500mg Injection {ascorbic acid=500 mg; doxycycline=100 mg | injection | immediate}
+    1 products    1 groups | banned Substituted vide G.S.R. 1057(E) [category] Fixed dose combinations of Chloramphenicol with any other drug for int
+        e.g. Chloramphenicol 0.5% w/v and Dexamethasone 0.1% w/v Eye/Ear Drops {chloramphenicol=0.5 % w/v; dexamethasone eye=0.1 % w/v | drops | immed}
+
+=== REVIEW: 18 live products in 11 groups
+   12 products    6 groups | review Substituted vide G.S.R. 290(E) [category] Fixed dose combination of Salbutamol or any other bronchodilator with 
+        e.g. CZ L 5 mg/120 mg Capsule {levocetirizine=5 mg; pseudoephedrine=120 mg | capsule | immediate}
+             Ratifed 500 mg/2.5 mg Tablet {pseudoephedrine=500 mg; triprolidine=2.5 mg | tablet | immediate}
+             Lorfast D 5mg/120mg Tablet {loratadine=5 mg; pseudoephedrine=120 mg | tablet | immediate}
+    3 products    3 groups | review G.S.R. 702(E) [category] Fixed dose combination of Vitamin B1 Vitamin B6 and Vitamin B12 for hu
+        e.g. Thiamine 100mg, Pyridoxine Hydrochloride 100mg and Cyanocobalamin 1000mcg per 3 ml Injection {cyanocobalamin=0.333333333 mg/ml; pyridoxine=100 mg; thiamine=100 mg |}
+             Becosules Capsule {ascorbic acid=150 mg; biotin=0.1 mg; calcium pantothenate=50 mg; cyano}
+             Neurobion Forte Tablet {calcium pantothenate=50 mg; cyanocobalamin=0.015 mg; nicotinamide=45 m}
+    2 products    1 groups | review Substituted vide G.S.R. 603(E) [category] Fixed dose combination of Metoclopramide with systemically absorbed dr
+        e.g. Maxeron Mps 5 mg/125 mg Tablet {metoclopramide=5 mg; simethicone=125 mg | tablet | immediate}
+    1 products    1 groups | review G.S.R. 731(E) [category] Antidiarrhoeal formulations containing Kaolin or Pectin or Attapulgite
+        e.g. Fungal Diastase 180mg, Papain 60mg and Activated Charcoal 75mg Tablets {activated charcoal=75 mg; fungal diastase=180 mg; papain=60 mg | table}

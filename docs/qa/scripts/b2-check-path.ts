@@ -1,6 +1,6 @@
 // Realistic Check-page inputs (as a user would type from a strip) for known-banned combinations; app's own path.
-import { bannedRuleFor, loadBanned } from "C:/Users/Admin/Documents/stripwise/scripts/ingest/banned";
-import { parseMedicine } from "C:/Users/Admin/Documents/stripwise/src/lib/normalise";
+import { bannedRuleFor, loadBanned } from "../../../scripts/ingest/banned";
+import { parseMedicine } from "../../../src/lib/normalise";
 const rules = loadBanned();
 const cases: [string, string, string][] = [
   ["Azithromycin 250 mg + Cefixime 200 mg", "tablet", "S.O. 4422(E)"],

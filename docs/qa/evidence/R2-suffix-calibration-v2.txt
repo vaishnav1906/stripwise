@@ -1,0 +1,13 @@
+dev half: two-ingredient rows the old check CONFIRMED: 343; really 3+ ingredients: 1
+marker | confirmed rows with it | really 3+ | rate
+gold             2     1   50%   (correct) Nimucet Gold 100mg/325mg Tablet | Unistar Gold 10/75 Capsule -> Aspirin (75mg) + Rosuvastatin (10mg) + Clopidogrel (75mg)
+kit              7     0    0%   (correct) Azostat 150 mg/1000 mg Kit | (correct) Cans 150mg/750mg Kit | (correct) Flutini 150 mg/1000 mg Kit
+plus             5     0    0%   (correct) Dvn Plus 80mg/250mg Tablet | (correct) Doxoll Plus 200mg/30mg Tablet | (correct) Meromac Plus 1000mg/500mg Injection
+ds               4     0    0%   (correct) Co Trimoxazole DS 800mg/160mg Tablet | (correct) Dyrade M DS   400 mg/500 mg Tablet | (correct) Lonart DS 80mg/480mg Tablet
+pg               3     0    0%   (correct) Mecolab PG 750mcg/75mg Capsule | (correct) Zerodol-PG 200/75 Tablet SR | (correct) Zix-PG 200/75 Tablet SR
+gm               2     0    0%   (correct) Exermet GM 501 Tablet PR | (correct) Exermet GM 502 Tablet PR
+sugar            2     0    0%   (correct) Jufate O 1000 mg/20 mg Suspension Sugar Free | (correct) Onimex SF 30mg/200mg Syrup Sugar Free
+free             2     0    0%   (correct) Jufate O 1000 mg/20 mg Suspension Sugar Free | (correct) Onimex SF 30mg/200mg Syrup Sugar Free
+rf               1     0    0%   (correct) Nobel Spas RF 10mg/ml/25mg/ml Injection
+total            1     0    0%   (correct) Resof Total 400mg/100mg Tablet
+ls               1     0    0%   (correct) Zophar LS 2mg/2mg Tablet

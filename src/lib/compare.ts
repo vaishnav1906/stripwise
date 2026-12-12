@@ -71,6 +71,8 @@ export type Comparison = {
   tier3: { janAushadhi: Alternative[]; chains: Alternative[] };
   /** The cheapest comparable alternative, when a badge is allowed at all */
   bestSavingId: string | null;
+  /** the category-ban notification awaiting review, when the group is not compared because of it */
+  review: string | null;
 };
 
 export type CompareOptions = {
@@ -144,7 +146,8 @@ export function storeRows(product: Product, opts: Pick<CompareOptions, "cached" 
  */
 export function compareGroup(group: ProductGroup, referenceId: string | null, opts: CompareOptions = {}): Comparison {
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
-  const others = group.products.filter((p) => p.id !== ref?.id);
+  // a composition that may fall under a category ban (awaiting a qualified reviewer) is never compared
+  const others = group.review ? [] : group.products.filter((p) => p.id !== ref?.id);
   const alt = (p: Product) => alternative(p, ref, opts.perDay);
 
   const tier2 = others
@@ -173,5 +176,6 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     tier2,
     tier3: { janAushadhi, chains },
     bestSavingId,
+    review: group.review ?? null,
   };
 }

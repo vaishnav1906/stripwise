@@ -4,8 +4,8 @@
 // 2. Check page path: compose the ban as a user would type it, run it through the app's own parse + banned check, and
 //    again with alternative spellings, to find bypasses.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { bannedRuleFor, loadBanned } from "C:/Users/Admin/Documents/stripwise/scripts/ingest/banned";
-import { parseMedicine } from "C:/Users/Admin/Documents/stripwise/src/lib/normalise";
+import { bannedRuleFor, loadBanned } from "../../../scripts/ingest/banned";
+import { parseMedicine } from "../../../src/lib/normalise";
 
 const ROOT = "C:/Users/Admin/Documents/stripwise";
 const OUT = process.argv[2];

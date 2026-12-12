@@ -13,7 +13,7 @@ def form_of(n):
     return None
 prod = []
 for f in glob.glob(f"{ROOT}/public/data/shards/*.json"):
-    for key, (desc, form, rel, nti, items) in json.load(open(f, encoding="utf-8"))["g"].items():
+    for key, (desc, form, rel, nti, items, *_) in json.load(open(f, encoding="utf-8"))["g"].items():
         for it in items:
             if it[1] == 0: continue
             k = norm_name(it[2])

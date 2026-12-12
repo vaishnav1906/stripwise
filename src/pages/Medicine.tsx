@@ -60,7 +60,7 @@ export default function MedicinePage() {
 
       <Flags flags={m.flags} />
 
-      {banned && <BannedWarning rule={banned} />}
+      {banned && <BannedWarning ban={banned} />}
 
       <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
 

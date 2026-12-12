@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { scheduleFor } from "C:/Users/Admin/Documents/stripwise/src/lib/schedules";
+import { scheduleFor } from "../../../src/lib/schedules";
 const ROOT = "C:/Users/Admin/Documents/stripwise";
 const by = new Map<string, { n: number; ex: string }>(); let eye = 0, skin = 0;
 for (const f of readdirSync(`${ROOT}/public/data/shards`)) {

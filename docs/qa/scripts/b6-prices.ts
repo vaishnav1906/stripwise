@@ -1,8 +1,8 @@
 // QA B6: price calculations, recomputed independently from the raw live data.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { compareGroup } from "C:/Users/Admin/Documents/stripwise/src/lib/compare";
-import { savings } from "C:/Users/Admin/Documents/stripwise/src/lib/money";
-import { toProduct, type ProductGroup, type ShardItem } from "C:/Users/Admin/Documents/stripwise/src/lib/shardTypes";
+import { compareGroup } from "../../../src/lib/compare";
+import { savings } from "../../../src/lib/money";
+import { toProduct, type ProductGroup, type ShardItem } from "../../../src/lib/shardTypes";
 const ROOT = "C:/Users/Admin/Documents/stripwise"; const OUT = process.argv[2];
 let seed = 4242; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 

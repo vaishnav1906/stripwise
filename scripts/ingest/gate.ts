@@ -2,10 +2,10 @@
 // equivalence index only when its ingredients, every strength, its form and its pack are read with confidence.
 // Anything less goes to the quarantine log with a reason, and is never offered as an equivalent.
 import { canonicalKey } from "../../src/lib/canonical";
-import { findRelease, parseMedicine } from "../../src/lib/normalise";
+import { findRelease, findRoute, parseMedicine } from "../../src/lib/normalise";
 import { parsePackSize, unitBasis } from "../../src/lib/pack";
 import { corroborate } from "./corroborate";
-import { bannedRuleFor, loadBanned, type BannedRule } from "./banned";
+import { banFor, loadBanned, type BannedRule } from "./banned";
 
 /** Fixed-dose combinations prohibited in India: never let into any comparison (loaded once) */
 let BANNED: BannedRule[] | null = null;
@@ -54,10 +54,18 @@ export function gateRow(row: SourceRow): GateResult {
   if (/rapitab|\bwafer|pessar|gumm(?:y|ies)|\bkit\b|aplicap|transhaler|transcaps?|respicaps?|diskettes?|diskus|pastilles?|nano\s*shots?|oral\s*jelly/i.test(`${row.name} ${row.unitSize}`)) {
     reasons.push("AMBIGUOUS_FORM");
   }
+  // the route is usually only in the product name or on the pack label ("Ciprovit Ear Drop", "bottle of 5 ml Eye Drop")
+  if (!parsed.route) {
+    const route = findRoute(`${row.name} ${row.unitSize}`, parsed.form);
+    if (route) parsed.route = route;
+  }
+  // drops whose label doesn't say eye, ear, nose or oral could be any of them: never compared
+  if (parsed.form === "drops" && !parsed.route) reasons.push("AMBIGUOUS_ROUTE");
   BANNED ??= loadBanned();
-  if (bannedRuleFor(parsed, BANNED)) reasons.push("BANNED_FDC");
+  const ban = banFor(parsed, BANNED);
+  if (ban?.kind === "banned") reasons.push("BANNED_FDC");
   const key = canonicalKey(parsed);
-  if (key === null && !reasons.includes("AMBIGUOUS_SALT")) reasons.push("MISSING_STRENGTH");
+  if (key === null && !reasons.includes("AMBIGUOUS_SALT") && !reasons.includes("AMBIGUOUS_ROUTE")) reasons.push("MISSING_STRENGTH");
 
   const pack = unitBasis(parsed, parsePackSize(row.unitSize, parsed.form));
   if (pack.qty === null || !(pack.qty > 0)) reasons.push("UNPARSED_PACK");
@@ -95,6 +103,8 @@ export function gateRow(row: SourceRow): GateResult {
       drugCode: row.drugCode,
       sourceName: row.sourceName,
       sourceDate: row.sourceDate,
+      // a category ban that needs a reviewer's judgement: listed, but never compared or given a saving
+      ...(ban?.kind === "review" ? { review: `${ban.rule.notification} (${ban.rule.date})` } : {}),
     },
   };
 }

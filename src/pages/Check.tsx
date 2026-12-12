@@ -11,7 +11,7 @@ import { perUnitText, savings } from "../lib/money";
 import { addToList, updateItem } from "../lib/myList";
 import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
-import type { Form, Medicine } from "../lib/types";
+import type { Form, Medicine, Route } from "../lib/types";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
@@ -20,19 +20,28 @@ import { canonicalKey } from "../lib/canonical";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 
-const FORMS: { value: Form; label: string; qty: string }[] = [
-  { value: "tablet", label: "Tablet", qty: "Tablets in the strip" },
-  { value: "capsule", label: "Capsule", qty: "Capsules in the strip" },
-  { value: "syrup", label: "Syrup", qty: "ml in the bottle" },
-  { value: "suspension", label: "Suspension", qty: "ml in the bottle" },
-  { value: "solution", label: "Solution", qty: "ml in the bottle" },
-  { value: "drops", label: "Drops", qty: "ml in the bottle" },
-  { value: "injection", label: "Injection", qty: "Vials in the pack" },
-  { value: "ointment", label: "Ointment", qty: "Grams in the tube" },
-  { value: "cream", label: "Cream", qty: "Grams in the tube" },
-  { value: "gel", label: "Gel", qty: "Grams in the tube" },
-  { value: "powder", label: "Powder or sachet", qty: "Sachets in the pack" },
+// drops come in several routes, and ear drops are never the same medicine as eye drops: the route is part of the choice
+const FORMS: { value: string; form: Form; route?: Route; label: string; qty: string }[] = [
+  { value: "tablet", form: "tablet", label: "Tablet", qty: "Tablets in the strip" },
+  { value: "capsule", form: "capsule", label: "Capsule", qty: "Capsules in the strip" },
+  { value: "syrup", form: "syrup", label: "Syrup", qty: "ml in the bottle" },
+  { value: "suspension", form: "suspension", label: "Suspension", qty: "ml in the bottle" },
+  { value: "solution", form: "solution", label: "Solution", qty: "ml in the bottle" },
+  { value: "drops-eye", form: "drops", route: "eye", label: "Eye drops", qty: "ml in the bottle" },
+  { value: "drops-ear", form: "drops", route: "ear", label: "Ear drops", qty: "ml in the bottle" },
+  { value: "drops-eye-ear", form: "drops", route: "eye/ear", label: "Eye/ear drops", qty: "ml in the bottle" },
+  { value: "drops-nose", form: "drops", route: "nose", label: "Nasal drops", qty: "ml in the bottle" },
+  { value: "drops-oral", form: "drops", route: "oral", label: "Oral drops (by mouth)", qty: "ml in the bottle" },
+  { value: "drops", form: "drops", label: "Other drops", qty: "ml in the bottle" },
+  { value: "injection", form: "injection", label: "Injection", qty: "Vials in the pack" },
+  { value: "ointment", form: "ointment", label: "Ointment", qty: "Grams in the tube" },
+  { value: "cream", form: "cream", label: "Cream", qty: "Grams in the tube" },
+  { value: "gel", form: "gel", label: "Gel", qty: "Grams in the tube" },
+  { value: "powder", form: "powder", label: "Powder or sachet", qty: "Sachets in the pack" },
 ];
+
+/** the route picked in the form, unless the typed text already says one ("Ciprofloxacin 0.3% Eye Drops") */
+const withRoute = (p: ReturnType<typeof parseMedicine>, route?: Route) => (route && !p.route && p.form === "drops" ? { ...p, route } : p);
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 
@@ -81,14 +90,15 @@ export default function Check() {
   useTitle("Check my strip");
   const [params, setParams] = useSearchParams();
   const c = (params.get("c") ?? "").trim();
-  const f = (FORMS.find((x) => x.value === params.get("f"))?.value ?? "tablet") as Form;
+  const choice = FORMS.find((x) => x.value === params.get("f")) ?? FORMS.find((x) => x.form === params.get("f") && !x.route) ?? FORMS[0];
+  const f = choice.form;
   const price = toNum(params.get("p"));
   const qty = toNum(params.get("n"));
   const perDay = toNum(params.get("d"));
 
   const [form, setForm] = useState({
     c,
-    f: f as string,
+    f: choice.value,
     n: params.get("n") ?? "",
     p: params.get("p") ?? "",
     d: params.get("d") ?? "",
@@ -109,12 +119,14 @@ export default function Check() {
     setParams(next);
   };
 
-  const parsed = c ? parseMedicine(c, f) : null;
+  const parsed = c ? withRoute(parseMedicine(c, f), choice.route) : null;
   const key = parsed ? canonicalKey(parsed) : null;
   const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
   const matches = parsed ? findMatches(parsed, data.catalog) : null;
   // a combination prohibited in India: warn, and offer no "equivalents" for it
   const banned = useBanned(parsed);
+  // drops with no route can't be matched to anything: say why instead of showing nothing
+  const routeNeeded = parsed?.form === "drops" && !parsed.route;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
   const qtyLabel = FORMS.find((x) => x.value === form.f)?.qty ?? "Pack size";
   const havePack = Number.isFinite(qty) ? `${qty} per pack` : undefined;
@@ -163,9 +175,14 @@ export default function Check() {
             We read: <strong>{describeComposition(parsed)}</strong> <span className="muted">({parsed.form}{parsed.release !== "immediate" ? `, ${parsed.release} release` : ""})</span>
           </p>
           {banned ? (
-            <BannedWarning rule={banned} />
+            <BannedWarning ban={banned} />
           ) : (
           <>
+          {routeNeeded && (
+            <div className="callout warn" role="alert" data-testid="route-needed">
+              <span>Choose where the drops go (eye, ear, nose or by mouth). Drops for different uses are never the same medicine, so we only compare drops of the same kind.</span>
+            </div>
+          )}
           {noStrength && (
             <div className="callout warn" role="alert">
               <span>I couldn't find a strength (like “500 mg”) in that text, so I can't call anything an equivalent. Add the strength printed on the strip.</span>

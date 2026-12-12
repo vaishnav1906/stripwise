@@ -42,8 +42,8 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     const file = await shard(shardOf(key));
     const g = file?.g[key];
     if (!g) return null;
-    const [descriptor, form, release, nti, items] = g;
-    return { key, descriptor, form, release, nti: nti === 1, products: items.map(toProduct) };
+    const [descriptor, form, release, nti, items, review] = g;
+    return { key, descriptor, form, release, nti: nti === 1, products: items.map(toProduct), ...(review ? { review } : {}) };
   }
 
   /** The product with this id, and its group: the name index says which shard to look in. */

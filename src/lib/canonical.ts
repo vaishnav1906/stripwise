@@ -46,7 +46,10 @@ export function canonicalDescriptor(p: Parsed): string | null {
   } else {
     return null;
   }
-  return `${strengths} | ${p.form} | ${p.release}`;
+  // the route the label states is part of what the medicine IS: ear drops are never the same medicine as eye drops.
+  // Drops with no stated route get no key at all (the import holds them back), so they can never be offered as equal.
+  if (p.form === "drops" && !p.route) return null;
+  return p.route ? `${strengths} | ${p.form} | ${p.release} | ${p.route}` : `${strengths} | ${p.form} | ${p.release}`;
 }
 
 export function canonicalKey(p: Parsed): string | null {

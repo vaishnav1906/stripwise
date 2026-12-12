@@ -18,7 +18,12 @@ export type Strength = {
 
 export type Component = { salt: string; strength?: Strength };
 
+/** Where the medicine is used, when the label says so. Absent = the form's usual route (oral for tablets, skin for creams). */
+export type Route = "eye" | "ear" | "eye/ear" | "nose" | "mouth" | "vaginal" | "rectal" | "oral";
+
 export type Parsed = {
+  /** set when the label states a route ("Ear Drops", "Vaginal Cream") */
+  route?: Route;
   components: Component[];
   /** One strength for a combination when the parts aren't given separately (e.g. 625 mg for amoxicillin + clavulanate) */
   total?: Strength;

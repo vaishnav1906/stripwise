@@ -1,8 +1,8 @@
 // Content review aid: every listed ingredient with its app schedule chip, and every phrase that reads as an
 // instruction (dose, timing, duration, how to use). Each is flagged for pharmacist review; nothing here is a verdict.
-import { CONDITIONS, isRestricted } from "C:/Users/Admin/Documents/stripwise/src/lib/conditions";
-import { scheduleFor } from "C:/Users/Admin/Documents/stripwise/src/lib/schedules";
-import { canonicalSalt, findForm } from "C:/Users/Admin/Documents/stripwise/src/lib/normalise";
+import { CONDITIONS, isRestricted } from "../../../src/lib/conditions";
+import { scheduleFor } from "../../../src/lib/schedules";
+import { canonicalSalt, findForm } from "../../../src/lib/normalise";
 const INSTR = /\b(take|taken|after food|at night|apply|applied|rub|use for|only for|a few days|sips?|weekly|monthly|dose|times a day|every|before|do not|don't|avoid)\b/i;
 let listed = 0, rx = 0; const rows: string[] = [];
 for (const c of CONDITIONS) {

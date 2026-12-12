@@ -16,7 +16,8 @@ const sumMg = (list: (Strength | undefined)[]): number | null => {
 /** How closely does `b` match `a`? null when they don't even share the same ingredients. */
 export function compare(a: Parsed, b: Parsed): MatchLevel | null {
   if (saltKey(a) !== saltKey(b)) return null;
-  const sameKind = a.form === b.form && a.release === b.release;
+  // same form, release type and stated route (eye drops are never "the same" as ear drops)
+  const sameKind = a.form === b.form && a.release === b.release && (a.route ?? null) === (b.route ?? null);
   const ca = sortedComponents(a);
   const cb = sortedComponents(b);
 

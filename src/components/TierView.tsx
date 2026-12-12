@@ -21,6 +21,7 @@ import { PharmacistCardButton } from "./PharmacistCard";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { ReportPrice } from "./ReportPrice";
 import { ScheduleNote, saltsFromDescriptor } from "./ScheduleNote";
+import { ReviewNote } from "./BannedWarning";
 import { scheduleFor } from "../lib/schedules";
 
 const unitWord = (p: Product) => p.unitType;
@@ -120,7 +121,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
   // and nearby pharmacies are shown for them
   const sched = scheduleFor(saltsFromDescriptor(group.descriptor), group.form);
   const rxOnly = sched.kind === "injection" || (sched.kind === "scheduled" && sched.schedule !== "G");
-  const stores = c.tier1 ? c.tier1.stores.filter((s) => !rxOnly || !s.url) : [];
+  // no online sellers for prescription-only medicines, nor for a composition a category ban may cover
+  const stores = c.tier1 ? c.tier1.stores.filter((s) => !(rxOnly || c.review) || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
@@ -134,6 +136,8 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
           </span>
         </div>
       )}
+
+      {c.review && <ReviewNote notification={c.review} />}
 
       <ScheduleNote salts={saltsFromDescriptor(group.descriptor)} form={group.form} />
 

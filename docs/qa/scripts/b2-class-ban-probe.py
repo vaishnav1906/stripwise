@@ -44,7 +44,7 @@ RULES = [
 
 hits = collections.defaultdict(list)
 for f in glob.glob(f"{ROOT}/public/data/shards/*.json"):
-    for key, (desc, form, rel, nti, items) in json.load(open(f, encoding="utf-8"))["g"].items():
+    for key, (desc, form, rel, nti, items, *_) in json.load(open(f, encoding="utf-8"))["g"].items():
         ss = salts(desc)
         for name, rule in RULES:
             if rule(ss, form, None):

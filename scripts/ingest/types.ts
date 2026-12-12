@@ -34,7 +34,7 @@ export type SourceRow = {
   sourceDate: string;
 };
 
-export type QuarantineReason = "MISSING_STRENGTH" | "AMBIGUOUS_SALT" | "AMBIGUOUS_RELEASE" | "TRUNCATED_COMPOSITION" | "UNVERIFIED_COMBINATION" | "NAME_SUGGESTS_COMBINATION" | "BANNED_FDC" | "AMBIGUOUS_FORM" | "UNPARSED_PACK" | "MISSING_NAME" | "DISCONTINUED";
+export type QuarantineReason = "MISSING_STRENGTH" | "AMBIGUOUS_SALT" | "AMBIGUOUS_RELEASE" | "TRUNCATED_COMPOSITION" | "UNVERIFIED_COMBINATION" | "NAME_SUGGESTS_COMBINATION" | "BANNED_FDC" | "AMBIGUOUS_ROUTE" | "AMBIGUOUS_FORM" | "UNPARSED_PACK" | "MISSING_NAME" | "DISCONTINUED";
 
 export type Quarantined = {
   source: SourceKind;
@@ -65,6 +65,8 @@ export type Sku = {
   drugCode?: number;
   sourceName: string;
   sourceDate: string;
+  /** set when the composition may fall under a category ban that needs a reviewer: "G.S.R. 702(E) (14.10.1999)" */
+  review?: string;
 };
 
 export type CeilingPrice = {

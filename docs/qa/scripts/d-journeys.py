@@ -2,7 +2,7 @@
 # independent sources (third-party pharmacy datasets, the official gazette texts, the official schedule text, the brief).
 import sys, json, re, glob, random, time
 from playwright.sync_api import sync_playwright
-ROOT, Q = sys.argv[1], sys.argv[2]; B = "https://stripwise-info.vercel.app"; random.seed(2026)
+ROOT, Q = sys.argv[1], sys.argv[2]; B = (sys.argv[3] if len(sys.argv) > 3 else "https://stripwise-info.vercel.app").rstrip("/"); random.seed(2026)
 exec(open(f"{Q}/e1-crosscheck.py", encoding="utf-8").read().split("# StripWise live groups")[0])
 src = open(f"{Q}/e1-crosscheck.py", encoding="utf-8").read(); exec(src[src.index("def same(sw, g):"):src.index("per_product = collections.Counter()")])
 
@@ -10,7 +10,7 @@ J = []  # (id, area, input, expected, fn)
 # D1: 40 brand journeys (brands sampled from live data that ALSO appear in the independent datasets; expected = dataset composition)
 cands = {}
 for f in glob.glob(f"{ROOT}/public/data/shards/*.json"):
-    for key, (desc, form, rel, nti, items) in json.load(open(f, encoding="utf-8"))["g"].items():
+    for key, (desc, form, rel, nti, items, *_) in json.load(open(f, encoding="utf-8"))["g"].items():
         for it in items:
             k = norm_name(it[2])
             if it[1] == 1 and k in gt and len(it[2]) < 40: cands[it[2]] = gt[k]

@@ -2,7 +2,7 @@
 // Official names look like "Aceclofenac 100mg and Paracetamol 325mg Tablets" or "Pregabalin Capsules IP 75 mg";
 // a strip says things like "PANTOPRAZOLE-40MG" or "Paracetamol 500 mg". Both end up as the same structure.
 import { parsePackSize } from "./pack";
-import type { Component, Form, PackUnit, Parsed, Release, Strength } from "./types";
+import type { Component, Form, PackUnit, Parsed, Release, Route, Strength } from "./types";
 
 // ---------------------------------------------------------------- strengths
 
@@ -144,6 +144,37 @@ const RELEASE: [RegExp, Release][] = [
   [/\boral(?:ly)?[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\bmelt\b|\((?:md|od)\)|\b(?:MD|ODT)\b/i, "dissolving"],
 ];
 
+// ---------------------------------------------------------------- routes
+
+/**
+ * Where a product is used, when its label says so. Ear drops are not sterile eye products, a vaginal cream is not a
+ * skin cream, a dental gel is not a skin gel: products for different routes are never the same medicine.
+ * A route word only counts for forms that come in several routes, so a brand called "Otic" (a tablet) isn't an ear
+ * product. Order matters: "Eye/Ear Drops" is checked before "eye" and "ear" alone.
+ */
+const ROUTES: [RegExp, Route, Form[] | null][] = [
+  [/\beye\s*(?:\/|&|and|-|\+)\s*ear\b|\bear\s*(?:\/|&|and|-|\+)\s*eye\b|\bophthalmic\s*(?:\/|&|and)\s*otic\b/i, "eye/ear", null],
+  [/\b(?:eyes?|ophthalmic|opthalmic|ophthalimic|ocular)\b/i, "eye", null],
+  [/\b(?:ears?|otic|aural|auricular)\b/i, "ear", null],
+  [/\b(?:nasal|nose|intranasal|intra-nasal)\b/i, "nose", null],
+  [/\b(?:vaginal|vaginally|intravaginal|pessar(?:y|ies)|vaginal\s+inserts?)\b/i, "vaginal", null],
+  [/\b(?:dental|gingival|gum\s+(?:gel|paint|astringent)|oral\s+(?:gel|paint|spray)|mouth\s+(?:ulcer|gel|paint|spray)|throat\s+spray|buccal|oromucosal|oro-?dental)\b/i, "mouth", null],
+  [/\b(?:rectal|per[\s-]?rectal|anal|enema)\b/i, "rectal", null],
+  [/\b(?:oral|paediatric|pediatric|infant)\s+drops?\b|\bdrops?\s+for\s+oral\b|\boral\s+(?:solution\s+)?drops?\b/i, "oral", ["drops"]],
+];
+/** Forms that exist for more than one route; for tablets and capsules only "vaginal" counts. */
+const ROUTE_SENSITIVE = new Set<Form>(["drops", "ointment", "cream", "gel", "lotion", "spray", "solution", "suspension", "emulsion", "suppository", "liquid"]);
+
+export function findRoute(text: string, form: Form): Route | undefined {
+  for (const [re, route, forms] of ROUTES) {
+    if (!re.test(text)) continue;
+    if (forms && !forms.includes(form)) continue;
+    if (route === "vaginal" && (form === "tablet" || form === "capsule" || ROUTE_SENSITIVE.has(form))) return route;
+    if (ROUTE_SENSITIVE.has(form)) return route;
+  }
+  return undefined;
+}
+
 export function findRelease(text: string): Release {
   for (const [re, release] of RELEASE) if (re.test(text)) return release;
   return "immediate";
@@ -163,6 +194,8 @@ function cleanSaltText(chunk: string): string {
     .replace(/[-:–]+\s*$/g, " ")
     .replace(/^\s*[-:–]+/g, " ")
     .replace(/\b(?:for|of|each|contains?|oral|topical|nasal|eye|ear|external|rectal|vaginal)\b\s*$/i, " ")
+    // route words are not part of the ingredient ("Timolol Ophthalmic", "Neomycin Sulphate Eye"): the route is kept separately
+    .replace(/\b(?:ophthalmic|opthalmic|otic|topical|transdermal|dental|eye|ear)\b/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -232,7 +265,8 @@ export function parseMedicine(text: string, formHint?: Form): Parsed {
   ) {
     releaseType = "delayed";
   }
-  return { components, total, form, release: releaseType };
+  const route = findRoute(source, form);
+  return { ...(route ? { route } : {}), components, total, form, release: releaseType };
 }
 
 const ALWAYS_GASTRO_RESISTANT = new Set(["pantoprazole", "rabeprazole", "esomeprazole", "omeprazole", "lansoprazole"]);

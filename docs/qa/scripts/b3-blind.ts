@@ -1,5 +1,5 @@
 // App verdicts vs the blind official-text check (CDSCO consolidated Drugs Rules, read independently).
-import { scheduleFor } from "C:/Users/Admin/Documents/stripwise/src/lib/schedules";
+import { scheduleFor } from "../../../src/lib/schedules";
 // expected: what the OFFICIAL text supports for an ORAL tablet/capsule (class entries -> H; H1 named -> H1;
 // G named -> G; "none" -> not listed by name, where the app must NOT claim a schedule)
 const E: [string, string][] = [["paracetamol","none"],["ibuprofen","H"],["atorvastatin","H"],["rosuvastatin","none"],["metformin","G"],["glimepiride","H"],["amlodipine","H"],["telmisartan","H"],["metoprolol tartrate","H"],["metoprolol succinate","H"],["isosorbide mononitrate","H"],["pantoprazole","H"],["omeprazole","H"],["rabeprazole","H"],["cetirizine","H"],["levocetirizine","H"],["fexofenadine","H"],["montelukast","H"],["azithromycin","H"],["amoxicillin","H"],["cefixime","H1"],["ciprofloxacin","H"],["levofloxacin","H1"],["moxifloxacin","H1"],["amikacin","H"],["prednisolone","H"],["loteprednol","H"],["dexamethasone","H"],["timolol","H"],["ketorolac","H"],["alprazolam","H1"],["clonazepam","H"],["tramadol","H1"],["zolpidem","H1"],["codeine","H1"],["pregabalin","H1*"],["levothyroxine","none"],["chlorpheniramine maleate","G"],["domperidone","H"],["ondansetron","none"],["diclofenac","H"]];

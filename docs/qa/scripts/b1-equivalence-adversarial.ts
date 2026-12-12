@@ -4,9 +4,9 @@
 //   NEQ  : must NOT be presented as the same medicine
 //   AMB  : reasonable experts could differ; reported, excluded from precision/recall
 // The app's verdict: same canonical key -> "EQ"; different keys -> "NEQ"; either key null -> "NOKEY" (never offered).
-import { canonicalDescriptor } from "C:/Users/Admin/Documents/stripwise/src/lib/canonical";
-import { parseMedicine } from "C:/Users/Admin/Documents/stripwise/src/lib/normalise";
-import type { Form } from "C:/Users/Admin/Documents/stripwise/src/lib/types";
+import { canonicalDescriptor } from "../../../src/lib/canonical";
+import { parseMedicine } from "../../../src/lib/normalise";
+import type { Form } from "../../../src/lib/types";
 
 type Case = { id: string; cat: string; a: [string, Form]; b: [string, Form]; expect: "EQ" | "NEQ" | "AMB"; why: string };
 const C: Case[] = [];

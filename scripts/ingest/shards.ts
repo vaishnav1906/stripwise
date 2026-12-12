@@ -42,6 +42,7 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
     files.set(shardOf(s.canonicalKey), file);
     const nti = s.parsed.components.some((c) => isNarrowTherapeuticIndex(c.salt)) ? 1 : 0;
     const group = (file.g[s.canonicalKey] ??= [descriptor, s.parsed.form, s.parsed.release, nti, []]);
+    if (s.review) group[5] = s.review;
     const item: ShardItem = [s.id, srcCode(s.source), s.name, s.manufacturer ?? "", s.unitSize, s.unitCount, s.unitType, s.mrp, s.drugCode ?? 0, s.chain ?? ""];
     // hand-checked rows carry the month their price was checked, so it isn't shown as the older dataset's date
     if (s.sourceName === CURATED_SOURCE) item.push(s.sourceDate);
@@ -63,8 +64,8 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
     const f = files.get(name)!;
     const g: ShardFile["g"] = {};
     for (const key of Object.keys(f.g).sort()) {
-      const [d, form, release, nti, items] = f.g[key];
-      g[key] = [d, form, release, nti, items.sort((a, b) => a[0].localeCompare(b[0]))];
+      const [d, form, release, nti, items, review] = f.g[key];
+      g[key] = review ? [d, form, release, nti, items.sort((a, b) => a[0].localeCompare(b[0])), review] : [d, form, release, nti, items.sort((a, b) => a[0].localeCompare(b[0]))];
     }
     shards.set(name, JSON.stringify({ v: SHARD_VERSION, g } satisfies ShardFile));
   }

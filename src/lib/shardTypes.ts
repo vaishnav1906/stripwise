@@ -10,8 +10,9 @@ export type Src = (typeof Src)[keyof typeof Src];
 /** [id, source, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain, checkedAsOf?] */
 export type ShardItem = [string, Src, string, string, string, number, PackUnit, number, number, string, string?];
 
-/** [descriptor, form, release, nti (1/0), items]; the descriptor hashes to the group's key */
-export type ShardGroup = [string, Form, Release, 0 | 1, ShardItem[]];
+/** [descriptor, form, release, nti (1/0), items, review?]; the descriptor hashes to the group's key. review: the
+ *  category-ban notification a reviewer has to rule on; while set, the group is listed but never compared. */
+export type ShardGroup = [string, Form, Release, 0 | 1, ShardItem[], string?];
 
 export type ShardFile = { v: number; g: Record<string, ShardGroup> };
 
@@ -55,7 +56,7 @@ export type Product = {
   checkedAsOf?: string;
 };
 
-export type ProductGroup = { key: string; descriptor: string; form: Form; release: Release; nti: boolean; products: Product[] };
+export type ProductGroup = { key: string; descriptor: string; form: Form; release: Release; nti: boolean; products: Product[]; review?: string };
 
 export function toProduct(i: ShardItem): Product {
   const [id, src, name, manufacturer, unitSize, unitCount, unitType, mrp, drugCode, chain, checkedAsOf] = i;

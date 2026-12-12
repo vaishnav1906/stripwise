@@ -3,8 +3,8 @@
 // no-spaces. Uses the app's own search code paths (brand name index + generic search + similar-names fallback), as the
 // Search page does. "Misleading" = the FIRST result is a different composition from the intended product.
 import { readFileSync, writeFileSync } from "node:fs";
-import { createShardReader } from "C:/Users/Admin/Documents/stripwise/src/lib/shards";
-import { data } from "C:/Users/Admin/Documents/stripwise/src/lib/data";
+import { createShardReader } from "../../../src/lib/shards";
+import { data } from "../../../src/lib/data";
 const ROOT = "C:/Users/Admin/Documents/stripwise"; const Q = process.argv[2];
 const r = createShardReader(async (p) => JSON.parse(readFileSync(`${ROOT}/public/data${p.replace(/^\/data/, "")}`, "utf8")));
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
