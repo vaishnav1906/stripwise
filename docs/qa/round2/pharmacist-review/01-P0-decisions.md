@@ -104,6 +104,30 @@ sterile ophthalmic preparations?
   about 3,900 correct products.
 - **Question:** do you know other name words that usually mean a third ingredient the listing leaves out?
 
+## 5a. Disputed equivalences (independent data disagrees with StripWise)
+
+After stage 1, the independent cross-check disagrees on 23 pairs. 15 are errors in the independent data:
+
+- it lists "Isox 40mg Tablet SR" as ritodrine 40 mg, but the name and form are isoxsuprine, and ritodrine isn't
+  sold as 40 mg SR;
+- it lists Lethyrox 125 as 12.5 mcg, a strength that doesn't exist.
+
+These 8 pairs remain **disputed** and are counted as errors until a pharmacist checks the labels:
+
+| Product | StripWise says | Independent data says | Grouped with |
+|---|---|---|---|
+| Amide 25 Tablet | amitriptyline 25 mg | amisulpride 25 mg | other amitriptyline 25 mg brands (Tryptomer, Amitone ...) |
+| Cipladine Ointment | povidone iodine 10% w/w | povidone iodine 5% w/w | Betadine 10%, Povidot 10%, Wokadine 10% |
+
+## 5b. Products currently "under review" (listed, never compared)
+
+| Notification | Products |
+|---|---|
+| G.S.R. 290(E): ephedrine-type decongestant + antihistamine | 12 (e.g. Lorfast D, CZ L, Ratifed) |
+| G.S.R. 702(E): vitamins B1 + B6 + B12 | 3 (Neurobion Forte, Becosules, a thiamine/pyridoxine/cyanocobalamin injection) |
+| G.S.R. 603(E): metoclopramide + simethicone | 2 (Maxeron MPS, Perinorm MPS) |
+| G.S.R. 731(E): activated charcoal in a digestive-enzyme tablet | 1 |
+
 ---
 
 ## 6. Sign-off

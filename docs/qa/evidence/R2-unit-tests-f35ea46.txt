@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/Admin/Documents/stripwise
+
+
+ Test Files  24 passed (24)
+      Tests  291 passed (291)
+   Start at  19:51:17
+   Duration  2.10s (setup 54%, tests 14%, import 13%, transform 10%, environment 8%, worker 1%)
+

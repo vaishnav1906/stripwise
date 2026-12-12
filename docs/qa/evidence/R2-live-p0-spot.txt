@@ -1,0 +1,10 @@
+F-03/04 PASS  Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [syrup] banned-warning=1 alternatives=0
+F-03/04 PASS  Ofloxacin 200 mg + Ornidazole 500 mg [injection] banned-warning=1 alternatives=0
+F-03/04 PASS  Haloperidol 5 mg + Trihexyphenidyl 2 mg [tablet] banned-warning=1 alternatives=0
+F-03/04 PASS  Chlorphenamine Maleate 4 mg/5 ml + Codeine Phosphate 10 mg/5 ml [syrup] banned-warning=1 alternatives=0
+F-03/04 PASS  Escitalopram 10 mg + L-Methylfolate 7.5 mg [tablet] banned-warning=1 alternatives=0
+F-01    PASS  Denicol ear drop alternatives: 0, eye products among them: []
+F-05    PASS  Lotspre (loteprednol) schedule shown: H
+F-04    PASS  Lorfast D under review, no alternatives
+F-02    CHECK  Rosutor Gold offered as a comparable product: 3
+console errors: []

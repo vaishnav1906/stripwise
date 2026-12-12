@@ -1,0 +1,9 @@
+baseline 175004 -> now 174267; removed 737; joined 0
+removed by reason: {'UNVERIFIED_COMBINATION': 466, 'BANNED_FDC': 187, 'AMBIGUOUS_ROUTE': 84}
+under review: 18 products in 4 notifications:
+   Substituted vide G.S.R. 290(E) (16.04.2008): 12 e.g. ['CZ L 5 mg/120 mg Capsule', 'Ratifed 500 mg/2.5 mg Tablet', 'Lorfast D 5mg/120mg Tablet']
+   Substituted vide G.S.R. 603(E) (24.08.2001): 2 e.g. ['Maxeron Mps 5 mg/125 mg Tablet', 'Perinorm Mps 5 mg/125 mg Tablet']
+   G.S.R. 702(E) (14.10.1999): 3 e.g. ['Thiamine 100mg, Pyridoxine Hydrochloride 100mg and Cyanocobalamin 1000mcg per 3 ml Injection', 'Becosules Capsule', 'Neurobion Forte Tablet']
+   G.S.R. 731(E) (30.09.1994): 1 e.g. ['Fungal Diastase 180mg, Papain 60mg and Activated Charcoal 75mg Tablets']
+problems: 1
+   Moxcon-CV 625LB Tablet: held back as unverified but has no Gold/LB/Trio/Triple word
