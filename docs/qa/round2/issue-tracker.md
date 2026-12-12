@@ -1,0 +1,42 @@
+# StripWise Round 2: master issue tracker
+
+**Baseline, checked 12 Dec 2026**
+
+- Git: `main` = `e3b7751`. The working tree holds only the uncommitted Round 1 QA documents.
+- Deployment: unchanged since Round 1. The live bundle `index-Ddzgvq40.js` and the live data digest `66f86d69` both match local.
+- Fixes: none have been implemented.
+- Every ID below was re-reproduced today, not assumed. Evidence:
+  - `docs/qa/evidence/R2-reverify-code.txt` (script `docs/qa/scripts/r2-reverify.ts`)
+  - `docs/qa/evidence/R2-reverify-live.txt`
+
+Status values: **OPEN** (reproduced, not fixed) · FIXED (fixed and verified) · NEEDS REVIEW (needs a pharmacist or regulatory opinion) · BLOCKED (needs something only the owner can supply).
+
+| ID | Sev | Area | Re-check today | Status | Blocked on / needs |
+|---|---|---|---|---|---|
+| F-01 | P0 | Route equivalence | Denicol **ear** drop still grouped with Opticol, Bentocin, Andrecin and Ocuchlor **eye** drops. "Ciprofloxacin 0.3% Ear Drops" and "... Eye Drops" give the identical descriptor. | OPEN | |
+| F-02 | P0 | Truncated combinations | A Rosutor Gold (20/150) group still has 2 ingredients (aspirin + rosuvastatin; clopidogrel missing) | OPEN | Independent composition source for verification |
+| F-03 | P0 | Specific bans | Syrup, infusion and "Chlorphenamine" variants all miss. 26 ofloxacin + ornidazole infusion products are live. | OPEN | |
+| F-04 | P0 | Category bans | 13 haloperidol + trihexyphenidyl products are live and no rule matches | OPEN | Status of flupentixol + melitracen, B1+B6+B12 injection, and cinnarizine + dimenhydrinate: **NEEDS REVIEW** |
+| F-05 | P0 | Schedule H Note 2 | Loteprednol and amikacin drops → "external-exempt" | OPEN | Rule wording for pharmacist sign-off |
+| F-06 | P1 | Schedules | Hydroquinone cream → "unlisted" | OPEN | |
+| F-07 | P1 | Schedules | Metoprolol succinate, isosorbide mononitrate and mycophenolate sodium → "unlisted". The montelukast key itself resolves to H, but the live journey D3-08 still shows "not listed", so the root cause needs re-diagnosing. Fluorouracil injection shows "injection"; topical fluorouracil still to check. | OPEN | |
+| F-08 | P1 | Combination suffixes | Telmispa H is still in the single-ingredient telmisartan group | OPEN | Independent composition evidence for each suffixed product |
+| F-09 | P1 | Release type | 126 products named "DR" or "delayed-release" are grouped as immediate (a broader pattern than Round 1's count of 114) | OPEN | |
+| F-10 | P1 | Price outliers | A solvent-only vial is still in the docetaxel group. Merocare 250 is read as 250 units per vial. | OPEN | |
+| F-11 | P1 | Devanagari search | "पैन 40" → Febuxostat Tablets 40mg | OPEN | |
+| F-12 | P1 | Alias search | "ORS" → Orsacot 6mg (deflazacort) first | OPEN | |
+| F-13 | P2 | Typos | "Relide" → Relidep first | OPEN | |
+| F-14 | P2 | Translations | The Check page in Hindi is still English | OPEN | Hindi and Marathi wording needs native-speaker or pharmacist review |
+| F-15 | P2 | Offline | A new search offline still shows "Searching…" after 20 s | OPEN | |
+| F-16 | P2 | Held-back coverage | 39,377 rows held back only as UNVERIFIED_COMBINATION | OPEN | |
+| F-17 | P2 | Bad descriptors | 65 descriptors ≥10,000 mg. Unipuff SF shows salmeterol 50 mg. | OPEN | |
+| F-18 | P2 | External-use over-warning | Mupirocin and fusidic acid → H | OPEN | Pharmacist sign-off |
+| F-19 | P2 | Dependencies | 5 high, 4 moderate (`@vercel/node` chain) | OPEN | |
+| F-20 | P2 | Condition wording | "take after food", "use for a few days only", "not in pregnancy" and "weekly or monthly" are still in conditions.ts | OPEN | **Pharmacist review** |
+| F-21 | P2 | Photo brand confirmation | The Dolo 650 mock-up is still not offered for confirmation | OPEN | |
+| F-22 | P3 | Rounding | The percentage is still computed from the rounded per-unit saving | OPEN | |
+| F-23 | P3 | CSP | No Content-Security-Policy header | OPEN | |
+| F-24 | P3 | Duplicates / no price | 83 duplicate rows, 285 products with no price | OPEN | |
+| F-25 | P2 | Stale MRPs | The brand dataset is dated 2022-11 | OPEN | **Owner decision:** a newer licensed price source, or an explicit label |
+| OCR-V | — | Real-photo validation | 1 real photograph | BLOCKED | **100+ genuine strip photos from the owner** |
+| PHARM | — | Professional validation | No reviewer | BLOCKED | **A qualified pharmacist and a regulatory reviewer** |

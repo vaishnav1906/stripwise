@@ -1,0 +1,10 @@
+hosts contacted: {'stripwise-info.vercel.app': 93, None: 1, 'overpass-api.de': 1}
+non-GET requests overall: [('POST', 'overpass-api.de', 227)]
+photo flow: requests 39 | any with a body / non-GET: 0 | hosts: {'stripwise-info.vercel.app': 38, None: 1}
+photo flow: any request carrying image data: False
+store finder: overpass requests: 1
+    POST https://overpass-api.de/api/interpreter | body: data=%5Bout%3Ajson%5D%5Btimeout%3A20%5D%3B%28node%5B%22amenity%22%3D%22pharmacy%22%5D%28around%3A3000%2C18.52%2C73.86%29%3Bway%5B%22amenity%22%3D%22pharmacy%22%5D%28around%3A3000%2C18.52%2C73.86%29%3B
+precise position (18.5204/73.8567) sent anywhere: False
+cookies: []
+storage: {'local': [], 'session': ['stripwise.osm.18.52,73.86']}
+scripts on page: ['https://stripwise-info.vercel.app/assets/index-Ddzgvq40.js']

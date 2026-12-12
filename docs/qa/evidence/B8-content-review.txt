@@ -1,0 +1,58 @@
+constipation       Ispaghula (isabgol) husk             chip unlisted 
+constipation       Lactulose                            chip unlisted 
+constipation       Bisacodyl                            chip unlisted 
+acidity            Pantoprazole                         chip H        
+acidity            Omeprazole                           chip H        
+acidity            Famotidine                           chip H        
+fever              RESTRICTED (no medicines)
+pain               Paracetamol                          chip unlisted 
+pain               Ibuprofen                            chip H          <- instruction-like: "eases pain and swelling; take after food"
+allergy            Cetirizine                           chip H        
+allergy            Levocetirizine                       chip H        
+allergy            Fexofenadine                         chip H        
+cough              Dextromethorphan                     chip unlisted 
+cough              Ambroxol                             chip unlisted 
+diarrhoea          ORS (oral rehydration salts)         chip unlisted 
+diarrhoea          Racecadotril                         chip H        
+vomiting           ORS (oral rehydration salts)         chip unlisted   <- instruction-like: "small sips often, to replace lost fluids"
+vomiting           Ondansetron                          chip unlisted 
+vomiting           Domperidone                          chip H        
+blocked-nose       Xylometazoline nasal drops           chip unlisted   <- instruction-like: "opens a blocked nose; use for a few days only"
+blocked-nose       Oxymetazoline nasal drops            chip exempt     <- instruction-like: "opens a blocked nose; use for a few days only"
+sprain             Diclofenac gel                       chip exempt   
+sprain             Paracetamol                          chip unlisted 
+fungal             Clotrimazole cream                   chip exempt   
+fungal             Luliconazole cream                   chip unlisted 
+worms              Albendazole                          chip H        
+calcium-vitamin-d  Cholecalciferol (vitamin D3)         chip unlisted   <- instruction-like: "vitamin D; high-strength doses are weekly or monthly"
+calcium-vitamin-d  Calcium carbonate                    chip unlisted 
+anaemia            Folic acid                           chip unlisted 
+anaemia            Iron (with folic acid)               chip H        
+mouth-ulcer        RESTRICTED (no medicines)
+stomach-cramps     Dicyclomine                          chip H        
+stomach-cramps     Drotaverine                          chip unlisted 
+stomach-cramps     Hyoscine butylbromide                chip unlisted 
+gas                Simethicone (with an antacid)        chip unlisted 
+dehydration        ORS (oral rehydration salts)         chip unlisted 
+acne               Benzoyl peroxide gel                 chip unlisted   <- instruction-like: "applied thinly on the spots; can dry the skin"
+acne               Adapalene gel                        chip unlisted   <- instruction-like: "applied at night; not in pregnancy"
+dandruff           Ketoconazole lotion or shampoo       chip exempt   
+dandruff           Selenium sulphide shampoo            chip unlisted 
+scabies-lice       Permethrin cream                     chip unlisted 
+cuts-wounds        Povidone iodine ointment             chip unlisted 
+cuts-wounds        Mupirocin ointment                   chip H        
+skin-itch          Calamine lotion                      chip unlisted 
+skin-itch          Cetirizine                           chip H        
+dry-eyes           RESTRICTED (no medicines)
+dizziness          RESTRICTED (no medicines)
+vitamin-b12        Methylcobalamin (vitamin B12)        chip unlisted 
+quit-smoking       Nicotine replacement                 chip unlisted 
+cold-sores         Acyclovir                            chip H        
+diabetes           RESTRICTED (no medicines)
+blood-pressure     RESTRICTED (no medicines)
+cholesterol        RESTRICTED (no medicines)
+thyroid            RESTRICTED (no medicines)
+asthma             RESTRICTED (no medicines)
+migraine           RESTRICTED (no medicines)
+
+listed ingredients on everyday pages: 46; of them prescription-only (Sch. H/H1/X) by the app's own chips: 15

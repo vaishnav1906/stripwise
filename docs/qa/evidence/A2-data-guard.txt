@@ -1,0 +1,2 @@
+Data OK: 2453 official medicines as of 2026-12-09; 175004 SKUs passed the gate, 81243 quarantined; packs read 99.55%.
+Shards OK: 1295 files, 175004 products (172094 brands, 913 chain, 1997 official), digest 66f86d69.

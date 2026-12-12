@@ -1,0 +1,273 @@
+
+ RUN  v5.1.2 C:/Users/Admin/Documents/stripwise
+
+ ✓ tests/canonical.test.ts > canonical equivalence key > gives messy spellings of the same combination the same key 17ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > treats 500 mcg and 0.5 mg as the same strength, and 125 mg/5 ml as 25 mg/ml 1ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > keeps different strengths apart 1ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > keeps slow-release, gastro-resistant and plain tablets apart 1ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > keeps forms apart 1ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > gives no key when a strength is missing 0ms
+ ✓ tests/canonical.test.ts > canonical equivalence key > is readable and stable 0ms
+ ✓ tests/canonical.test.ts > thyroxine names > treats the IP name 'Thyroxine Sodium' and 'Levo-Thyroxine Sodium' as levothyroxine 1ms
+ ✓ tests/normalise.test.ts > official names > reads a combination with strengths written next to each ingredient 5ms
+ ✓ tests/normalise.test.ts > official names > reads strengths that come after the form, and drops IP / BP / USP 1ms
+ ✓ tests/normalise.test.ts > official names > knows release types 1ms
+ ✓ tests/normalise.test.ts > official names > knows liquids, injections and powders 1ms
+ ✓ tests/normalise.test.ts > official names > keeps a combined strength when the parts aren't given separately 0ms
+ ✓ tests/normalise.test.ts > official names > splits bracketed strengths across the parts 0ms
+ ✓ tests/normalise.test.ts > what a strip says > reads the way strips are printed 1ms
+ ✓ tests/normalise.test.ts > what a strip says > uses the form hint only when the text doesn't say 0ms
+ ✓ tests/normalise.test.ts > ingredient names > treats spelling variants as the same medicine 0ms
+ ✓ tests/normalise.test.ts > ingredient names > keeps salts that are genuinely different products 1ms
+ ✓ tests/normalise.test.ts > strengths > normalises units: 1 g equals 1000 mg, micrograms are mcg 0ms
+ ✓ tests/normalise.test.ts > strengths > formats readably 0ms
+ ✓ tests/normalise.test.ts > strengths > describes a composition for people 0ms
+ ✓ tests/normalise.test.ts > pack sizes > counts tablets, measures liquids, counts vials 2ms
+ ✓ tests/normalise.test.ts > percent strengths > reads 1%w/w and 0.025 % w/w 0ms
+ ✓ tests/normalise.test.ts > strip photo text > finds composition, price and pack 3ms
+ ✓ tests/normalise.test.ts > strip photo text > copes with garbage and ₹ 1ms
+ ✓ tests/normalise.test.ts > equivalent-to wording > uses the active part 1ms
+ ✓ tests/normalise.test.ts > oral films and disintegrating strips > are their own form, never equal to tablets 5ms
+ ✓ tests/ocrPreprocess.test.ts > crop to the viewfinder > keeps a margin around the frame and stays inside the image 2ms
+ ✓ tests/ocrPreprocess.test.ts > greyscale > uses luminance weights 0.299, 0.587, 0.114 and keeps one byte per pixel 1ms
+ ✓ tests/ocrPreprocess.test.ts > contrast stretch > spreads a dull image over the full 0..255 range and clips glare to white 9ms
+ ✓ tests/ocrPreprocess.test.ts > contrast stretch > leaves a flat image alone 0ms
+ ✓ tests/ocrPreprocess.test.ts > adaptive threshold > turns dark print into black and paper into white, even under uneven light 3ms
+ ✓ tests/ocrPreprocess.test.ts > the whole clean-up > keeps the dimensions and returns RGBA with only black and white in enhanced mode 26ms
+ ✓ tests/ocrPreprocess.test.ts > the whole clean-up > returns the crop untouched in original mode 0ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > named substances 2ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > spelling slips in the published text still match ("Pantopiazole") 0ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > a combination takes the strictest schedule of its ingredients 3ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > antibiotics and corticosteroids are covered as a class even when not named 3ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > creams, gels and drops for external use are exempt, except antibiotics and steroids 2ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > H1 and X have no external-use exemption 0ms
+ ✓ tests/schedules.test.ts > prescription schedules (Drugs Rules, 1945) > not named on any schedule: 'unlisted', never 'no prescription needed' 2ms
+ ✓ tests/schedules.test.ts > found while checking against the retail rules > ORS is not Schedule H (no key may be a bare salt word like 'sodium') 4ms
+ ✓ tests/schedules.test.ts > found while checking against the retail rules > antacids, vitamins and minerals are not scheduled 4ms
+ ✓ tests/schedules.test.ts > found while checking against the retail rules > H1 covers the newer antibiotics and anti-TB medicines; X the strictly controlled ones 1ms
+ ✓ tests/schedules.test.ts > found while checking against the retail rules > injections and biologicals need a doctor, even when listed only as G (insulin) or not by name 1ms
+ ✓ tests/phase3.test.ts > pharmacist card content > names the prescribed brand, the exact composition, the chosen equivalent with its drug code, and both notes 20ms
+ ✓ tests/phase3.test.ts > pharmacist card content > carries the caution for NTI and modified-release medicines 1ms
+ ✓ tests/phase3.test.ts > pharmacist card content > shows strengths as printed: micrograms under 1 mg 0ms
+ ✓ tests/phase3.test.ts > pharmacist card content > always fits above the footer, shrinking long cards and still painting every part 2ms
+ ✓ tests/phase3.test.ts > pharmacist card content > makes one card for a whole list, with a caution when any medicine needs care 0ms
+ ✓ tests/phase3.test.ts > household savings > works out a month from a daily amount, or takes a custom monthly amount 0ms
+ ✓ tests/phase3.test.ts > household savings > compares today's cost with the chosen option, and the best possible 0ms
+ ✓ tests/phase3.test.ts > household savings > never compares across units 1ms
+ ✓ tests/phase3.test.ts > household savings > suggests no saving for a medicine that needs care, but still shows its cost 0ms
+ ✓ tests/phase3.test.ts > household savings > adds up the household, leaving out what can't be counted 0ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > well-known banned combinations are caught 4ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > only exactly the banned combination: a single ingredient, or one more ingredient, is not that ban 0ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > a ban limited to a release type leaves the ordinary product alone 2ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > a ban that names strengths applies to those strengths only 1ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > stayed or quashed bans are not applied (Saridon-type paracetamol + propyphenazone + caffeine is stayed) 2ms
+ ✓ tests/banned.test.ts > prohibited fixed-dose combinations (Section 26A) > every rule cites its notification and date 14ms
+ ✓ tests/stores.test.ts > distance > measures great-circle distance in km (Haversine) 2ms
+ ✓ tests/stores.test.ts > distance > sorts nearest first, adds distances, and puts stores without a position last 1ms
+ ✓ tests/stores.test.ts > store kinds from names > Pradhan Mantri Bhartiya Janaushadhi Kendra -> janaushadhi 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Jan Aushadhi Medical Store -> janaushadhi 0ms
+ ✓ tests/stores.test.ts > store kinds from names > PMBJK 12345 Kothrud -> janaushadhi 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Davaindia Generic Pharmacy -> generic-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Zeelab Pharmacy -> generic-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Wellness Forever -> retail-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Apollo Pharmacy -> retail-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > MedPlus -> retail-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Noble Plus Chemist -> retail-chain 0ms
+ ✓ tests/stores.test.ts > store kinds from names > Shree Ganesh Medical -> local 0ms
+ ✓ tests/stores.test.ts > store kinds from names > uses the OSM brand tag too 0ms
+ ✓ tests/stores.test.ts > store kinds from names > recognises 24-hour opening 0ms
+ ✓ tests/stores.test.ts > OpenStreetMap (Overpass) > asks for pharmacy points and buildings within 3 km, with the position rounded to ~1 km 1ms
+ ✓ tests/stores.test.ts > OpenStreetMap (Overpass) > parses points and buildings, phones, opening hours and kinds; skips elements without a position 1ms
+ ✓ tests/stores.test.ts > PIN codes, cells and links > accepts only 6-digit Indian PIN codes 0ms
+ ✓ tests/stores.test.ts > PIN codes, cells and links > looks in the GPS cell and its eight neighbours 1ms
+ ✓ tests/stores.test.ts > PIN codes, cells and links > builds map, directions and call links 0ms
+ ✓ tests/stores.test.ts > Kendra directory files > files Kendras by 3-digit PIN prefix and by map cell, with code, phone and position 12ms
+ ✓ tests/corroborate.test.ts > confirming a two-ingredient row from its name > reads strength lists in names 2ms
+ ✓ tests/corroborate.test.ts > confirming a two-ingredient row from its name > flags a name listing more strengths than the row has ingredients 3ms
+ ✓ tests/corroborate.test.ts > confirming a two-ingredient row from its name > confirms when the name lists exactly those strengths 1ms
+ ✓ tests/corroborate.test.ts > confirming a two-ingredient row from its name > confirms when one number in the name is the total 1ms
+ ✓ tests/corroborate.test.ts > confirming a two-ingredient row from its name > leaves everything else unverified 0ms
+ ✓ tests/corroborate.test.ts > the gate uses it > quarantines truncated and unverified combinations, and admits confirmed ones 40ms
+ ✓ tests/corroborate.test.ts > the gate uses it > trusts a combination from a source with a single composition column 3ms
+ ✓ tests/corroborate.test.ts > the gate uses it > reads release codes from the pack label and treats OD as ambiguous 1ms
+ ✓ tests/corroborate.test.ts > more catalogue cautions > sets aside a single ingredient sold under a 'Plus' name 0ms
+ ✓ tests/corroborate.test.ts > more catalogue cautions > counts caplets as tablets, reads litres, and rejects a tablet measured in ml 1ms
+ ✓ tests/corroborate.test.ts > forms that only look like tablets, and sprays > gives mouth-dissolving strips their own form, so they never match tablets 0ms
+ ✓ tests/corroborate.test.ts > forms that only look like tablets, and sprays > counts a capsule as a capsule even when its label says tablet 0ms
+ ✓ tests/corroborate.test.ts > forms that only look like tablets, and sprays > compares a nasal spray dosed per spray only by its dose count 1ms
+ ✓ tests/corroborate.test.ts > film-coated tablets are ordinary tablets > does not mistake 'film-coated' for an oral film 0ms
+ ✓ tests/corroborate.test.ts > sachets and inhalation devices > counts sachets by the sachet whatever their weight 0ms
+ ✓ tests/corroborate.test.ts > sachets and inhalation devices > sets aside inhalation devices the parser can't name 0ms
+ ✓ tests/i18n.test.ts > translations > hi has exactly the same keys as English 3ms
+ ✓ tests/i18n.test.ts > translations > mr has exactly the same keys as English 1ms
+ ✓ tests/i18n.test.ts > translations > hi keeps every {placeholder} of the English text 4ms
+ ✓ tests/i18n.test.ts > translations > mr keeps every {placeholder} of the English text 6ms
+ ✓ tests/i18n.test.ts > translations > hi has no empty or untranslated strings 13ms
+ ✓ tests/i18n.test.ts > translations > mr has no empty or untranslated strings 10ms
+ ✓ tests/i18n.test.ts > translations > flags every clinical caution for native pharmacist review 6ms
+ ✓ tests/i18n.test.ts > translations > fills placeholders and falls back to English, then to the key 0ms
+ ✓ tests/i18n.test.ts > translations > keeps brand and medicine names in English inside translated text 0ms
+ ✓ tests/api.test.ts > reading a pharmacy's search cards > reads brand, pack and the listed price per unit (real text from a result page) 3ms
+ ✓ tests/api.test.ts > reading a pharmacy's search cards > reads the MRP and the discounted price when both are shown 1ms
+ ✓ tests/api.test.ts > reading a pharmacy's search cards > handles thousands separators and gives up cleanly on text that isn't a medicine card 1ms
+ ✓ tests/api.test.ts > reading a product page > finds the composition 0ms
+ ✓ tests/api.test.ts > reading a product page > returns nothing when there is none, or when the next heading follows straight away 0ms
+ ✓ tests/api.test.ts > noticing a block > stops on refusal codes and 'are you a robot' pages 0ms
+ ✓ tests/api.test.ts > noticing a block > does not mistake an ordinary page for a block 0ms
+ ✓ tests/api.test.ts > the question that is allowed through > accepts medicine-like names 1ms
+ ✓ tests/api.test.ts > the question that is allowed through > rejects everything else 0ms
+ ✓ tests/api.test.ts > robots.txt > obeys a Disallow, and allows what isn't disallowed 1ms
+ ✓ tests/api.test.ts > robots.txt > obeys rules written for our bot by name 0ms
+ ✓ tests/api.test.ts > robots.txt > treats a missing robots.txt as 'no rules' 0ms
+ ✓ tests/api.test.ts > robots.txt > stays away when the robots.txt can't be read 0ms
+ ✓ tests/api.test.ts > robots.txt > remembers a site's rules for a while instead of asking every time 1ms
+ ✓ tests/api.test.ts > limits and cache > lets a visitor look up a few medicines a minute, then asks them to wait 0ms
+ ✓ tests/api.test.ts > limits and cache > keeps an answer for a while, then forgets it 0ms
+ ✓ tests/api.test.ts > the lookup endpoint > streams steps and then the answer 10ms
+ ✓ tests/api.test.ts > the lookup endpoint > answers a repeat question from memory without asking the pharmacy again 1ms
+ ✓ tests/api.test.ts > the lookup endpoint > passes on a block as a block, never as 'not found' 1ms
+ ✓ tests/api.test.ts > the lookup endpoint > turns a crash into a calm error 1ms
+ ✓ tests/api.test.ts > the lookup endpoint > rejects a bad question and a wrong method without starting a browser 1ms
+ ✓ tests/api.test.ts > the lookup endpoint > is OFF unless ENABLE_LIVE_SCRAPER is exactly 'true', and never starts a browser then 1ms
+ ✓ tests/api.test.ts > the lookup endpoint > can be switched off 0ms
+ ✓ tests/api.test.ts > the lookup endpoint > slows down a visitor who asks too often 1ms
+ ✓ tests/api.test.ts > medplus > builds the search address 0ms
+ ✓ tests/api.test.ts > medplus > reads a product page 0ms
+ ✓ tests/phase2.test.ts > shards > puts each equivalence group in the shard named by its key, with a descriptor that hashes back to the key 3ms
+ ✓ tests/phase2.test.ts > shards > contains every SKU that passed the gate exactly once, and nothing quarantined 2ms
+ ✓ tests/phase2.test.ts > shards > refuses to build when a quarantined row slipped into the accepted list 1ms
+ ✓ tests/phase2.test.ts > shards > is deterministic: the same input gives byte-identical files 1ms
+ ✓ tests/phase2.test.ts > shards > loads a group by key, fetching only that one shard, once 1ms
+ ✓ tests/phase2.test.ts > shards > finds brands as you type, ignoring case and spaces, and resolves the product 1ms
+ ✓ tests/phase2.test.ts > shards > ignores shard names that aren't two letters or digits 0ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > tier 1 is the searched brand with store rows; tier 2 other brands, cheapest per unit first 2ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > tier 3 is the official generic and the generic chains 0ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > filters tier 2 to established manufacturers only when asked 1ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > NEVER compares prices across different units 0ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > suppresses the best-saving badge and adds the caution for NTI and modified-release medicines 1ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > shows no savings and no badge for a composition search with no brand 0ms
+ ✓ tests/phase2.test.ts > 3-tier comparison > starting from the official generic, tier 1 is empty and brands are listed without a fake 'saving' 0ms
+ ✓ tests/phase2.test.ts > store rows > show the printed MRP and a 'check live price' link for every store, with no invented price 1ms
+ ✓ tests/phase2.test.ts > store rows > use a cached price only while it is at most 7 days old, and say how old 0ms
+ ✓ tests/phase2.test.ts > store rows > use the community median when there is no fresh cached price 0ms
+ ✓ tests/phase2.test.ts > pharmacy links > builds a clean search link for each of the five stores 0ms
+ ✓ tests/phase2.test.ts > pharmacy links > can't be turned into markup, a script or another site 1ms
+ ✓ tests/phase2.test.ts > community price reports > accepts a sensible price and works out the price per unit 0ms
+ ✓ tests/phase2.test.ts > community price reports > refuses zero, negative, above 115% of MRP and below 5% of MRP 0ms
+ ✓ tests/phase2.test.ts > community price reports > refuses an unknown store, a silly pack and a malformed place 0ms
+ ✓ tests/phase2.test.ts > community price reports > aggregates the median per store over the last 30 days 0ms
+ ✓ tests/phase2.test.ts > community price reports > keeps reports on this device only, through the store interface 1ms
+ ✓ tests/phase2.test.ts > name index file names > never uses a Windows device name (con, prn, aux, nul, com1, lpt1) 0ms
+ ✓ tests/pack.test.ts > pack sizes > reads the common strip formats 4ms
+ ✓ tests/pack.test.ts > pack sizes > multiplies grids into single units and keeps the strip count 1ms
+ ✓ tests/pack.test.ts > pack sizes > reads liquids, creams and ampoules 1ms
+ ✓ tests/pack.test.ts > pack sizes > reads the unusual official PMBI wording 5ms
+ ✓ tests/pack.test.ts > pack sizes > refuses to guess an ambiguous pack 1ms
+ ✓ tests/pack.test.ts > pack sizes > resolves nearly all of the real official list 0ms
+ ✓ tests/pack.test.ts > catalogue pack labels and comparable units > reads '<container> of N <item>' labels 0ms
+ ✓ tests/pack.test.ts > catalogue pack labels and comparable units > compares injections dosed per vial per vial, and concentrations per ml 1ms
+ ✓ tests/pack.test.ts > catalogue pack labels and comparable units > counts inhalers in doses, and refuses an inhaler without a dose count 0ms
+ ✓ tests/conditions.test.ts > find by condition > every ingredient listed is in the official Jan Aushadhi list (no dead ends) 19ms
+ ✓ tests/conditions.test.ts > find by condition > every condition has a name, ingredients and 'see a doctor' advice in every language 3ms
+ ✓ tests/conditions.test.ts > find by condition > conditions on the Drugs and Magic Remedies Act list, and long-term ones, list no medicines at all 1ms
+ ✓ tests/conditions.test.ts > find by condition > no wording that puts a medicine forward for fever (paracetamol is described for pain only) 1ms
+ ✓ tests/conditions.test.ts > find by condition > matches the words people type, in English, Hindi, Marathi and Hinglish 5ms
+ ✓ tests/conditions.test.ts > find by condition > medicine names are not mistaken for conditions 2ms
+ ✓ tests/conditions.test.ts > hand-checked brands (data/curated/everyday-brands.csv) > every row passes the same import checks as all other data 18ms
+ ✓ tests/conditions.test.ts > hand-checked brands (data/curated/everyday-brands.csv) > every row has a date and at least two source links, and its composition isn't treated as possibly cut short 1ms
+ ✓ tests/conditions.test.ts > hand-checked brands (data/curated/everyday-brands.csv) > release types and forms that matter are read right 1ms
+ ✓ tests/match.test.ts > what counts as the same medicine > matches the same salt, strength, form and release exactly 2ms
+ ✓ tests/match.test.ts > what counts as the same medicine > knows pantoprazole-type tablets are always gastro-resistant, even when a listing doesn't say so 0ms
+ ✓ tests/match.test.ts > what counts as the same medicine > does not call a plain tablet the same as a gastro-resistant one for other medicines 0ms
+ ✓ tests/match.test.ts > what counts as the same medicine > never calls a different strength, form or release type equivalent 0ms
+ ✓ tests/match.test.ts > what counts as the same medicine > returns nothing for a different ingredient 0ms
+ ✓ tests/match.test.ts > what counts as the same medicine > ignores the order of a combination and spelling variants 1ms
+ ✓ tests/match.test.ts > what counts as the same medicine > calls a combination 'probable' when one side only knows the combined strength 0ms
+ ✓ tests/match.test.ts > what counts as the same medicine > does not match a combination to a single ingredient 0ms
+ ✓ tests/match.test.ts > finding matches in the list > separates exact matches from similar medicines 2ms
+ ✓ tests/match.test.ts > finding matches in the list > can exclude the medicine you are looking at 1ms
+ ✓ tests/match.test.ts > canonical key and the matcher agree > calls two official medicines exact only when their keys are equal, for every pair sharing ingredients 56ms
+ ✓ tests/stripText.test.ts > a real strip photo (Storvas 10) > Enhanced reading: composition, pack size, price and brand 140ms
+ ✓ tests/speech.test.ts > spoken comparison > says the price, the cheaper exact equivalent and the saving, then 'information only' 3ms
+ ✓ tests/speech.test.ts > spoken comparison > speaks the doctor caution and NO saving for NTI and modified-release medicines 1ms
+ ✓ tests/speech.test.ts > spoken comparison > never speaks a saving for an option priced in a different unit 0ms
+ ✓ tests/speech.test.ts > spoken comparison > speaks Hindi and Marathi with the medicine names kept in English 0ms
+ ✓ tests/speech.test.ts > spoken comparison > rounds rupees for speech 0ms
+ ✓ tests/speech.test.ts > spoken household summary > says the monthly cost and saving, or asks for the amounts 0ms
+ ✓ tests/speech.test.ts > voices > prefers the exact regional voice, then the same language 0ms
+ ✓ tests/speech.test.ts > voices > falls back gracefully when the device lacks a Hindi or Marathi voice 1ms
+ ✓ tests/privacy.test.ts > privacy notice matches the code > names the only server a location is sent to 1ms
+ ✓ tests/privacy.test.ts > privacy notice matches the code > the location is rounded to about 1 km before it leaves the device, and not put in the web address 1ms
+ ✓ tests/privacy.test.ts > privacy notice matches the code > results are kept 15 minutes in the tab, as the notice says 0ms
+ ✓ tests/privacy.test.ts > privacy notice matches the code > no analytics or tracking scripts are added to the page 1ms
+ ✓ tests/money.test.ts > savings > compares per tablet so different pack sizes are fair 2ms
+ ✓ tests/money.test.ts > savings > works without a daily dose 0ms
+ ✓ tests/money.test.ts > savings > never reports a saving when you already pay the same or less 0ms
+ ✓ tests/money.test.ts > savings > refuses to compare with missing or zero numbers 0ms
+ ✓ tests/money.test.ts > formatting > formats rupees the Indian way 1ms
+ ✓ tests/data.test.ts > reading the official list > reads quoted fields, commas inside quotes, BOMs and Windows line endings 2ms
+ ✓ tests/data.test.ts > reading the official list > finds the columns by name, whatever their order 0ms
+ ✓ tests/data.test.ts > reading the official list > explains a CSV with the wrong columns instead of building nonsense 1ms
+ ✓ tests/data.test.ts > reading the official list > reads the portal's JSON too 1ms
+ ✓ tests/data.test.ts > reading the official list > drops blank rows and repeated drug codes, and keeps prices non-negative 0ms
+ ✓ tests/data.test.ts > the catalogue > parses every sample medicine into ingredients and a pack size 2ms
+ ✓ tests/data.test.ts > the catalogue > works out the price per tablet and has none when the price is missing 0ms
+ ✓ tests/data.test.ts > the catalogue > summarises coverage by group 0ms
+ ✓ tests/data.test.ts > caution flags > flags narrow-therapeutic-index medicines 0ms
+ ✓ tests/data.test.ts > caution flags > flags slow-release, gastro-resistant, injections, combinations and missing prices 0ms
+ ✓ tests/data.test.ts > caution flags > gives a plain medicine no flags 0ms
+ ✓ tests/search.test.ts > search > finds by ingredient, by a part of the name, and with a strength 5ms
+ ✓ tests/search.test.ts > search > forgives typos and everyday spellings 1ms
+ ✓ tests/search.test.ts > search > finds by group 0ms
+ ✓ tests/search.test.ts > search > returns nothing for brand names it doesn't know, rather than guessing 0ms
+ ✓ tests/search.test.ts > search > cleans the query 0ms
+ ✓ tests/stripText.test.ts > a real strip photo (Storvas 10) > Original reading: still the right composition, never a junk price 115ms
+ ✓ tests/ingest.test.ts > branded catalogue adapter > reads the spec's column names 2ms
+ ✓ tests/ingest.test.ts > branded catalogue adapter > reads the Kaggle A-Z column names and joins the two composition columns 1ms
+ ✓ tests/ingest.test.ts > branded catalogue adapter > refuses a file without the essential columns 1ms
+ ✓ tests/ingest.test.ts > the normaliser gate > groups brands, chains and generics by canonical key 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > never groups a slow-release brand with plain tablets 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > computes unit prices from the pack 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > quarantines rows it can't read with confidence, with reasons 1ms
+ ✓ tests/ingest.test.ts > the normaliser gate > keeps the source and date on every SKU 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > loads ceiling prices only for compositions it can key exactly 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > loads kendras with a valid PIN, and drops coordinates outside India 0ms
+ ✓ tests/ingest.test.ts > the normaliser gate > summarises the run 0ms
+ ✓ tests/ingest.test.ts > release type from the product name > takes SR from the name when the composition doesn't say 0ms
+ ✓ tests/ingest.test.ts > release type from the product name > quarantines a row whose name and composition disagree on release 0ms
+ ✓ tests/prompts.test.ts > the Ask-an-AI prompt > fills in the facts, names the official sources and bans dosage advice 1ms
+ ✓ tests/prompts.test.ts > the Ask-an-AI prompt > contains no personal data fields at all, only medicine facts 0ms
+ ✓ tests/prompts.test.ts > the Ask-an-AI prompt > asks about a medicine that wasn't found 0ms
+ ✓ tests/prompts.test.ts > Google searches > makes short searches, safely encoded 1ms
+ ✓ tests/prompts.test.ts > Google searches > makes searches for a listed medicine 0ms
+ ✓ tests/stripText.test.ts > salt name correction > edit distance 0ms
+ ✓ tests/stripText.test.ts > salt name correction > fixes misread salts and joins split words; leaves label words and junk alone 8ms
+ ✓ tests/stripText.test.ts > salt name correction > composition lines need a recognised salt and a strength, and drop junk after the strength 13ms
+ ✓ tests/stripText.test.ts > price and pack > M.R.P. labels, a rupee amount with paise, or an amount printed twice 0ms
+ ✓ tests/stripText.test.ts > price and pack > pack size from labels and pharmacy stickers 0ms
+ ✓ tests/stripText.test.ts > price and pack > brand candidates favour a word printed with a strength 0ms
+ ✓ tests/stripText.test.ts > camera shots (blurrier than a photo) > salt read most often + the strength next to it, when no line reads cleanly 83ms
+ ✓ tests/stripText.test.ts > camera shots (blurrier than a photo) > a stray form word in the noise doesn't beat the form printed again and again 68ms
+ ✓ tests/stripText.test.ts > camera shots (blurrier than a photo) > label words never count as a salt 1ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-amlokind-at-combo.jpg 11ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-augmentin-625-combo.jpg 13ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-dolo-650.jpg 9ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-glycomet-sr-500.jpg 6ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-omez-20-capsule.jpg 11ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-pan-40-gastro-resistant.jpg 10ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-telma-40.jpg 6ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > other-thyronorm-50.jpg 9ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > brand words: PAN 40 (3 letters, capitals, 2-digit number), not 'Gastro' from gastro-resistant 21ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > junk photos give nothing rather than something wrong 154ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > all four turns of a sideways photo: the real medicine, never an ingredient made up from noise 353ms
+ ✓ tests/stripText.test.ts > readings of other strips (printed mock-ups) and junk photos > a release type only from words spelled out in full 0ms
+ ✓ tests/stripText.test.ts > is this a strip at all? > needs two different strip words; one stray 'Rs' from noise is not enough 4ms
+ ✓ tests/myList.test.ts > my medicines > adds once, updates, removes 2ms
+ ✓ tests/myList.test.ts > my medicines > survives corrupted storage and ignores bad entries 0ms
+ ✓ tests/myList.test.ts > my medicines > keeps the list to a sensible size 1ms
+
+ Test Files  23 passed (23)
+      Tests  264 passed (264)
+   Start at  10:15:06
+   Duration  2.87s (setup 66%, tests 9%, environment 9%, import 9%, transform 6%, worker 1%)
+

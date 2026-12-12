@@ -1,0 +1,37 @@
+storvas-01-original.jpg                    comp OK  pack OK  price OK  confirm Storvas 10 Tablet
+storvas-02-upside-down.jpg                 comp OK  pack OK  price OK  confirm -
+storvas-03-rotated-90.jpg                  comp OK  pack NO  price NO  confirm -
+storvas-04-half-size.jpg                   comp NO  pack OK  price OK  confirm -
+storvas-05-third-size.jpg                  comp NO  pack NO  price NO  confirm -
+storvas-06-heavy-jpeg.jpg                  comp OK  pack NO  price OK  confirm Storvas 10 Tablet
+storvas-07-slight-blur.jpg                 comp NO  pack OK  price OK  confirm -
+storvas-08-strong-blur.jpg                 comp NO  pack NO  price NO  confirm -
+storvas-09-dim-light.jpg                   comp OK  pack OK  price NO  confirm Storvas 10 Tablet
+storvas-10-flash-glare.jpg                 comp OK  pack OK  price NO  confirm -
+storvas-11-tilted.jpg                      comp OK  pack OK  price NO  confirm -
+storvas-12-12mp-on-table.jpg               comp OK  pack OK  price OK  confirm -
+storvas-13-left-half.jpg                   comp OK  pack NO  price NO  confirm -
+storvas-14-as-png.png                      comp OK  pack OK  price OK  confirm Storvas 10 Tablet
+other-amlokind-at-combo.jpg                comp OK  pack OK  price OK  confirm -
+other-augmentin-625-combo.jpg              comp OK  pack OK  price OK  confirm Augmentin 625 Duo Tablet
+other-dolo-650.jpg                         comp OK  pack OK  price OK  confirm -
+other-glycomet-sr-500.jpg                  comp OK  pack OK  price OK  confirm -
+other-omez-20-capsule.jpg                  comp OK  pack OK  price OK  confirm Omez 20mg Capsule
+other-pan-40-gastro-resistant.jpg          comp OK  pack OK  price OK  confirm PAN 40 Tablet
+other-telma-40.jpg                         comp OK  pack OK  price OK  confirm Telma 40 Tablet
+other-thyronorm-50.jpg                     comp OK  pack OK  price OK  confirm Thyronorm 50mcg Tablet
+adv-storvas-cp-10.jpg                      comp OK  pack OK  price OK  confirm -
+adv-storvas-cp-10-faint-clopidogrel.jpg    comp OK  pack OK  price OK  confirm -
+adv-telma-h.jpg                            comp OK  pack OK  price OK  confirm -
+adv-telma-h-faint-hctz.jpg                 comp OK  pack OK  price OK  confirm -
+adv-pan-d.jpg                              comp OK  pack OK  price OK  confirm -
+
+PER FIELD (32 test images: 1 real photo in 14 conditions + 13 printed mock-ups; 5 junk scored separately)
+  composition                    23/27 =  85.2%  95% CI [67.5, 94.1]
+  pack                           22/27 =  81.5%  95% CI [63.3, 91.8]
+  price                          20/27 =  74.1%  95% CI [55.3, 86.8]
+  brand_confirmed_correctly      9/20 =  45.0%  95% CI [25.8, 65.8]
+  wrong_brand_confirmed          0/27 =   0.0%  95% CI [0.0, 12.5]
+  end_to_end_correct_medicine    23/27 =  85.2%  95% CI [67.5, 94.1]
+  junk inputs with no invented medicine: 5/5
+  uploads during reading (all images): 0

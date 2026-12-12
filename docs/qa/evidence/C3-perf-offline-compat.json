@@ -1,0 +1,74 @@
+{
+ "slow-3g": [
+  {
+   "home_s": 10.15,
+   "search_s": 2.44,
+   "compare_s": 0.77,
+   "bytes": 264238
+  },
+  {
+   "home_s": 10.09,
+   "search_s": 2.45,
+   "compare_s": 0.79,
+   "bytes": 264238
+  },
+  {
+   "home_s": 10.07,
+   "search_s": 2.45,
+   "compare_s": 0.83,
+   "bytes": 264238
+  }
+ ],
+ "fast-3g": [
+  {
+   "home_s": 3.36,
+   "search_s": 0.9,
+   "compare_s": 1.71,
+   "bytes": 481853
+  },
+  {
+   "home_s": 3.28,
+   "search_s": 0.92,
+   "compare_s": 1.67,
+   "bytes": 481853
+  },
+  {
+   "home_s": 3.31,
+   "search_s": 0.9,
+   "compare_s": 1.31,
+   "bytes": 481853
+  }
+ ],
+ "4g": [
+  {
+   "home_s": 1.61,
+   "search_s": 0.18,
+   "compare_s": 1.32,
+   "bytes": 482497
+  },
+  {
+   "home_s": 1.63,
+   "search_s": 0.18,
+   "compare_s": 1.32,
+   "bytes": 482497
+  },
+  {
+   "home_s": 1.62,
+   "search_s": 0.17,
+   "compare_s": 1.24,
+   "bytes": 482497
+  }
+ ],
+ "offline": {
+  "service_worker": "active",
+  "home": "works",
+  "seen search": "works",
+  "unseen search": "fails: Skip to the content StripWise Search Check my strip Nearby stores My medicines EN \u0939\u093f \u092e Search Search a brand or a generic name Search  Searc",
+  "conditions": "works"
+ },
+ "overflow": "none",
+ "engines": {
+  "firefox": "not run: BrowserType.launch: Executable doesn't exist at C:\\Users\\Admin\\AppData\\Local\\ms-playwright\\firefox-1522\\firefox\\firefox.",
+  "webkit": "not run: BrowserType.launch: Executable doesn't exist at C:\\Users\\Admin\\AppData\\Local\\ms-playwright\\webkit-2287\\Playwright.exe\n\u2554\u2550"
+ }
+}

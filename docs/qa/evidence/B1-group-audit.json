@@ -1,0 +1,1537 @@
+{
+ "summary": {
+  "groups": 9573,
+  "groups_with_2plus": 5254,
+  "products": 175004,
+  "flags": {
+   "name-strength-mismatch": 2103,
+   "combo-hint-in-single": 1409,
+   "release-word:delayed-in-immediate": 114,
+   "form-word:injection-in-powder": 23,
+   "route-mix": 20,
+   "form-word:drops-in-gel": 19,
+   "form-word:injection-in-solution": 14,
+   "form-word:suspension-in-liquid": 14,
+   "form-word:drops-in-spray": 13,
+   "release-word:delayed-in-sustained": 12,
+   "form-word:injection-in-suspension": 9,
+   "form-word:suspension-in-powder": 8,
+   "release-word:sustained-in-delayed": 7,
+   "release-word:sustained-in-immediate": 6,
+   "form-word:cream-in-liquid": 5,
+   "form-word:solution-in-mouthwash": 4,
+   "form-word:syrup-in-liquid": 3,
+   "release-word:sustained-in-dispersible": 2,
+   "release-word:dissolving-in-sustained": 2,
+   "form-word:solution-in-spray": 2,
+   "form-word:suspension-in-syrup": 1,
+   "form-word:suspension-in-granules": 1,
+   "form-word:solution-in-granules": 1,
+   "form-word:powder-in-gel": 1,
+   "form-word:solution-in-lotion": 1,
+   "release-word:delayed-in-dissolving": 1,
+   "release-word:dissolving-in-dispersible": 1,
+   "form-word:powder-in-inhaler": 1,
+   "form-word:syrup-in-suspension": 1,
+   "form-word:tablet-in-capsule": 1
+  }
+ },
+ "samples": {
+  "combo-hint-in-single": [
+   [
+    "0s3q25ya4d20rf1vy8njdo",
+    "tacrolimus=0.1 % w/w | ointment | immediate",
+    "Tacrovera Forte Ointment"
+   ],
+   [
+    "0pdpkh2561x1jq4hkyj1ez",
+    "fluticasone propionate=0.05 % w/w | cream | immediate",
+    "Cazon D Cream"
+   ],
+   [
+    "0s3q25ya4d20rf1vy8njdo",
+    "tacrolimus=0.1 % w/w | ointment | immediate",
+    "Zacroli Forte 0.1% Ointment"
+   ],
+   [
+    "2ghqav9hxw71scin3ke94q",
+    "mebendazole=100 mg | tablet | immediate",
+    "H R T 100mg Tablet"
+   ],
+   [
+    "0e66oulbcea1d6bzkzne6y",
+    "hydroxyprogesterone=250 mg | injection | immediate",
+    "Hydrodec H 250mg Injection"
+   ],
+   [
+    "1kxv6xyplfl0w7ddgpslxm",
+    "nandrolone decanoate=50 mg | injection | immediate",
+    "Nanriv D 50mg Injection"
+   ],
+   [
+    "0u71qmxg9gd02jeq1d5xqe",
+    "trioxasalen=25 mg | tablet | immediate",
+    "Trimop Forte Tablet"
+   ],
+   [
+    "07l5mnhjkyi034wnbp67xd",
+    "serratiopeptidase=10 mg | tablet | immediate",
+    "Avadase Forte 10mg Tablet"
+   ],
+   [
+    "19ikypuiwyy00zjzxuvctw",
+    "gliclazide=60 mg | tablet | sustained",
+    "Claglid 60mg Tablet MR"
+   ],
+   [
+    "07l5mnhjkyi034wnbp67xd",
+    "serratiopeptidase=10 mg | tablet | immediate",
+    "Actidase Forte Tablet"
+   ],
+   [
+    "1kxv6xyplfl0w7ddgpslxm",
+    "nandrolone decanoate=50 mg | injection | immediate",
+    "V N D 50 Injection"
+   ],
+   [
+    "1rn4ijdnrt712unv973h0l",
+    "minoxidil=5 % w/v | solution | immediate",
+    "Hydrahair M 5% Solution"
+   ],
+   [
+    "1xbixjqwtt91bdfug0ln4c",
+    "methylcobalamin=2.5 mg | injection | immediate",
+    "Alvion Forte Injection"
+   ],
+   [
+    "0td4aw2r1r10tia5dg6l62",
+    "rofecoxib=25 mg | tablet | immediate",
+    "Rofidin Forte 25mg Tablet"
+   ],
+   [
+    "15faxnu72a21lf9tbktbiw",
+    "docetaxel=120 mg | injection | immediate",
+    "Glantax D 120mg Injection"
+   ],
+   [
+    "1vzvxfmc5zd1v9mfgu0hp5",
+    "telmisartan=40 mg | tablet | immediate",
+    "Telmispa H 40mg Tablet"
+   ],
+   [
+    "10qyh7sve3720axmyl6hbd",
+    "levocetirizine=5 mg | tablet | immediate",
+    "D Lcet 5mg Tablet"
+   ],
+   [
+    "1co5tjft8nu1tqzyrsh5qx",
+    "orlistat=120 mg | capsule | immediate",
+    "AM Slim 120mg Capsule"
+   ],
+   [
+    "0l2n019h4710qvolg6xxjn",
+    "betamethasone=1 mg | tablet | immediate",
+    "Belar Forte 1mg Tablet"
+   ],
+   [
+    "1r0pprufequ1lrpgu4ppdz",
+    "meropenem=1000 mg | injection | immediate",
+    "M Nem 1000mg Injection"
+   ],
+   [
+    "2c0u3lnvgaa23pstgzq4w6",
+    "artesunate=60 mg | injection | immediate",
+    "M Sunate 60mg Injection"
+   ],
+   [
+    "1lfucqp49rz27n6ra7lz4p",
+    "oxytetracycline=250 mg | capsule | immediate",
+    "T M 250mg Capsule"
+   ],
+   [
+    "0zypkhdp3xr20ukr74y7sj",
+    "ursodeoxycholic acid=300 mg | tablet | immediate",
+    "Udebile Forte 300mg Tablet"
+   ],
+   [
+    "1s7my2l2llx077lky18vmz",
+    "trimetazidine=35 mg | tablet | sustained",
+    "Stridon 35mg Tablet MR"
+   ],
+   [
+    "12ar7kgw2tt1jl9vn11qu5",
+    "loteprednol etabonate=0.2 % w/v | drops | immediate",
+    "Lotovak-LS Eye Drop"
+   ]
+  ],
+  "name-strength-mismatch": [
+   [
+    "04ol2rwu89s2ghe80nmxy9",
+    "ondansetron=0.4 mg/ml | drops | immediate",
+    "Ondiman 2mg Oral Drops"
+   ],
+   [
+    "15lcxjvwd1k0ku6hb1t0v5",
+    "ceftriaxone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "Ceftop 1.5gm Injection"
+   ],
+   [
+    "2715swm9dvo232amaxvlei",
+    "ceftriaxone=250 mg; sulbactam=125 mg | injection | immediate",
+    "Hexzone-SB 375mg Injection"
+   ],
+   [
+    "1dllqkzqy7p14gv9s45hkw",
+    "amoxicillin=1000 mg; potassium clavulanate=200 mg | injection | immediate",
+    "Clavsun 1.2gm Injection"
+   ],
+   [
+    "19cw8s8jt1m0569jru5bhv",
+    "meropenem=1000 mg; sulbactam=500 mg | injection | immediate",
+    "Mironaat-B 1.5gm Injection"
+   ],
+   [
+    "1eli8c5ww520inabajyn41",
+    "bromhexine=0.8 mg/ml | syrup | immediate",
+    "Bromed 4mg Syrup"
+   ],
+   [
+    "1bbvnwucm2e1y03e3ux13p",
+    "cefoperazone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "Cefoseal Forte 1.5gm Injection"
+   ],
+   [
+    "09no2iq29ee2avabwfuj7g",
+    "azithromycin=40 mg/ml | suspension | immediate",
+    "Zythro 200mg Oral Suspension"
+   ],
+   [
+    "0j9tb8cxoub1353s33cg30",
+    "lactulose=0.67 g/ml | suspension | immediate",
+    "Ezilac 3.35gm Oral Suspension"
+   ],
+   [
+    "0q9qy8e0mqd1rbeoasbuma",
+    "nimesulide=10 mg/ml | suspension | immediate",
+    "Nimeril 50mg Oral Suspension"
+   ],
+   [
+    "0uz1htw57bc1f1ypcmyhq7",
+    "cefixime=20 mg/ml | syrup | immediate",
+    "Taxcott 100mg Dry Syrup"
+   ],
+   [
+    "202p953mhpr0g0434udr4j",
+    "cefixime=10 mg/ml | syrup | immediate",
+    "Cifrix 50mg Dry Syrup"
+   ],
+   [
+    "1dfzjskuof714k3zp65j54",
+    "albendazole=40 mg/ml | suspension | immediate",
+    "Algeos 200mg Oral Suspension"
+   ],
+   [
+    "1a1rcdl66mk0e7ztouh5bg",
+    "piperacillin=4000 mg; tazobactum=500 mg | injection | immediate",
+    "Draper TZ 4.5gm Injection"
+   ],
+   [
+    "0z5et9j7k1n1lcnn77pl01",
+    "cefpodoxime proxetil=10 mg/ml | syrup | immediate",
+    "Podlex 50mg Dry Syrup"
+   ],
+   [
+    "202p953mhpr0g0434udr4j",
+    "cefixime=10 mg/ml | syrup | immediate",
+    "Cixar 50mg Dry Syrup"
+   ],
+   [
+    "0z5et9j7k1n1lcnn77pl01",
+    "cefpodoxime proxetil=10 mg/ml | syrup | immediate",
+    "Tripodox 50mg Dry Syrup"
+   ],
+   [
+    "202p953mhpr0g0434udr4j",
+    "cefixime=10 mg/ml | syrup | immediate",
+    "Goxim 50mg Dry Syrup"
+   ],
+   [
+    "0rs5jvkykau1shmx8hj9eh",
+    "nimesulide=10 mg/ml | syrup | immediate",
+    "Nyde 50mg Syrup"
+   ],
+   [
+    "202p953mhpr0g0434udr4j",
+    "cefixime=10 mg/ml | syrup | immediate",
+    "Cefimod 50mg Dry Syrup"
+   ],
+   [
+    "1y5mobx1noe0pupvw0hu6g",
+    "tramadol=50 mg/ml | injection | immediate",
+    "Admadol 100mg Injection"
+   ],
+   [
+    "096a7mczjl22e2dg8482v2",
+    "amoxicillin=250 mg; potassium clavulanate=125 mg | tablet | immediate",
+    "Moxxil Duo 375mg Tablet"
+   ],
+   [
+    "15lcxjvwd1k0ku6hb1t0v5",
+    "ceftriaxone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "Enzone Plus 1.5gm Injection"
+   ],
+   [
+    "2715swm9dvo232amaxvlei",
+    "ceftriaxone=250 mg; sulbactam=125 mg | injection | immediate",
+    "Robitrax-S 375mg Injection"
+   ],
+   [
+    "1z06mzbhyil28gj38e4iz6",
+    "deflazacort=1.2 mg/ml | syrup | immediate",
+    "Deftron 6mg Syrup"
+   ]
+  ],
+  "form-word:suspension-in-syrup": [
+   [
+    "0z5et9j7k1n1lcnn77pl01",
+    "cefpodoxime proxetil=10 mg/ml | syrup | immediate",
+    "Cefovel 50 Dry syrup Oral Suspension"
+   ]
+  ],
+  "form-word:injection-in-powder": [
+   [
+    "0ndhdt1kvcd1hr6tnu5e84",
+    "tigecycline=50 mg | powder | immediate",
+    "Tigeo 50mg Powder for Injection"
+   ],
+   [
+    "0fco1j0c72l2drsz2ah80e",
+    "cefepime=2000 mg; tazobactum=250 mg | powder | immediate",
+    "Actamase Forte 2000mg/250mg Powder for Injection"
+   ],
+   [
+    "0my7dv0qr471up5duv3uzt",
+    "rabeprazole=20 mg | powder | immediate",
+    "Actorab 20mg Powder for Injection"
+   ],
+   [
+    "1y0qh02kj1d0dxuezhbg6z",
+    "cefoperazone=1000 mg; sulbactam=500 mg | powder | immediate",
+    "Skycef SB 1000 mg/500 mg Powder for Injection"
+   ],
+   [
+    "1y0qh02kj1d0dxuezhbg6z",
+    "cefoperazone=1000 mg; sulbactam=500 mg | powder | immediate",
+    "Cefopol 1000mg/500mg Powder for Injection"
+   ],
+   [
+    "0ndhdt1kvcd1hr6tnu5e84",
+    "tigecycline=50 mg | powder | immediate",
+    "Oritez 50 Powder for Injection"
+   ],
+   [
+    "0ndhdt1kvcd1hr6tnu5e84",
+    "tigecycline=50 mg | powder | immediate",
+    "Tigepol 50mg Powder for Injection"
+   ],
+   [
+    "0atelhq57lh24s4ei5gdac",
+    "meropenem=1000 mg | powder | immediate",
+    "Merolen 1000mg Powder for Injection"
+   ],
+   [
+    "1y0qh02kj1d0dxuezhbg6z",
+    "cefoperazone=1000 mg; sulbactam=500 mg | powder | immediate",
+    "Xonabact 1000mg/500mg Powder for Injection"
+   ],
+   [
+    "23uf4sb3ruz0pp9fpo56q9",
+    "cefuroxime=1500 mg | powder | immediate",
+    "Supacef 1.5gm Powder for Injection"
+   ],
+   [
+    "0yxpxwnbfzg1ptw3gpxg0a",
+    "piperacillin=4000 mg; tazobactum=500 mg | powder | immediate",
+    "Troypep TZ 4000mg/500mg Powder for Injection"
+   ],
+   [
+    "23uf4sb3ruz0pp9fpo56q9",
+    "cefuroxime=1500 mg | powder | immediate",
+    "Cefenox 1.5gm Powder for Injection"
+   ],
+   [
+    "0fco1j0c72l2drsz2ah80e",
+    "cefepime=2000 mg; tazobactum=250 mg | powder | immediate",
+    "Forpar XP 2.25gm Powder for Injection"
+   ],
+   [
+    "0yxpxwnbfzg1ptw3gpxg0a",
+    "piperacillin=4000 mg; tazobactum=500 mg | powder | immediate",
+    "Tazopol 4000mg/500mg Powder for Injection"
+   ],
+   [
+    "1y0qh02kj1d0dxuezhbg6z",
+    "cefoperazone=1000 mg; sulbactam=500 mg | powder | immediate",
+    "Zofalo 1.5gm Powder for Injection"
+   ],
+   [
+    "0atelhq57lh24s4ei5gdac",
+    "meropenem=1000 mg | powder | immediate",
+    "Ropwel 1gm Powder for Injection"
+   ],
+   [
+    "0yxpxwnbfzg1ptw3gpxg0a",
+    "piperacillin=4000 mg; tazobactum=500 mg | powder | immediate",
+    "Cadtazo 4.5gm Powder for Injection"
+   ],
+   [
+    "0fco1j0c72l2drsz2ah80e",
+    "cefepime=2000 mg; tazobactum=250 mg | powder | immediate",
+    "Sevepime Forte 2000mg/250mg Powder for Injection"
+   ],
+   [
+    "0jgsfogulje0ah9xys59zm",
+    "human chorionic gonadotropin=10000 iu | powder | immediate",
+    "Coehcg 10000IU Powder for Injection"
+   ],
+   [
+    "0jgsfogulje0ah9xys59zm",
+    "human chorionic gonadotropin=10000 iu | powder | immediate",
+    "Pubergen HP 10000IU Powder for Injection"
+   ],
+   [
+    "23uf4sb3ruz0pp9fpo56q9",
+    "cefuroxime=1500 mg | powder | immediate",
+    "Criticef 1500mg Powder for Injection"
+   ],
+   [
+    "0my7dv0qr471up5duv3uzt",
+    "rabeprazole=20 mg | powder | immediate",
+    "Rabela 20mg Powder for Injection"
+   ],
+   [
+    "0yxpxwnbfzg1ptw3gpxg0a",
+    "piperacillin=4000 mg; tazobactum=500 mg | powder | immediate",
+    "Ibipitaz 4000mg/500mg Powder for Injection"
+   ]
+  ],
+  "release-word:delayed-in-immediate": [
+   [
+    "1ujk97b62nx0oiesq9e89z",
+    "sulfasalazine=500 mg | tablet | immediate",
+    "Dalazosaz 500mg Tablet DR"
+   ],
+   [
+    "1zviyhtykae1c7nchkt3ez",
+    "divalproex=500 mg | tablet | immediate",
+    "Divotek 500mg Tablet DR"
+   ],
+   [
+    "0fo33dfwc421p49qfawwqt",
+    "drotaverine=80 mg; mefenamic acid=250 mg | tablet | immediate",
+    "Mf Dr 80mg/250mg Tablet"
+   ],
+   [
+    "1rxnelt3bkq24rqv16vb9d",
+    "dimethyl fumarate=240 mg | capsule | immediate",
+    "MS 240 Capsule DR"
+   ],
+   [
+    "0c1osg3ufn30ubjt2thhuy",
+    "duloxetine=20 mg; pregabalin=75 mg | capsule | immediate",
+    "Nervmax-D 75/20 Capsule DR"
+   ],
+   [
+    "0ej9ce3kyop1ngutmdia6b",
+    "dutasteride=0.5 mg; tamsulosin=0.4 mg | tablet | immediate",
+    "DR Easy D 0.4mg/0.5mg Tablet"
+   ],
+   [
+    "20aiz8lcifn0pkhjjkzqpb",
+    "mycophenolate sodium=180 mg | tablet | immediate",
+    "Mycofit-S 180mg Tablet DR"
+   ],
+   [
+    "1tnr3qw0iiq1x9e84567c1",
+    "duloxetine=30 mg | capsule | immediate",
+    "Dulane 30 Capsule DR"
+   ],
+   [
+    "0kxhwjry7x81fqwvz7zg2n",
+    "duloxetine=20 mg; pregabalin=50 mg | capsule | immediate",
+    "Pregabid-D 50/20 Capsule DR"
+   ],
+   [
+    "0hdgf25tpej1byr1hxoclv",
+    "mesalazine=800 mg | tablet | immediate",
+    "Mesacol 800 Tablet DR"
+   ],
+   [
+    "0hdgf25tpej1byr1hxoclv",
+    "mesalazine=800 mg | tablet | immediate",
+    "Meslataj DR 800mg Tablet"
+   ],
+   [
+    "0omcanyeabo0m4ki2y1gko",
+    "carvedilol=3.125 mg | tablet | immediate",
+    "DR Cvdol 3.125mg Tablet"
+   ],
+   [
+    "0fo33dfwc421p49qfawwqt",
+    "drotaverine=80 mg; mefenamic acid=250 mg | tablet | immediate",
+    "Cantomic DR 80mg/250mg Tablet"
+   ],
+   [
+    "0fo33dfwc421p49qfawwqt",
+    "drotaverine=80 mg; mefenamic acid=250 mg | tablet | immediate",
+    "Mefcus DR 80mg/250mg Tablet"
+   ],
+   [
+    "1tnr3qw0iiq1x9e84567c1",
+    "duloxetine=30 mg | capsule | immediate",
+    "Duzela 30 Capsule DR"
+   ],
+   [
+    "1ujk97b62nx0oiesq9e89z",
+    "sulfasalazine=500 mg | tablet | immediate",
+    "Selzotas 500mg Tablet DR"
+   ],
+   [
+    "1tnr3qw0iiq1x9e84567c1",
+    "duloxetine=30 mg | capsule | immediate",
+    "Duliva 30mg Capsule DR"
+   ],
+   [
+    "0l3afoqci0n0crfyktndid",
+    "etizolam=0.5 mg | tablet | immediate",
+    "DR Best Etizolam 0.5 Tablet"
+   ],
+   [
+    "0fo33dfwc421p49qfawwqt",
+    "drotaverine=80 mg; mefenamic acid=250 mg | tablet | immediate",
+    "Renamic DR 80mg/250mg Tablet"
+   ],
+   [
+    "1tnr3qw0iiq1x9e84567c1",
+    "duloxetine=30 mg | capsule | immediate",
+    "Delok 30 Capsule DR"
+   ],
+   [
+    "01xmzoku3t60zpq6s3y4dl",
+    "pancreatin=170 mg | capsule | immediate",
+    "Agna 10000 Capsule DR"
+   ],
+   [
+    "0fo33dfwc421p49qfawwqt",
+    "drotaverine=80 mg; mefenamic acid=250 mg | tablet | immediate",
+    "Xappy-DR 80mg/250mg Tablet"
+   ],
+   [
+    "1ujk97b62nx0oiesq9e89z",
+    "sulfasalazine=500 mg | tablet | immediate",
+    "Salazar Tablet DR"
+   ],
+   [
+    "0yf0effqb970gd5poarkqg",
+    "mycophenolate sodium=360 mg | tablet | immediate",
+    "Ponophen-S 360 Tablet DR"
+   ],
+   [
+    "1ymhoxaoa9705etbv95e0t",
+    "sildenafil=50 mg | tablet | immediate",
+    "DR X 50mg Tablet"
+   ]
+  ],
+  "route-mix": [
+   [
+    "0qncllw2yk425qwer1rnqs",
+    "oxymetazoline=0.025 % w/v | drops | immediate",
+    {
+     "nasal": [
+      "Medinoze Junior 0.025% Nasal Drops",
+      "Oxyinoz Paed 0.025% Nasal Drops",
+      "Oxeon P 0.025% Nasal Drops"
+     ],
+     "eye": [
+      "Optolin Eye Drop"
+     ]
+    }
+   ],
+   [
+    "24lykdlzgsb083kglztcdd",
+    "chloramphenicol=0.5 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Opticol Eye Drop",
+      "Bentocin Eye Drop",
+      "Andrecin Eye Drop"
+     ],
+     "ear": [
+      "Denicol 0.5% Ear Drop"
+     ]
+    }
+   ],
+   [
+    "0b5tpp7iovk0ny7wieoabs",
+    "moxifloxacin=0.5 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Moxi 0.5% Eye Drop",
+      "Remoxi Eye Drop",
+      "Maxirest 0.5% Eye Drop"
+     ],
+     "ear": [
+      "Wizfloxy Eye/Ear Drop",
+      "Mxy Eye/Ear Drops",
+      "Mofoco 0.5% Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "20ujp95pgjb28s8a9k1b44",
+    "norfloxacin=0.3 % | drops | immediate",
+    {
+     "eye": [
+      "Norflox Eye/Ear Drops",
+      "N Flox Eye Drop",
+      "Entoflox 0.30% Eye Drop"
+     ],
+     "ear": [
+      "Norflox Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "1g9kvriqzf80sq2gp8cubs",
+    "norfloxacin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Loxone 0.3% Eye Drop",
+      "Nordip Eye/Ear Drops",
+      "Norquin 0.3% Eye Drop"
+     ],
+     "ear": [
+      "Nordip Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "0nmfaadn571170q4jvpdfy",
+    "ofloxacin=0.3 % | drops | immediate",
+    {
+     "eye": [
+      "Sensofi Eye Drop",
+      "Nicoflox 0.3% Eye/Ear Drops",
+      "Zevid Eye Drop"
+     ],
+     "ear": [
+      "Nicoflox 0.3% Eye/Ear Drops",
+      "Ofax Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "0b4pjp7acb01l9j69ozi3j",
+    "levofloxacin=0.5 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Floquin 0.5% Eye/Ear Drops",
+      "Levolday DPS 0.5% Eye Drop",
+      "Leoxin 0.5% Eye Drop"
+     ],
+     "ear": [
+      "Floquin 0.5% Eye/Ear Drops",
+      "Levodaz 0.5% Eye/Ear Drops",
+      "Otolev Ear Drop"
+     ]
+    }
+   ],
+   [
+    "0xrz6xnaszp2a2dzbpqws7",
+    "ofloxacin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Ofron Eye/Ear Drops",
+      "Saiflox Eye/Ear Drops",
+      "Floken Eye Drop"
+     ],
+     "ear": [
+      "Ofron Eye/Ear Drops",
+      "Saiflox Eye/Ear Drops",
+      "Sunflox Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "0j3p9ju2zjz0y8hq7lc0oz",
+    "ciprofloxacin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Ciproptic 0.3% Eye/Ear Drops",
+      "Ciprocon Eye Drop",
+      "C Flox Eye/Ear Drops"
+     ],
+     "ear": [
+      "Ciproptic 0.3% Eye/Ear Drops",
+      "C Flox Eye/Ear Drops",
+      "Cipropen Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "1mipy0zoyxq21ptah1edxk",
+    "sodium chloride=0.65 % w/v | drops | immediate",
+    {
+     "nasal": [
+      "Cliarway Nasal Drops",
+      "Xylopalm S 0.65% Nasal Drops",
+      "Nazo 0.65% Nasal Drops"
+     ],
+     "eye": [
+      "Nosigard Eye Drop"
+     ]
+    }
+   ],
+   [
+    "13mvj72lon91mxmvkesols",
+    "itraconazole=1 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Conazol 1% Eye Drop",
+      "Entozole Eye Drop",
+      "Itral Eye/Ear Drops"
+     ],
+     "ear": [
+      "Itral Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "214u77k8lol1h1v0w65an6",
+    "ofloxacin=0.3 % w/w | drops | immediate",
+    {
+     "eye": [
+      "Ofcare Eye/Ear Drops",
+      "Zenox Eye Drop"
+     ],
+     "ear": [
+      "Ofcare Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "1n96pknanib1f8ssn8ddov",
+    "fluconazole=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Flucozox 0.3% Eye Drop",
+      "Zocon Eye Drop",
+      "Esfung Eye Drop"
+     ],
+     "ear": [
+      "Nuflucon Ear Drop",
+      "FZ Eye/Ear Drops",
+      "Otova-F Eye/Ear Drop"
+     ]
+    }
+   ],
+   [
+    "25i7rq57cfv1fgg8txad1g",
+    "ketorolac=0.5 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Idepex 0.5% Eye Drop",
+      "Doloket 0.5% Eye Drop",
+      "Ketopar Eye/Ear Drops"
+     ],
+     "ear": [
+      "Ketopar Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "25c7du70sms1vl1mrnh055",
+    "betamethasone=0.1 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Betameth Eye/Ear Drops",
+      "Betasone Eye/Ear Drops"
+     ],
+     "ear": [
+      "Betameth Eye/Ear Drops",
+      "Betasone Eye/Ear Drops",
+      "Milbeta Ear Drop"
+     ]
+    }
+   ],
+   [
+    "1bcc8qhw80s0zobwwzhwr5",
+    "chloramphenicol=0.4 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Vecol Eye Drop",
+      "Albumycetin 0.4% Eye/Ear Drops",
+      "Chloral 4% Eye Drop"
+     ],
+     "ear": [
+      "Albumycetin 0.4% Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "0eqf8i5ophh0i4qvj5wx0k",
+    "gentamicin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Gentacon 0.3% Eye/Ear Drops",
+      "Mahagenta Eye Drop",
+      "Gentoson Eye/Ear Drops"
+     ],
+     "ear": [
+      "Gentacon 0.3% Eye/Ear Drops",
+      "Gentoson Eye/Ear Drops",
+      "Gentasia Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "085w5mqt9sx25nwqz25c1d",
+    "tobramycin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Clatob 0.3% Eye Drop",
+      "Tobpin 0.3% Eye Drop",
+      "Kindercin Eye Drop"
+     ],
+     "ear": [
+      "Tobrative Eye/Ear Drops",
+      "Nayantob D Eye/Ear Drops",
+      "Tobastar Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "1t03dxqfgtm10smoxmnihb",
+    "dexamethasone=0.1 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Minidex 0.1% Eye Drop",
+      "Dexasone 0.10% Eye/Ear Drops",
+      "Decolite 0.10% Eye Drop"
+     ],
+     "ear": [
+      "Dexasone 0.10% Eye/Ear Drops",
+      "Dexadrops 0.1% Eye/Ear Drops"
+     ]
+    }
+   ],
+   [
+    "1wrwjmxxwjt1wuc3aldibs",
+    "gatifloxacin=0.3 % w/v | drops | immediate",
+    {
+     "eye": [
+      "Gatilox Eye Drops",
+      "Gaticin Eye Drop",
+      "Gatizac 0.3% Eye Drop"
+     ],
+     "ear": [
+      "Gxn Eye/Ear Drops"
+     ]
+    }
+   ]
+  ],
+  "release-word:delayed-in-sustained": [
+   [
+    "0six0w5mm4c0mzurwudwfp",
+    "cinitapride=3 mg; pantoprazole=40 mg | capsule | sustained",
+    "Pantoprazole Gastro-resistant 40mg and Cinitapride Sustained release 3mg Capsules"
+   ],
+   [
+    "1fjeol233cr163nxstjwy5",
+    "levosulpiride=75 mg; rabeprazole=20 mg | capsule | sustained",
+    "Rabeprazole 20mg (Enteric Coated) and Levosulpiride 75mg (Sustained Release) Capsules"
+   ],
+   [
+    "1x1sn6c2jlw0cq2l92i0gb",
+    "aceclofenac=200 mg; rabeprazole=20 mg | capsule | sustained",
+    "Aceclofenac 200mg (Sustained release) and Rabeprazole Sodium 20mg (Enteric-coated) Capsules"
+   ],
+   [
+    "1x5l87nsrvx0t89c1o6ds6",
+    "esomeprazole=40 mg; levosulpiride=75 mg | capsule | sustained",
+    "Esomeprazole 40mg (Enteric-coated) and Levosulpiride 75mg (Sustained release) Capsules"
+   ],
+   [
+    "273k6szzmu11kat4tdovr6",
+    "itopride=150 mg; rabeprazole=20 mg | capsule | sustained",
+    "Rabeprazole Sodium (Gastro-resistant) 20mg and Itopride Hydrochloride Prolonged release 150mg Capsules IP"
+   ],
+   [
+    "1vi9l4sj7hw0x9zc5807ag",
+    "levosulpiride=75 mg; pantoprazole=40 mg | capsule | sustained",
+    "Pantoprazole 40mg (Enteric Coated) and Levosulpiride 75mg (Sustained Release) Capsules"
+   ],
+   [
+    "1wpsyosvasq07f7bx52s17",
+    "domperidone=30 mg; esomeprazole=40 mg | capsule | sustained",
+    "Esomeprazole 40mg (Enteric-Coated) and Domperidone 30mg (Sustained Release) Capsules"
+   ],
+   [
+    "0ewc6kk3tjm0i36w1ixclx",
+    "itopride=150 mg; pantoprazole=40 mg | capsule | sustained",
+    "Pantoprazole Sodium 40 mg (Enteric Coated) and Itopride Hydrochloride 150 mg (Sustained Release) Capsules"
+   ],
+   [
+    "031jlt7jn6o1t85tqe1n22",
+    "domperidone=30 mg; ilaprazole=10 mg | capsule | sustained",
+    "Ilaprazole (gastro-resistant) 10mg and Domperidone (Prolonged release) 30mg capsules"
+   ],
+   [
+    "0z2zupxz5aq0lup7sag0g2",
+    "domperidone=30 mg; rabeprazole=20 mg | capsule | sustained",
+    "Rabeprazole 20mg (Enteric Coated) and Domperidone 30mg (Sustained Release) Capsules"
+   ],
+   [
+    "07kavub3wnm169s00dxgt6",
+    "domperidone=30 mg; pantoprazole=40 mg | capsule | sustained",
+    "Pantoprazole 40mg (Gastro-resistant) and Domperidone 30mg (Prolonged Release) Capsules IP"
+   ],
+   [
+    "02eetj8lwtv1hur2jlqhyh",
+    "domperidone=30 mg; omeprazole=20 mg | capsule | sustained",
+    "Omeprazole Gastro-resistant 20mg and Domperidone Sustained Release 30mg Capsules"
+   ]
+  ],
+  "form-word:suspension-in-granules": [
+   [
+    "0c5ja66h3310qgqvq8hn18",
+    "esomeprazole=10 mg | granules | immediate",
+    "Nexpro Junior Granules for Oral Suspension"
+   ]
+  ],
+  "form-word:suspension-in-powder": [
+   [
+    "01yqn4lfwjg1ll05txfq1e",
+    "cefpodoxime proxetil=20 mg/ml | powder | immediate",
+    "Monocef-O 100 Powder for Oral Suspension"
+   ],
+   [
+    "01yqn4lfwjg1ll05txfq1e",
+    "cefpodoxime proxetil=20 mg/ml | powder | immediate",
+    "Pecef 100 Powder For Oral Suspension"
+   ],
+   [
+    "0bsc0s6ocrp20emgswhgfx",
+    "omeprazole=20 mg | powder | immediate",
+    "Omeprazole 20mg Powder for Oral suspension (Sodium bicarbonate as buffer)"
+   ],
+   [
+    "1p19dudh4ux0ncmhl3xtwt",
+    "amoxicillin=200 mg; potassium clavulanate=28.5 mg | powder | immediate",
+    "Mox CV BD 228.5mg Powder for Oral Suspension"
+   ],
+   [
+    "1uer4v6yb280pyh5t49uh6",
+    "saccharomyces boulardii=282.5 mg | powder | immediate",
+    "Sacchogut Powder for Oral Suspension Bubblegum"
+   ],
+   [
+    "0bsc0s6ocrp20emgswhgfx",
+    "omeprazole=20 mg | powder | immediate",
+    "Acio Insta Powder for Oral Suspension"
+   ],
+   [
+    "1p19dudh4ux0ncmhl3xtwt",
+    "amoxicillin=200 mg; potassium clavulanate=28.5 mg | powder | immediate",
+    "Moxclav BD 228.5mg Powder for Oral Suspension"
+   ],
+   [
+    "01yqn4lfwjg1ll05txfq1e",
+    "cefpodoxime proxetil=20 mg/ml | powder | immediate",
+    "Macpod 100 Powder For Oral Suspension"
+   ]
+  ],
+  "form-word:injection-in-solution": [
+   [
+    "0uowuoj77cs2fxi8lowi4x",
+    "insulin lispro=100 iu/ml | solution | immediate",
+    "Eglucent Rapid 100IU/ml Solution for Injection"
+   ],
+   [
+    "0ma9ffiu03g06rm6v7fpch",
+    "ferric carboxymaltose=50 mg/ml | solution | immediate",
+    "Ferinject 50mg/ml Solution for Injection"
+   ],
+   [
+    "1bebtlv2t7t0xybd2mzs2c",
+    "teriparatide=0.25 mg/ml | solution | immediate",
+    "Bonotiode 250mcg/ml Solution for Injection"
+   ],
+   [
+    "1lug78gowys1weuofh9ajr",
+    "insulin glargine=100 iu/ml | solution | immediate",
+    "Lantus Solostar 100IU/ml Solution for Injection"
+   ],
+   [
+    "0ma9ffiu03g06rm6v7fpch",
+    "ferric carboxymaltose=50 mg/ml | solution | immediate",
+    "Ferinject 50mg/ml Solution for Injection"
+   ],
+   [
+    "0v5k5cc4yxk27660w9ycwp",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | solution | dispersible",
+    "Huminsulin 30/70 Solution for Injection 40IU/ml"
+   ],
+   [
+    "0ma9ffiu03g06rm6v7fpch",
+    "ferric carboxymaltose=50 mg/ml | solution | immediate",
+    "Ferinject 50mg/ml Solution for Injection"
+   ],
+   [
+    "0429feowavm0n9tbahfvpm",
+    "iron isomaltoside=100 mg/ml | solution | immediate",
+    "Fesomalt Solution for Injection"
+   ],
+   [
+    "0429feowavm0n9tbahfvpm",
+    "iron isomaltoside=100 mg/ml | solution | immediate",
+    "Jilazo Solution for Injection"
+   ],
+   [
+    "1bebtlv2t7t0xybd2mzs2c",
+    "teriparatide=0.25 mg/ml | solution | immediate",
+    "Rockbon PTH Solution for Injection"
+   ],
+   [
+    "0gfts4iqoen10vkfqym2or",
+    "insulin aspart=100 iu/ml | solution | immediate",
+    "Fiasp 100IU/ml Solution for Injection"
+   ],
+   [
+    "1bebtlv2t7t0xybd2mzs2c",
+    "teriparatide=0.25 mg/ml | solution | immediate",
+    "Tricium PTH RU 250mcg/ml Solution for Injection"
+   ],
+   [
+    "0ma9ffiu03g06rm6v7fpch",
+    "ferric carboxymaltose=50 mg/ml | solution | immediate",
+    "Revofer Solution for Injection"
+   ],
+   [
+    "0v5k5cc4yxk27660w9ycwp",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | solution | dispersible",
+    "Insugen 30/70 Solution for Injection 40IU/ml"
+   ]
+  ],
+  "form-word:drops-in-spray": [
+   [
+    "27rw5n4tjgw115q5an1rka",
+    "oxymetazoline=0.05 % w/v | spray | immediate",
+    "Tencol Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Nillbloc Saline Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Nazome Saline Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Dicolead-NS Saline Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Nozesal N/S Saline Nasal Spray/Drop"
+   ],
+   [
+    "095tv1o0bpj0qipd6nqlqe",
+    "sodium chloride=0.74 % w/v | spray | immediate",
+    "Revosal Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Nesofine Nasal Spray/Drop"
+   ],
+   [
+    "0kqtb08unyy0jpr9x8a938",
+    "xylometazoline=0.1 % w/v | spray | immediate",
+    "Zml Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Zoamet S Nasal Spray/Drop Nasal Solution"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Nasolife Saline Nasal Spray/Drop"
+   ],
+   [
+    "0kqtb08unyy0jpr9x8a938",
+    "xylometazoline=0.1 % w/v | spray | immediate",
+    "Xylobest Nasal Spray/Drop"
+   ],
+   [
+    "1hnpyzts5or0kmloqr6478",
+    "sodium chloride=0.65 % w/v | spray | immediate",
+    "Zoamet S Nasal Spray/Drop"
+   ],
+   [
+    "0kqtb08unyy0jpr9x8a938",
+    "xylometazoline=0.1 % w/v | spray | immediate",
+    "Ucoclear Adult Nasal Spray/Drop"
+   ]
+  ],
+  "form-word:injection-in-suspension": [
+   [
+    "1ei5fagg9q906eebk0z1ze",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | suspension | dispersible",
+    "Human Mixtard 70/30 Suspension for Injection 40IU/ml"
+   ],
+   [
+    "1ei5fagg9q906eebk0z1ze",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | suspension | dispersible",
+    "Wosulin 30/70 Suspension for Injection 100IU/ml"
+   ],
+   [
+    "1r68tbkmyvr1yywslydc7g",
+    "insulin lispro=25 %; insulin lispro protamine=75 % | suspension | immediate",
+    "Eglucent Mix 25 100IU/ml Suspension for Injection"
+   ],
+   [
+    "1ei5fagg9q906eebk0z1ze",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | suspension | dispersible",
+    "Mixtard 30 Suspension for Injection 100IU/ml"
+   ],
+   [
+    "1ei5fagg9q906eebk0z1ze",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | suspension | dispersible",
+    "Huminsulin 30/70 Suspension for Injection 100IU/ml"
+   ],
+   [
+    "1ei5fagg9q906eebk0z1ze",
+    "human insulin soluble insulin=30 %; insulin isophane nph=70 % | suspension | dispersible",
+    "Human Mixtard 70/30 Suspension for Injection 100IU/ml"
+   ],
+   [
+    "0mvnrrakkix0b918nxs5jr",
+    "insulin aspart=50 %; insulin aspart protamine=50 % | suspension | immediate",
+    "Novomix 50 Suspension for Injection 100IU/ml"
+   ],
+   [
+    "2dq3j60q7cw209jt0yve3d",
+    "insulin lispro=50 %; insulin lispro protamine=50 % | suspension | immediate",
+    "Eglucent Mix 50 100IU/ml Suspension for Injection"
+   ],
+   [
+    "1bf4dmshzid1p837iu7yed",
+    "human insulin soluble insulin=50 %; insulin isophane nph=50 % | suspension | dispersible",
+    "Huminsulin 50/50 Suspension for Injection 40IU/ml"
+   ]
+  ],
+  "form-word:solution-in-granules": [
+   [
+    "03cowau8fzf0vseyqqv53e",
+    "fosfomycin=3000 mg | granules | immediate",
+    "Monurol Granules For Oral Solution"
+   ]
+  ],
+  "release-word:sustained-in-dispersible": [
+   [
+    "1t8atfz5s3s1l5r3rvysbm",
+    "lamotrigine=50 mg | tablet | dispersible",
+    "Flylep-OD 50 Tablet"
+   ],
+   [
+    "0a2qd198wyf0crgrrw1h3j",
+    "lamotrigine=100 mg | tablet | dispersible",
+    "Flylep OD 100mg Tablet DT"
+   ]
+  ],
+  "release-word:sustained-in-immediate": [
+   [
+    "15rlktv8zht1ynjx3d6f3p",
+    "azithromycin=500 mg | tablet | immediate",
+    "A-Od 500mg Tablet"
+   ],
+   [
+    "0xpvcdglw2g24s3y33lf71",
+    "domperidone=30 mg; rabeprazole=20 mg | tablet | immediate",
+    "R Od Plus 30mg/20mg Tablet"
+   ],
+   [
+    "28wv4if7e11184r82wcqm9",
+    "levocetirizine=5 mg; montelukast=10 mg | tablet | immediate",
+    "Od LM 5mg/10mg Tablet"
+   ],
+   [
+    "1eoa08rvzqy2dndnvehb3t",
+    "domperidone=30 mg; pantoprazole=40 mg | capsule | immediate",
+    "P Od Plus 30mg/40mg Capsule"
+   ],
+   [
+    "0o1gj8mgq0p1vv82ocwkpu",
+    "metformin=500 mg; myo inositol=600 mg | tablet | immediate",
+    "Metformin Hydrochloride (sustained-relase) 500mg and Myo-Inositol 600mg Tablets"
+   ],
+   [
+    "0ozl4g6mvvp1fhaug2px8i",
+    "azithromycin=250 mg | tablet | immediate",
+    "A-Od 250mg Tablet"
+   ]
+  ],
+  "form-word:solution-in-mouthwash": [
+   [
+    "2fdjuoe7ji707v834tl27c",
+    "povidone iodine=2 % w/v | mouthwash | immediate",
+    "Betapure Gargle Solution"
+   ],
+   [
+    "2fdjuoe7ji707v834tl27c",
+    "povidone iodine=2 % w/v | mouthwash | immediate",
+    "Betapure Gargle Solution"
+   ],
+   [
+    "0olgdrsib681qjbvgmc147",
+    "chlorhexidine gluconate=0.2 % w/v | mouthwash | immediate",
+    "Hygina Gargle Solution"
+   ],
+   [
+    "2fdjuoe7ji707v834tl27c",
+    "povidone iodine=2 % w/v | mouthwash | immediate",
+    "Wokadine Gargle 2% Solution"
+   ]
+  ],
+  "form-word:powder-in-gel": [
+   [
+    "0tij9d158ii20o3wzd0n6d",
+    "miconazole=2 % w/w | gel | immediate",
+    "DK Gel Dusting Powder"
+   ]
+  ],
+  "form-word:cream-in-liquid": [
+   [
+    "25cztzisr4m1g1sxixzgwi",
+    "disodium hydrogen citrate=0.306 g/ml | liquid | immediate",
+    "Alkalife Liquid Ice Cream"
+   ],
+   [
+    "10l7vuvrn2d12vsrncvmb4",
+    "disodium hydrogen citrate=0.25 g/ml | liquid | immediate",
+    "Alkanol Liquid Ice Cream"
+   ],
+   [
+    "0jhorbf0t441o2fo5mh88d",
+    "milk of magnesia=8 % w/w | liquid | immediate",
+    "Deys Milk OF Magnesia Liquid Ice Cream"
+   ],
+   [
+    "0jhorbf0t441o2fo5mh88d",
+    "milk of magnesia=8 % w/w | liquid | immediate",
+    "Deys Milk OF Magnesia Liquid Ice Cream"
+   ],
+   [
+    "10l7vuvrn2d12vsrncvmb4",
+    "disodium hydrogen citrate=0.25 g/ml | liquid | immediate",
+    "Alkatis Liquid Ice Cream"
+   ]
+  ],
+  "release-word:sustained-in-delayed": [
+   [
+    "0vtzv100ig10cgxqa4r4wi",
+    "pantoprazole=40 mg | tablet | delayed",
+    "Panz OD 40mg Tablet"
+   ],
+   [
+    "0vtzv100ig10cgxqa4r4wi",
+    "pantoprazole=40 mg | tablet | delayed",
+    "P Od 40mg Tablet"
+   ],
+   [
+    "0ndkx96n6yb0q2y102r6fd",
+    "esomeprazole=40 mg | tablet | delayed",
+    "ES OD 40mg Tablet"
+   ],
+   [
+    "1mypgc402651umtxnpg38p",
+    "lansoprazole=30 mg | capsule | delayed",
+    "Lans OD 30mg Capsule"
+   ],
+   [
+    "0g8ychbv1ci25kd14j0vda",
+    "rabeprazole=40 mg | tablet | delayed",
+    "Razocid OD 40mg Tablet"
+   ],
+   [
+    "1mndznugvkg08qjwbljoot",
+    "rabeprazole=20 mg | tablet | delayed",
+    "R Od 20mg Tablet"
+   ],
+   [
+    "1omq7krc4mh210p12bxcxo",
+    "omeprazole=20 mg | capsule | delayed",
+    "OM OD Capsule"
+   ]
+  ],
+  "form-word:suspension-in-liquid": [
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Crolax Oral Suspension"
+   ],
+   [
+    "02pmas0xq05167tvw337b0",
+    "liquid paraffin + milk of magnesia=0.25 ml/ml | liquid | immediate",
+    "Smuth Oral Suspension"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Laxigo Oral Suspension"
+   ],
+   [
+    "02pmas0xq05167tvw337b0",
+    "liquid paraffin + milk of magnesia=0.25 ml/ml | liquid | immediate",
+    "Frouxo Oral Suspension Sugar Free"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Picofresh Suspension Sugar Free"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Lax-Me Oral Suspension"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Laxivid P Suspension"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Parlax Oral Suspension"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Sitrolax Suspension"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Picsoy Oral Suspension Delicious Sugar Free"
+   ],
+   [
+    "02pmas0xq05167tvw337b0",
+    "liquid paraffin + milk of magnesia=0.25 ml/ml | liquid | immediate",
+    "Smuth Oral Suspension Delicious Pineapple Sugar Free"
+   ],
+   [
+    "02pmas0xq05167tvw337b0",
+    "liquid paraffin + milk of magnesia=0.25 ml/ml | liquid | immediate",
+    "Smuth Oral Suspension Mint Sugar Free"
+   ],
+   [
+    "02pmas0xq05167tvw337b0",
+    "liquid paraffin + milk of magnesia=0.25 ml/ml | liquid | immediate",
+    "Picmegfin Oral Suspension Sugar Free"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Catharnec Oral Suspension Mint Sugar Free"
+   ]
+  ],
+  "release-word:dissolving-in-sustained": [
+   [
+    "23gkp247t0w0ti8e57dcb9",
+    "divalproex=500 mg | tablet | sustained",
+    "Md Prox 500mg Tablet ER"
+   ],
+   [
+    "07aragu3hu21z7zdvljiwb",
+    "divalproex=250 mg | tablet | sustained",
+    "Md Prox 250mg Tablet ER"
+   ]
+  ],
+  "form-word:syrup-in-liquid": [
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Laxward Syrup"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Laxant Syrup"
+   ],
+   [
+    "26thf9kynzh1use2f1tvbs",
+    "sodium picosulfate=0.666 mg/ml | liquid | immediate",
+    "Akulax Syrup"
+   ]
+  ],
+  "form-word:solution-in-lotion": [
+   [
+    "213obbz2d3a24ovl0ryjch",
+    "minoxidil=5 % w/v | lotion | immediate",
+    "Biodens Pro Hair Lotion Solution"
+   ]
+  ],
+  "release-word:delayed-in-dissolving": [
+   [
+    "16k5wqt8c240oyh02n1id7",
+    "piroxicam=20 mg | tablet | dissolving",
+    "DR Prox 20mg Tablet MD"
+   ]
+  ],
+  "form-word:drops-in-gel": [
+   [
+    "0tup8g60ctr1066ukwjrfg",
+    "moxifloxacin=0.5 % w/v | gel | immediate",
+    "Kitmox Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Bioqfresh Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Addwet Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Art Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Optifrresh-Gel Eye Drop"
+   ],
+   [
+    "2dvjh91axoh0ob9zl3hlkl",
+    "carboxymethylcellulose=0.5 % w/v | gel | immediate",
+    "MCM Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Dewshel 1% Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "I Pearls Gel 1% Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Dew Tears Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "CMC Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Eyeaqua Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Lubrifresh Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Ultra Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Sanofresh Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Moss Fresh Gel Eye Drop"
+   ],
+   [
+    "0tup8g60ctr1066ukwjrfg",
+    "moxifloxacin=0.5 % w/v | gel | immediate",
+    "Vigoquin Gel Eye Drop"
+   ],
+   [
+    "0b05r1ktcns12zbazg4grv",
+    "carboxymethylcellulose=1 % w/w | gel | immediate",
+    "Tearclub Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Imoist Gel Eye Drop"
+   ],
+   [
+    "104pw3x7u870tz1lu0z2zd",
+    "carboxymethylcellulose=1 % w/v | gel | immediate",
+    "Ontears Gel Drops"
+   ]
+  ],
+  "form-word:solution-in-spray": [
+   [
+    "06ihyoywzg22ab0ppmfrj1",
+    "minoxidil=10 % w/v | spray | immediate",
+    "Chekfall 10% Spray/Solution"
+   ],
+   [
+    "06ihyoywzg22ab0ppmfrj1",
+    "minoxidil=10 % w/v | spray | immediate",
+    "Mitoxess 10 Spray/Solution"
+   ]
+  ],
+  "release-word:dissolving-in-dispersible": [
+   [
+    "068osquc4700nuxz5vq9o7",
+    "piroxicam=20 mg | tablet | dispersible",
+    "Kyrox-MD Tablet DT"
+   ]
+  ],
+  "form-word:powder-in-inhaler": [
+   [
+    "1h5rusrtgr923hwv25c1pv",
+    "budesonide=0.16 mg; formoterol=0.0045 mg | inhaler | immediate",
+    "Budesonide 160 mcg and Formoterol 4.5mcg Inhalation Powder"
+   ]
+  ],
+  "form-word:syrup-in-suspension": [
+   [
+    "01v4j1895232ax85b68bxl",
+    "cefadroxil=25 mg/ml | suspension | immediate",
+    "Cefadroxil Oral Suspension IP 125mg per 5ml (dry syrup)"
+   ]
+  ],
+  "form-word:tablet-in-capsule": [
+   [
+    "100rfo861o41irb9tgxcy5",
+    "capecitabine=500 mg | capsule | immediate",
+    "ES Cap 500mg Tablet"
+   ]
+  ]
+ }
+}

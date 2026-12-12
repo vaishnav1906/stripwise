@@ -1,0 +1,24 @@
+groups with a dangerous route mix: 23; products in them: 826
+ear-only offered for eye | chloramphenicol=0.5 % w/v | drops | immediate | eye: Opticol Eye Drop, Bentocin Eye Drop, Andrecin Eye Drop || ear: Denicol 0.5% Ear Drop
+ear-only offered for eye | ciprofloxacin=0.3 % w/v | drops | immediate | eye/ear: Ciproptic 0.3% Eye/Ear Drops, C Flox Eye/Ear Drops, Cipropen Eye/Ear Drops || eye: Ciprocon Eye Drop, Baclox 0.3% Eye Drop, Lucipro Eye Drop || ear: Ciprovit Ear Drop || None: Flocy Drop, Eldequin Drop, Cinfax Drop
+ear-only offered for eye | fluconazole=0.3 % w/v | drops | immediate | eye: Flucozox 0.3% Eye Drop, Zocon Eye Drop, Esfung Eye Drop || ear: Nuflucon Ear Drop || eye/ear: FZ Eye/Ear Drops, Otova-F Eye/Ear Drop, Bell-Fluconazole Eye/Ear Drops
+ear-only offered for eye | levofloxacin=0.5 % w/v | drops | immediate | eye/ear: Floquin 0.5% Eye/Ear Drops, Levodaz 0.5% Eye/Ear Drops || eye: Levolday DPS 0.5% Eye Drop, Leoxin 0.5% Eye Drop, Levobia 0.5% Eye Drop || ear: Otolev Ear Drop
+ear-only offered for eye | moxifloxacin=0.5 % w/v | drops | immediate | eye: Moxi 0.5% Eye Drop, Remoxi Eye Drop, Maxirest 0.5% Eye Drop || eye/ear: Wizfloxy Eye/Ear Drop, Mxy Eye/Ear Drops, Mofoco 0.5% Eye/Ear Drops || None: Moxieye Drop || ear: Moxiking 0.5% Ear Drop
+ear-only offered for eye | ofloxacin=0.3 % w/v | drops | immediate | eye/ear: Ofron Eye/Ear Drops, Saiflox Eye/Ear Drops, Sunflox Eye/Ear Drops || eye: Floken Eye Drop, Fabuflox Eye Drop, Ofbiotic B 0.3% Eye Drop || ear: Kapiflo Ear Drop, Oseflox 0.3% Ear Drop
+mouth product mixed with skin product | benzydamine=5 % w/w | gel | immediate | oral-mucosa: Diflam Dental Gel || None: Tantum Gel
+mouth product mixed with skin product | chlorhexidine gluconate=1 % w/w | gel | immediate | None: Augmexin Gel || oral-mucosa: Hexigel Mouth Gel
+mouth product mixed with skin product | choline salicylate=9 % w/v | gel | immediate | None: Zytee RB Gel, Zytee RB Gel || oral-mucosa: Oraflora Oral Gel, Tess CS Oral Gel
+mouth product mixed with skin product | ornidazole=1 % w/w | gel | immediate | None: Ornigreat Gel || oral-mucosa: Clorni Dental Gel
+nasal offered for eye | oxymetazoline=0.025 % w/v | drops | immediate | nasal: Medinoze Junior 0.025% Nasal Drops, Oxyinoz Paed 0.025% Nasal Drops, Oxeon P 0.025% Nasal Drops || eye: Optolin Eye Drop
+nasal offered for eye | sodium chloride=0.65 % w/v | drops | immediate | nasal: Cliarway Nasal Drops, Xylopalm S 0.65% Nasal Drops, Nazo 0.65% Nasal Drops || eye: Nosigard Eye Drop || None: Hynasal Drops, Hynasal Drops
+vaginal mixed with non-vaginal | ciclopirox=1 % w/w | cream | immediate | None: C Win Cream, Cyclonus Cream, Candidox 1% Cream || vaginal: Synpirox Vaginal Cream
+vaginal mixed with non-vaginal | clindamycin=100 mg; clotrimazole=100 mg | capsule | immediate | None: Alvi 100mg/100mg Capsule, Jiotime 100mg/100mg Soft Gelatin Capsule, Kincocin 100mg/100mg Capsule || vaginal: Best VG 100mg/100mg Vaginal Capsule, Nufon 100mg/100mg Vaginal Capsule, Clindasoft CZ 100mg/100mg Vaginal Capsule
+vaginal mixed with non-vaginal | clindamycin=100 mg; clotrimazole=200 mg | capsule | immediate | vaginal: Femiclean CC 100mg/200mg Vaginal Capsule, Cankleen 100mg/200mg Vaginal Capsule, Cloclin 100mg/200mg Vaginal Capsule || None: U Line 100mg/200mg Softgel Capsule, Ageclin C 100mg/200mg Capsule, Clitz 100mg/200mg Soft Gelatin Capsule
+vaginal mixed with non-vaginal | clotrimazole=1 % w/w | cream | immediate | vaginal: Vaginil 1% Vaginal Cream || None: Mazoderm 1% Cream, Ezicure Cream, Silzo 1% Cream
+vaginal mixed with non-vaginal | clotrimazole=100 mg | tablet | immediate | None: Candicul 100mg Tablet VT, Clozol V 100mg Tablet, Clodoc V6 100mg Tablet VT || vaginal: Fungnil-V Tablet VT, Imidil 100mg Vaginal Tablet, Gynaemed Vaginal Tablet
+vaginal mixed with non-vaginal | clotrimazole=2 % w/w | cream | immediate | vaginal: Gyn 2% Vaginal Cream, Gynostatum 2% Vaginal Cream, Canesten Vaginal Cream || None: Rizole DS Cream, Daad-Raaath Cream, Clotrim V Cream
+vaginal mixed with non-vaginal | clotrimazole=2 % w/w | gel | immediate | vaginal: Oltef-VG Vaginal gel, Vagilyte 2% Vaginal gel, Clotrimazole Vaginal Gel 2% w/w || None: Leezole Gel, Kansel -DS Gel, Canditas-V Gel
+vaginal mixed with non-vaginal | fenticonazole=2 % w/w | cream | immediate | None: Fentisafe Cream, Fenza Cream, Fentimax Cream || vaginal: Cosfen Vaginal Cream
+vaginal mixed with non-vaginal | fenticonazole=600 mg | capsule | immediate | vaginal: Fentozac 600mg Vaginal Capsule, Fentistat Vaginal Capsule, Fentisurge Vaginal Capsule || None: Tinilact FZ Softgel Capsule, Fentispor 600mg Capsule, Fentisafe Softgel
+vaginal mixed with non-vaginal | miconazole=2 % w/w | gel | immediate | None: M C Gel, Ervin 2% Gel, Daktarin Gel || vaginal: Canticid 2% Vaginal gel
+vaginal mixed with non-vaginal | rivaroxaban=2.5 mg | tablet | immediate | None: Rivaxa 2.5mg Tablet, Xavian 2.5mg Tablet, Rovor 2.5mg Tablet || vaginal: Rivarox V Tablet

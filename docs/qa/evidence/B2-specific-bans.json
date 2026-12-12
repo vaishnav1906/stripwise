@@ -1,0 +1,3025 @@
+{
+ "summary": {
+  "specific_in_force": 586,
+  "multi_ingredient": 586,
+  "live_groups_matching_a_ban_set": 247,
+  "live_products_in_them": 13312,
+  "check_path_tested": 586,
+  "check_path_detected": 555,
+  "check_path_missed": 31,
+  "spelling_variants_tested": 258,
+  "spelling_variants_detected": 157
+ },
+ "liveHits": [
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=4 mg | capsule | immediate",
+   "products": 8,
+   "examples": [
+    "Acithio D 4mg/50mg Capsule",
+    "Diclosaid TH 4mg/50mg Capsule",
+    "Tdp 4mg/50mg Capsule"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=650 mg | tablet | immediate",
+   "products": 7,
+   "examples": [
+    "Difital 50mg/650mg Tablet",
+    "Orthofen 50mg/650mg Tablet",
+    "Dicloran A 50 mg/650 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | suspension | immediate",
+   "products": 2,
+   "examples": [
+    "Aldigesic P 50mg/125mg Oral Suspension",
+    "Afib P 50mg/125mg Oral Suspension"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | suspension | immediate",
+   "products": 2,
+   "examples": [
+    "Aldigesic P 50mg/125mg Oral Suspension",
+    "Afib P 50mg/125mg Oral Suspension"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | suspension | immediate",
+   "products": 2,
+   "examples": [
+    "Aldigesic P 50mg/125mg Oral Suspension",
+    "Afib P 50mg/125mg Oral Suspension"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100000 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Adifax-P 100gm/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100000 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Adifax-P 100gm/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100000 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Adifax-P 100gm/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glipizide2.5mg + Metformin 400mg",
+   "notification": "S.O. 4480(E) 07.09.2018",
+   "descriptor": "glipizide=80 mg; metformin=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glifor 80 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=500 mg; ornidazole=200 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Afloxa OZ 200mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=500 mg; ornidazole=200 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Afloxa OZ 200mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E) 07.09.2018",
+   "descriptor": "cilnidipine=10 mg; metoprolol succinate=50 mg | tablet | immediate",
+   "products": 19,
+   "examples": [
+    "Cilozar M 10mg/50mg Tablet",
+    "Cilnicab Beta 10 mg/50 mg Tablet",
+    "Clinitis M 10mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | infusion | immediate",
+   "products": 1,
+   "examples": [
+    "Mebatic 50 mg/125 mg Infusion"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | infusion | immediate",
+   "products": 1,
+   "examples": [
+    "Mebatic 50 mg/125 mg Infusion"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=4 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Cemylo Plus 4mg/50mg Tablet",
+    "Fennod-T 4mg/50mg Tablet",
+    "Coleth-T 4mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=600 mg | tablet | immediate",
+   "products": 8,
+   "examples": [
+    "Mexflox OZ 200mg/600mg Tablet",
+    "Altoxin-OZ 200mg/600mg Tablet",
+    "Telflox OR 200mg/600mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=600 mg | tablet | immediate",
+   "products": 8,
+   "examples": [
+    "Mexflox OZ 200mg/600mg Tablet",
+    "Altoxin-OZ 200mg/600mg Tablet",
+    "Telflox OR 200mg/600mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Osteoflam P 100 mg/500 mg Tablet",
+    "Taboran P 100 mg/500 mg Tablet",
+    "Activa P 100 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Diclosun 50mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 290,
+   "examples": [
+    "Elnac Forte 50mg/500mg Tablet",
+    "RUNAC P 50MG/500MG TABLET",
+    "Dipa 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=100 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Oksnida 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=100 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Oksnida 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=600 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Renew D 200mg/600mg Capsule"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=600 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Renew D 200mg/600mg Capsule"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=40 mg; metformin=500 mg | tablet | immediate",
+   "products": 20,
+   "examples": [
+    "Curezide M 40mg/500mg Tablet",
+    "Glyloc-M 40mg/500mg Tablet",
+    "Glatix-M 40mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=40 mg; metformin=500 mg | tablet | immediate",
+   "products": 20,
+   "examples": [
+    "Curezide M 40mg/500mg Tablet",
+    "Glyloc-M 40mg/500mg Tablet",
+    "Glatix-M 40mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=250 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 15,
+   "examples": [
+    "Meftus P 250mg/325mg Tablet",
+    "GR Mol MF 250mg/325mg Tablet",
+    "Tumin P 250mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Chlopheniramine Maleate + Codeine Syrup",
+   "notification": "S.O. 2398(E) 02.06.2023",
+   "descriptor": "chlorpheniramine maleate=4 mg; codeine=30 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Cozin Forte 4 mg/30 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=100 mg; glucosamine=750 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glucosamine 750mg and Chondroitin 100mg Tablets"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=20 mg/ml; paracetamol=50 mg/ml | syrup | immediate",
+   "products": 2,
+   "examples": [
+    "Mefiscope DS 100mg/250mg Syrup",
+    "Mefkid P DS 100mg/250mg Syrup"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=500 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 47,
+   "examples": [
+    "Meflus 500mg/325mg Tablet",
+    "Paradaz M 500mg/325mg Tablet",
+    "Mefwell Forte 500mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=30 mg; paracetamol=50 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Inflacare Plus 30 mg/50 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=200 mg; glucosamine=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glutin 250mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Chlorpheniramine maleate",
+   "notification": "S.O. 4537(E) 07.09.2018",
+   "descriptor": "chlorpheniramine maleate=0.8 mg/ml; dextromethorphan hydrobromide=2 mg/ml | syrup | immediate",
+   "products": 1,
+   "examples": [
+    "Corex DX Syrup"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | sustained",
+   "products": 3,
+   "examples": [
+    "Gluconorm P 30 mg/500 mg Tablet ER",
+    "Zipio M 30mg/500mg Tablet SR",
+    "Pionorm-M 30mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | sustained",
+   "products": 3,
+   "examples": [
+    "Gluconorm P 30 mg/500 mg Tablet ER",
+    "Zipio M 30mg/500mg Tablet SR",
+    "Pionorm-M 30mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | sustained",
+   "products": 3,
+   "examples": [
+    "Gluconorm P 30 mg/500 mg Tablet ER",
+    "Zipio M 30mg/500mg Tablet SR",
+    "Pionorm-M 30mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1109,
+   "examples": [
+    "Hifecon Plus 100mg/325mg Tablet",
+    "Xcipred 100mg/325mg Tablet",
+    "Zesnac P 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1109,
+   "examples": [
+    "Hifecon Plus 100mg/325mg Tablet",
+    "Xcipred 100mg/325mg Tablet",
+    "Zesnac P 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1109,
+   "examples": [
+    "Hifecon Plus 100mg/325mg Tablet",
+    "Xcipred 100mg/325mg Tablet",
+    "Zesnac P 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=20 mg/ml; paracetamol=50 mg/ml | suspension | immediate",
+   "products": 1,
+   "examples": [
+    "Glimkid 100mg/250mg Oral Suspension"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=125 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Menlide P 50mg/125mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=125 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Menlide P 50mg/125mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=50 mg; paracetamol=125 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Menlide P 50mg/125mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | injection | immediate",
+   "products": 1,
+   "examples": [
+    "Dynaford 100 mg/500 mg Injection"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | injection | immediate",
+   "products": 1,
+   "examples": [
+    "Dynaford 100 mg/500 mg Injection"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | injection | immediate",
+   "products": 1,
+   "examples": [
+    "Dynaford 100 mg/500 mg Injection"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=325 mg | capsule | immediate",
+   "products": 2,
+   "examples": [
+    "Nacdol 50mg/325mg Capsule",
+    "Catagesic 50mg/325mg Capsule"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=1000 mg | tablet | sustained",
+   "products": 2,
+   "examples": [
+    "Diamicron XR Mex 60/1000 Tablet ER",
+    "Gliclazide 60 mg (Extended Release) and Metformin Hydrochloride 1000 mg (Extended Release) Tablets"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=1000 mg | tablet | sustained",
+   "products": 2,
+   "examples": [
+    "Diamicron XR Mex 60/1000 Tablet ER",
+    "Gliclazide 60 mg (Extended Release) and Metformin Hydrochloride 1000 mg (Extended Release) Tablets"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=4 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Ice-T 100mg/4mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=4 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Ice-T 100mg/4mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=4 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Ice-T 100mg/4mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Newzid M 80mg/500mg Soft Gelatin Capsule"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Newzid M 80mg/500mg Soft Gelatin Capsule"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=10 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Septase Plus 100mg/10mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=10 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Septase Plus 100mg/10mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=10 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Septase Plus 100mg/10mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Medpar-A 100mg/350mg Tablet",
+    "AP-KIND 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Medpar-A 100mg/350mg Tablet",
+    "AP-KIND 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Medpar-A 100mg/350mg Tablet",
+    "AP-KIND 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glimepiride1mg/2mg/3mg + Pioglitazone15mg/15mg/15mg + Metformin1000mg/1000mg/1000mg",
+   "notification": "S.O. 4471(E) 07.09.2018",
+   "descriptor": "glimepiride=2 mg; metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Metformin 500mg (Sustained Release), Glimepiride 2mg and Pioglitazone 15mg Tablets"
+   ]
+  },
+  {
+   "ban": "Glimepiride 1mg/2mg + Pioglitazone 15mg/15mg + Metformin 850mg/850mg",
+   "notification": "S.O. 4472(E) 07.09.2018",
+   "descriptor": "glimepiride=2 mg; metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Metformin 500mg (Sustained Release), Glimepiride 2mg and Pioglitazone 15mg Tablets"
+   ]
+  },
+  {
+   "ban": "Metformin 1000/1000/500/500mg + Pioglitazone 7.5/7.5/7.5/7.5mg + Glimepiride 1/2/1/2mg",
+   "notification": "S.O. 4467(E) 07.09.2018",
+   "descriptor": "glimepiride=2 mg; metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Metformin 500mg (Sustained Release), Glimepiride 2mg and Pioglitazone 15mg Tablets"
+   ]
+  },
+  {
+   "ban": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "notification": "S.O. 4473(E) 07.09.2018",
+   "descriptor": "glimepiride=2 mg; metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Metformin 500mg (Sustained Release), Glimepiride 2mg and Pioglitazone 15mg Tablets"
+   ]
+  },
+  {
+   "ban": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride1mg",
+   "notification": "S.O. 4474(E) 07.09.2018",
+   "descriptor": "glimepiride=2 mg; metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Metformin 500mg (Sustained Release), Glimepiride 2mg and Pioglitazone 15mg Tablets"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nimeron P 50mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nimeron P 50mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=50 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nimeron P 50mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Metmin PG 30mg/500mg Tablet",
+    "Pioglit MF Forte 30 mg/500 mg Tablet",
+    "Glita M 30 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Metmin PG 30mg/500mg Tablet",
+    "Pioglit MF Forte 30 mg/500 mg Tablet",
+    "Glita M 30 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=30 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Metmin PG 30mg/500mg Tablet",
+    "Pioglit MF Forte 30 mg/500 mg Tablet",
+    "Glita M 30 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=50 mg; paracetamol=125 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Bestogesic Kid 50 mg/125 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Chlopheniramine Maleate + Codeine Syrup",
+   "notification": "S.O. 2398(E) 02.06.2023",
+   "descriptor": "chlorpheniramine maleate=2 mg; codeine=10 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Cocoryl 2mg/10mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 6,
+   "examples": [
+    "Mefomin P 15mg/500mg Tablet SR",
+    "Glyciphage P 15 mg/500 mg Tablet SR",
+    "Mysensi M 15mg/500mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 6,
+   "examples": [
+    "Mefomin P 15mg/500mg Tablet SR",
+    "Glyciphage P 15 mg/500 mg Tablet SR",
+    "Mysensi M 15mg/500mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 6,
+   "examples": [
+    "Mefomin P 15mg/500mg Tablet SR",
+    "Glyciphage P 15 mg/500 mg Tablet SR",
+    "Mysensi M 15mg/500mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Norfloxacin + Tinidazole (with Betacyclodextrin) Eye ointment",
+   "notification": "S.O. 3378(E) 02.08.2024",
+   "descriptor": "norfloxacin=400 mg; tinidazole=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nor Metrogyl TZ 400mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=8 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Dolentia MR 8 mg/50 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=500 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Acedol-P 500mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=500 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Acedol-P 500mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=500 mg; paracetamol=100 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Acedol-P 500mg/100mg Tablet"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=500 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 5,
+   "examples": [
+    "Mefen Forte 500mg/500mg Tablet",
+    "Fen Forte 500mg/500mg Tablet",
+    "Dysmen Forte 500 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Nimic Plus 100mg/350mg Tablet",
+    "Nimoril Plus 100mg/350mg Tablet",
+    "Nimef P 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Nimic Plus 100mg/350mg Tablet",
+    "Nimoril Plus 100mg/350mg Tablet",
+    "Nimef P 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Nimic Plus 100mg/350mg Tablet",
+    "Nimoril Plus 100mg/350mg Tablet",
+    "Nimef P 100mg/350mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=25 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Diclonova P 25 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=800 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glim Forte 80mg/800mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=800 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glim Forte 80mg/800mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac sodium=50 mg; thiocolchicoside=8 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Diclofenac Sodium 50mg and Thiocolchicoside 8mg Tablets"
+   ]
+  },
+  {
+   "ban": "Camylofin Dihydrochloride 25 mg + Paracetamol 300mg",
+   "notification": "S.O. 3412(E) 02.08.2024",
+   "descriptor": "camylofin=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Listaspas 50mg/325mg Tablet",
+    "Camyfyl Plus 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | tablet | immediate",
+   "products": 5,
+   "examples": [
+    "Ornidox 50 mg/125 mg Tablet",
+    "Biotic OZ 50mg/125mg Tablet",
+    "Shortcut 50 mg/125 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | tablet | immediate",
+   "products": 5,
+   "examples": [
+    "Ornidox 50 mg/125 mg Tablet",
+    "Biotic OZ 50mg/125mg Tablet",
+    "Shortcut 50 mg/125 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=10 mg; paracetamol=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Lytix DP 10 mg/15 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Doloserch 100mg/375mg Tablet",
+    "Tempsol N 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Doloserch 100mg/375mg Tablet",
+    "Tempsol N 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Doloserch 100mg/375mg Tablet",
+    "Tempsol N 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=10 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Bidandip D 50mg/10mg Tablet",
+    "Dicloton S 50mg/10mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 438,
+   "examples": [
+    "Zox NP 100mg/500mg Tablet",
+    "Sapnim Plus 100mg/500mg Tablet",
+    "Alide 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 438,
+   "examples": [
+    "Zox NP 100mg/500mg Tablet",
+    "Sapnim Plus 100mg/500mg Tablet",
+    "Alide 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 438,
+   "examples": [
+    "Zox NP 100mg/500mg Tablet",
+    "Sapnim Plus 100mg/500mg Tablet",
+    "Alide 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=100 mg; ornidazole=250 mg | tablet | immediate",
+   "products": 4,
+   "examples": [
+    "Osum OZ H 100mg/250mg Tablet",
+    "Floxant OZ 100mg/250mg Tablet",
+    "Mflox OZ H 100mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=100 mg; ornidazole=250 mg | tablet | immediate",
+   "products": 4,
+   "examples": [
+    "Osum OZ H 100mg/250mg Tablet",
+    "Floxant OZ 100mg/250mg Tablet",
+    "Mflox OZ H 100mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Appella 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Appella 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Appella 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=40 mg; metformin=500 mg | tablet | sustained",
+   "products": 2,
+   "examples": [
+    "Avazide MF 40mg/500mg Tablet SR",
+    "Glycozide M 40mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=40 mg; metformin=500 mg | tablet | sustained",
+   "products": 2,
+   "examples": [
+    "Avazide MF 40mg/500mg Tablet SR",
+    "Glycozide M 40mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=4 mg | tablet | sustained",
+   "products": 3,
+   "examples": [
+    "Divon MR 4mg/50mg Tablet",
+    "Goldpar Mr 4mg/50mg Tablet",
+    "Volitra MR 4mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=30 mg; metformin=500 mg | tablet | sustained",
+   "products": 7,
+   "examples": [
+    "Flisur 30mg/500mg Tablet ER",
+    "Loyzide M 30mg/500mg Tablet XR",
+    "Glychek-M OD 30mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=30 mg; metformin=500 mg | tablet | sustained",
+   "products": 7,
+   "examples": [
+    "Flisur 30mg/500mg Tablet ER",
+    "Loyzide M 30mg/500mg Tablet XR",
+    "Glychek-M OD 30mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=125 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nacstar P 50mg/125mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=400 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Ibusaan 400 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac sodium=50 mg; thiocolchicoside=4 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Diclofenac Sodium 50mg and Thiocolchicoside 4mg Tablets"
+   ]
+  },
+  {
+   "ban": "Glipizide2.5mg + Metformin 400mg",
+   "notification": "S.O. 4480(E) 07.09.2018",
+   "descriptor": "glipizide=5 mg; metformin=800 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Bigunyl 5mg/800mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=350 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Dicloplus 50 mg/350 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=500 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Glymin G 60mg/500mg Tablet",
+    "Claglid Met 60mg/500mg Tablet",
+    "Glicastar-M 60/500 Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=500 mg | tablet | immediate",
+   "products": 13,
+   "examples": [
+    "Glymin G 60mg/500mg Tablet",
+    "Claglid Met 60mg/500mg Tablet",
+    "Glicastar-M 60/500 Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | capsule | immediate",
+   "products": 3,
+   "examples": [
+    "Chymotin AP 100mg/325mg Capsule",
+    "Chymotin Forte 100mg/325mg Capsule",
+    "Tryvive AP 100mg/325mg Capsule"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | capsule | immediate",
+   "products": 3,
+   "examples": [
+    "Chymotin AP 100mg/325mg Capsule",
+    "Chymotin Forte 100mg/325mg Capsule",
+    "Tryvive AP 100mg/325mg Capsule"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=325 mg | capsule | immediate",
+   "products": 3,
+   "examples": [
+    "Chymotin AP 100mg/325mg Capsule",
+    "Chymotin Forte 100mg/325mg Capsule",
+    "Tryvive AP 100mg/325mg Capsule"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=8 mg | tablet | immediate",
+   "products": 5,
+   "examples": [
+    "Myoside Plus 8mg/50mg Tablet",
+    "Thiorelif 8mg/50mg Tablet",
+    "Thiofenac 8mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 30,
+   "examples": [
+    "Diazone MF 15mg/500mg Tablet",
+    "Insujet MF 15mg/500mg Tablet",
+    "Lita M 15mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 30,
+   "examples": [
+    "Diazone MF 15mg/500mg Tablet",
+    "Insujet MF 15mg/500mg Tablet",
+    "Lita M 15mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=500 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 30,
+   "examples": [
+    "Diazone MF 15mg/500mg Tablet",
+    "Insujet MF 15mg/500mg Tablet",
+    "Lita M 15mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=200 mg; glucosamine=250 mg | capsule | immediate",
+   "products": 2,
+   "examples": [
+    "Recartix 250mg/200mg Capsule",
+    "Arthocare 250mg/200mg Capsule"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=250 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 6,
+   "examples": [
+    "LENAGESIC 250MG/500MG TABLET",
+    "Mefdel P 250mg/500mg Tablet",
+    "Mepar 250mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=500 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Rid DC 500 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=400 mg; glucosamine sulphate=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Glucosamine Sulphate 500mg and Chondroitin 400mg Tablets"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "ASR P 50mg/500mg Tablet",
+    "Acred Plus 50mg/500mg Tablet",
+    "Zacpar 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "ASR P 50mg/500mg Tablet",
+    "Acred Plus 50mg/500mg Tablet",
+    "Zacpar 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "ASR P 50mg/500mg Tablet",
+    "Acred Plus 50mg/500mg Tablet",
+    "Zacpar 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E) 07.09.2018",
+   "descriptor": "cilnidipine=10 mg; metoprolol succinate=25 mg | tablet | immediate",
+   "products": 8,
+   "examples": [
+    "Cilory M 10mg/25mg Tablet",
+    "Metofid CN 10mg/25mg Tablet",
+    "Cilnione M 10mg/25mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Cetanim JR 50mg/250mg Tablet",
+    "Pnt JR 50mg/250mg Tablet",
+    "Lotherma N 50mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Cetanim JR 50mg/250mg Tablet",
+    "Pnt JR 50mg/250mg Tablet",
+    "Lotherma N 50mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=50 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Cetanim JR 50mg/250mg Tablet",
+    "Pnt JR 50mg/250mg Tablet",
+    "Lotherma N 50mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "XL 200mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "XL 200mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glipizide2.5mg + Metformin 400mg",
+   "notification": "S.O. 4480(E) 07.09.2018",
+   "descriptor": "glipizide=2.5 mg; metformin=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Bimode-M 2.5mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Mysensi M Forte 15mg/1000mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Mysensi M Forte 15mg/1000mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Mysensi M Forte 15mg/1000mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Rexdase AP 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Rexdase AP 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=375 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Rexdase AP 100mg/375mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1330,
+   "examples": [
+    "Colcin OZ 200mg/500mg Tablet",
+    "Ofee OZ 200mg/500mg Tablet",
+    "Cozan O 200 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1330,
+   "examples": [
+    "Colcin OZ 200mg/500mg Tablet",
+    "Ofee OZ 200mg/500mg Tablet",
+    "Cozan O 200 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=650 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Unidic A 100 mg/650 mg Tablet",
+    "Alonac P 100mg/650mg Tablet",
+    "Doloral P 100 mg/650 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=650 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Unidic A 100 mg/650 mg Tablet",
+    "Alonac P 100mg/650mg Tablet",
+    "Doloral P 100 mg/650 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=650 mg | tablet | immediate",
+   "products": 12,
+   "examples": [
+    "Unidic A 100 mg/650 mg Tablet",
+    "Alonac P 100mg/650mg Tablet",
+    "Doloral P 100 mg/650 mg Tablet"
+   ]
+  },
+  {
+   "ban": "L-5-Methyl tera hydrofolate calcium + Escitalopram",
+   "notification": "S.O. 4456(E) 07.09.2018",
+   "descriptor": "escitalopram oxalate=10 mg; l methyl folate=7.5 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Escepam Lmf 10mg/7.5mg Tablet",
+    "Escirise Lmf 10mg/7.5mg Tablet",
+    "Remfolet Plus 10mg/7.5mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=50 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Biofast-OZ 200mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=50 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Biofast-OZ 200mg/50mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=200 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Stanflox OZ 200 mg/200 mg Tablet",
+    "Office OZ 200mg/200mg Tablet",
+    "Ravoxacin OZ 200mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=200 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Stanflox OZ 200 mg/200 mg Tablet",
+    "Office OZ 200mg/200mg Tablet",
+    "Ravoxacin OZ 200mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Chlorpheniramine maleate",
+   "notification": "S.O. 4537(E) 07.09.2018",
+   "descriptor": "chlorpheniramine maleate=30 mg; dextromethorphan hydrobromide=4 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Solvin 30mg/4mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=400 mg; glucosamine=750 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Jointace Forte 750mg/400mg Tablet",
+    "Cartiliv Forte 750mg/400mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=500 mg | tablet | sustained",
+   "products": 15,
+   "examples": [
+    "Glymade M 60mg/500mg Tablet XR",
+    "Xzid M 60mg/500mg Tablet ER",
+    "Diamicron XR Mex 60/500 Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=60 mg; metformin=500 mg | tablet | sustained",
+   "products": 15,
+   "examples": [
+    "Glymade M 60mg/500mg Tablet XR",
+    "Xzid M 60mg/500mg Tablet ER",
+    "Diamicron XR Mex 60/500 Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=325 mg | tablet | sustained",
+   "products": 6,
+   "examples": [
+    "Trymexa XL 50mg/325mg Tablet",
+    "Diloris XL 50mg/325mg Tablet",
+    "Diczom XL 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Norfloxacin + Tinidazole (with Betacyclodextrin) Eye ointment",
+   "notification": "S.O. 3378(E) 02.08.2024",
+   "descriptor": "norfloxacin=400 mg; tinidazole=600 mg | tablet | immediate",
+   "products": 166,
+   "examples": [
+    "Matrix 400 mg/600 mg Tablet",
+    "Fulstop 400 mg/600 mg Tablet",
+    "Norfored T 400mg/600mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=30 mg; metformin=500 mg | tablet | immediate",
+   "products": 9,
+   "examples": [
+    "Glyciday M 30mg/500mg Tablet",
+    "Zilmet 30mg/500mg Tablet",
+    "Exermet GZ 30mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=30 mg; metformin=500 mg | tablet | immediate",
+   "products": 9,
+   "examples": [
+    "Glyciday M 30mg/500mg Tablet",
+    "Zilmet 30mg/500mg Tablet",
+    "Exermet GZ 30mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=400 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Floxed OZ 400mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=400 mg; ornidazole=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Floxed OZ 400mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac sodium + Thiocolchicoside Injection",
+   "notification": "S.O. 3418(E) 02.08.2024",
+   "descriptor": "diclofenac=50 mg; thiocolchicoside=8 mg | capsule | immediate",
+   "products": 4,
+   "examples": [
+    "Flexivel D 8 mg/50 mg Capsule",
+    "Diclosung T 8mg/50mg Capsule",
+    "Thiodic 8 mg/50 mg Capsule"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=625 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Fevalik Plus 50mg/625mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Myorate SP 100mg/15mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Myorate SP 100mg/15mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Myorate SP 100mg/15mg Tablet"
+   ]
+  },
+  {
+   "ban": "Chlopheniramine Maleate + Codeine Syrup",
+   "notification": "S.O. 2398(E) 02.06.2023",
+   "descriptor": "chlorpheniramine maleate=4 mg; codeine=10 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "XL 80 4 mg/10 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=400 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Vioflox OZ 200mg/400mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=400 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Vioflox OZ 200mg/400mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Sparnim MR 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Sparnim MR 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | sustained",
+   "products": 1,
+   "examples": [
+    "Sparnim MR 100mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | syrup | immediate",
+   "products": 4,
+   "examples": [
+    "Aloo 50mg/5ml/125mg/5ml Syrup",
+    "Titanic Plus Kid 50mg/5ml/125mg/5ml Syrup",
+    "Aceclomac Plus 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | syrup | immediate",
+   "products": 4,
+   "examples": [
+    "Aloo 50mg/5ml/125mg/5ml Syrup",
+    "Titanic Plus Kid 50mg/5ml/125mg/5ml Syrup",
+    "Aceclomac Plus 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=10 mg/ml; paracetamol=25 mg/ml | syrup | immediate",
+   "products": 4,
+   "examples": [
+    "Aloo 50mg/5ml/125mg/5ml Syrup",
+    "Titanic Plus Kid 50mg/5ml/125mg/5ml Syrup",
+    "Aceclomac Plus 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E) 07.09.2018",
+   "descriptor": "cilnidipine=20 mg; metoprolol succinate=50 mg | tablet | sustained",
+   "products": 2,
+   "examples": [
+    "Cilamet XL 20/50 Tablet ER",
+    "Cilamet XL 20/50"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | tablet | immediate",
+   "products": 220,
+   "examples": [
+    "Glamit 80mg/500mg Tablet",
+    "Glyfine M 80mg/500mg Tablet",
+    "Dinformin 80mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | tablet | immediate",
+   "products": 220,
+   "examples": [
+    "Glamit 80mg/500mg Tablet",
+    "Glyfine M 80mg/500mg Tablet",
+    "Dinformin 80mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Metformin 500mg/500mg + Gliclazide SR30mg/60mg + Pioglitazone7.5mg/7.5mg",
+   "notification": "S.O. 4475(E) 07.09.2018",
+   "descriptor": "gliclazide; metformin; pioglitazone=TOTAL 500 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Gliclazide + Pioglitazone + Metformin Tablet (30/15/500 Mg)",
+    "Gliclazide + Pioglitazone + Metformin Tablet (60/15/500 Mg)"
+   ]
+  },
+  {
+   "ban": "Aloe + Vitamin E Soap",
+   "notification": "S.O. 3307(E) 02.08.2024",
+   "descriptor": "aloe vera=10 % w/w; vitamin e moisturising=1 % w/w | cream | immediate",
+   "products": 1,
+   "examples": [
+    "Aloe Vera 10% W/W and Vitamin E 1% W/W Moisturising Cream"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=50 mg; paracetamol=125 mg | tablet | dispersible",
+   "products": 1,
+   "examples": [
+    "Meftagesic P 50mg/125mg Tablet DT"
+   ]
+  },
+  {
+   "ban": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E) 07.09.2018",
+   "descriptor": "cilnidipine=10 mg; metoprolol succinate=25 mg | tablet | sustained",
+   "products": 9,
+   "examples": [
+    "Celavi M 10/25 Tablet PR",
+    "Cinod Beta 10/25 Tablet ER",
+    "Cilacar-M 10/25 Tablet ER"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=200 mg; paracetamol=400 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Vovimol 200 mg/400 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | infusion | immediate",
+   "products": 25,
+   "examples": [
+    "Ofcard OZ 200mg/500mg Infusion",
+    "Ofawin OZ 200mg/500mg Infusion",
+    "O Duo 200mg/500mg Infusion"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | infusion | immediate",
+   "products": 25,
+   "examples": [
+    "Ofcard OZ 200mg/500mg Infusion",
+    "Ofawin OZ 200mg/500mg Infusion",
+    "O Duo 200mg/500mg Infusion"
+   ]
+  },
+  {
+   "ban": "Cilnidipine + metoprolol succinate + metoprolol tartrate",
+   "notification": "S.O. 4450(E) 07.09.2018",
+   "descriptor": "cilnidipine=10 mg; metoprolol succinate=50 mg | tablet | sustained",
+   "products": 10,
+   "examples": [
+    "Cilidin M 10mg/50mg Tablet ER",
+    "Cilamet XL 10/50 Tablet ER",
+    "Metcross LN 10mg/50mg Tablet ER"
+   ]
+  },
+  {
+   "ban": "Gliclazide 80mg + Metformin 325 mg",
+   "notification": "S.O. 4468(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | tablet | sustained",
+   "products": 11,
+   "examples": [
+    "Xzid M 80mg/500mg Tablet XR",
+    "Sucrazide MF 80mg/500mg Tablet SR",
+    "Vasogliz M Plus 80mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Gliclazide 40mg + Metformin 400mg",
+   "notification": "S.O. 4682(E) 07.09.2018",
+   "descriptor": "gliclazide=80 mg; metformin=500 mg | tablet | sustained",
+   "products": 11,
+   "examples": [
+    "Xzid M 80mg/500mg Tablet XR",
+    "Sucrazide MF 80mg/500mg Tablet SR",
+    "Vasogliz M Plus 80mg/500mg Tablet SR"
+   ]
+  },
+  {
+   "ban": "Metformin ER + Gliclazide MR + Voglibose",
+   "notification": "S.O. 4482(E) 07.09.2018",
+   "descriptor": "gliclazide; metformin; voglibose=TOTAL 80 mg | tablet | immediate",
+   "products": 2,
+   "examples": [
+    "Voglibose + Metformin + Gliclazide Tablet (0.2/500/80 Mg)",
+    "Voglibose + Metformin + Gliclazide Tablet (0.3/500/80 Mg)"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Fern 50 mg/125 mg Capsule"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=50 mg; ornidazole=125 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Fern 50 mg/125 mg Capsule"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | capsule | immediate",
+   "products": 5,
+   "examples": [
+    "Offilox Plus 200mg/500mg Capsule",
+    "Boldi 200 mg/500 mg Capsule",
+    "Idometrin 200 mg/500 mg Capsule"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=200 mg; ornidazole=500 mg | capsule | immediate",
+   "products": 5,
+   "examples": [
+    "Offilox Plus 200mg/500mg Capsule",
+    "Boldi 200 mg/500 mg Capsule",
+    "Idometrin 200 mg/500 mg Capsule"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=200 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Inclo P 100mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=200 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Inclo P 100mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=200 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Inclo P 100mg/200mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 7.5/7.5mg + Metformin 500/1000mg",
+   "notification": "S.O. 4470(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Piozar MF Forte 15mg/1000mg Tablet"
+   ]
+  },
+  {
+   "ban": "Pioglitazone 15mg + Metformin 850mg",
+   "notification": "S.O. 4481(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Piozar MF Forte 15mg/1000mg Tablet"
+   ]
+  },
+  {
+   "ban": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "notification": "S.O. 4487(E) 07.09.2018",
+   "descriptor": "metformin=1000 mg; pioglitazone=15 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Piozar MF Forte 15mg/1000mg Tablet"
+   ]
+  },
+  {
+   "ban": "Norfloxacin + Tinidazole (with Betacyclodextrin) Eye ointment",
+   "notification": "S.O. 3378(E) 02.08.2024",
+   "descriptor": "norfloxacin=400 mg; tinidazole=600 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Utinox T 400mg/600mg Capsule"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 3,
+   "examples": [
+    "Diclozak P 100mg/325mg Tablet",
+    "Nudiclo Plus 100mg/325mg Tablet",
+    "Diflex 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=500 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nano 500 mg/250 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=500 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nano 500 mg/250 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=500 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Nano 500 mg/250 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac sodium=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Diclofenac Sodium 50mg and Paracetamol 325mg Tablets IP"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Fonim-P 100mg/500mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Fonim-P 100mg/500mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Fonim-P 100mg/500mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=100 mg; paracetamol=400 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Xeroflam 100 mg/400 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | dispersible",
+   "products": 2,
+   "examples": [
+    "Acecan 100mg/500mg Tablet DT",
+    "Dinal-AP 100mg/500mg Tablet DT"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | dispersible",
+   "products": 2,
+   "examples": [
+    "Acecan 100mg/500mg Tablet DT",
+    "Dinal-AP 100mg/500mg Tablet DT"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | dispersible",
+   "products": 2,
+   "examples": [
+    "Acecan 100mg/500mg Tablet DT",
+    "Dinal-AP 100mg/500mg Tablet DT"
+   ]
+  },
+  {
+   "ban": "Flupirtine Maleate 400 mg + Paracetamol 325 mg tablet",
+   "notification": "S.O. 3423(E) 02.08.2024",
+   "descriptor": "flupirtine=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 27,
+   "examples": [
+    "Japiref Plus 100mg/325mg Tablet",
+    "Flupizest P 100mg/325mg Tablet",
+    "Flupilib P 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Glipizide2.5mg + Metformin 400mg",
+   "notification": "S.O. 4480(E) 07.09.2018",
+   "descriptor": "glipizide=5 mg; metformin=500 mg | tablet | immediate",
+   "products": 29,
+   "examples": [
+    "Bigan GP 5 mg/500 mg Tablet",
+    "Libiz M 5mg/500mg Tablet",
+    "Zidmin 5 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 2,
+   "examples": [
+    "Paralide 100mg/500mg Capsule",
+    "Arsulide Plus 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 2,
+   "examples": [
+    "Paralide 100mg/500mg Capsule",
+    "Arsulide Plus 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=500 mg | capsule | immediate",
+   "products": 2,
+   "examples": [
+    "Paralide 100mg/500mg Capsule",
+    "Arsulide Plus 100mg/500mg Capsule"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=500 mg; paracetamol=450 mg | tablet | immediate",
+   "products": 17,
+   "examples": [
+    "Mefecad Forte 500mg/450mg Tablet",
+    "Mefera 500 mg/450 mg Tablet",
+    "Mefaner Forte 500mg/450mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Nimac P 100mg/325mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Nimac P 100mg/325mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | dissolving",
+   "products": 1,
+   "examples": [
+    "Nimac P 100mg/325mg Tablet MD"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=10 mg/ml; paracetamol=25 mg/ml | syrup | immediate",
+   "products": 1,
+   "examples": [
+    "Mefentod P 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 578,
+   "examples": [
+    "Gramol P 100mg/500mg Tablet",
+    "Clobee-P 100mg/500mg Tablet",
+    "Zynac Plus 100 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 578,
+   "examples": [
+    "Gramol P 100mg/500mg Tablet",
+    "Clobee-P 100mg/500mg Tablet",
+    "Zynac Plus 100 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=100 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 578,
+   "examples": [
+    "Gramol P 100mg/500mg Tablet",
+    "Clobee-P 100mg/500mg Tablet",
+    "Zynac Plus 100 mg/500 mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 670,
+   "examples": [
+    "Nexovin P 100mg/325mg Tablet",
+    "ND Plus 100mg/325mg Tablet",
+    "Zumo 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 670,
+   "examples": [
+    "Nexovin P 100mg/325mg Tablet",
+    "ND Plus 100mg/325mg Tablet",
+    "Zumo 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 670,
+   "examples": [
+    "Nexovin P 100mg/325mg Tablet",
+    "ND Plus 100mg/325mg Tablet",
+    "Zumo 100mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "notification": "S.O. 4684(E) 07.09.2018",
+   "descriptor": "ofloxacin=10 mg/ml; ornidazole=25 mg/ml | syrup | immediate",
+   "products": 17,
+   "examples": [
+    "Oflotas-OZ 50mg/5ml/125mg/5ml Syrup",
+    "Flox PC OR 50mg/5ml/125mg/5ml Syrup",
+    "Ornidox 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Injection",
+   "notification": "S.O. 4703(E) 07.09.2018",
+   "descriptor": "ofloxacin=10 mg/ml; ornidazole=25 mg/ml | syrup | immediate",
+   "products": 17,
+   "examples": [
+    "Oflotas-OZ 50mg/5ml/125mg/5ml Syrup",
+    "Flox PC OR 50mg/5ml/125mg/5ml Syrup",
+    "Ornidox 50mg/5ml/125mg/5ml Syrup"
+   ]
+  },
+  {
+   "ban": "Mefenamic Acid + Paracetamol Injection",
+   "notification": "S.O. 3293(E) 02.08.2024",
+   "descriptor": "mefenamic acid=10 mg/ml; paracetamol=25 mg/ml | suspension | immediate",
+   "products": 3,
+   "examples": [
+    "Pararose M 50mg/5ml/125mg/5ml Suspension",
+    "Pacimol MF 50mg/125mg Oral Suspension",
+    "Mictal Plus 50mg/125mg Oral Suspension"
+   ]
+  },
+  {
+   "ban": "Diclofenac + Paracetamol injection",
+   "notification": "S.O. 4421(E) 07.09.2018",
+   "descriptor": "diclofenac=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 388,
+   "examples": [
+    "Medidol 50mg/325mg Tablet",
+    "Loosepain P 50mg/325mg Tablet",
+    "Demol P 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Flupirtine Maleate 400 mg + Paracetamol 325 mg tablet",
+   "notification": "S.O. 3423(E) 02.08.2024",
+   "descriptor": "flupirtine=100 mg; paracetamol=325 mg | capsule | immediate",
+   "products": 1,
+   "examples": [
+    "Exotin P 100mg/325mg Capsule"
+   ]
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride 410 mg + Chondroitin Sulphate 100 mg",
+   "notification": "S.O. 3424(E) 02.08.2024",
+   "descriptor": "chondroitin=400 mg; glucosamine=500 mg | tablet | immediate",
+   "products": 5,
+   "examples": [
+    "Osteocip 500 mg/400 mg Tablet",
+    "Orthofree 500mg/400mg Tablet",
+    "Glucosa C 500mg/400mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac (SR) + Paracetamol",
+   "notification": "S.O. 4420(E) 07.09.2018",
+   "descriptor": "aceclofenac=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Aero P 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "notification": "S.O. 3408(E) 02.08.2024",
+   "descriptor": "aceclofenac=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Aero P 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg tablet",
+   "notification": "S.O. 3409(E) 02.08.2024",
+   "descriptor": "aceclofenac=50 mg; paracetamol=325 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Aero P 50mg/325mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Exnim P 100mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=100 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Exnim P 100mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=100 mg; paracetamol=250 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Exnim P 100mg/250mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "notification": "S.O. 4393(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Anmol 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "notification": "S.O. 4413(E) 07.09.2018",
+   "descriptor": "nimesulide=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Anmol 50mg/500mg Tablet"
+   ]
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "notification": "S.O. 2394(E) 02.06.2023",
+   "descriptor": "nimesulide=50 mg; paracetamol=500 mg | tablet | immediate",
+   "products": 1,
+   "examples": [
+    "Anmol 50mg/500mg Tablet"
+   ]
+  }
+ ],
+ "missed": [
+  {
+   "ban": "Glucosamine +Methyl Sulfonyl Methane + Vitamin D3 + Manganese + Boron + Copper + Zinc",
+   "typed": "Glucosamine 100 mg + Methyl Sulfonyl Methane 100 mg + Vitamin D3 + Manganese 100 mg + Boron 100 mg + Copper 100 mg + Zinc 100 mg",
+   "notification": "S.O. 4404(E) 07.09.2018"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "typed": "Nimesulide 100 mg + Paracetamol 100 mg syrup",
+   "notification": "S.O. 4413(E) 07.09.2018"
+  },
+  {
+   "ban": "Atorvastatin + Vitamin D3 + Folic acid Vitamin B12+ Pyridoxine",
+   "typed": "Atorvastatin 100 mg + Vitamin D3 + Folic acid Vitamin B12 + Pyridoxine 100 mg",
+   "notification": "S.O. 4452(E) 07.09.2018"
+  },
+  {
+   "ban": "Chloramphenicol +Ofloxacin + Lignocaine + Glycerine and Propylene glycol",
+   "typed": "Chloramphenicol 100 mg + Ofloxacin 100 mg + Lignocaine 100 mg + Glycerine and Propylene glycol 100 mg",
+   "notification": "S.O. 4489(E) 07.09.2018"
+  },
+  {
+   "ban": "Beclomethasone + Clotrimazole + Chloramphenicol + Gentamycin + Lignocaine Ear drops",
+   "typed": "Beclomethasone 100 mg + Clotrimazole 100 mg + Chloramphenicol 100 mg + Gentamycin 100 mg + Lignocaine 100 mg",
+   "notification": "S.O. 4494(E) 07.09.2018"
+  },
+  {
+   "ban": "Mebeverine Hydrochloride & Inner HPMC capsule (Streptococcus Faecalis + Clostridium butyricum + Bacillus mesentricus + Lactic Acid Bacillus)",
+   "typed": "Mebeverine Hydrochloride 100 mg + Streptococcus Faecalis 100 mg + Clostridium butyricum 100 mg + Bacillus mesentricus 100 mg + Lactic Acid Bacillus 100 mg",
+   "notification": "S.O. 4516(E) 07.09.2018"
+  },
+  {
+   "ban": "Guaifenesin + Bromhexine + Chlorpheniramine + Phenylephrine + Paracetamol + Serratiopeptidase (as enteric coated granules) 10000 S P Units",
+   "typed": "Guaifenesin 100 mg + Bromhexine 100 mg + Chlorpheniramine 100 mg + Phenylephrine 100 mg + Paracetamol 100 mg + Serratiopeptidase  10000 S P Units gastro-resistant",
+   "notification": "S.O. 4654(E) 07.09.2018"
+  },
+  {
+   "ban": "Allantoin + Dimethieone + Urea + Propylene + Glycerin + Liquid paraffin",
+   "typed": "Allantoin 100 mg + Dimethieone 100 mg + Urea 100 mg + Propylene 100 mg + Glycerin 100 mg + Liquid paraffin 100 mg syrup",
+   "notification": "S.O. 4667(E) 07.09.2018"
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "typed": "Ofloxacin 100 mg + Ornidazole 100 mg syrup",
+   "notification": "S.O. 4684(E) 07.09.2018"
+  },
+  {
+   "ban": "Dried Aluminium Hydroxide Gel + Propantheline Bromide +Diazepam",
+   "typed": "Dried Aluminium Hydroxide Gel 100 mg + Propantheline Bromide 100 mg + Diazepam 100 mg cream",
+   "notification": "S.O. 4691(E) 07.09.2018"
+  },
+  {
+   "ban": "Ammonium Citrate + Vitamin B12 + Folic Acid + Zinc Sulphate",
+   "typed": "Ammonium Citrate 100 mg + Vitamin B12 + Folic Acid 100 mg + Zinc Sulphate 100 mg",
+   "notification": "S.O. 4695(E) 07.09.2018"
+  },
+  {
+   "ban": "Glucosamine + Calcium + Vitamin D3",
+   "typed": "Glucosamine 100 mg + Calcium 100 mg + Vitamin D3",
+   "notification": "S.O. 244(E) 11.01.2019"
+  },
+  {
+   "ban": "Chlopheniramine Maleate + Codeine Syrup",
+   "typed": "Chlopheniramine Maleate 100 mg + Codeine 100 mg syrup",
+   "notification": "S.O. 2398(E) 02.06.2023"
+  },
+  {
+   "ban": "Silymarin + Thiamine Mononitrate + Riboflavin + Pyridoxine HCl + Niacinamide + Calcium pantothenate + Vitamin B12",
+   "typed": "Silymarin 100 mg + Thiamine Mononitrate 100 mg + Riboflavin 100 mg + Pyridoxine HCl 100 mg + Niacinamide 100 mg + Calcium pantothenate 100 mg + Vitamin B12",
+   "notification": "S.O. 3296(E) 02.08.2024"
+  },
+  {
+   "ban": "Silymarin + Vitamin B6 + Vitamin B12 + Niacinamide + Folic acid + Tricholine Citrate",
+   "typed": "Silymarin 100 mg + Vitamin B6 + Vitamin B12 + Niacinamide 100 mg + Folic acid 100 mg + Tricholine Citrate 100 mg",
+   "notification": "S.O. 3298(E) 02.08.2024"
+  },
+  {
+   "ban": "Sodium Citrate + Citric Acid Monohydrate Flavored with Cardamom Oil, Caraway Oil, Cinnamon Oil, Clove Oil, Ginger Oil + Alcohol",
+   "typed": "Sodium Citrate 100 mg + Citric Acid Monohydrate Flavored with Cardamom Oil, Caraway Oil, Cinnamon Oil, Clove Oil, Ginger Oil 100 mg + Alcohol 100 mg",
+   "notification": "S.O. 3299(E) 02.08.2024"
+  },
+  {
+   "ban": "Menthol + Aloe vera Topical Spray",
+   "typed": "Menthol 100 mg + Aloe vera 100 mg",
+   "notification": "S.O. 3324(E) 02.08.2024"
+  },
+  {
+   "ban": "Menthol +Lignocaine HCl +Aloe vera gel +Clotrimazole +Diphenhydramine",
+   "typed": "Menthol 100 mg + Lignocaine HCl 100 mg + Aloe vera gel 100 mg + Clotrimazole 100 mg + Diphenhydramine 100 mg cream",
+   "notification": "S.O. 3325(E) 02.08.2024"
+  },
+  {
+   "ban": "Silver sulphadiazine +Chlorhexidine Gluconate solution +Allantoin + Aloe vera gel +Vitamin E acetate",
+   "typed": "Silver sulphadiazine 100 mg + Chlorhexidine Gluconate solution 100 mg + Allantoin 100 mg + Aloe vera gel 100 mg + Vitamin E acetate 100 mg cream",
+   "notification": "S.O. 3335(E) 02.08.2024"
+  },
+  {
+   "ban": "Tranexamic acid +Mefenamic acid + Vitamin K1",
+   "typed": "Tranexamic acid 100 mg + Mefenamic acid 100 mg + Vitamin K1",
+   "notification": "S.O. 3344(E) 02.08.2024"
+  },
+  {
+   "ban": "Norfloxacin + Tinidazole (with Betacyclodextrin) Eye ointment",
+   "typed": "Norfloxacin 100 mg + Tinidazole 100 mg cream",
+   "notification": "S.O. 3378(E) 02.08.2024"
+  },
+  {
+   "ban": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "typed": "Etofylline 100 mg + Theophylline anhydrous eq. to Theophylline hydrate 100 mg + Ambroxol HCl 100 mg",
+   "notification": "S.O. 3396(E) 02.08.2024"
+  },
+  {
+   "ban": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate+ Montelukast",
+   "typed": "Etofylline 100 mg + Theophylline anhydrous eq. to Theophylline hydrate 100 mg + Montelukast 100 mg",
+   "notification": "S.O. 3397(E) 02.08.2024"
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "typed": "Aceclofenac 50mg + Paracetamol 125mg syrup",
+   "notification": "S.O. 3408(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine sulphate potassium chloride+ Methyl Sulphonyl Methane (MSM) + Sodium Borate + Copper Sulphate pentahydrate+ Manganese Sulphate + Vitamin D3",
+   "typed": "Glucosamine sulphate potassium chloride 100 mg + Methyl Sulphonyl Methane 100 mg + Sodium Borate 100 mg + Copper Sulphate pentahydrate 100 mg + Manganese Sulphate 100 mg + Vitamin D3",
+   "notification": "S.O. 3425(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine sulphate + Chondroitin sulphate + Methylsulfonylmethane +Vitamin D3 + Vitamin E + Vitamin C + Selenium +Elemental Zinc +Elemental Manganese + Elemental Chromium + Elemental Copper +Elemental Boron",
+   "typed": "Glucosamine sulphate 100 mg + Chondroitin sulphate 100 mg + Methylsulfonylmethane 100 mg + Vitamin D3 + Vitamin E 100 mg + Vitamin C 100 mg + Selenium 100 mg + Elemental Zinc 100 mg + Elemental Manganese 100 mg + Elemental Chromium 100 mg + Elemental Copper 100 mg + Elemental Boron 100 mg",
+   "notification": "S.O. 3427(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine Sulphate + Vitamin E acetate + Calcium Pantothenate + Vitamin D3",
+   "typed": "Glucosamine Sulphate 100 mg + Vitamin E acetate 100 mg + Calcium Pantothenate 100 mg + Vitamin D3",
+   "notification": "S.O. 3429(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source (oyster shell) eq. to elemental calcium + Vitamin D3",
+   "typed": "Glucosamine Sulphate Potassium chloride 100 mg + Calcium Carbonate from an organic source  eq. to elemental calcium 100 mg + Vitamin D3",
+   "notification": "S.O. 3430(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine Sulphate Potassium chloride + Calcium carbonate + Methyl sulfonyl methane +Vit D3",
+   "typed": "Glucosamine Sulphate Potassium chloride 100 mg + Calcium carbonate 100 mg + Methyl sulfonyl methane 100 mg + Vit D3",
+   "notification": "S.O. 3433(E) 02.08.2024"
+  },
+  {
+   "ban": "Glucosamine Sulphate Potassium + Methyl sulphate Sodium+ Sulphonyl Methane +Chondroitin Sulphate Sodium+ Calcium Carbonate +Vitamin D3+Sodium Borate+ Cupric Oxide+ Colloidal Silicon Dioxide + Manganese Chloride",
+   "typed": "Glucosamine Sulphate Potassium 100 mg + Methyl sulphate Sodium 100 mg + Sulphonyl Methane 100 mg + Chondroitin Sulphate Sodium 100 mg + Calcium Carbonate 100 mg + Vitamin D3 + Sodium Borate 100 mg + Cupric Oxide 100 mg + Colloidal Silicon Dioxide 100 mg + Manganese Chloride 100 mg",
+   "notification": "S.O. 3434(E) 02.08.2024"
+  },
+  {
+   "ban": "Cefadroxyl + Probenecid",
+   "typed": "Cefadroxyl 100 mg + Probenecid 100 mg",
+   "notification": "S.O. 3082(E) 11.06.2026"
+  }
+ ],
+ "variantMissed": [
+  {
+   "ban": "Nimesulide + Diclofenac",
+   "typed": "Nimesulid 100 mg + Diclofenac 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Cetirizine +Caffeine",
+   "typed": "Nimesulid 100 mg + Cetirizine 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Tizanidine",
+   "typed": "Nimesulid 100 mg + Tizanidine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Serratiopeptidase",
+   "typed": "Nimesulid 100 mg + Serratiopeptidase 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Pitofenone + Fenpiverinium + Benzyl alcohol",
+   "typed": "Nimesulid 100 mg + Pitofenone 100 mg + Fenpiverinium 100 mg + Benzyl alcohol 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol injection",
+   "typed": "Nimesulid 100 mg + Paracetamol 100 mg injection"
+  },
+  {
+   "ban": "Paracetamol + Phenylephirine + Chlorpheniramine + Dextromethorphan + Caffeine",
+   "typed": "Paracetamol 100 mg + Phenylephirine 100 mg + Chlorphenamine 100 mg + Dextromethorphan 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Diclofenac + Paracetamol + Chlorpheniramine maleate + Magnesium trisillicate",
+   "typed": "Diclofenac 100 mg + Paracetamol 100 mg + Chlorphenamine maleate 100 mg + Magnesium trisillicate 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Dicyclomine",
+   "typed": "Nimesulid 100 mg + Dicyclomine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "typed": "Nimesulid 100 mg + Paracetamol 100 mg syrup"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol suspension",
+   "typed": "Nimesulide 100 mg + Acetaminophen 100 mg syrup"
+  },
+  {
+   "ban": "Chloramphenicol +Ofloxacin + Lignocaine + Glycerine and Propylene glycol",
+   "typed": "Chloramphenicol 100 mg + Ofloxacin IP 100 mg + Lignocaine 100 mg + Glycerine and Propylene glycol 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Loratadine + Phenylephrine + Ambroxol",
+   "typed": "Nimesulid 100 mg + Loratadine 100 mg + Phenylephrine 100 mg + Ambroxol 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Phenylephrine +Caffeine + Levocetirizine",
+   "typed": "Nimesulid 100 mg + Phenylephrine 100 mg + Caffeine 100 mg + Levocetirizine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol + Cetrizine + Phenylephrine",
+   "typed": "Nimesulid 100 mg + Paracetamol 100 mg + Cetrizine 100 mg + Phenylephrine 100 mg"
+  },
+  {
+   "ban": "Ambroxol + Guaiphenesin + Ammonium Chloride + Phenylephrine + Chlorpheniramine Maleate + Menthol",
+   "typed": "Ambroxol 100 mg + Guaiphenesin 100 mg + Ammonium Chloride 100 mg + Phenylephrine 100 mg + Chlorphenamine Maleate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Dextromethophen + Bromhexine + Chlorpheniramine maleate + Guaiphenesin",
+   "typed": "Dextromethophen 100 mg + Bromhexine 100 mg + Chlorphenamine maleate 100 mg + Guaiphenesin 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Chlorpheniramine maleate",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Chlorpheniramine maleate 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Chlorpheniramine maleate",
+   "typed": "Dextromethorphan 100 mg + Chlorpheniramine 100 mg + Chlorphenamine maleate 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Phenylephrine + Caffeine",
+   "typed": "Chlorphenamine 100 mg + Phenylephrine 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Codeine + Sodium citrate + Menthol syrup",
+   "typed": "Chlorphenamine 100 mg + Codeine 100 mg + Sodium citrate 100 mg + Menthol 100 mg syrup"
+  },
+  {
+   "ban": "Chlorpheniramine +Dextromethorphan +Phenylephrine +Paracetamol",
+   "typed": "Chlorphenamine 100 mg + Dextromethorphan 100 mg + Phenylephrine 100 mg + Paracetamol 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine+ Phenylephrine + Dextromethophan + Menthol",
+   "typed": "Chlorphenamine 100 mg + Phenylephrine 100 mg + Dextromethophan 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Guaiphenesin",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Guaiphenesin 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Dextromethorphan + Chlorpheniramine",
+   "typed": "Paracetamol 100 mg + Dextromethorphan 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Ambroxol + Guaifenesin + Phenylephrine + Chlorpheniramine",
+   "typed": "Dextromethorphan 100 mg + Ambroxol 100 mg + Guaifenesin 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Paracetamol + Levocetirizine + Phenylephrine + caffeine",
+   "typed": "Nimesulid 100 mg + Paracetamol 100 mg + Levocetirizine 100 mg + Phenylephrine 100 mg + caffeine 100 mg"
+  },
+  {
+   "ban": "Codeine + Chlorpheniramine + Alcohol syrup",
+   "typed": "Codeine 100 mg + Chlorphenamine 100 mg + Alcohol 100 mg syrup"
+  },
+  {
+   "ban": "Ethylmorphine + Noscapine + Chlorpheniramine Maleate",
+   "typed": "Ethylmorphine 100 mg + Noscapine 100 mg + Chlorphenamine Maleate 100 mg"
+  },
+  {
+   "ban": "Ambroxol + Guaifenesin + Phenylephrine + Chlorpheniramine",
+   "typed": "Ambroxol 100 mg + Guaifenesin 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Phenylephrine + Chlorpheniramine + Zinc Gluconate",
+   "typed": "Paracetamol 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg + Zinc Gluconate 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Ammonium Chloride +Sodium Chloride",
+   "typed": "Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Sodium Chloride 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Ammonium Chloride + Noscapine + Sodium Citrate",
+   "typed": "Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Noscapine 100 mg + Sodium Citrate 100 mg"
+  },
+  {
+   "ban": "Diethylcarbamazine + Chlorpheniramine +Guaifenesin",
+   "typed": "Diethylcarbamazine 100 mg + Chlorphenamine 100 mg + Guaifenesin 100 mg"
+  },
+  {
+   "ban": "Cetirizine + Nimesulide + Phenylephrine",
+   "typed": "Cetirizine 100 mg + Nimesulid 100 mg + Phenylephrine 100 mg"
+  },
+  {
+   "ban": "Acetaminophen + Guaifenesin + Dextromethorphan + Chlorpheniramine",
+   "typed": "Acetaminophen 100 mg + Guaifenesin 100 mg + Dextromethorphan 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Ammonium Chloride + Menthol",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Dextromethorphan + Guaifenesin + Phenylephrine",
+   "typed": "Chlorphenamine 100 mg + Dextromethorphan 100 mg + Guaifenesin 100 mg + Phenylephrine 100 mg"
+  },
+  {
+   "ban": "Caffeine + Paracetamol + Chlorpheniramine",
+   "typed": "Caffeine 100 mg + Paracetamol 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Terpin + Antimony Potassium Tartrate + Ammonium chloride + Sodium Citrate + Menthol",
+   "typed": "Chlorphenamine 100 mg + Terpin 100 mg + Antimony Potassium Tartrate 100 mg + Ammonium chloride 100 mg + Sodium Citrate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Codeine + Chlorpheniramine",
+   "typed": "Paracetamol 100 mg + Codeine 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Ammonium Chloride + Menthol",
+   "typed": "Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Phenylephrine + Bromhexine + Guaifenesin + Chlorpheniramine",
+   "typed": "Dextromethorphan 100 mg + Phenylephrine 100 mg + Bromhexine 100 mg + Guaifenesin 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Cetirizine +Phenylephrine",
+   "typed": "Nimesulid 100 mg + Cetirizine 100 mg + Phenylephrine 100 mg"
+  },
+  {
+   "ban": "Naphazoline + Chlorpheniramine+ Zinc Sulphate +Boric Acid + Sodium chloride + Chlorobutol",
+   "typed": "Naphazoline 100 mg + Chlorphenamine 100 mg + Zinc Sulphate 100 mg + Boric Acid 100 mg + Sodium chloride 100 mg + Chlorobutol 100 mg"
+  },
+  {
+   "ban": "Guaifenesin + Bromhexine + Chlorpheniramine + Paracetamol",
+   "typed": "Guaifenesin 100 mg + Bromhexine 100 mg + Chlorphenamine 100 mg + Paracetamol 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Ammonium Chloride + Chloroform + Menthol",
+   "typed": "Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Chloroform 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Cetirizine + Phenylephrine + Paracetamol + Caffeine + Nimesulide",
+   "typed": "Cetirizine 100 mg + Phenylephrine 100 mg + Paracetamol 100 mg + Caffeine 100 mg + Nimesulid 100 mg"
+  },
+  {
+   "ban": "Paracetamol +Chlorpheniramine + Ambroxol + Guaifenesin + Phenylephrine",
+   "typed": "Paracetamol 100 mg + Chlorphenamine 100 mg + Ambroxol 100 mg + Guaifenesin 100 mg + Phenylephrine 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Vasaka + Tolubalsam + Ammonium Chloride + Sodium Citrate + Menthol",
+   "typed": "Chlorphenamine 100 mg + Vasaka 100 mg + Tolubalsam 100 mg + Ammonium Chloride 100 mg + Sodium Citrate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Ambroxol + Ammonium Chloride + Chlorpheniramine + Menthol",
+   "typed": "Dextromethorphan 100 mg + Ambroxol 100 mg + Ammonium Chloride 100 mg + Chlorphenamine 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Vitamin C",
+   "typed": "Chlorphenamine 100 mg + Vitamin C 100 mg"
+  },
+  {
+   "ban": "Calcium Gluconate + Chlorpheniramine + Vitamin C",
+   "typed": "Calcium Gluconate 100 mg + Chlorphenamine 100 mg + Vitamin C 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Paracetamol+ Pseudoephedrine + Caffeine",
+   "typed": "Chlorphenamine 100 mg + Paracetamol 100 mg + Pseudoephedrine 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Guaifenesin + Bromhexine + Chlorpheniramine + Phenylephrine + Paracetamol + Serratiopeptidase (as enteric coated granules) 10000 S P Units",
+   "typed": "Guaifenesin 100 mg + Bromhexine 100 mg + Chlorphenamine 100 mg + Phenylephrine 100 mg + Paracetamol 100 mg + Serratiopeptidase  10000 S P Units gastro-resistant"
+  },
+  {
+   "ban": "Guaifenesin + Bromhexine + Chlorpheniramine + Phenylephrine + Paracetamol + Serratiopeptidase (as enteric coated granules) 10000 S P Units",
+   "typed": "Guaifenesin 100 mg + Bromhexine 100 mg + Chlorpheniramine 100 mg + Phenylephrine 100 mg + Acetaminophen 100 mg + Serratiopeptidase  10000 S P Units gastro-resistant"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Bromhexine",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Bromhexine 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Ammonium Chloride + Sodium Citrate +Menthol",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Ammonium Chloride 100 mg + Sodium Citrate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Ambroxol + Phenylephrine + Chlorpheniramine",
+   "typed": "Paracetamol 100 mg + Ambroxol 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg"
+  },
+  {
+   "ban": "Ofloxacin + Ornidazole Suspension",
+   "typed": "Ofloxacin IP 100 mg + Ornidazole 100 mg syrup"
+  },
+  {
+   "ban": "Bromhexine +Phenylephrine + Chlorpheniramine + Paracetamol",
+   "typed": "Bromhexine 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg + Paracetamol 100 mg"
+  },
+  {
+   "ban": "Phenylephrine + Chlorpheniramine + Paracetamol + Bromhexine + Caffeine",
+   "typed": "Phenylephrine 100 mg + Chlorphenamine 100 mg + Paracetamol 100 mg + Bromhexine 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Levocetrizine",
+   "typed": "Nimesulid 100 mg + Levocetrizine 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Diclofenac sodium + Magnesium Trisilicate + Chlorpheniramine Maleate",
+   "typed": "Paracetamol 100 mg + Diclofenac sodium 100 mg + Magnesium Trisilicate 100 mg + Chlorphenamine Maleate 100 mg"
+  },
+  {
+   "ban": "Ranitidine + Dicyclomine + Nimesulide",
+   "typed": "Ranitidine 100 mg + Dicyclomine 100 mg + Nimesulid 100 mg"
+  },
+  {
+   "ban": "Ibuprofen + Paracetamol+ Phenylephrine + Chlorpheniramine maleate",
+   "typed": "Ibuprofen 100 mg + Paracetamol 100 mg + Phenylephrine 100 mg + Chlorphenamine maleate 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Phenylephrine + Chlorpheniramine maleate + Caffeine",
+   "typed": "Nimesulid 100 mg + Phenylephrine 100 mg + Chlorpheniramine maleate 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Phenylephrine + Chlorpheniramine maleate + Caffeine",
+   "typed": "Nimesulide 100 mg + Phenylephrine 100 mg + Chlorphenamine maleate 100 mg + Caffeine 100 mg"
+  },
+  {
+   "ban": "Nimesulide + Pitofenone + Fenpiverinium Bromide",
+   "typed": "Nimesulid 100 mg + Pitofenone 100 mg + Fenpiverinium Bromide 100 mg"
+  },
+  {
+   "ban": "Nimesulide+ Pseudoephedrine + Cetirizine",
+   "typed": "Nimesulid 100 mg + Pseudoephedrine 100 mg + Cetirizine 100 mg"
+  },
+  {
+   "ban": "Nimesulide+ Paracetamol dispersible tablets",
+   "typed": "Nimesulid 100 mg + Paracetamol 100 mg dispersible"
+  },
+  {
+   "ban": "Chlorpheniramine maleate + Dextromethorphan + Guaiphenesin + Ammonium Chloride + Menthol",
+   "typed": "Chlorphenamine maleate 100 mg + Dextromethorphan 100 mg + Guaiphenesin 100 mg + Ammonium Chloride 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan + Chlorpheniramine + Guaiphenesin + Ammonium Chloride",
+   "typed": "Dextromethorphan 100 mg + Chlorphenamine 100 mg + Guaiphenesin 100 mg + Ammonium Chloride 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Bromhexine + Phenylephrine + Chlorpheniramine + Guaiphenesin",
+   "typed": "Paracetamol 100 mg + Bromhexine 100 mg + Phenylephrine 100 mg + Chlorphenamine 100 mg + Guaiphenesin 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine + Codeine Phosphate + Menthol Syrup",
+   "typed": "Chlorphenamine 100 mg + Codeine Phosphate 100 mg + Menthol 100 mg syrup"
+  },
+  {
+   "ban": "Ammonium Chloride + Sodium Citrate + Chlorpheniramine Maleate + Menthol (100mg + 40mg + 2.5mg + 0.9mg) , (125mg + 55mg + 4mg + 1mg) , (110mg + 46mg + 3mg + 0.9mg) & (130mg + 55mg + 3mg + 0.5mg) per 5ml syrup",
+   "typed": "Ammonium Chloride 100 mg + Sodium Citrate 100 mg + Chlorphenamine Maleate 100 mg + Menthol 100 mg syrup"
+  },
+  {
+   "ban": "Naphazoline HCl + Chlorpheniramine Maleate + Zinc Sulphate + Hydroxy Propyl Methyl Cellulose",
+   "typed": "Naphazoline HCl 100 mg + Chlorphenamine Maleate 100 mg + Zinc Sulphate 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine Maleate + Naphazoline HCl + Zinc Sulphate + Sodium Chloride + Hydroxy Propyl Methyl Cellulose",
+   "typed": "Chlorphenamine Maleate 100 mg + Naphazoline HCl 100 mg + Zinc Sulphate 100 mg + Sodium Chloride 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine Maleate + Naphazoline HCl + Hydroxy Propyl Methyl Cellulose",
+   "typed": "Chlorphenamine Maleate 100 mg + Naphazoline HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine Maleate + Sodium Chloride + Boric Acid + Tetrahydrozoline HCl",
+   "typed": "Chlorphenamine Maleate 100 mg + Sodium Chloride 100 mg + Boric Acid 100 mg + Tetrahydrozoline HCl 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine Maleate + Phenylephrine HCl + Antipyrine",
+   "typed": "Chlorphenamine Maleate 100 mg + Phenylephrine HCl 100 mg + Antipyrine 100 mg"
+  },
+  {
+   "ban": "Ketorolac Tromethamine + Chlorpheniramine Maleate + Phenylephrine HCl + Hydroxy Propyl Methyl Cellulose",
+   "typed": "Ketorolac Tromethamine 100 mg + Chlorphenamine Maleate 100 mg + Phenylephrine HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Zinc Sulphate + Boric Acid + Sodium Chloride+ Chlorpheniramine Maleate",
+   "typed": "Naphazoline HCl 100 mg + Zinc Sulphate 100 mg + Boric Acid 100 mg + Sodium Chloride 100 mg + Chlorphenamine Maleate 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate +Boric Acid + Sodium Chloride + Zinc Sulphate",
+   "typed": "Naphazoline HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg + Chlorphenamine Maleate 100 mg + Boric Acid 100 mg + Sodium Chloride 100 mg + Zinc Sulphate 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate +Boric Acid",
+   "typed": "Naphazoline HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg + Chlorphenamine Maleate 100 mg + Boric Acid 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Chlorpheniramine Maleate + Methyl Cellulose",
+   "typed": "Naphazoline HCl 100 mg + Chlorphenamine Maleate 100 mg + Methyl Cellulose 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Boric Acid+Menthol+Camphor +Methyl Cellulose + Chlorpheniramine Maleate + Zinc Sulphate + Sodium Chloride",
+   "typed": "Naphazoline HCl 100 mg + Boric Acid 100 mg + Menthol 100 mg + Camphor 100 mg + Methyl Cellulose 100 mg + Chlorphenamine Maleate 100 mg + Zinc Sulphate 100 mg + Sodium Chloride 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Phenylephrine HCl+ HPMC + Chlorpheniramine Maleate + Menthol+ Camphor",
+   "typed": "Naphazoline HCl 100 mg + Phenylephrine HCl 100 mg + HPMC 100 mg + Chlorphenamine Maleate 100 mg + Menthol 100 mg + Camphor 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate + Boric Acid + Sodium Chloride + Zinc Sulphate + Menthol + Camphor",
+   "typed": "Naphazoline HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg + Chlorphenamine Maleate 100 mg + Boric Acid 100 mg + Sodium Chloride 100 mg + Zinc Sulphate 100 mg + Menthol 100 mg + Camphor 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Hydroxy Propyl Methyl Cellulose + Chlorpheniramine Maleate + Boric Acid +Zinc Sulphate",
+   "typed": "Naphazoline HCl 100 mg + Hydroxy Propyl Methyl Cellulose 100 mg + Chlorphenamine Maleate 100 mg + Boric Acid 100 mg + Zinc Sulphate 100 mg"
+  },
+  {
+   "ban": "Naphazoline Nitrate + Chlorpheniramine Maleate + Phenylephrine HCl + Hydroxy Methyl Cellulose + Boric Acid+ Menthol+ Camphor",
+   "typed": "Naphazoline Nitrate 100 mg + Chlorphenamine Maleate 100 mg + Phenylephrine HCl 100 mg + Hydroxy Methyl Cellulose 100 mg + Boric Acid 100 mg + Menthol 100 mg + Camphor 100 mg"
+  },
+  {
+   "ban": "Naphazoline Nitrate + Chlorpheniramine Maleate + Zinc Sulphate + Boric Acid + Sodium Chloride",
+   "typed": "Naphazoline Nitrate 100 mg + Chlorphenamine Maleate 100 mg + Zinc Sulphate 100 mg + Boric Acid 100 mg + Sodium Chloride 100 mg"
+  },
+  {
+   "ban": "Naphazoline HCl + Chlorpheniramine Maleate + Phenylephrine HCl + Menthol + Camphor",
+   "typed": "Naphazoline HCl 100 mg + Chlorphenamine Maleate 100 mg + Phenylephrine HCl 100 mg + Menthol 100 mg + Camphor 100 mg"
+  },
+  {
+   "ban": "Sulphacetamide Sodium + Zinc Sulphate + Chlorpheniramine Maleate + Boric acid + Sodium Chloride",
+   "typed": "Sulphacetamide Sodium 100 mg + Zinc Sulphate 100 mg + Chlorphenamine Maleate 100 mg + Boric acid 100 mg + Sodium Chloride 100 mg"
+  },
+  {
+   "ban": "Diethylcarbamazine Citrate + Chlorpheniramine maleate",
+   "typed": "Diethylcarbamazine Citrate 100 mg + Chlorphenamine maleate 100 mg"
+  },
+  {
+   "ban": "Dextromethorphan Hydrobromide + Chlorpheniramine Maleate + Ammonium Chloride + Sodium Citrate + Menthol",
+   "typed": "Dextromethorphan Hydrobromide 100 mg + Chlorphenamine Maleate 100 mg + Ammonium Chloride 100 mg + Sodium Citrate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Terbutaline Sulphate + Bromhexine HCl + Chlorpheniramine Maleate",
+   "typed": "Terbutaline Sulphate 100 mg + Bromhexine HCl 100 mg + Chlorphenamine Maleate 100 mg"
+  },
+  {
+   "ban": "Chlorpheniramine Maleate + P.G Sulphonate + Ammonium Chloride + Sodium Citrate + Menthol",
+   "typed": "Chlorphenamine Maleate 100 mg + P.G Sulphonate 100 mg + Ammonium Chloride 100 mg + Sodium Citrate 100 mg + Menthol 100 mg"
+  },
+  {
+   "ban": "Paracetamol + Chlorpheniramine Maleate + Phenyl Propanolamine",
+   "typed": "Paracetamol 100 mg + Chlorphenamine Maleate 100 mg + Phenyl Propanolamine 100 mg"
+  },
+  {
+   "ban": "Trithioparamethoxyphenyl Propene + Chlorpheniramine Maleate",
+   "typed": "Trithioparamethoxyphenyl Propene 100 mg + Chlorphenamine Maleate 100 mg"
+  },
+  {
+   "ban": "Aceclofenac 50mg + Paracetamol 125mg oral liquid",
+   "typed": "Aceclofenac 50mg + Acetaminophen 125mg syrup"
+  }
+ ]
+}

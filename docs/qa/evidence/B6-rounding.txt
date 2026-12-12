@@ -1,0 +1,10 @@
+{
+ "n": 20649,
+ "pctOff1": 16,
+ "pctOff5": 0,
+ "pctOff10": 0,
+ "monthOff1": 0,
+ "sameShownButDifferent": 11,
+ "signFlip": 0
+}
+

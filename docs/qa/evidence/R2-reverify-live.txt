@@ -1,0 +1,8 @@
+F-11	STILL PRESENT	'पैन 40' first result: Febuxostat Tablets 40mg
+F-12	STILL PRESENT	'ORS' first result: Orsacot 6mg Tablet
+F-13	STILL PRESENT	'Relide' first result: Relidep 10mg Tablet
+F-14	STILL PRESENT	Hindi /check shows English: True
+F-15	STILL PRESENT	offline new search after 20 s: 'Search\nSearch a brand or a generic name\nSearch\n\nSearching…'
+F-21	STILL PRESENT	Dolo 650 mock offered for confirmation: False
+F-23	STILL PRESENT	CSP headers: 0
+F-19	STILL PRESENT	{'info': 0, 'low': 0, 'moderate': 4, 'high': 5, 'critical': 0, 'total': 9}

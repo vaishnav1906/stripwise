@@ -1,0 +1,53 @@
+PASS paracetamol                official none  app none
+PASS ibuprofen                  official H     app H
+PASS atorvastatin               official H     app H
+PASS rosuvastatin               official none  app none
+PASS metformin                  official G     app G
+PASS glimepiride                official H     app H
+PASS amlodipine                 official H     app H
+PASS telmisartan                official H     app H
+PASS metoprolol tartrate        official H     app H
+FAIL metoprolol succinate       official H     app none
+FAIL isosorbide mononitrate     official H     app none
+PASS pantoprazole               official H     app H
+PASS omeprazole                 official H     app H
+PASS rabeprazole                official H     app H
+PASS cetirizine                 official H     app H
+PASS levocetirizine             official H     app H
+PASS fexofenadine               official H     app H
+FAIL montelukast                official H     app none
+PASS azithromycin               official H     app H
+PASS amoxicillin                official H     app H
+PASS cefixime                   official H1    app H1
+PASS ciprofloxacin              official H     app H
+PASS levofloxacin               official H1    app H1
+PASS moxifloxacin               official H1    app H1
+PASS amikacin                   official H     app H
+PASS prednisolone               official H     app H
+PASS loteprednol                official H     app H
+PASS dexamethasone              official H     app H
+PASS timolol                    official H     app H
+PASS ketorolac                  official H     app H
+PASS alprazolam                 official H1    app H1
+PASS clonazepam                 official H     app H
+PASS tramadol                   official H1    app H1
+PASS zolpidem                   official H1    app H1
+PASS codeine                    official H1    app H1
+PASS pregabalin                 official H1*   app H1
+PASS levothyroxine              official none  app none
+PASS chlorpheniramine maleate   official G     app G
+PASS domperidone                official H     app H
+PASS ondansetron                official none  app none
+PASS diclofenac                 official H     app H
+38/41 agree (* pregabalin: H1 by G.S.R. 377(E) 2026, after the 2022 text)
+PASS timolol                              drops     expected exempt-H  app exempt-H  (Note 2: external, no antibiotic/steroid)
+FAIL loteprednol etabonate                drops     expected H         app exempt-H  (Note 2 carve-back (steroid eye drop) + Note 4)
+FAIL amikacin                             drops     expected H         app exempt-H  (Note 2 carve-back (antibiotic eye/ear drop))
+PASS moxifloxacin                         drops     expected H1        app H1        (named H1 (no external exemption in H1))
+FAIL mupirocin                            ointment  expected exempt-H  app H         (Note 2: skin antibiotic is external use, not eye/ear/nose)
+FAIL fusidic acid                         cream     expected exempt-H  app H         (Note 2: skin antibiotic)
+PASS clobetasol propionate                cream     expected H         app H         (Note 4: topical steroid)
+FAIL hydroquinone                         cream     expected H         app none      (Note 4: hydroquinone for topical use)
+PASS hydroquinone+tretinoin+mometasone    cream     expected H         app H         (Note 4)
+PASS diclofenac                           gel       expected exempt-H  app exempt-H  (Note 2)
+5/10 external-use cases agree

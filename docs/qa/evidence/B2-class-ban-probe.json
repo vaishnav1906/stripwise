@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "G.S.R. 377/498(E): flupentixol + melitracen": {
+   "groups": 4,
+   "products": 85
+  },
+  "G.S.R. 255(E): corticosteroid + any other drug (internal)": {
+   "groups": 17,
+   "products": 39
+  },
+  "G.S.R. 69(E): more than one antihistamine": {
+   "groups": 2,
+   "products": 26
+  },
+  "G.S.R. 170(E): haloperidol + anticholinergic": {
+   "groups": 3,
+   "products": 13
+  },
+  "G.S.R. 170(E): nalidixic acid + anti-amoebic": {
+   "groups": 1,
+   "products": 6
+  },
+  "G.S.R. 170(E): loperamide + furazolidone": {
+   "groups": 2,
+   "products": 2
+  },
+  "G.S.R. 814(E): pancreatin + other enzyme": {
+   "groups": 1,
+   "products": 1
+  },
+  "G.S.R. 290(E): bronchodilator + centrally acting antitussive and/or antihistamine": {
+   "groups": 1,
+   "products": 1
+  },
+  "G.S.R. 702(E): vitamin B1 + B6 + B12 (exactly)": {
+   "groups": 1,
+   "products": 1
+  },
+  "G.S.R. 578(E): tetracycline + vitamin C": {
+   "groups": 1,
+   "products": 1
+  },
+  "G.S.R. 731(E): antidiarrhoeal with kaolin/pectin/attapulgite/activated charcoal": {
+   "groups": 1,
+   "products": 1
+  }
+ },
+ "hits": {
+  "G.S.R. 255(E): corticosteroid + any other drug (internal)": [
+   {
+    "descriptor": "beclometasone=0.1 mg; salbutamol=0.2 mg | capsule | immediate",
+    "products": 2,
+    "examples": [
+     "Ibires B 200mcg/100mcg Nexcap",
+     "Vent Plus 200mcg/100mcg Easecaps"
+    ]
+   },
+   {
+    "descriptor": "budesonide=0.4 mg; formoterol=0.006 mg | capsule | immediate",
+    "products": 5,
+    "examples": [
+     "Ibinide 6mcg/400mcg Nexcap",
+     "Zivahale FB 6mcg/400mcg Capsule",
+     "Budevin F 6mcg/400mcg Divicap"
+    ]
+   },
+   {
+    "descriptor": "budesonide=0.2 mg; formoterol=0.012 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Zivahale FB Forte 12mcg/200mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "formoterol=0.006 mg; mometasone=0.4 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Velcera 6mcg/400mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "formoterol=0.006 mg; mometasone=0.2 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Velcera 6mcg/200mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.25 mg; formoterol=0.006 mg | capsule | immediate",
+    "products": 4,
+    "examples": [
+     "Unipuff FF 6mcg/250mcg Capsule",
+     "Avessa 6 mcg/250 mcg Capsule",
+     "Quikhale FF 6mcg/250mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "budesonide=0.2 mg; formoterol=0.006 mg | capsule | immediate",
+    "products": 4,
+    "examples": [
+     "Zivahale FB 6mcg/200mcg Capsule",
+     "Vent FB 6 mcg/200 mcg Capsule",
+     "Unipuff FB 6mcg/200mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "budesonide=0.1 mg; formoterol=0.006 mg | capsule | immediate",
+    "products": 3,
+    "examples": [
+     "Airtec FB 6mcg/100mcg Capsule",
+     "Vent FB 6 mcg/100 mcg Capsule",
+     "Budevin F 6mcg/100mcg Divicap"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.25 mg; salmeterol=0.05 mg | capsule | immediate",
+    "products": 3,
+    "examples": [
+     "Quikhale SF 50mcg/250mcg Capsule",
+     "Ibiflo-S 50mcg/250mcg Nexcap",
+     "Flutidin S 50mcg/250mcg Divicap"
+    ]
+   },
+   {
+    "descriptor": "budesonide=0.4 mg; formoterol=0.012 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Budetrol 12mcg/400mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.25 mg; formoterol=0.006 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Ibiflo 6mcg/250mcg Nexcap"
+    ]
+   },
+   {
+    "descriptor": "deflazacort=30 mg; tamsulosin=0.4 mg | tablet | immediate",
+    "products": 2,
+    "examples": [
+     "Tamcool Plus 0.4mg/30mg Tablet",
+     "Deflazacort 30mg and Tamsulosin 0.4mg Tablets"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.25 mg; salmeterol=50 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Unipuff SF 50mg/250mcg Capsule"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.1 mg; salmeterol=0.05 mg | capsule | immediate",
+    "products": 2,
+    "examples": [
+     "Flutrol 50mcg/100mcg Capsule",
+     "Combitide 50mcg/100mcg Octacap"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.25 mg; salmeterol=0.05 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Airtec SF 50mcg/250mcg Instacap"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.5 mg; salmeterol=0.05 mg | capsule | immediate",
+    "products": 6,
+    "examples": [
+     "Seretide 50mcg/500mcg Accuhaler",
+     "Vent SF 50 mcg/500 mcg Capsule",
+     "Ibiflo-S 50mcg/500mcg Nexcap"
+    ]
+   },
+   {
+    "descriptor": "fluticasone propionate=0.1 mg; formoterol=0.006 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Avessa 6mcg/100mcg Capsule"
+    ]
+   }
+  ],
+  "G.S.R. 170(E): haloperidol + anticholinergic": [
+   {
+    "descriptor": "haloperidol=5 mg; trihexyphenidyl=2 mg | tablet | immediate",
+    "products": 5,
+    "examples": [
+     "Haltix Forte 5mg/2mg Tablet",
+     "Benzydol 5 mg/2 mg Tablet",
+     "Cizoren Plus 5mg/2mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "haloperidol=10 mg; trihexyphenidyl=2 mg | tablet | immediate",
+    "products": 4,
+    "examples": [
+     "Hexidol Forte 10mg/2mg Tablet",
+     "Benzydol 10 mg/2 mg Tablet",
+     "Cizoren Plus 10mg/2mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "haloperidol=1.5 mg; trihexyphenidyl=2 mg | tablet | immediate",
+    "products": 4,
+    "examples": [
+     "Ziplan DS 1.5mg/2mg Tablet",
+     "Haltix 1.5mg/2mg Tablet",
+     "Benzydol 1.5 mg/2 mg Tablet"
+    ]
+   }
+  ],
+  "G.S.R. 814(E): pancreatin + other enzyme": [
+   {
+    "descriptor": "of lipase activity=4000 unit; of protease activity=15000 unit; pancreatin containing of amylase activity=170 mg; sodium tauroglycocholate digestive enzyme=65 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Pancreatin 170 mg (containing 15000 units of Amylase activity, 4000 units of Lipase activity, 15000 units of Protease activity) and Sodium Tauroglycocholate 65mg Digestive Enzyme Tablets"
+    ]
+   }
+  ],
+  "G.S.R. 170(E): loperamide + furazolidone": [
+   {
+    "descriptor": "furazolidone=100 mg; loperamide=1 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Neostep 1mg/100mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "furazolidone=100 mg; loperamide=2 mg | capsule | immediate",
+    "products": 1,
+    "examples": [
+     "Avistep 2mg/100mg Capsule"
+    ]
+   }
+  ],
+  "G.S.R. 290(E): bronchodilator + centrally acting antitussive and/or antihistamine": [
+   {
+    "descriptor": "chlorpheniramine maleate=2 mg; salbutamol=2 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Drkuff 2 mg/2 mg Tablet"
+    ]
+   }
+  ],
+  "G.S.R. 69(E): more than one antihistamine": [
+   {
+    "descriptor": "cinnarizine=20 mg; dimenhydrinate=40 mg | tablet | immediate",
+    "products": 25,
+    "examples": [
+     "Anset CD 20mg/40mg Tablet",
+     "Cimenza 20mg/40mg Tablet",
+     "VERTEASE 20MG/40MG TABLET"
+    ]
+   },
+   {
+    "descriptor": "cinnarizine=20 mg; dimenhydrinate=40 mg | tablet | dissolving",
+    "products": 1,
+    "examples": [
+     "Zekvert MD 20mg/40mg Tablet"
+    ]
+   }
+  ],
+  "G.S.R. 170(E): nalidixic acid + anti-amoebic": [
+   {
+    "descriptor": "metronidazole=200 mg; nalidixic acid=300 mg | tablet | immediate",
+    "products": 6,
+    "examples": [
+     "Abicon 300mg/200mg Tablet",
+     "Betadix 300mg/200mg Tablet",
+     "Sprot N 300 mg/200 mg Tablet"
+    ]
+   }
+  ],
+  "G.S.R. 702(E): vitamin B1 + B6 + B12 (exactly)": [
+   {
+    "descriptor": "cyanocobalamin=0.333333333 mg/ml; pyridoxine=100 mg; thiamine=100 mg | injection | immediate",
+    "products": 1,
+    "examples": [
+     "Thiamine 100mg, Pyridoxine Hydrochloride 100mg and Cyanocobalamin 1000mcg per 3 ml Injection"
+    ]
+   }
+  ],
+  "G.S.R. 578(E): tetracycline + vitamin C": [
+   {
+    "descriptor": "ascorbic acid=500 mg; doxycycline=100 mg | injection | immediate",
+    "products": 1,
+    "examples": [
+     "D Cycline 100mg/500mg Injection"
+    ]
+   }
+  ],
+  "G.S.R. 731(E): antidiarrhoeal with kaolin/pectin/attapulgite/activated charcoal": [
+   {
+    "descriptor": "activated charcoal=75 mg; fungal diastase=180 mg; papain=60 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Fungal Diastase 180mg, Papain 60mg and Activated Charcoal 75mg Tablets"
+    ]
+   }
+  ],
+  "G.S.R. 377/498(E): flupentixol + melitracen": [
+   {
+    "descriptor": "flupenthixol=50 mg; melitracen=10 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Anxifit AM 50mg/10mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "flupenthixol=5 mg; melitracen=1 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Quik IN 5mg/1mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "flupenthixol=0.5 mg; melitracen=10 mg | tablet | immediate",
+    "products": 82,
+    "examples": [
+     "Anxisure 0.5mg/10mg Tablet",
+     "Moody 0.5 mg/10 mg Tablet",
+     "Anxirance 0.5mg/10mg Tablet"
+    ]
+   },
+   {
+    "descriptor": "flupentixol=0.5 mg; melitracen=10 mg | tablet | immediate",
+    "products": 1,
+    "examples": [
+     "Flupentixol 0.5mg and Melitracen 10mg Tablets"
+    ]
+   }
+  ]
+ }
+}

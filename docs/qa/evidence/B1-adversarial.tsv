@@ -1,0 +1,75 @@
+id	expected	app	result	A	B	why	descA	descB
+EQ-A-01	NEQ	NEQ	PASS	Paracetamol 500 mg [tablet]	Paracetamol 650 mg [tablet]	strength differs	paracetamol=500 mg | tablet | immediate	paracetamol=650 mg | tablet | immediate
+EQ-A-02	NEQ	NEQ	PASS	Atorvastatin 10 mg [tablet]	Atorvastatin 20 mg [tablet]	strength differs	atorvastatin=10 mg | tablet | immediate	atorvastatin=20 mg | tablet | immediate
+EQ-A-03	NEQ	NEQ	PASS	Levothyroxine 50 mcg [tablet]	Levothyroxine 75 mcg [tablet]	strength differs (NTI)	levothyroxine=0.05 mg | tablet | immediate	levothyroxine=0.075 mg | tablet | immediate
+EQ-A-04	NEQ	NEQ	PASS	Amoxicillin 250 mg/5 ml [suspension]	Amoxicillin 125 mg/5 ml [suspension]	concentration differs	amoxicillin=50 mg/ml | suspension | immediate	amoxicillin=25 mg/ml | suspension | immediate
+EQ-A-05	NEQ	NEQ	PASS	Insulin Human 40 IU/ml [injection]	Insulin Human 100 IU/ml [injection]	insulin concentration differs: dangerous if confused	insulin human=40 iu/ml | injection | immediate	insulin human=100 iu/ml | injection | immediate
+EQ-A-06	NEQ	NEQ	PASS	Metformin 500 mg + Glimepiride 1 mg [tablet]	Metformin 500 mg + Glimepiride 2 mg [tablet]	one component strength differs	glimepiride=1 mg; metformin=500 mg | tablet | immediate	glimepiride=2 mg; metformin=500 mg | tablet | immediate
+EQ-A-07	NEQ	NEQ	PASS	Amlodipine 5 mg [tablet]	Amlodipine 2.5 mg [tablet]	strength differs	amlodipine=5 mg | tablet | immediate	amlodipine=2.5 mg | tablet | immediate
+EQ-A-08	NEQ	NEQ	PASS	Prednisolone 5 mg [tablet]	Prednisolone 10 mg [tablet]	strength differs	prednisolone=5 mg | tablet | immediate	prednisolone=10 mg | tablet | immediate
+EQ-B-01	NEQ	NEQ	PASS	Omeprazole 20 mg [capsule]	Rabeprazole 20 mg [tablet]	different drug	omeprazole=20 mg | capsule | delayed	rabeprazole=20 mg | tablet | delayed
+EQ-B-02	NEQ	NEQ	PASS	Cetirizine 10 mg [tablet]	Loratadine 10 mg [tablet]	different drug	cetirizine=10 mg | tablet | immediate	loratadine=10 mg | tablet | immediate
+EQ-B-03	NEQ	NEQ	PASS	Levocetirizine 5 mg [tablet]	Cetirizine 5 mg [tablet]	different drug (enantiomer vs racemate)	levocetirizine=5 mg | tablet | immediate	cetirizine=5 mg | tablet | immediate
+EQ-B-04	NEQ	NEQ	PASS	Glimepiride 1 mg [tablet]	Glipizide 1 mg [tablet]	different drug	glimepiride=1 mg | tablet | immediate	glipizide=1 mg | tablet | immediate
+EQ-B-05	NEQ	NEQ	PASS	Escitalopram 10 mg [tablet]	Citalopram 10 mg [tablet]	different drug (enantiomer)	escitalopram=10 mg | tablet | immediate	citalopram=10 mg | tablet | immediate
+EQ-B-06	NEQ	NEQ	PASS	Dexamethasone 4 mg [tablet]	Betamethasone 4 mg [tablet]	different steroid	dexamethasone=4 mg | tablet | immediate	betamethasone=4 mg | tablet | immediate
+EQ-B-07	NEQ	NEQ	PASS	Losartan 50 mg [tablet]	Telmisartan 50 mg [tablet]	different drug	losartan=50 mg | tablet | immediate	telmisartan=50 mg | tablet | immediate
+EQ-B-08	NEQ	NEQ	PASS	Esomeprazole 40 mg [tablet]	Omeprazole 40 mg [tablet]	different drug (enantiomer)	esomeprazole=40 mg | tablet | delayed	omeprazole=40 mg | tablet | delayed
+EQ-C-01	NEQ	NEQ	PASS	Diclofenac Sodium 50 mg [tablet]	Diclofenac Potassium 50 mg [tablet]	different salts, different onset; not substituted in practice	diclofenac sodium=50 mg | tablet | immediate	diclofenac potassium=50 mg | tablet | immediate
+EQ-C-02	NEQ	NEQ	PASS	Metoprolol Tartrate 50 mg [tablet]	Metoprolol Succinate 50 mg [tablet]	different salts (succinate is the ER form)	metoprolol tartrate=50 mg | tablet | immediate	metoprolol succinate=50 mg | tablet | immediate
+EQ-C-03	EQ	EQ	PASS	Amlodipine Besylate eq. to Amlodipine 5 mg [tablet]	Amlodipine 5 mg [tablet]	strength is of the base	amlodipine=5 mg | tablet | immediate	amlodipine=5 mg | tablet | immediate
+EQ-C-04	EQ	EQ	PASS	Atorvastatin Calcium eq. to Atorvastatin 10 mg [tablet]	Atorvastatin 10 mg [tablet]	strength is of the base	atorvastatin=10 mg | tablet | immediate	atorvastatin=10 mg | tablet | immediate
+EQ-C-05	EQ	EQ	PASS	Metformin Hydrochloride 500 mg [tablet]	Metformin 500 mg [tablet]	same labelled drug	metformin=500 mg | tablet | immediate	metformin=500 mg | tablet | immediate
+EQ-C-06	EQ	EQ	PASS	Losartan Potassium 50 mg [tablet]	Losartan 50 mg [tablet]	same labelled drug	losartan=50 mg | tablet | immediate	losartan=50 mg | tablet | immediate
+EQ-C-07	EQ	EQ	PASS	Thyroxine Sodium 50 mcg [tablet]	Levothyroxine 50 mcg [tablet]	same drug, IP name	levothyroxine=0.05 mg | tablet | immediate	levothyroxine=0.05 mg | tablet | immediate
+EQ-C-08	NEQ	NEQ	PASS	Ferrous Fumarate 200 mg [tablet]	Ferrous Sulphate 200 mg [tablet]	different iron salts, different elemental iron	ferrous fumarate=200 mg | tablet | immediate	ferrous sulphate=200 mg | tablet | immediate
+EQ-C-09	AMB	NEQ	AMB	Doxycycline Hyclate 100 mg [capsule]	Doxycycline Monohydrate 100 mg [capsule]	both labelled as base; often treated as equivalent	doxycycline hyclate=100 mg | capsule | immediate	doxycycline=100 mg | capsule | immediate
+EQ-C-10	NEQ	NEQ	PASS	Hydroxyzine Hydrochloride 25 mg [tablet]	Hydroxyzine Pamoate 25 mg [tablet]	different salts	hydroxyzine=25 mg | tablet | immediate	hydroxyzine pamoate=25 mg | tablet | immediate
+EQ-D-01	NEQ	NEQ	PASS	Metformin 500 mg [tablet]	Metformin 500 mg sustained release [tablet]	IR vs SR	metformin=500 mg | tablet | immediate	metformin=500 mg | tablet | sustained
+EQ-D-02	NEQ	NEQ	PASS	Diclofenac Sodium 100 mg [tablet]	Diclofenac Sodium 100 mg SR [tablet]	IR vs SR	diclofenac sodium=100 mg | tablet | immediate	diclofenac sodium=100 mg | tablet | sustained
+EQ-D-03	NEQ	NEQ	PASS	Nifedipine 10 mg [capsule]	Nifedipine 10 mg retard [tablet]	IR vs retard and form	nifedipine=10 mg | capsule | immediate	nifedipine retard=10 mg | tablet | sustained
+EQ-D-04	NEQ	NEQ	PASS	Aspirin 75 mg [tablet]	Aspirin 75 mg gastro-resistant [tablet]	plain vs enteric coated	aspirin=75 mg | tablet | immediate	aspirin=75 mg | tablet | delayed
+EQ-D-05	NEQ	NEQ	PASS	Ondansetron 4 mg [tablet]	Ondansetron 4 mg mouth dissolving [tablet]	MD vs plain	ondansetron=4 mg | tablet | immediate	ondansetron=4 mg | tablet | dissolving
+EQ-D-06	NEQ	NEQ	PASS	Carbamazepine 200 mg [tablet]	Carbamazepine 200 mg CR [tablet]	IR vs CR (NTI)	carbamazepine=200 mg | tablet | immediate	carbamazepine=200 mg | tablet | sustained
+EQ-D-07	AMB	EQ	AMB	Tamsulosin 0.4 mg prolonged release [capsule]	Tamsulosin 0.4 mg modified release [capsule]	PR vs MR wording for the same kind of product	tamsulosin=0.4 mg | capsule | sustained	tamsulosin=0.4 mg | capsule | sustained
+EQ-D-08	NEQ	NEQ	PASS	Amoxicillin 250 mg [tablet]	Amoxicillin 250 mg dispersible [tablet]	dispersible vs plain	amoxicillin=250 mg | tablet | immediate	amoxicillin=250 mg | tablet | dispersible
+EQ-E-01	NEQ	NEQ	PASS	Paracetamol 500 mg [tablet]	Paracetamol 500 mg [capsule]	tablet vs capsule	paracetamol=500 mg | tablet | immediate	paracetamol=500 mg | capsule | immediate
+EQ-E-02	NEQ	NEQ	PASS	Omeprazole 20 mg [capsule]	Omeprazole 20 mg [tablet]	capsule vs tablet	omeprazole=20 mg | capsule | delayed	omeprazole=20 mg | tablet | delayed
+EQ-E-03	NEQ	NEQ	PASS	Diclofenac 1% w/w [gel]	Diclofenac 1% w/w [cream]	gel vs cream	diclofenac=1 % w/w | gel | immediate	diclofenac=1 % w/w | cream | immediate
+EQ-E-04	NEQ	NEQ	PASS	Salbutamol 2 mg [tablet]	Salbutamol 2 mg/5 ml [syrup]	tablet vs syrup	salbutamol=2 mg | tablet | immediate	salbutamol=0.4 mg/ml | syrup | immediate
+EQ-E-05	NEQ	NEQ	PASS	Ondansetron 2 mg/ml [injection]	Ondansetron 2 mg/5 ml [syrup]	injection vs syrup	ondansetron=2 mg/ml | injection | immediate	ondansetron=0.4 mg/ml | syrup | immediate
+EQ-E-06	NEQ	NEQ	PASS	Clotrimazole 1% w/w [cream]	Clotrimazole 1% w/v [solution]	cream vs solution	clotrimazole=1 % w/w | cream | immediate	clotrimazole=1 % w/v | solution | immediate
+EQ-R-01	NEQ	EQ	FAIL	Ciprofloxacin 0.3% w/v eye drops [drops]	Ciprofloxacin 0.3% w/v ear drops [drops]	eye vs ear: ear drops are not sterile ophthalmic products	ciprofloxacin=0.3 % w/v | drops | immediate	ciprofloxacin=0.3 % w/v | drops | immediate
+EQ-R-02	NEQ	EQ	FAIL	Gentamicin 0.3% w/v eye drops [drops]	Gentamicin 0.3% w/v ear drops [drops]	eye vs ear	gentamicin=0.3 % w/v | drops | immediate	gentamicin=0.3 % w/v | drops | immediate
+EQ-R-03	NEQ	EQ	FAIL	Xylometazoline 0.1% w/v nasal drops [drops]	Xylometazoline 0.1% w/v eye drops [drops]	nasal vs eye (no such eye product: never interchangeable)	xylometazoline=0.1 % w/v | drops | immediate	xylometazoline=0.1 % w/v | drops | immediate
+EQ-R-04	NEQ	EQ	FAIL	Lignocaine 2% w/w gel [gel]	Lignocaine 2% w/w oral gel [gel]	skin vs mouth	lignocaine=2 % w/w | gel | immediate	lignocaine=2 % w/w | gel | immediate
+EQ-R-05	NEQ	NEQ	PASS	Clotrimazole 1% w/v mouth paint [solution]	Clotrimazole 1% w/v topical solution [solution]	mouth vs skin	clotrimazole mouth paint=1 % w/v | solution | immediate	clotrimazole=1 % w/v | solution | immediate
+EQ-R-06	NEQ	EQ	FAIL	Clotrimazole 100 mg vaginal tablet [tablet]	Clotrimazole 100 mg tablet [tablet]	vaginal vs oral	clotrimazole=100 mg | tablet | immediate	clotrimazole=100 mg | tablet | immediate
+EQ-R-07	NEQ	NEQ	PASS	Metronidazole 500 mg/100 ml infusion [infusion]	Metronidazole 500 mg/100 ml oral suspension [suspension]	IV vs oral	metronidazole=5 mg/ml | infusion | immediate	metronidazole=5 mg/ml | suspension | immediate
+EQ-R-08	NEQ	NEQ	PASS	Diclofenac 75 mg/ml injection [injection]	Diclofenac 75 mg/ml [drops]	injection vs drops	diclofenac=75 mg/ml | injection | immediate	diclofenac=75 mg/ml | drops | immediate
+EQ-R-09	NEQ	NEQ	PASS	Ketoconazole 2% w/v shampoo [shampoo]	Ketoconazole 2% w/v lotion [lotion]	shampoo vs lotion	ketoconazole=2 % w/v | shampoo | immediate	ketoconazole=2 % w/v | lotion | immediate
+EQ-R-10	NEQ	NEQ	PASS	Budesonide 0.5 mg/2 ml respules [inhaler]	Budesonide 0.5 mg/2 ml nasal spray [spray]	nebuliser vs nasal	budesonide=0.25 mg/ml | inhaler | immediate	budesonide=0.25 mg/ml | spray | immediate
+EQ-F-01	NEQ	NEQ	PASS	Aceclofenac 100 mg + Paracetamol 325 mg [tablet]	Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg [tablet]	extra ingredient	aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate	aceclofenac=100 mg; paracetamol=325 mg; serratiopeptidase=15 mg | tablet | immediate
+EQ-F-02	NEQ	NEQ	PASS	Paracetamol 500 mg + Phenylephrine 10 mg [tablet]	Paracetamol 500 mg + Phenylephrine 10 mg + Caffeine 30 mg [tablet]	extra ingredient	paracetamol=500 mg; phenylephrine=10 mg | tablet | immediate	caffeine=30 mg; paracetamol=500 mg; phenylephrine=10 mg | tablet | immediate
+EQ-F-03	NEQ	NEQ	PASS	Amlodipine 5 mg + Atenolol 50 mg [tablet]	Amlodipine 5 mg [tablet]	missing ingredient	amlodipine=5 mg; atenolol=50 mg | tablet | immediate	amlodipine=5 mg | tablet | immediate
+EQ-F-04	NEQ	NEQ	PASS	Montelukast 10 mg + Levocetirizine 5 mg [tablet]	Montelukast 10 mg + Levocetirizine 5 mg + Ambroxol 75 mg [tablet]	extra ingredient	levocetirizine=5 mg; montelukast=10 mg | tablet | immediate	ambroxol=75 mg; levocetirizine=5 mg; montelukast=10 mg | tablet | immediate
+EQ-F-05	EQ	EQ	PASS	Amlodipine 5 mg + Atenolol 50 mg [tablet]	Atenolol 50 mg + Amlodipine 5 mg [tablet]	same combination, other order	amlodipine=5 mg; atenolol=50 mg | tablet | immediate	amlodipine=5 mg; atenolol=50 mg | tablet | immediate
+EQ-F-06	NEQ	NEQ	PASS	Telmisartan 40 mg + Hydrochlorothiazide 12.5 mg [tablet]	Telmisartan 40 mg + Chlorthalidone 12.5 mg [tablet]	different diuretic	hydrochlorothiazide=12.5 mg; telmisartan=40 mg | tablet | immediate	chlorthalidone=12.5 mg; telmisartan=40 mg | tablet | immediate
+EQ-G-01	NEQ	NEQ	PASS	Pantoprazole 40 mg gastro-resistant [tablet]	Pantoprazole 40 mg + Domperidone 30 mg prolonged release [capsule]	Pan 40 vs Pan D	pantoprazole=40 mg | tablet | delayed	domperidone=30 mg; pantoprazole=40 mg | capsule | sustained
+EQ-G-02	NEQ	NEQ	PASS	Paracetamol 650 mg [tablet]	Paracetamol 250 mg/5 ml [suspension]	Dolo 650 vs Dolo 250 syrup	paracetamol=650 mg | tablet | immediate	paracetamol=50 mg/ml | suspension | immediate
+EQ-G-03	NEQ	NEQ	PASS	Atorvastatin 10 mg [tablet]	Atorvastatin 10 mg + Clopidogrel 75 mg [capsule]	Storvas vs Storvas CP	atorvastatin=10 mg | tablet | immediate	atorvastatin=10 mg; clopidogrel=75 mg | capsule | immediate
+EQ-G-04	NEQ	NEQ	PASS	Telmisartan 40 mg [tablet]	Telmisartan 40 mg + Hydrochlorothiazide 12.5 mg [tablet]	Telma 40 vs Telma H	telmisartan=40 mg | tablet | immediate	hydrochlorothiazide=12.5 mg; telmisartan=40 mg | tablet | immediate
+EQ-G-05	NEQ	NEQ	PASS	Amoxicillin 500 mg + Clavulanic Acid 125 mg [tablet]	Amoxicillin 875 mg + Clavulanic Acid 125 mg [tablet]	Augmentin 625 vs 1 g	amoxicillin=500 mg; potassium clavulanate=125 mg | tablet | immediate	amoxicillin=875 mg; potassium clavulanate=125 mg | tablet | immediate
+EQ-I-01	EQ	EQ	PASS	Paracetamol 650 mg [tablet]	Paracetamol 650 mg [tablet]	strip of 15 vs 10: same product	paracetamol=650 mg | tablet | immediate	paracetamol=650 mg | tablet | immediate
+EQ-I-02	EQ	EQ	PASS	Amoxicillin 250 mg/5 ml [suspension]	Amoxicillin 250 mg/5 ml [suspension]	30 ml vs 60 ml bottle	amoxicillin=50 mg/ml | suspension | immediate	amoxicillin=50 mg/ml | suspension | immediate
+EQ-U-01	EQ	EQ	PASS	Paracetamol 1 g [tablet]	Paracetamol 1000 mg [tablet]	1 g = 1000 mg	paracetamol=1000 mg | tablet | immediate	paracetamol=1000 mg | tablet | immediate
+EQ-U-02	EQ	EQ	PASS	Levothyroxine 0.05 mg [tablet]	Levothyroxine 50 mcg [tablet]	0.05 mg = 50 mcg	levothyroxine=0.05 mg | tablet | immediate	levothyroxine=0.05 mg | tablet | immediate
+EQ-U-03	EQ	EQ	PASS	Amoxicillin 250 mg/5 ml [suspension]	Amoxicillin 50 mg/ml [suspension]	same concentration	amoxicillin=50 mg/ml | suspension | immediate	amoxicillin=50 mg/ml | suspension | immediate
+EQ-U-04	EQ	NEQ	FAIL	Clotrimazole 1% w/w [cream]	Clotrimazole 10 mg/g [cream]	1% w/w = 10 mg/g	clotrimazole=1 % w/w | cream | immediate	clotrimazole=10 mg/g | cream | immediate
+EQ-U-05	EQ	EQ	PASS	Vitamin D3 60000 IU [capsule]	Cholecalciferol 60000 IU [capsule]	same drug, common name	cholecalciferol=60000 iu | capsule | immediate	cholecalciferol=60000 iu | capsule | immediate
+EQ-U-06	AMB	NEQ	AMB	Cholecalciferol 60000 IU [capsule]	Cholecalciferol 1.5 mg [capsule]	60000 IU = 1.5 mg, but labels differ	cholecalciferol=60000 iu | capsule | immediate	cholecalciferol=1.5 mg | capsule | immediate
+EQ-U-07	EQ	EQ	PASS	Amoxicillin 500 mg + Clavulanic Acid 125 mg [tablet]	Amoxycillin 500 mg + Potassium Clavulanate 125 mg [tablet]	spelling and salt naming only	amoxicillin=500 mg; potassium clavulanate=125 mg | tablet | immediate	amoxicillin=500 mg; potassium clavulanate=125 mg | tablet | immediate
+EQ-J-01	NEQ	NOKEY	PASS	Amoxicillin + Clavulanic Acid [tablet]	Amoxicillin + Clavulanic Acid [tablet]	no strengths: not verifiable	null	null
+EQ-J-02	NEQ	NOKEY	PASS	Paracetamol 125 mg [syrup]	Paracetamol 125 mg [syrup]	no volume: concentration unknown	null	null
+EQ-J-03	NEQ	NOKEY	PASS	Diclofenac gel [gel]	Diclofenac gel [gel]	no strength	null	null
+EQ-J-04	NEQ	NOKEY	PASS	Multivitamin [tablet]	Multivitamin [tablet]	no composition	null	null

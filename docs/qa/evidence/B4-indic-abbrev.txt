@@ -1,0 +1,27 @@
+पैरासिटामोल      brands  0 | generics  0 | conditions - | first: -
+डोलो 650         brands  0 | generics  2 | conditions - | first: Paracetamol Tablets IP 650 mg
+पॅरासिटामॉल      brands  0 | generics  0 | conditions - | first: -
+मेटफॉर्मिन       brands  0 | generics  0 | conditions - | first: -
+दवा बुखार        brands  0 | generics  0 | conditions fever | first: -
+कब्ज             brands  0 | generics  0 | conditions constipation | first: -
+बद्धकोष्ठता      brands  0 | generics  0 | conditions constipation | first: -
+ताप              brands  0 | generics  0 | conditions fever | first: -
+pet dard         brands  0 | generics  0 | conditions pain,stomach-cramps | first: -
+sardi khansi     brands  0 | generics  0 | conditions cough,blocked-nose | first: -
+sugar ki dawa    brands  0 | generics  2 | conditions diabetes | first: L-Arginine 3g and Proanthocyanidin 75 mg Granules (Sugar Free)
+bp ki goli       brands  0 | generics  0 | conditions blood-pressure | first: -
+crocin           brands  4 | generics  0 | conditions - | first: Crocin 1000mg Tablet
+PCM              brands  5 | generics 40 | conditions - | first: PCM 150mg Injection
+ORS              brands  5 | generics  0 | conditions - | first: Orsacot 6mg Tablet
+B12              brands  1 | generics  1 | conditions vitamin-b12 | first: B12 Film Orally Disintegrating Strip
+D3               brands  5 | generics  3 | conditions - | first: D-3FIT Chewable Tablet
+HCQ              brands  5 | generics  0 | conditions - | first: HCQ 200mg Tablet
+ASA              brands  5 | generics  0 | conditions - | first: ASA 50mg Tablet
+CPM              brands  5 | generics  0 | conditions - | first: C.P.Maleate 4mg Tablet
+मेटफॉर्मिन 500   generics 40 | Cefoperazone 500mg and Sulbactam 500mg | Imipenem 500mg and Cilastatin 500mg In | Calcium 500mg and Vitamin D3 500IU Tab | Calcium (from Coral Grains) 500mg and 
+डोलो 650         generics  2 | Paracetamol Tablets IP 650 mg | Paracetamol 650mg and Caffeine 50mg Ta
+xyz 40           generics  0 | 
+टेल्मा 40        generics 40 | Febuxostat Tablets 40mg | Cabozantinib Tablets 40 mg | Enzalutamide Tablet 40Mg | Chromic Suture (3/8 Cir Rb Needle 40mm
+40               generics 40 | Febuxostat Tablets 40mg | Cabozantinib Tablets 40 mg | Enzalutamide Tablet 40Mg | Chromic Suture (3/8 Cir Rb Needle 40mm
+500 mg           generics 40 | Cefoperazone 500mg and Sulbactam 500mg | Imipenem 500mg and Cilastatin 500mg In | Calcium 500mg and Vitamin D3 500IU Tab | Etamsylate Tablets 500 mg
+पैन 40           generics 40 | Febuxostat Tablets 40mg | Cabozantinib Tablets 40 mg | Enzalutamide Tablet 40Mg | Chromic Suture (3/8 Cir Rb Needle 40mm

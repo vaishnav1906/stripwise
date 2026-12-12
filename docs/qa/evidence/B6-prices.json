@@ -1,0 +1,2337 @@
+{
+ "summary": {
+  "products": 175004,
+  "without_price": 285,
+  "pack_checked": 143781,
+  "pack_agree": 143781,
+  "comparisons_checked": 20747,
+  "comparisons_agree": 15270,
+  "calculator_checked": 500,
+  "calculator_agree": 500,
+  "groups_with_20x_spread": 383
+ },
+ "packBad": [],
+ "cmpBad": [
+  "Cymax O 200mg/200mg Tablet vs Maxim OF 200mg/200mg Tablet: app [true,19.53,88,585.9]",
+  "Cymax O 200mg/200mg Tablet vs Ximeceff O 200mg/200mg Tablet: app [true,15.42,69,462.6]",
+  "Cymax O 200mg/200mg Tablet vs Cix O 200mg/200mg Tablet: app [true,14.92,67,447.6]",
+  "Cymax O 200mg/200mg Tablet vs Minti O 200mg/200mg Tablet: app [true,14.5,65,435]",
+  "Cymax O 200mg/200mg Tablet vs Cefigem-O 200mg/200mg Tablet: app [true,11.94,54,358.2]",
+  "Cymax O 200mg/200mg Tablet vs Zimnex OF 200mg/200mg Tablet: app [true,11.94,54,358.2]",
+  "Cymax O 200mg/200mg Tablet vs Sperixime O 200mg/200mg Tablet: app [true,11.85,53,355.5]",
+  "Cymax O 200mg/200mg Tablet vs Iatrocef O 200 mg/200 mg Tablet: app [true,11.68,52,350.4]",
+  "Cymax O 200mg/200mg Tablet vs Cefilife O 200mg/200mg Tablet: app [true,11.16,50,334.8]",
+  "Cymax O 200mg/200mg Tablet vs Inquflox CF 200mg/200mg Tablet: app [true,11.16,50,334.8]",
+  "Cymax O 200mg/200mg Tablet vs Elfi O 200 mg/200 mg Tablet: app [true,11.05,50,331.5]",
+  "Cymax O 200mg/200mg Tablet vs OQ Cef 200mg/200mg Tablet: app [true,11.04,50,331.2]",
+  "Cymax O 200mg/200mg Tablet vs Bioff CX 200mg/200mg Tablet: app [true,10.91,49,327.3]",
+  "Cymax O 200mg/200mg Tablet vs Ceffrench OF 200mg/200mg Tablet: app [true,10.91,49,327.3]",
+  "Cymax O 200mg/200mg Tablet vs Sefix OF 200mg/200mg Tablet: app [true,10.9,49,327]",
+  "Cymax O 200mg/200mg Tablet vs Delbi O 200mg/200mg Tablet: app [true,10.7,48,321]",
+  "Cymax O 200mg/200mg Tablet vs Cebay O 200mg/200mg Tablet: app [true,10.43,47,312.9]",
+  "Cymax O 200mg/200mg Tablet vs Cevix O 200mg/200mg Tablet: app [true,10.27,46,308.1]",
+  "Cymax O 200mg/200mg Tablet vs Fixivio O 200mg/200mg Tablet: app [true,10.24,46,307.2]",
+  "Cymax O 200mg/200mg Tablet vs Micfox O 200mg/200mg Tablet: app [true,9.82,44,294.6]"
+ ],
+ "calcBad": [],
+ "spreads": [
+  {
+   "d": "hydrocortisone=100 mg | injection | immediate",
+   "ratio": 1277,
+   "lo": "His Til 100mg Injection ₹47/vial of 100 mg Injection",
+   "hi": "Dexelex 100mg Injection ₹600/vial of 2 ml Injection"
+  },
+  {
+   "d": "cefoperazone=500 mg; sulbactam=500 mg | injection | immediate",
+   "ratio": 1243,
+   "lo": "Cfzone 500mg/500mg Injection ₹25/vial of 1 Injection",
+   "hi": "C Bactum 500mg/500mg Injection ₹31069/vial of 1 Injection"
+  },
+  {
+   "d": "sparfloxacin=200 mg | tablet | immediate",
+   "ratio": 928,
+   "lo": "Percy 200mg Tablet ₹12.08/bottle of 300 tablets",
+   "hi": "Sparind 200mg Tablet ₹374/strip of 10 tablets"
+  },
+  {
+   "d": "meropenem=250 mg | injection | immediate",
+   "ratio": 787,
+   "lo": "Merocare 250mg Injection ₹850/vial of 250 injections",
+   "hi": "Meroviz 250mg Injection ₹2675/vial of 1 Injection"
+  },
+  {
+   "d": "cefuroxime=500 mg | tablet | immediate",
+   "ratio": 672,
+   "lo": "Cefaxil 500mg Tablet ₹1.25/strip of 4 tablets",
+   "hi": "Ceftra 500mg Tablet ₹2100/strip of 10 tablets"
+  },
+  {
+   "d": "docetaxel=120 mg | injection | immediate",
+   "ratio": 628,
+   "lo": "DOCETERE 120MG SOLVENT FOR INJECTION ₹31.47/vial of 1 Solvent for Injection",
+   "hi": "Taxedol 120mg Injection ₹19750/vial of 3 ml Injection"
+  },
+  {
+   "d": "fluconazole=150 mg | tablet | immediate",
+   "ratio": 515,
+   "lo": "Freek 150mg Tablet ₹9.9/strip of 10 tablets",
+   "hi": "Nikzol 150mg Tablet ₹510/strip of 1 Tablet"
+  },
+  {
+   "d": "nimesulide=100 mg | tablet | immediate",
+   "ratio": 480,
+   "lo": "Genlide 100mg Tablet ₹2.5/bottle of 100 tablets",
+   "hi": "Misogesic 100mg Tablet ₹119.9/strip of 10 tablets"
+  },
+  {
+   "d": "cefpodoxime proxetil=200 mg | tablet | immediate",
+   "ratio": 418,
+   "lo": "Cefjoy 200mg Tablet ₹1.25/strip of 10 tablets",
+   "hi": "Bpodox 200mg Tablet ₹209/strip of 4 tablets"
+  },
+  {
+   "d": "phenobarbitone=30 mg | tablet | immediate",
+   "ratio": 341,
+   "lo": "Phenotone 30mg Tablet ₹3.78/strip of 10 tablets",
+   "hi": "Opitone 30 Tablet ₹1288/strip of 10 tablets"
+  },
+  {
+   "d": "octreotide acetate=0.05 mg | injection | immediate",
+   "ratio": 304,
+   "lo": "Octride Lactic Acid Formula 50mcg Injection ₹1.25/vial of 1 Injection",
+   "hi": "Sandostatin 0.05mg Injection ₹380/vial of 1 Injection"
+  },
+  {
+   "d": "levofloxacin=500 mg | tablet | immediate",
+   "ratio": 272,
+   "lo": "Nirliv 500mg Tablet ₹1.25/strip of 10 tablets",
+   "hi": "Lefoux 500 Tablet ₹170/strip of 5 tablets"
+  },
+  {
+   "d": "isoniazid=300 mg; rifampicin=450 mg | tablet | immediate",
+   "ratio": 269,
+   "lo": "Rizide 450 mg/300 mg Tablet ₹7.32/bottle of 100 tablets",
+   "hi": "Tibikit Plus 450 mg/300 mg Tablet ₹19.71/strip of 1 Tablet"
+  },
+  {
+   "d": "capecitabine=500 mg | tablet | immediate",
+   "ratio": 253,
+   "lo": "Capcita 500mg Tablet ₹81.25/strip of 12 tablets",
+   "hi": "Capecitaper 500mg Tablet ₹1714.38/strip of 1 Tablet"
+  },
+  {
+   "d": "tadalafil=20 mg | tablet | immediate",
+   "ratio": 247,
+   "lo": "StayHappi Tadalafil 20mg Tablet ₹8.89/strip of 4 tablets",
+   "hi": "Cialis 20mg Tablet ₹548/strip of 1 Tablet"
+  },
+  {
+   "d": "tadalafil=10 mg | tablet | immediate",
+   "ratio": 234,
+   "lo": "Tadalafil Tablets IP 10 mg ₹9.38/4's",
+   "hi": "Cialis 10mg Tablet ₹2192/strip of 4 tablets"
+  },
+  {
+   "d": "hepatitis b vaccine=0.02 mg | injection | immediate",
+   "ratio": 232,
+   "lo": "Bevac 20mcg Injection ₹47.5/vial of 5 ml Injection",
+   "hi": "Heppacine B 20mcg Injection ₹11000/vial of 1 ml Injection"
+  },
+  {
+   "d": "human chorionic gonadotropin=1500 iu | injection | immediate",
+   "ratio": 231,
+   "lo": "Gonastim 1500IU Injection ₹1495/vial of 1500 IU Injection",
+   "hi": "Pregnyl 1500IU Injection ₹230/vial of 1 ml Injection"
+  },
+  {
+   "d": "paracetamol=500 mg | tablet | immediate",
+   "ratio": 230,
+   "lo": "Babymol 500mg Tablet ₹2.5/strip of 10 tablets",
+   "hi": "Fabrimol 500mg Tablet ₹575/strip of 10 tablets"
+  },
+  {
+   "d": "meropenem=1000 mg | injection | immediate",
+   "ratio": 230,
+   "lo": "Synthopenam 1000mg Injection ₹21.5/vial of 1 Injection",
+   "hi": "Roza-Penem 1000mg Injection ₹4949/vial of 1 Injection"
+  },
+  {
+   "d": "doxorubicin=2 mg/ml | injection | immediate",
+   "ratio": 230,
+   "lo": "Tumodox 10mg Injection ₹28.47/vial of 5 ml Injection",
+   "hi": "Adriblastina Injection ₹1309.52/vial of 1 ml Injection"
+  },
+  {
+   "d": "sildenafil=50 mg | tablet | immediate",
+   "ratio": 221,
+   "lo": "Vigron 50mg Tablet ₹11.87/strip of 10 tablets",
+   "hi": "Viagra 50mg Tablet ₹525/strip of 2 tablets"
+  },
+  {
+   "d": "ciprofloxacin=250 mg | tablet | immediate",
+   "ratio": 216,
+   "lo": "Dencip 250mg Tablet ₹3/strip of 10 tablets",
+   "hi": "SP Ciprox 250mg Tablet ₹64.8/strip of 1 Tablet"
+  },
+  {
+   "d": "tofacitinib=5 mg | tablet | immediate",
+   "ratio": 214,
+   "lo": "Tofacitinib Tablets 5mg ₹51.56/10's",
+   "hi": "Xeljanz 5mg Tablet ₹66344/bottle of 60 tablets"
+  },
+  {
+   "d": "sildenafil=100 mg | tablet | immediate",
+   "ratio": 211,
+   "lo": "Agra 100mg Tablet ₹10/strip of 4 tablets",
+   "hi": "Viagra 100mg Tablet ₹1055/strip of 2 tablets"
+  },
+  {
+   "d": "betamethasone=1 mg | tablet | immediate",
+   "ratio": 205,
+   "lo": "Neobet Forte 1mg Tablet ₹4.98/strip of 10 tablets",
+   "hi": "Betafoam Tablet ₹101.91/strip of 1 Tablet"
+  },
+  {
+   "d": "tramadol=100 mg | injection | immediate",
+   "ratio": 202,
+   "lo": "Simol 50mg Injection ₹2.46/vial of 2 ml Injection",
+   "hi": "Kevidol 100mg Injection ₹498/ampoule of 2 ml Injection"
+  },
+  {
+   "d": "amikacin=100 mg | injection | immediate",
+   "ratio": 196,
+   "lo": "Mkcin 100mg Injection ₹5.65/vial of 2 ml Injection",
+   "hi": "Kolmik 100mg Injection ₹1107/vial of 1 Injection"
+  },
+  {
+   "d": "dasatinib=50 mg | tablet | immediate",
+   "ratio": 191,
+   "lo": "Dasatinib 50mg Tablets ₹1031.25/60's Bottle",
+   "hi": "Sprycel 50mg Tablet ₹197238.1/bottle of 60 tablets"
+  },
+  {
+   "d": "diclofenac=50 mg; serratiopeptidase=10 mg | tablet | immediate",
+   "ratio": 184,
+   "lo": "Dicfine S 50 mg/10 mg Tablet ₹6.18/strip of 10 tablets",
+   "hi": "Kevidic S 50mg/10mg Tablet ₹1137/strip of 10 tablets"
+  },
+  {
+   "d": "levothyroxine=0.1 mg | tablet | immediate",
+   "ratio": 183,
+   "lo": "Thyroff 100mcg Tablet ₹13.5/bottle of 100 tablets",
+   "hi": "Sunthyroid 100mcg Tablet ₹99/strip of 4 tablets"
+  },
+  {
+   "d": "rosiglitazone=4 mg | tablet | immediate",
+   "ratio": 182,
+   "lo": "Senzia 4mg Tablet ₹60.3/strip of 10 tablets",
+   "hi": "Avandia 4mg Tablet ₹11000/strip of 10 tablets"
+  },
+  {
+   "d": "lidocaine=1 % | injection | immediate",
+   "ratio": 176,
+   "lo": "Lignox 1% Injection ₹26.97/vial of 30 ml Injection",
+   "hi": "Oculan 1% Injection ₹158.4/vial of 1 ml Injection"
+  },
+  {
+   "d": "paclitaxel=30 mg | injection | immediate",
+   "ratio": 172,
+   "lo": "Oncotaxel 30mg Injection ₹31.7/vial of 1 Injection",
+   "hi": "Genexol PM 30mg Injection ₹5442.18/vial of 1 Injection"
+  },
+  {
+   "d": "lisinopril=2.5 mg | tablet | immediate",
+   "ratio": 167,
+   "lo": "DavaIndia Lisinopril 2.5mg Tablet ₹12/strip of 10 tablets",
+   "hi": "Lisace 2.5mg Tablet ₹1999/strip of 10 tablets"
+  },
+  {
+   "d": "ondansetron=2 mg | injection | immediate",
+   "ratio": 162,
+   "lo": "Onstal 2mg Injection ₹11.4/packet of 10 injections",
+   "hi": "Odestron 2mg Injection ₹185/vial of 2 ml Injection"
+  },
+  {
+   "d": "deflazacort=6 mg | tablet | immediate",
+   "ratio": 161,
+   "lo": "Safecort 6mg Tablet ₹5.45/strip of 10 tablets",
+   "hi": "Gricort 6 Tablet ₹88/strip of 1 Tablet"
+  },
+  {
+   "d": "sodium hyaluronate=0.1 % w/v | drops | immediate",
+   "ratio": 160,
+   "lo": "Sodium Hyaluronate Eye Drops 0.1% w/v ₹46.88/10ml Drops",
+   "hi": "Cohevisc Eye Drop ₹750/packet of 1 ml Eye Drop"
+  },
+  {
+   "d": "epirubicin=10 mg | injection | immediate",
+   "ratio": 157,
+   "lo": "Anthracin 10mg Injection ₹15.1/vial of 1 Injection",
+   "hi": "Epicin RD 10mg Injection ₹2371.43/vial of 1 Injection"
+  },
+  {
+   "d": "ranitidine=25 mg | injection | immediate",
+   "ratio": 151,
+   "lo": "Ozotac 25mg Injection ₹2.05/vial of 2 ml Injection",
+   "hi": "Zitac 25mg Injection ₹310/vial of 2 ml Injection"
+  },
+  {
+   "d": "cefalexin=250 mg | tablet | immediate",
+   "ratio": 149,
+   "lo": "Cefron 250mg Tablet ₹44.38/bottle of 100 tablets",
+   "hi": "Fex 250mg Tablet ₹264.42/strip of 4 tablets"
+  },
+  {
+   "d": "fluoxetine=20 mg | capsule | immediate",
+   "ratio": 146,
+   "lo": "Pronil 20mg Capsule ₹2.96/strip of 6 capsules",
+   "hi": "Endep 20mg Capsule ₹1076.8/strip of 15 capsules"
+  },
+  {
+   "d": "rofecoxib=12.5 mg | injection | immediate",
+   "ratio": 142,
+   "lo": "Roff 12.5mg Injection ₹21.06/vial of 2 ml Injection",
+   "hi": "Zyrof 12.5mg Injection ₹2991.25/vial of 2 ml Injection"
+  },
+  {
+   "d": "amifostine=500 mg | injection | immediate",
+   "ratio": 140,
+   "lo": "Natfost 500mg Injection ₹93.35/vial of 1 Injection",
+   "hi": "Ethyol 500mg Injection ₹13088/vial of 1 ml Injection"
+  },
+  {
+   "d": "baricitinib=2 mg | tablet | immediate",
+   "ratio": 137,
+   "lo": "Barilup 2mg Tablet ₹308/bottle of 14 tablets",
+   "hi": "Olumiant 2mg Tablet ₹21144/strip of 7 tablets"
+  },
+  {
+   "d": "cetirizine=20 mg | tablet | immediate",
+   "ratio": 137,
+   "lo": "Setride 20mg Tablet ₹3.03/bottle of 100 tablets",
+   "hi": "Sizon Forte Tablet ₹41.5/strip of 10 tablets"
+  },
+  {
+   "d": "sunitinib=25 mg | capsule | immediate",
+   "ratio": 128,
+   "lo": "Sunitinib Capsules 25mg ₹910/28's Bottle",
+   "hi": "Sutent 25mg Capsule ₹29204.51/strip of 7 capsules"
+  },
+  {
+   "d": "cefixime=200 mg | tablet | immediate",
+   "ratio": 127,
+   "lo": "Linemac Kid 200mg Tablet ₹11.82/strip of 10 tablets",
+   "hi": "Lifecif 200mg Tablet ₹150/strip of 1 Tablet"
+  },
+  {
+   "d": "fluconazole=200 mg | tablet | immediate",
+   "ratio": 127,
+   "lo": "Myconorm 200mg Tablet ₹7.5/strip of 10 tablets",
+   "hi": "Fludoc 200mg Tablet ₹95/strip of 1 Tablet"
+  },
+  {
+   "d": "ethamsylate=250 mg | injection | immediate",
+   "ratio": 125,
+   "lo": "Styptochrome E 250mg Injection ₹2/vial of 2 ml Injection",
+   "hi": "Meno 250mg Injection ₹250/vial of 2 ml Injection"
+  },
+  {
+   "d": "mifepristone=200 mg | tablet | immediate",
+   "ratio": 124,
+   "lo": "Medabon 200mg Tablet ₹21.6/strip of 5 tablets",
+   "hi": "Mensovit Forte Tablet ₹537.5/strip of 1 Tablet"
+  },
+  {
+   "d": "glucosamine=500 mg | tablet | immediate",
+   "ratio": 124,
+   "lo": "Glucosamine Tablets USP 500mg ₹75/30's in Bottle",
+   "hi": "Alto-Cartil 500mg Tablet ₹310/strip of 1 Tablet"
+  },
+  {
+   "d": "progesterone=500 mg | injection | immediate",
+   "ratio": 121,
+   "lo": "Metageston Depot 500mg Injection ₹3.92/vial of 2 ml Injection",
+   "hi": "Fulgest Injection ₹475/vial of 2 ml Injection"
+  },
+  {
+   "d": "diclofenac=50 mg; paracetamol=500 mg | tablet | immediate",
+   "ratio": 120,
+   "lo": "Dicopin 50 mg/500 mg Tablet ₹31.21/bottle of 100 tablets",
+   "hi": "Lini P 50 mg/500 mg Tablet ₹374.95/strip of 10 tablets"
+  },
+  {
+   "d": "sunitinib=12.5 mg | capsule | immediate",
+   "ratio": 119,
+   "lo": "Sunitinib Capsules 12.5mg ₹499/28's Bottle",
+   "hi": "Sutent 12.5mg Capsule ₹14786.42/strip of 7 capsules"
+  },
+  {
+   "d": "cisplatin=10 mg | injection | immediate",
+   "ratio": 119,
+   "lo": "Cisplatin Injection IP 10 mg per10ml ₹32.81/Vial",
+   "hi": "Ovyezar Plast 10mg Injection ₹3900/vial of 1 Powder for Injection"
+  },
+  {
+   "d": "azithromycin=20 mg/ml | syrup | immediate",
+   "ratio": 108,
+   "lo": "Raze 100mg/5ml Syrup ₹25.03/bottle of 100 ml Syrup",
+   "hi": "Aziwok 100mg/5ml Dry Syrup ₹26.93/bottle of 1 ml Dry Syrup"
+  },
+  {
+   "d": "albendazole=400 mg | tablet | immediate",
+   "ratio": 106,
+   "lo": "Raxban 400mg Tablet ₹7.22/strip of 10 tablets",
+   "hi": "Cystobend 400mg Tablet ₹76.38/strip of 1 Tablet"
+  },
+  {
+   "d": "nitroglycerin=2.6 mg | tablet | immediate",
+   "ratio": 105,
+   "lo": "Leonite 2.6mg Tablet ₹14.5/strip of 10 tablets",
+   "hi": "Nitrolis 2.6mg Tablet ₹152/strip of 1 Tablet"
+  },
+  {
+   "d": "recombinant follicle stimulating hormone=300 iu | injection | immediate",
+   "ratio": 104,
+   "lo": "Newmon R 300IU Injection ₹76.63/vial of 1 Injection",
+   "hi": "Folisurge 300IU Injection ₹8000/cartridge of 1 Injection"
+  },
+  {
+   "d": "rabeprazole=20 mg | injection | immediate",
+   "ratio": 103,
+   "lo": "Rentafe 20mg Injection ₹41.1/vial of 10 injections",
+   "hi": "Rabclark Injection ₹425/vial of 1 Injection"
+  },
+  {
+   "d": "gatifloxacin=0.3 % w/v | infusion | immediate",
+   "ratio": 102,
+   "lo": "Gatisafe Infusion ₹22.5/bottle of 100 ml Infusion",
+   "hi": "Gatilox DF Infusion ₹115/bottle of 5 ml Infusion"
+  },
+  {
+   "d": "diclofenac=50 mg | tablet | immediate",
+   "ratio": 102,
+   "lo": "Vovenac 50mg Tablet ₹7.28/strip of 20 tablets",
+   "hi": "Opinac 50 Tablet ₹370/strip of 10 tablets"
+  },
+  {
+   "d": "baricitinib=4 mg | tablet | immediate",
+   "ratio": 101,
+   "lo": "Barinat 4 Tablet ₹419/bottle of 14 tablets",
+   "hi": "Olumiant 4mg Tablet ₹21144/strip of 7 tablets"
+  },
+  {
+   "d": "serratiopeptidase=10 mg | tablet | immediate",
+   "ratio": 101,
+   "lo": "Serralex 10mg Tablet ₹5.4/strip of 10 tablets",
+   "hi": "Zinase Forte 10mg Tablet ₹54.28/strip of 1 Tablet"
+  },
+  {
+   "d": "nimesulide=100 mg; paracetamol=325 mg | tablet | immediate",
+   "ratio": 98,
+   "lo": "Tylen-P 100mg/325mg Tablet ₹35/strip of 101 tablets",
+   "hi": "Nimsy P 100mg/325mg Tablet ₹338.5/strip of 10 tablets"
+  },
+  {
+   "d": "sorafenib=200 mg | tablet | immediate",
+   "ratio": 97,
+   "lo": "Sorafenib Tablets 200mg ₹3000/120's Bottle",
+   "hi": "Nexavar 200mg Tablet ₹146037.5/bottle of 60 tablets"
+  },
+  {
+   "d": "chlorpromazine=25 mg | tablet | immediate",
+   "ratio": 95,
+   "lo": "Tranchlor 25mg Tablet ₹2.58/strip of 10 tablets",
+   "hi": "Sun Prazin 25mg Tablet ₹245.41/strip of 10 tablets"
+  },
+  {
+   "d": "ceftriaxone=250 mg | injection | immediate",
+   "ratio": 95,
+   "lo": "Wyceft 250mg Injection ₹1.32/vial of 1 Injection",
+   "hi": "Ceftocid 250mg Injection ₹125/vial of 1 ml Injection"
+  },
+  {
+   "d": "phenytoin=100 mg | tablet | immediate",
+   "ratio": 95,
+   "lo": "Seztin 100mg Tablet ₹16.9/bottle of 100 tablets",
+   "hi": "Notian 100mg Tablet ₹160/strip of 10 tablets"
+  },
+  {
+   "d": "nimodipine=10 mg | infusion | immediate",
+   "ratio": 94,
+   "lo": "Caldip 10mg Infusion ₹99/bottle of 10 infusions",
+   "hi": "Nimodip 10mg Infusion ₹932.35/bottle of 50 ml Infusion"
+  },
+  {
+   "d": "doxorubicin=50 mg | injection | immediate",
+   "ratio": 93,
+   "lo": "Metodox 50mg Injection ₹211.9/vial of 1 Injection",
+   "hi": "I-Dox 50mg Injection ₹19800/vial of 25 ml Injection"
+  },
+  {
+   "d": "testosterone=250 mg | injection | immediate",
+   "ratio": 92,
+   "lo": "Arnold 250mg Injection ₹60/vial of 1 ml Injection",
+   "hi": "Testo Depot Injection ₹5500/vial of 10 ml Injection"
+  },
+  {
+   "d": "paracetamol acetaminophen=325 mg; tramadol=37.5 mg | tablet | immediate",
+   "ratio": 89,
+   "lo": "Dolop Plus 325mg/37.5mg Tablet ₹9.52/strip of 10 tablets",
+   "hi": "Ultitram 325mg/37.5mg Tablet ₹850/strip of 10 tablets"
+  },
+  {
+   "d": "atropine=1 % w/v | drops | immediate",
+   "ratio": 88,
+   "lo": "Ataron Eye Drop ₹1.25/packet of 5 ml Eye Drop",
+   "hi": "Bell Mfc Eye Drop ₹109.81/packet of 5 ml Eye Drop"
+  },
+  {
+   "d": "amoxicillin=250 mg; cloxacillin=250 mg | capsule | immediate",
+   "ratio": 88,
+   "lo": "Amyclox 250 mg/250 mg Capsule ₹3.2/strip of 10 capsules",
+   "hi": "Bicllin 250mg/250mg Capsule ₹28/strip of 1 Capsule"
+  },
+  {
+   "d": "metoclopramide=10 mg | tablet | immediate",
+   "ratio": 87,
+   "lo": "Metotid 10mg Tablet ₹2.88/strip of 10 tablets",
+   "hi": "Promet 10mg Tablet ₹250.98/strip of 10 tablets"
+  },
+  {
+   "d": "diclofenac=75 mg | injection | immediate",
+   "ratio": 84,
+   "lo": "Diclofenac Sodium Injection ₹2.87/vial of 3 ml Injection",
+   "hi": "Grufen 75mg Injection ₹240/vial of 1 Injection"
+  },
+  {
+   "d": "gefitinib=250 mg | tablet | immediate",
+   "ratio": 82,
+   "lo": "Gefitinib Tablets IP 250 mg ₹412.5/10's",
+   "hi": "Chemofit 250mg Tablet ₹3388.81/strip of 1 Tablet"
+  },
+  {
+   "d": "pantoprazole=40 mg | injection | immediate",
+   "ratio": 78,
+   "lo": "Penta 40mg Injection ₹56.5/vial of 40 mg Powder for Injection",
+   "hi": "Themipan 40 Injection ₹110/vial of 1 Injection"
+  },
+  {
+   "d": "acebrophylline=100 mg | capsule | immediate",
+   "ratio": 77,
+   "lo": "Brocus 100 Capsule ₹15.5/strip of 10 capsules",
+   "hi": "Bicebro 100mg Capsule ₹1200/strip of 10 capsules"
+  },
+  {
+   "d": "chlorpheniramine maleate=4 mg | tablet | immediate",
+   "ratio": 77,
+   "lo": "Cadistin 4mg Tablet ₹50/bottle of 1000 tablets",
+   "hi": "Allermin 4mg Tablet ₹38.5/strip of 10 tablets"
+  },
+  {
+   "d": "dasatinib=20 mg | tablet | immediate",
+   "ratio": 76,
+   "lo": "Spnib 20mg Tablet ₹1095/bottle of 60 tablets",
+   "hi": "Sprycel 20mg Tablet ₹82820/bottle of 60 tablets"
+  },
+  {
+   "d": "rabeprazole=20 mg | tablet | delayed",
+   "ratio": 76,
+   "lo": "Ruby 20mg Tablet ₹5.25/strip of 10 tablets",
+   "hi": "Rabtac 20mg Tablet ₹39.69/strip of 1 Tablet"
+  },
+  {
+   "d": "dasatinib=70 mg | tablet | immediate",
+   "ratio": 75,
+   "lo": "Dasatinib Tablets 70mg ₹2811.56/60's Bottle in Monopack",
+   "hi": "Sprycel 70mg Tablet ₹211538.51/bottle of 60 tablets"
+  },
+  {
+   "d": "sodium chloride=0.9 % w/v | injection | immediate",
+   "ratio": 75,
+   "lo": "Sodium Chloride Injection IP 0.9%w/v ₹28.13/500 ml IV Fluid Plastic Container",
+   "hi": "NS 0.9% Injection ₹42/ampoule of 10 ml Injection"
+  },
+  {
+   "d": "triamcinolone=10 mg | injection | immediate",
+   "ratio": 74,
+   "lo": "Comcort 10mg Injection ₹14.7/vial of 1 ml Injection",
+   "hi": "Kencort 10mg Injection ₹1090/vial of 1 Injection"
+  },
+  {
+   "d": "norfloxacin=400 mg; tinidazole=600 mg | tablet | immediate",
+   "ratio": 74,
+   "lo": "Norfled TZ 400mg/600mg Tablet ₹15.81/bottle of 100 tablets",
+   "hi": "Norflox-TZ RF Tablet ₹116.96/strip of 10 tablets"
+  },
+  {
+   "d": "alprazolam=0.5 mg | tablet | immediate",
+   "ratio": 73,
+   "lo": "Alparazole 0.5mg Tablet ₹1.9/strip of 10 tablets",
+   "hi": "Tenzole 0.5mg Tablet ₹138/strip of 10 tablets"
+  },
+  {
+   "d": "chlorpromazine=50 mg | tablet | immediate",
+   "ratio": 72,
+   "lo": "Clozine 50mg Tablet ₹3.75/strip of 10 tablets",
+   "hi": "Sun Prazin 50mg Tablet ₹268.51/strip of 10 tablets"
+  },
+  {
+   "d": "pemetrexed=500 mg | injection | immediate",
+   "ratio": 72,
+   "lo": "Pemetrexed Injection IP 500 mg ₹2165.63/VIAL",
+   "hi": "Pamiglan 500mg Injection ₹156451.3/bottle of 50 ml Injection"
+  },
+  {
+   "d": "paracetamol=650 mg | tablet | immediate",
+   "ratio": 72,
+   "lo": "Alice 650mg Tablet ₹3.31/strip of 10 tablets",
+   "hi": "Paraterm Tablet ₹238/strip of 10 tablets"
+  },
+  {
+   "d": "domperidone=10 mg; ranitidine=150 mg | tablet | immediate",
+   "ratio": 71,
+   "lo": "Randex 10 mg/150 mg Tablet ₹2.11/strip of 10 tablets",
+   "hi": "Domiron R 10mg/150mg Tablet ₹150/strip of 10 tablets"
+  },
+  {
+   "d": "amlodipine=5 mg; atenolol=50 mg | tablet | immediate",
+   "ratio": 70,
+   "lo": "Amlodipine 5mg and Atenolol 50mg Tablets IP ₹7.22/10's",
+   "hi": "AT M 5 mg/50 mg Tablet ₹50.83/strip of 1 Tablet"
+  },
+  {
+   "d": "methylergometrine=0.2 mg | injection | immediate",
+   "ratio": 70,
+   "lo": "Methin 0.2mg Injection ₹3/vial of 1 ml Injection",
+   "hi": "Mergox 0.2mg Injection ₹210/vial of 1 ml Injection"
+  },
+  {
+   "d": "bicalutamide=50 mg | tablet | immediate",
+   "ratio": 69,
+   "lo": "Bicalutamide Tablets IP 50mg ₹60/10's",
+   "hi": "Casodex 50mg Tablet ₹5787/strip of 14 tablets"
+  },
+  {
+   "d": "methylcobalamin=0.5 mg | injection | immediate",
+   "ratio": 69,
+   "lo": "Nurotek-AQ Injection 1 ml ₹29/packet of 5 injections",
+   "hi": "Mecvin 500mcg Injection ₹399/vial of 1 Injection"
+  },
+  {
+   "d": "pantoprazole=40 mg | tablet | delayed",
+   "ratio": 69,
+   "lo": "Pds 40mg Tablet ₹7.36/strip of 10 tablets",
+   "hi": "Pendox 40mg Tablet ₹51/strip of 1 Tablet"
+  },
+  {
+   "d": "nandrolone decanoate=50 mg | injection | immediate",
+   "ratio": 68,
+   "lo": "Andol Injection ₹6.05/vial of 1 ml Injection",
+   "hi": "Deca-Durabolin 50 Injection ₹410/ampoule of 1 ml Injection"
+  },
+  {
+   "d": "carboxymethylcellulose=0.5 % w/v | drops | immediate",
+   "ratio": 68,
+   "lo": "StayHappi Carboxymethylcellulose 0.5% Eye Drop ₹22/bottle of 10 ml Eye Drop",
+   "hi": "Pixelub Unims Eye Drop ₹59.92/packet of 0.4 ml Eye Drop"
+  },
+  {
+   "d": "meropenem=500 mg | injection | immediate",
+   "ratio": 67,
+   "lo": "Merobact 500mg Injection ₹383.9/vial of 10 injections",
+   "hi": "Merotif 500mg Injection ₹2590/vial of 1 Injection"
+  },
+  {
+   "d": "levothyroxine=0.05 mg | tablet | immediate",
+   "ratio": 66,
+   "lo": "Thyronex 50 Tablet ₹30/bottle of 100 tablets",
+   "hi": "Sunthyroid 50mcg Tablet ₹79/strip of 4 tablets"
+  },
+  {
+   "d": "sertraline=50 mg | tablet | immediate",
+   "ratio": 66,
+   "lo": "Setra 50 mg Tablet ₹1.86/strip of 10 tablets",
+   "hi": "Serta 50 Tablet ₹184.2/strip of 15 tablets"
+  },
+  {
+   "d": "nicorandil=5 mg | tablet | immediate",
+   "ratio": 65,
+   "lo": "DavaIndia Nicorandil 5mg Tablet ₹20/strip of 10 tablets",
+   "hi": "Nicoguard 5mg Tablet ₹130/strip of 1 Tablet"
+  },
+  {
+   "d": "azithromycin=500 mg | tablet | immediate",
+   "ratio": 63,
+   "lo": "TN 500 Tablet ₹11.02/strip of 10 tablets",
+   "hi": "Azito 500mg Tablet ₹208.53/strip of 3 tablets"
+  },
+  {
+   "d": "diazepam=10 mg | injection | immediate",
+   "ratio": 63,
+   "lo": "Starlium 10mg Injection ₹3.63/vial of 2 ml Injection",
+   "hi": "Clampose Injection ₹228.87/vial of 10 ml Injection"
+  },
+  {
+   "d": "paracetamol=1000 mg | injection | immediate",
+   "ratio": 63,
+   "lo": "Paarmol Injection ₹6.85/vial of 2 ml Injection",
+   "hi": "Ivipara Injection ₹431.36/vial of 100 ml Injection"
+  },
+  {
+   "d": "nimesulide=100 mg; paracetamol=500 mg | tablet | immediate",
+   "ratio": 62,
+   "lo": "Gersulide Plus 100 mg/500 mg Tablet ₹16.25/bottle of 100 tablets",
+   "hi": "Nimu Relieve 100mg/500mg Tablet ₹100/strip of 10 tablets"
+  },
+  {
+   "d": "amoxicillin=1000 mg; potassium clavulanate=200 mg | injection | immediate",
+   "ratio": 62,
+   "lo": "Clavin 1000mg/200mg Injection ₹134.71/vial of 10 injections",
+   "hi": "Moxylox A 1000mg/200mg Injection ₹830/vial of 1 Injection"
+  },
+  {
+   "d": "levocetirizine=5 mg | tablet | immediate",
+   "ratio": 61,
+   "lo": "Levotis 5mg Tablet ₹3.12/strip of 10 tablets",
+   "hi": "Leephe 5mg Tablet ₹190/strip of 10 tablets"
+  },
+  {
+   "d": "erlotinib=150 mg | tablet | immediate",
+   "ratio": 61,
+   "lo": "Erlotinib Tablets IP 150 mg ₹656.25/10's Bottle",
+   "hi": "Tarceva 150mg Tablet ₹40300/strip of 10 tablets"
+  },
+  {
+   "d": "alprazolam=0.25 mg | tablet | immediate",
+   "ratio": 61,
+   "lo": "Alltop 0.25mg Tablet ₹1.76/strip of 10 tablets",
+   "hi": "Becalm 0.25mg Tablet ₹160.33/strip of 15 tablets"
+  },
+  {
+   "d": "diazepam=5 mg | tablet | immediate",
+   "ratio": 60,
+   "lo": "Diaze 5mg Tablet ₹2.68/strip of 10 tablets",
+   "hi": "Sedose Tablet ₹160/strip of 10 tablets"
+  },
+  {
+   "d": "ondansetron=0.4 mg/ml | syrup | immediate",
+   "ratio": 59,
+   "lo": "StayHappi Ondansetron 2mg Syrup ₹14.44/bottle of 30 ml Syrup",
+   "hi": "Vomikool 2mg/5ml Syrup ₹28.57/bottle of 1 ml Syrup"
+  },
+  {
+   "d": "progesterone=300 mg | tablet | sustained",
+   "ratio": 59,
+   "lo": "Gestorma 300mg Tablet SR ₹12.5/strip of 10 tablet sr",
+   "hi": "Microgest SR 300 Tablet ₹738.64/strip of 10 tablet sr"
+  },
+  {
+   "d": "epirubicin=50 mg | injection | immediate",
+   "ratio": 59,
+   "lo": "Anthracin 50mg Injection ₹60.89/vial of 1 Injection",
+   "hi": "Farmorubicin RTU 50mg Injection ₹3589.82/vial of 25 ml Injection"
+  },
+  {
+   "d": "alprazolam=1 mg | tablet | immediate",
+   "ratio": 58,
+   "lo": "Alzam 1mg Tablet ₹15/strip of 10 tablets",
+   "hi": "Zolorel 1mg Tablet ₹872.76/strip of 10 tablets"
+  },
+  {
+   "d": "betahistine=8 mg | tablet | immediate",
+   "ratio": 57,
+   "lo": "Betatine 8 Tablet ₹5/strip of 10 tablets",
+   "hi": "Bilanx 8mg Tablet ₹284/strip of 10 tablets"
+  },
+  {
+   "d": "famotidine=20 mg | tablet | immediate",
+   "ratio": 57,
+   "lo": "Fadine 20mg Tablet ₹2.1/strip of 14 tablets",
+   "hi": "Temcid 20mg Tablet ₹120/strip of 14 tablets"
+  },
+  {
+   "d": "anastrozole=1 mg | tablet | immediate",
+   "ratio": 56,
+   "lo": "Anastrozole Tablets IP 1mg ₹44/10's",
+   "hi": "Arimidex 1mg Tablet ₹6870/box of 28 tablets"
+  },
+  {
+   "d": "acyclovir=200 mg | tablet | immediate",
+   "ratio": 56,
+   "lo": "Alovir 200mg Tablet ₹65.65/strip of 50 tablets",
+   "hi": "Lovir 200mg Tablet ₹365/strip of 5 tablets"
+  },
+  {
+   "d": "atropine=0.6 mg | injection | immediate",
+   "ratio": 56,
+   "lo": "Atropa 0.6mg Injection ₹1.55/vial of 1 ml Injection",
+   "hi": "Troyatro 0.6mg Injection ₹86.61/vial of 1 ml Injection"
+  },
+  {
+   "d": "telmisartan=40 mg | tablet | immediate",
+   "ratio": 56,
+   "lo": "Telmisoft 40 Tablet ₹6.5/strip of 10 tablets",
+   "hi": "Micartel 40mg Tablet ₹365.55/strip of 10 tablets"
+  },
+  {
+   "d": "aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+   "ratio": 55,
+   "lo": "Aclopen Plus 100mg/325mg Tablet ₹6.87/strip of 10 tablets",
+   "hi": "Acetate P 100mg/325mg Tablet ₹380/strip of 10 tablets"
+  },
+  {
+   "d": "gatifloxacin=0.3 % w/v | drops | immediate",
+   "ratio": 55,
+   "lo": "Gatilab Eye Drop ₹8.78/packet of 10 ml Eye Drop",
+   "hi": "Gatirx 0.3% Eye Drop ₹240/bottle of 5 ml Eye Drop"
+  },
+  {
+   "d": "ceftazidime=500 mg | injection | immediate",
+   "ratio": 55,
+   "lo": "Ceftazidime Injection IP 500mg ₹51.56/Vial & Wfi",
+   "hi": "Tizime 500mg Injection ₹2850/vial of 1 Injection"
+  },
+  {
+   "d": "paracetamol acetaminophen=500 mg; tramadol=50 mg | tablet | immediate",
+   "ratio": 55,
+   "lo": "Tranzat Plus 500 mg/50 mg Tablet ₹10/strip of 10 tablets",
+   "hi": "Modal-P 500mg/50mg Tablet ₹550/strip of 10 tablets"
+  },
+  {
+   "d": "flunarizine=10 mg | tablet | immediate",
+   "ratio": 54,
+   "lo": "Flunan 10 Tablet ₹4/strip of 10 tablets",
+   "hi": "Unarzine 10mg Tablet ₹216/strip of 10 tablets"
+  },
+  {
+   "d": "doxycycline=100 mg | capsule | immediate",
+   "ratio": 54,
+   "lo": "Cadoxy 100mg Capsule ₹8.42/strip of 10 capsules",
+   "hi": "Ralidex 100mg Capsule ₹456.39/strip of 10 capsules"
+  },
+  {
+   "d": "aceclofenac=100 mg; paracetamol=500 mg | tablet | immediate",
+   "ratio": 54,
+   "lo": "Aceclomac Plus 100 mg/500 mg Tablet ₹9.25/strip of 10 tablets",
+   "hi": "Dezox AC 100mg/500mg Tablet ₹500/strip of 10 tablets"
+  },
+  {
+   "d": "bortezomib=3.5 mg | injection | immediate",
+   "ratio": 53,
+   "lo": "Bortezomib Injection IP 3.5 mg ₹1020.94/Vial",
+   "hi": "Velcade 3.5mg Injection ₹54350/vial of 1 Injection"
+  },
+  {
+   "d": "zolpidem=5 mg | tablet | immediate",
+   "ratio": 53,
+   "lo": "Zolpidem Tablets IP 5mg ₹9.38/10's",
+   "hi": "Soza 5mg Tablet ₹50/strip of 1 Tablet"
+  },
+  {
+   "d": "erythromycin=250 mg | tablet | immediate",
+   "ratio": 52,
+   "lo": "Agrocin 250mg Tablet ₹11.5/strip of 10 tablets",
+   "hi": "Etocin 250mg Tablet ₹600/strip of 10 tablets"
+  },
+  {
+   "d": "cetirizine=10 mg | tablet | immediate",
+   "ratio": 52,
+   "lo": "Cetfast 10mg Tablet ₹1.87/strip of 10 tablets",
+   "hi": "Allerzine 10mg Tablet ₹98/strip of 10 tablets"
+  },
+  {
+   "d": "glimepiride=2 mg | tablet | immediate",
+   "ratio": 52,
+   "lo": "Glimepiride Tablets IP 2mg ₹5.68/10's",
+   "hi": "Glimcure 2mg Tablet ₹59/strip of 2 tablets"
+  },
+  {
+   "d": "tramadol=50 mg | injection | immediate",
+   "ratio": 51,
+   "lo": "Dolriz 50mg Injection ₹2.35/vial of 1 ml Injection",
+   "hi": "Tramol 50mg Injection ₹120/vial of 2 ml Injection"
+  },
+  {
+   "d": "baclofen=10 mg | tablet | immediate",
+   "ratio": 51,
+   "lo": "Baclofen Tablets IP 10 mg ₹12.1/10's",
+   "hi": "Chinofen 10mg Tablet ₹185.93/strip of 3 tablets"
+  },
+  {
+   "d": "diclofenac=75 mg/ml | injection | immediate",
+   "ratio": 51,
+   "lo": "Dolosure AQ 75mg Injection ₹17.4/vial of 30 ml Injection",
+   "hi": "Aynagesic-AQ Injection ₹29.5/ampoule of 1 ml Injection"
+  },
+  {
+   "d": "ceftriaxone=1000 mg | injection | immediate",
+   "ratio": 51,
+   "lo": "Delxone 1000mg Injection ₹59/vial of 10 injections",
+   "hi": "Bacnil 1000mg Injection ₹298/vial of 1 Injection"
+  },
+  {
+   "d": "atorvastatin=20 mg | tablet | immediate",
+   "ratio": 50,
+   "lo": "Atorastin 20mg Tablet ₹9/strip of 10 tablets",
+   "hi": "Lipicor 20mg Tablet ₹270.43/strip of 6 tablets"
+  },
+  {
+   "d": "ciprofloxacin=500 mg | tablet | immediate",
+   "ratio": 50,
+   "lo": "Cipalgo 500mg Tablet ₹6/strip of 10 tablets",
+   "hi": "Siproxin 500mg Tablet ₹301/strip of 10 tablets"
+  },
+  {
+   "d": "lorazepam=2 mg | tablet | immediate",
+   "ratio": 50,
+   "lo": "Almazine 2mg Tablet ₹5/strip of 10 tablets",
+   "hi": "Lpam 2mg Tablet ₹252.3/strip of 10 tablets"
+  },
+  {
+   "d": "temozolomide=20 mg | capsule | immediate",
+   "ratio": 50,
+   "lo": "Temozolomide Capsules IP 20mg ₹314.06/5's in bottle",
+   "hi": "Temzol 20mg Capsule ₹15600/strip of 5 capsules"
+  },
+  {
+   "d": "levothyroxine=0.025 mg | tablet | immediate",
+   "ratio": 49,
+   "lo": "Thyronex 25 Tablet ₹25/bottle of 100 tablets",
+   "hi": "Sunthyroid 25mcg Tablet ₹49/strip of 4 tablets"
+  },
+  {
+   "d": "dimethyl fumarate=120 mg | capsule | immediate",
+   "ratio": 49,
+   "lo": "Sclerifuma 120 Capsule DR ₹328/strip of 10 Capsule DR",
+   "hi": "Tecfidera 120mg Capsule ₹22500/strip of 14 capsules"
+  },
+  {
+   "d": "salbutamol=4 mg | tablet | immediate",
+   "ratio": 48,
+   "lo": "Salmaplon 4mg Tablet ₹1.58/strip of 10 tablets",
+   "hi": "Brethmol 4mg Tablet ₹75.96/strip of 10 tablets"
+  },
+  {
+   "d": "glimepiride=1 mg | tablet | immediate",
+   "ratio": 47,
+   "lo": "Glimepiride Tablets IP 1mg ₹4.54/10's",
+   "hi": "Givov 1mg Tablet ₹212.5/strip of 10 tablets"
+  },
+  {
+   "d": "azithromycin=250 mg | tablet | immediate",
+   "ratio": 47,
+   "lo": "Azifect 250mg Tablet ₹66/bottle of 60 tablets",
+   "hi": "Azovid 250mg Tablet ₹312.5/strip of 6 tablets"
+  },
+  {
+   "d": "piroxicam=20 mg | tablet | dispersible",
+   "ratio": 47,
+   "lo": "Rox 20mg Tablet DT ₹32/bottle of 100 tablet dt",
+   "hi": "Siscam Tablet DT ₹149/strip of 10 tablet dt"
+  },
+  {
+   "d": "piroxicam=20 mg | tablet | immediate",
+   "ratio": 46,
+   "lo": "Inflavan 20mg Tablet ₹4.61/strip of 10 tablets",
+   "hi": "Atprox 20mg Tablet ₹210/strip of 10 tablets"
+  },
+  {
+   "d": "dicyclomine=10 mg; mefenamic acid=250 mg | tablet | immediate",
+   "ratio": 46,
+   "lo": "Swispas M 10 mg/250 mg Tablet ₹5/strip of 10 tablets",
+   "hi": "Vermef-D 10mg/250mg Tablet ₹230/strip of 10 tablets"
+  },
+  {
+   "d": "cefoperazone=1000 mg; sulbactam=500 mg | injection | immediate",
+   "ratio": 45,
+   "lo": "Wangtum 1.5g Injection ₹310.9/vial of 10 injections",
+   "hi": "Amipenam 1000mg/500mg Injection ₹1400/vial of 1 Injection"
+  },
+  {
+   "d": "erlotinib=100 mg | tablet | immediate",
+   "ratio": 44,
+   "lo": "Birlotib 100 Tablet ₹800/bottle of 10 tablets",
+   "hi": "Tarceva 100mg TABLET ₹35450/strip of 10 tablets"
+  },
+  {
+   "d": "dicyclomine=10 mg | injection | immediate",
+   "ratio": 44,
+   "lo": "Centwin 10mg Injection ₹2.92/vial of 2 ml Injection",
+   "hi": "Spaszen 10mg Injection ₹128/vial of 2 ml Injection"
+  },
+  {
+   "d": "mefenamic acid=250 mg | tablet | immediate",
+   "ratio": 44,
+   "lo": "Meflup 250mg Tablet ₹5.38/strip of 10 tablets",
+   "hi": "Meflup Forte 250mg Tablet ₹234.37/strip of 10 tablets"
+  },
+  {
+   "d": "prednisolone=5 mg | tablet | immediate",
+   "ratio": 44,
+   "lo": "Pred 5mg Tablet ₹3.58/strip of 10 tablets",
+   "hi": "Nucort 5mg Tablet ₹156/strip of 10 tablets"
+  },
+  {
+   "d": "sildenafil=20 mg | tablet | immediate",
+   "ratio": 44,
+   "lo": "Sildenafil Tablets IP 20mg ₹6.56/10's",
+   "hi": "Vasosure Tablet ₹289.9/strip of 10 tablets"
+  },
+  {
+   "d": "famotidine=40 mg | tablet | immediate",
+   "ratio": 43,
+   "lo": "Famowal 40mg Tablet ₹3.55/strip of 14 tablets",
+   "hi": "Litz 40mg Tablet ₹110/strip of 10 tablets"
+  },
+  {
+   "d": "cefalexin=500 mg | capsule | immediate",
+   "ratio": 43,
+   "lo": "Gerfex 500mg Capsule ₹23.37/strip of 10 capsules",
+   "hi": "Clx 500mg Capsule ₹1000/strip of 10 capsules"
+  },
+  {
+   "d": "mefloquine=250 mg | tablet | immediate",
+   "ratio": 42,
+   "lo": "Larium 250mg Tablet ₹5.98/strip of 4 tablets",
+   "hi": "Mefcy 250mg Tablet ₹380.85/strip of 6 tablets"
+  },
+  {
+   "d": "amikacin=500 mg | injection | immediate",
+   "ratio": 42,
+   "lo": "Comik 500mg Injection ₹59/vial of 10 injections",
+   "hi": "Mikatax Mdv 500mg Injection ₹250/vial of 10 ml Injection"
+  },
+  {
+   "d": "omeprazole=20 mg | capsule | delayed",
+   "ratio": 42,
+   "lo": "Omey 20mg Capsule ₹2.8/strip of 10 capsules",
+   "hi": "ON Capsule ₹117.9/strip of 10 capsules"
+  },
+  {
+   "d": "methylcobalamin=1.5 mg | injection | immediate",
+   "ratio": 41,
+   "lo": "Neurocob 1500mcg Injection 2ml ₹30/ampoule of 5 injections",
+   "hi": "Neurovin 1500mcg Injection ₹245/vial of 2 ml Injection"
+  },
+  {
+   "d": "chlordiazepoxide=10 mg | tablet | immediate",
+   "ratio": 41,
+   "lo": "Albium 10mg Tablet ₹2.12/strip of 10 tablets",
+   "hi": "Librium 10 Tablet ₹129.06/strip of 15 tablets"
+  },
+  {
+   "d": "isosorbide dinitrate=10 mg | tablet | immediate",
+   "ratio": 41,
+   "lo": "Isosorbide Dinitrate Tablets IP 10mg ₹19.69/50's",
+   "hi": "Sorbidine 10mg Tablet ₹163.18/strip of 10 tablets"
+  },
+  {
+   "d": "fosinopril=10 mg | tablet | immediate",
+   "ratio": 41,
+   "lo": "Fosinace 10mg Tablet ₹60.95/strip of 10 tablets",
+   "hi": "Fovas 10mg Tablet ₹2499/strip of 10 tablets"
+  },
+  {
+   "d": "methylprednisolone=40 mg | injection | immediate",
+   "ratio": 41,
+   "lo": "Zepred 40mg Injection ₹43/vial of 1 Injection",
+   "hi": "Methynet 40mg Injection ₹1750/vial of 1 Injection"
+  },
+  {
+   "d": "ramipril=5 mg | tablet | immediate",
+   "ratio": 40,
+   "lo": "Kemoram 5mg Tablet ₹8.12/strip of 10 tablets",
+   "hi": "Heartace 5mg Tablet ₹324.53/strip of 10 tablets"
+  },
+  {
+   "d": "l ornithine l aspartate=150 mg; pancreatin=100 mg | tablet | immediate",
+   "ratio": 40,
+   "lo": "L-Ornithine L-Aspartate 150mg and Pancreatin 100mg Tablets ₹18.75/10's",
+   "hi": "Hepan L 150mg/100mg Tablet ₹748/strip of 10 tablets"
+  },
+  {
+   "d": "amoxicillin=500 mg | capsule | immediate",
+   "ratio": 40,
+   "lo": "Moxway 500mg Capsule ₹12.5/strip of 10 capsules",
+   "hi": "Samlox 500mg Capsule ₹500/strip of 10 capsules"
+  },
+  {
+   "d": "atorvastatin=10 mg | tablet | immediate",
+   "ratio": 39,
+   "lo": "Atorastin 10mg Tablet ₹6/strip of 10 tablets",
+   "hi": "Avastral 10mg Tablet ₹231/strip of 10 tablets"
+  },
+  {
+   "d": "metronidazole=500 mg | infusion | immediate",
+   "ratio": 39,
+   "lo": "Metronidazole Infusion IP 500 mg ₹8.25/100 ml",
+   "hi": "Metrolab 500mg Infusion ₹323.81/bottle of 100 ml Infusion"
+  },
+  {
+   "d": "chlorthalidone=12.5 mg | tablet | immediate",
+   "ratio": 39,
+   "lo": "DavaIndia Chlorthalidone 12.5mg Tablet ₹11/strip of 10 tablets",
+   "hi": "Dechlor 12.5mg Tablet ₹429/strip of 10 tablets"
+  },
+  {
+   "d": "roxithromycin=150 mg | tablet | immediate",
+   "ratio": 39,
+   "lo": "Hycin 150mg Tablet ₹7.31/strip of 10 tablets",
+   "hi": "Supirox 150mg Tablet ₹285.74/strip of 10 tablets"
+  },
+  {
+   "d": "itraconazole=200 mg | capsule | immediate",
+   "ratio": 39,
+   "lo": "Itrazeal 200mg Capsule ₹22/strip of 10 capsules",
+   "hi": "Itrajohn 200 Capsule ₹340/strip of 4 capsules"
+  },
+  {
+   "d": "apixaban=2.5 mg | tablet | immediate",
+   "ratio": 39,
+   "lo": "Apixaban Tablets 2.5mg ₹18.75/10's",
+   "hi": "Eliquis 2.5mg Tablet ₹1015/strip of 14 tablets"
+  },
+  {
+   "d": "temozolomide=250 mg | capsule | immediate",
+   "ratio": 39,
+   "lo": "Temozolomide Capsules IP 250 mg ₹649/5's",
+   "hi": "Acozolo 250 Capsule ₹25520/bottle of 5 capsules"
+  },
+  {
+   "d": "hydroxypropylmethylcellulose=0.3 % w/v | drops | immediate",
+   "ratio": 39,
+   "lo": "Hydroxypropylmethylcellulose Eye Drop 0.3% w/v ₹28.13/10 ml",
+   "hi": "RE-Tearoute Eye Drop ₹550/bottle of 5 ml Ophthalmic Solution"
+  },
+  {
+   "d": "irinotecan=100 mg | injection | immediate",
+   "ratio": 39,
+   "lo": "Intensic 100mg Injection ₹517.82/vial of 5 ml Injection",
+   "hi": "Campto 100mg Injection ₹19950/vial of 5 ml Injection"
+  },
+  {
+   "d": "cefuroxime=250 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Wezcef 250mg Tablet ₹20/strip of 10 tablets",
+   "hi": "Maxim 250mg Tablet ₹300/strip of 4 tablets"
+  },
+  {
+   "d": "doxycycline=100 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Doxid 100mg Tablet ₹45.02/bottle of 100 tablets",
+   "hi": "Landox 100mg Tablet ₹170/strip of 10 tablets"
+  },
+  {
+   "d": "metformin=500 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Metbetic Tablet ₹4.2/strip of 10 tablets",
+   "hi": "GD Met 500mg Tablet ₹160/strip of 10 tablets"
+  },
+  {
+   "d": "levosulpiride=75 mg; rabeprazole=20 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Ropraz LS 75mg/20mg Tablet ₹39/strip of 10 tablets",
+   "hi": "R Pride 75 mg/20 mg Tablet ₹149.49/strip of 1 Tablet"
+  },
+  {
+   "d": "doxylamine=10 mg; pyridoxine=10 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Pregvom 10 mg/10 mg Tablet ₹5.87/strip of 10 tablets",
+   "hi": "Doximin 10mg/10mg Tablet ₹222/strip of 10 tablets"
+  },
+  {
+   "d": "clobazam=5 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "DavaIndia Clobazam 5mg Tablet ₹15/strip of 10 tablets",
+   "hi": "Clobe 5 Tablet ₹57.34/strip of 1 Tablet"
+  },
+  {
+   "d": "piroxicam=40 mg | injection | immediate",
+   "ratio": 38,
+   "lo": "Systacam 40mg Injection ₹12/vial of 2 ml Injection",
+   "hi": "Dracam Injection ₹450/ampoule of 2 ml Injection"
+  },
+  {
+   "d": "methylprednisolone=4 mg | tablet | immediate",
+   "ratio": 38,
+   "lo": "Gemdrol 4mg Tablet ₹13.15/strip of 10 tablets",
+   "hi": "Elcort M 4mg Tablet ₹495/strip of 10 tablets"
+  },
+  {
+   "d": "ampicillin=250 mg | capsule | immediate",
+   "ratio": 37,
+   "lo": "Ampikem 250mg Capsule ₹28.19/box of 100 capsules",
+   "hi": "Megasyn 250mg Capsule ₹104.87/strip of 10 capsules"
+  },
+  {
+   "d": "risperidone=1 mg | tablet | immediate",
+   "ratio": 37,
+   "lo": "Risperidone Tablets IP 1mg ₹7.5/10's",
+   "hi": "Ridon 1mg Tablet ₹274.77/strip of 10 tablets"
+  },
+  {
+   "d": "domperidone=10 mg | tablet | immediate",
+   "ratio": 37,
+   "lo": "Vomwin 10 Tablet ₹3/strip of 10 tablets",
+   "hi": "Revert 10mg Tablet ₹110/strip of 10 tablets"
+  },
+  {
+   "d": "mefenamic acid=100 mg | tablet | immediate",
+   "ratio": 37,
+   "lo": "StayHappi Mefenamic Acid 100mg Tablet ₹7.78/strip of 10 tablets",
+   "hi": "Nefmic Kid 100mg Tablet ₹29/strip of 1 Tablet"
+  },
+  {
+   "d": "ethamsylate=500 mg | tablet | immediate",
+   "ratio": 37,
+   "lo": "Tamstate 500mg Tablet ₹9.62/strip of 10 tablets",
+   "hi": "Sylate 500 Tablet ₹360.25/strip of 10 tablets"
+  },
+  {
+   "d": "salbutamol=2 mg; theophylline=100 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Asthelite 2 mg/100 mg Tablet ₹2.18/strip of 10 tablets",
+   "hi": "Bronil 2mg/100mg Tablet ₹79/strip of 10 tablets"
+  },
+  {
+   "d": "paclitaxel=100 mg | injection | immediate",
+   "ratio": 36,
+   "lo": "Paclitaxel Injection IP 100mg (6mg/ml) ₹506.25/Vial",
+   "hi": "Genexol PM 100mg Injection ₹18270.5/vial of 1 Injection"
+  },
+  {
+   "d": "ondansetron=4 mg | injection | immediate",
+   "ratio": 36,
+   "lo": "Monda 4mg Injection ₹5.6/vial of 2 ml Injection",
+   "hi": "Vomiget 4mg Injection ₹200/vial of 2 ml Injection"
+  },
+  {
+   "d": "ethinyl estradiol=0.03 mg; levonorgestrel=0.15 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Bandhan 0.03mg/0.15mg Tablet ₹20.8/strip of 21 tablets",
+   "hi": "Ovufix 0.03mg/0.15mg Tablet ₹750/strip of 21 tablets"
+  },
+  {
+   "d": "torasemide=10 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Torasemide Tablets IP 10mg ₹17.53/15's",
+   "hi": "Torse 10 Tablet ₹420/strip of 10 tablets"
+  },
+  {
+   "d": "moxifloxacin=0.5 % w/v | drops | immediate",
+   "ratio": 36,
+   "lo": "AP H 0.5% Eye Drop ₹13.48/bottle of 5 ml Eye Drop",
+   "hi": "Lupin's Mxg Eye Drop ₹290/bottle of 3 ml Eye Drop"
+  },
+  {
+   "d": "trifluoperazine=5 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Trazine 5mg Tablet ₹4.48/strip of 10 tablets",
+   "hi": "Normacalm 5mg Tablet ₹160/strip of 10 tablets"
+  },
+  {
+   "d": "levocetirizine=5 mg; montelukast=10 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Pilzine M 5mg/10mg Tablet ₹7.7/strip of 10 tablets",
+   "hi": "Montair-LC Tablet ₹419.79/strip of 15 tablets"
+  },
+  {
+   "d": "lornoxicam=8 mg; paracetamol=325 mg | tablet | immediate",
+   "ratio": 36,
+   "lo": "Lornoxicam 8mg and Paracetamol 325mg Tablets ₹23.44/10's",
+   "hi": "Camrik Plus 8mg/325mg Tablet ₹850/strip of 10 tablets"
+  },
+  {
+   "d": "lidocaine=5 % | injection | immediate",
+   "ratio": 36,
+   "lo": "Xylocaine Heavy 5% Injection ₹4.5/vial of 2 ml Injection",
+   "hi": "Anescaine 5% Injection ₹160/vial of 2 ml Injection"
+  },
+  {
+   "d": "ivermectin=6 mg | tablet | immediate",
+   "ratio": 35,
+   "lo": "Iverpan 6mg Tablet ₹13.9/strip of 10 tablets",
+   "hi": "Iverscab 6mg Tablet ₹49/strip of 1 Tablet"
+  },
+  {
+   "d": "sunitinib=50 mg | capsule | immediate",
+   "ratio": 35,
+   "lo": "Sutib 50 Capsule ₹1750/strip of 7 capsules",
+   "hi": "Sutent 50mg Capsule ₹61003.44/strip of 7 capsules"
+  },
+  {
+   "d": "amlodipine=2.5 mg | tablet | immediate",
+   "ratio": 35,
+   "lo": "Amlodipine Tablets IP 2.5mg ₹4.13/15's",
+   "hi": "Amlozone 2.5mg Tablet ₹97.32/strip of 10 tablets"
+  },
+  {
+   "d": "cinnarizine=75 mg | tablet | immediate",
+   "ratio": 35,
+   "lo": "Cinnarizine Tablets IP 75mg ₹14.06/10's",
+   "hi": "Vestable 75mg Tablet ₹492.82/strip of 10 tablets"
+  },
+  {
+   "d": "albendazole=400 mg; ivermectin=6 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Alwopil 6mg/400mg Tablet ₹17.9/strip of 10 tablets",
+   "hi": "Azop Plus 6mg/400mg Tablet ₹61.5/strip of 1 Tablet"
+  },
+  {
+   "d": "milrinone=10 mg | injection | immediate",
+   "ratio": 34,
+   "lo": "Myolong 10mg Injection ₹47/vial of 10 ml Injection",
+   "hi": "Milrineon 10mg Injection ₹1590/vial of 10 ml Injection"
+  },
+  {
+   "d": "minoxidil=10 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Minoxidil Tablets IP 10mg ₹18.75/10's",
+   "hi": "Lonitab 10 Tablet ₹631/strip of 10 tablets"
+  },
+  {
+   "d": "levofloxacin=250 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Levospan 250mg Tablet ₹16.05/strip of 10 tablets",
+   "hi": "Levochem 250mg Tablet ₹539/strip of 10 tablets"
+  },
+  {
+   "d": "alprazolam=0.25 mg; fluoxetine=20 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Albiz-FX 0.25mg/20mg Tablet ₹2.5/strip of 10 tablets",
+   "hi": "Fluwel 0.25 mg/20 mg Tablet ₹83.89/strip of 10 tablets"
+  },
+  {
+   "d": "glimepiride=4 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Glimepiride Tablets IP 4mg ₹8.25/10's",
+   "hi": "Tyrael 4mg Tablet ₹283.1/strip of 10 tablets"
+  },
+  {
+   "d": "linezolid=600 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Linz 600mg Tablet ₹15.2/strip of 4 tablets",
+   "hi": "Limet 600mg Tablet ₹510/strip of 4 tablets"
+  },
+  {
+   "d": "amoxicillin=250 mg | capsule | immediate",
+   "ratio": 34,
+   "lo": "Angemox 250mg Capsule ₹9.75/strip of 10 capsules",
+   "hi": "Mymox R Capsule ₹331.25/strip of 10 capsules"
+  },
+  {
+   "d": "clonazepam=0.5 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Clonatrix 0.5mg Tablet ₹5/strip of 10 tablets",
+   "hi": "Catier 0.5mg Tablet ₹168.74/strip of 10 tablets"
+  },
+  {
+   "d": "glimepiride=1 mg; metformin=500 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Glinam M 1 mg/500 mg Tablet ₹11.58/strip of 10 tablets",
+   "hi": "Glimpax-M 1mg/500mg Tablet ₹39/strip of 1 Tablet"
+  },
+  {
+   "d": "diclofenac=50 mg; paracetamol=325 mg | tablet | immediate",
+   "ratio": 34,
+   "lo": "Azet Plus 50 mg/325 mg Tablet ₹5.1/strip of 10 tablets",
+   "hi": "Chymovex Plus 50mg/325mg Tablet ₹171/strip of 10 tablets"
+  },
+  {
+   "d": "terbinafine=1 % w/w | cream | immediate",
+   "ratio": 33,
+   "lo": "DavaIndia Terbinafine 1% Cream ₹40/tube of 50 gm Cream",
+   "hi": "Fungicreme Cream ₹262.5/tube of 10 gm Cream"
+  },
+  {
+   "d": "propranolol=10 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Betabloc 10mg Tablet ₹3/strip of 10 tablets",
+   "hi": "Carnol 10mg Tablet ₹100/strip of 10 tablets"
+  },
+  {
+   "d": "dapoxetine=30 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Dapoxetine Tablets IP 30mg ₹14.06/4's",
+   "hi": "Dapnex 30mg Tablet ₹117/strip of 1 Tablet"
+  },
+  {
+   "d": "dicyclomine=20 mg; paracetamol=500 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Cyclo P 20mg/500mg Tablet ₹3.75/strip of 10 tablets",
+   "hi": "Cyclotas 20mg/500mg Tablet ₹125/strip of 10 tablets"
+  },
+  {
+   "d": "progesterone=8 % w/w | gel | immediate",
+   "ratio": 33,
+   "lo": "Michelle Vaginal gel ₹199/tube of 30 gm Vaginal gel",
+   "hi": "Emprogest 8% Vaginal gel ₹218.95/tube of 1 gm Vaginal gel"
+  },
+  {
+   "d": "eltrombopag=50 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Eltrombopag Tablets 50mg ₹464.06/7's",
+   "hi": "Revolade 50mg Tablet ₹15194/strip of 7 tablets"
+  },
+  {
+   "d": "rosuvastatin=5 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Rosze 5 Tablet ₹10/strip of 10 tablets",
+   "hi": "Drose 5mg Tablet ₹325/strip of 10 tablets"
+  },
+  {
+   "d": "ofloxacin=200 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Cachof 200mg Tablet ₹9.12/strip of 10 tablets",
+   "hi": "Orapen 200mg Tablet ₹299.5/strip of 10 tablets"
+  },
+  {
+   "d": "ciprofloxacin=0.3 % w/v | drops | immediate",
+   "ratio": 33,
+   "lo": "Nircip Eye Drop ₹6/packet of 10 ml Eye Drop",
+   "hi": "Loxcip Eye Drop ₹98/packet of 5 ml Ophthalmic Solution"
+  },
+  {
+   "d": "isotretinoin=10 mg | capsule | immediate",
+   "ratio": 33,
+   "lo": "Isotretinoin Capsules IP 10mg ₹28.13/10's",
+   "hi": "Vesanoid 10mg Capsule ₹9200/strip of 100 capsules"
+  },
+  {
+   "d": "ambroxol=60 mg; levocetirizine=5 mg | tablet | immediate",
+   "ratio": 33,
+   "lo": "Coldthrow AM 5 mg/60 mg Tablet ₹11.25/strip of 10 tablets",
+   "hi": "Czine A 5mg/60mg Tablet ₹370/strip of 10 tablets"
+  },
+  {
+   "d": "cefadroxil=125 mg | tablet | immediate",
+   "ratio": 32,
+   "lo": "Amdrox 125mg Tablet ₹8/strip of 10 tablets",
+   "hi": "Cefil 125mg Tablet ₹257.25/strip of 10 tablets"
+  },
+  {
+   "d": "pregabalin=75 mg | capsule | immediate",
+   "ratio": 32,
+   "lo": "Nervzone 75mg Capsule ₹20/strip of 10 capsules",
+   "hi": "Lyrica 75mg Capsule ₹884.1/strip of 14 capsules"
+  },
+  {
+   "d": "aceclofenac=200 mg | tablet | sustained",
+   "ratio": 32,
+   "lo": "Aceclofenac Sustained Release Tablets 200mg ₹18.75/10's",
+   "hi": "Mitigate 200mg Tablet SR ₹60/strip of 1 Tablet SR"
+  },
+  {
+   "d": "cefuroxime=750 mg | injection | immediate",
+   "ratio": 32,
+   "lo": "C-Roxim 750mg Injection ₹56.25/vial of 1 Injection",
+   "hi": "Zacur 750mg Injection ₹1790/vial of 1 Injection"
+  },
+  {
+   "d": "arteether=150 mg | injection | immediate",
+   "ratio": 32,
+   "lo": "Abmal 150mg Injection ₹13.12/vial of 2 ml Injection",
+   "hi": "E Mal 150mg Injection ₹418.5/vial of 2 ml Injection"
+  },
+  {
+   "d": "fluconazole=150 mg | capsule | immediate",
+   "ratio": 32,
+   "lo": "Trican Capsule ₹25.58/strip of 10 capsules",
+   "hi": "Flucan 150mg Capsule ₹81/strip of 1 Capsule"
+  },
+  {
+   "d": "amitriptyline=10 mg | tablet | immediate",
+   "ratio": 32,
+   "lo": "Raitrip 10mg Tablet ₹2.9/strip of 10 tablets",
+   "hi": "Tryline 10mg Tablet ₹94/strip of 10 tablets"
+  },
+  {
+   "d": "diclofenac=25 mg/ml | injection | immediate",
+   "ratio": 31,
+   "lo": "Diclo 25mg Injection ₹30/vial of 30 ml Injection",
+   "hi": "Racinac 75mg Injection ₹92/vial of 3 ml Injection"
+  },
+  {
+   "d": "nandrolone decanoate=25 mg | injection | immediate",
+   "ratio": 31,
+   "lo": "Alkem Nandrolone 25mg Injection ₹12.95/vial of 1 ml Injection",
+   "hi": "Dofuse 25mg Injection ₹401.82/bottle of 50 ml Injection"
+  },
+  {
+   "d": "moxifloxacin=400 mg | tablet | immediate",
+   "ratio": 31,
+   "lo": "Floxacreat 400mg Tablet ₹25/strip of 10 tablets",
+   "hi": "Morris 400mg Tablet ₹390/strip of 5 tablets"
+  },
+  {
+   "d": "ivermectin=12 mg | tablet | immediate",
+   "ratio": 31,
+   "lo": "Iverpan 12mg Tablet ₹15/strip of 10 tablets",
+   "hi": "Ivrea 12mg Tablet ₹93.4/strip of 2 tablets"
+  },
+  {
+   "d": "nintedanib=150 mg | capsule | immediate",
+   "ratio": 31,
+   "lo": "Nintib 150 Soft Gelatin Capsule ₹850/strip of 10 soft gelatin capsules",
+   "hi": "Cyendiv 150mg Soft Gelatin Capsule ₹25985/strip of 10 soft gelatin capsules"
+  },
+  {
+   "d": "folic acid=5 mg | tablet | immediate",
+   "ratio": 31,
+   "lo": "Folic Acid Tablets IP 5 mg ₹4.54/15's",
+   "hi": "Folax 5mg Tablet ₹95/strip of 10 tablets"
+  },
+  {
+   "d": "fluconazole=400 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Q Can 400mg Tablet ₹29/strip of 10 tablets",
+   "hi": "Conbi 400mg Tablet ₹88/strip of 1 Tablet"
+  },
+  {
+   "d": "dimethyl fumarate=240 mg | capsule | immediate",
+   "ratio": 30,
+   "lo": "MS 240 Capsule DR ₹758/strip of 14 Capsule DR",
+   "hi": "Tecfidera 240mg Capsule DR ₹22500/strip of 14 Capsule DR"
+  },
+  {
+   "d": "deferasirox=180 mg | tablet | dispersible",
+   "ratio": 30,
+   "lo": "Deferasirox Dispersible Tablets 180mg ₹46.88/10's",
+   "hi": "Oleptiss 180mg Tablet DT ₹1386.67/strip of 10 tablet dt"
+  },
+  {
+   "d": "aceclofenac=100 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Asozen 100 Tablet ₹6/strip of 10 tablets",
+   "hi": "Flamacet 100mg Tablet ₹180/strip of 10 tablets"
+  },
+  {
+   "d": "simvastatin=10 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Simvastatin Tablets IP 10mg ₹10.31/10's",
+   "hi": "Simlup 10mg Tablet ₹310/strip of 10 tablets"
+  },
+  {
+   "d": "lenalidomide=10 mg | capsule | immediate",
+   "ratio": 30,
+   "lo": "Lenalidomide Capsules 10mg ₹294/10's",
+   "hi": "Nojetor 10mg Capsule ₹8700/strip of 10 capsules"
+  },
+  {
+   "d": "ketoprofen=50 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Redufen 50mg Tablet ₹7.35/strip of 10 tablets",
+   "hi": "Ketomex 50mg Tablet ₹221/strip of 10 tablets"
+  },
+  {
+   "d": "fentanyl=0.05 mg | injection | immediate",
+   "ratio": 30,
+   "lo": "Fenstud 50mcg Injection ₹47.5/vial of 2 ml Injection",
+   "hi": "Opifent 500 Injection ₹1410.3/ampoule of 10 ml Injection"
+  },
+  {
+   "d": "furazolidone=100 mg; metronidazole=300 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Dyril Plus 100 mg/300 mg Tablet ₹32.87/bottle of 200 tablets",
+   "hi": "Furaktin M 100 mg/300 mg Tablet ₹50/strip of 10 tablets"
+  },
+  {
+   "d": "lisinopril=10 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Lisinopril Tablets IP 10mg ₹21.56/15's",
+   "hi": "Linvas 10mg Tablet ₹433.33/strip of 10 tablets"
+  },
+  {
+   "d": "cefixime=100 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Iofix 100mg Tablet ₹9/strip of 10 tablets",
+   "hi": "Efixyl KT 100mg Tablet ₹270/strip of 10 tablets"
+  },
+  {
+   "d": "voglibose=0.3 mg | tablet | immediate",
+   "ratio": 30,
+   "lo": "Danavish Voglibose 0.3mg Tablet ₹15/strip of 10 tablets",
+   "hi": "Voglex 0.3mg Tablet ₹445/strip of 10 tablets"
+  },
+  {
+   "d": "atenolol=25 mg | tablet | immediate",
+   "ratio": 29,
+   "lo": "Atenopress 25mg Tablet ₹3.43/strip of 14 tablets",
+   "hi": "Winten 25mg Tablet ₹99/strip of 14 tablets"
+  },
+  {
+   "d": "rifampicin=450 mg | capsule | immediate",
+   "ratio": 29,
+   "lo": "Car 450mg Capsule ₹25/strip of 10 capsules",
+   "hi": "Rimpacin 450mg Capsule ₹714.28/strip of 10 capsules"
+  },
+  {
+   "d": "allopurinol=100 mg | tablet | immediate",
+   "ratio": 29,
+   "lo": "Ryloric 100mg Tablet ₹9.3/strip of 10 tablets",
+   "hi": "Zyrocon 100mg Tablet ₹270/strip of 10 tablets"
+  },
+  {
+   "d": "dicyclomine=20 mg | tablet | immediate",
+   "ratio": 29,
+   "lo": "Cyclomin 20mg Tablet ₹4.12/strip of 10 tablets",
+   "hi": "Declor 20mg Tablet ₹120/strip of 10 tablets"
+  },
+  {
+   "d": "artemether=80 mg; lumefantrine=480 mg | tablet | immediate",
+   "ratio": 29,
+   "lo": "Artemether 80mg and Lumefantrine 480mg Tablets ₹28.13/6's",
+   "hi": "Arme L 80mg/480mg Tablet ₹135/strip of 1 Tablet"
+  },
+  {
+   "d": "ivermectin=12 mg | tablet | dispersible",
+   "ratio": 29,
+   "lo": "Ivermectin Dispersible Tablets 12 mg ₹21.66/10's",
+   "hi": "Iverscab 12mg Dispersible Tablet ₹63/strip of 1 Tablet DT"
+  },
+  {
+   "d": "amphotericin b=50 mg | injection | immediate",
+   "ratio": 29,
+   "lo": "Ampholyn 50mg Injection ₹269/vial of 1 Injection",
+   "hi": "Hospicin B 50mg Injection ₹7900/vial of 1 Injection"
+  },
+  {
+   "d": "escitalopram oxalate=10 mg | tablet | immediate",
+   "ratio": 29,
+   "lo": "Estaram 10mg Tablet ₹10/strip of 10 tablets",
+   "hi": "Destam 10mg Tablet ₹285/strip of 10 tablets"
+  },
+  {
+   "d": "doxycycline=100 mg | injection | immediate",
+   "ratio": 29,
+   "lo": "Vosidox Injection ₹40/vial of 1 Injection",
+   "hi": "Doxyqlo 100mg Injection ₹1150/vial of 1 Injection"
+  },
+  {
+   "d": "zolpidem=10 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Zozem 10mg Tablet ₹9/strip of 10 tablets",
+   "hi": "Fullslip 10 Tablet ₹255/strip of 10 tablets"
+  },
+  {
+   "d": "ibandronic acid=150 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Ibidros 150mg Tablet ₹150/strip of 10 tablets",
+   "hi": "Gemidro Tablet ₹426/strip of 1 Tablet"
+  },
+  {
+   "d": "fluconazole=50 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Atcan 50mg Tablet ₹9.52/strip of 10 tablets",
+   "hi": "Fluzon 50mg Tablet ₹106.25/strip of 4 tablets"
+  },
+  {
+   "d": "aspirin=75 mg; clopidogrel=75 mg | capsule | immediate",
+   "ratio": 28,
+   "lo": "Starclop-A 75mg/75mg Capsule ₹3.1/strip of 10 capsules",
+   "hi": "Grilco A 75mg/75mg Capsule ₹88/strip of 10 capsules"
+  },
+  {
+   "d": "racecadotril=15 mg | sachet | immediate",
+   "ratio": 28,
+   "lo": "Racecadotril Sachet IP 15mg ₹5.16/1gm Sachet",
+   "hi": "Cadotril 15mg Sachet ₹146.3/packet of 1 Sachet"
+  },
+  {
+   "d": "cisplatin=50 mg | injection | immediate",
+   "ratio": 28,
+   "lo": "Cizcan 50mg Injection ₹278.57/vial of 50 ml Injection",
+   "hi": "Ovyezar Plast 50mg Injection ₹7900/vial of 1 Powder for Injection"
+  },
+  {
+   "d": "amoxicillin=500 mg; potassium clavulanate=125 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Advaller 500mg/125mg Tablet ₹29.76/strip of 10 tablets",
+   "hi": "Clavoseal 500 mg/125 mg Tablet ₹250/strip of 3 tablets"
+  },
+  {
+   "d": "s amlodipine=5 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "S-Amoline 5 Tablet ₹6/strip of 10 tablets",
+   "hi": "Hartek 5 Tablet ₹168/strip of 10 tablets"
+  },
+  {
+   "d": "cefpodoxime proxetil=100 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Standrox 100mg Tablet ₹12.1/strip of 10 tablets",
+   "hi": "Fasst 100mg Tablet ₹199.87/strip of 6 tablets"
+  },
+  {
+   "d": "flunarizine=5 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "StayHappi Flunarizine 5mg Tablet ₹7/strip of 10 tablets",
+   "hi": "Fine 5mg Tablet ₹199/strip of 10 tablets"
+  },
+  {
+   "d": "domperidone=20 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Dompil 20mg Tablet ₹3.12/strip of 10 tablets",
+   "hi": "Domitin 20mg Tablet ₹87/strip of 10 tablets"
+  },
+  {
+   "d": "betamethasone=0.5 mg | tablet | immediate",
+   "ratio": 28,
+   "lo": "Betni White 0.5mg Tablet ₹18.5/bottle of 100 tablets",
+   "hi": "Betalar 0.5mg Tablet ₹52.3/strip of 10 tablets"
+  },
+  {
+   "d": "cefalexin=125 mg | tablet | dispersible",
+   "ratio": 27,
+   "lo": "Cefcidal 125mg Tablet DT ₹10.93/strip of 10 tablet dt",
+   "hi": "Orlex 125mg Tablet DT ₹292/strip of 10 tablet dt"
+  },
+  {
+   "d": "voriconazole=200 mg | tablet | immediate",
+   "ratio": 27,
+   "lo": "Voristil 200mg Tablet ₹449.9/strip of 6 tablets",
+   "hi": "Vfend 200mg Tablet ₹14045.28/strip of 7 tablets"
+  },
+  {
+   "d": "memantine=10 mg | tablet | immediate",
+   "ratio": 27,
+   "lo": "DavaIndia Memantine 10mg Tablet ₹20/strip of 10 tablets",
+   "hi": "Ebixa 10mg Tablet ₹545/strip of 10 tablets"
+  },
+  {
+   "d": "zoledronic acid=4 mg | injection | immediate",
+   "ratio": 27,
+   "lo": "Zoledronic Acid Injection IP 4mg per Vial ₹165/Vial",
+   "hi": "Zolecare 4mg Injection ₹4500/vial of 1 Injection"
+  },
+  {
+   "d": "deferasirox=360 mg | tablet | dispersible",
+   "ratio": 27,
+   "lo": "Deferasirox Dispersible Tablets 360mg ₹79.69/10's",
+   "hi": "Oleptiss 360mg Tablet DT ₹2133.33/strip of 10 tablet dt"
+  },
+  {
+   "d": "ondansetron=4 mg | tablet | immediate",
+   "ratio": 27,
+   "lo": "Medsetron Tablet ₹4.37/strip of 10 tablets",
+   "hi": "Zondan 4mg Tablet ₹71.61/strip of 6 tablets"
+  },
+  {
+   "d": "drotaverine=80 mg | tablet | immediate",
+   "ratio": 27,
+   "lo": "Drotaverine Hydrochloride Tablets IP 80 mg ₹20.63/15's",
+   "hi": "Drotapil 80mg Tablet ₹368.15/strip of 10 tablets"
+  },
+  {
+   "d": "ranitidine=150 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "Zinemac 150 Tablet ₹5.23/strip of 15 tablets",
+   "hi": "Montac 150mg Tablet ₹89/strip of 10 tablets"
+  },
+  {
+   "d": "hydrochlorothiazide=12.5 mg; valsartan=80 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "DavaIndia Valsartan+Hydrochlorothiazide 80mg/12.5mg Tablet ₹22/strip of 10 tablets",
+   "hi": "Co-Diovan 80/12.5 Tablet ₹814.5/strip of 14 tablets"
+  },
+  {
+   "d": "methylcobalamin=2.5 mg | injection | immediate",
+   "ratio": 26,
+   "lo": "Neurofast Injection ₹13.4/vial of 1 ml Injection",
+   "hi": "Neurovin 2500mcg Injection ₹345/vial of 2 ml Injection"
+  },
+  {
+   "d": "trihexyphenidyl=2 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "Hexinal 2mg Tablet ₹2.93/strip of 10 tablets",
+   "hi": "Parkitane 2mg Tablet ₹77/strip of 10 tablets"
+  },
+  {
+   "d": "ketoconazole=200 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "Kinal 200mg Tablet ₹18/strip of 10 tablets",
+   "hi": "Fungicide Tablet ₹468/strip of 10 tablets"
+  },
+  {
+   "d": "vardenafil=20 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "Valif 20 Tablet ₹34.9/strip of 10 tablets",
+   "hi": "Varimax 20 Tablet ₹363/strip of 4 tablets"
+  },
+  {
+   "d": "hydroxyzine=25 mg | tablet | immediate",
+   "ratio": 26,
+   "lo": "Hydroxyzine Tablets IP 25mg ₹11.25/15's",
+   "hi": "Urtigo 25mg Tablet ₹192.32/strip of 10 tablets"
+  },
+  {
+   "d": "povidone iodine=5 % w/v | solution | immediate",
+   "ratio": 26,
+   "lo": "Povikem Solution ₹83.25/bottle of 500 ml Solution",
+   "hi": "Septidine Solution ₹21.25/bottle of 5 ml Solution"
+  },
+  {
+   "d": "racecadotril=10 mg | powder | immediate",
+   "ratio": 25,
+   "lo": "Rasidot 10mg Powder ₹6.07/box of 1 gm Powder",
+   "hi": "Baby Hydral 10mg Powder ₹151.9/box of 1 gm Powder"
+  },
+  {
+   "d": "cholecalciferol=60000 iu | capsule | immediate",
+   "ratio": 25,
+   "lo": "Acorise-D3 Soft Gelatin Capsule ₹40/strip of 4 soft gelatin capsules",
+   "hi": "DD3 60K Soft Gelatin Capsule ₹1000/strip of 4 capsules"
+  },
+  {
+   "d": "eltrombopag=25 mg | tablet | immediate",
+   "ratio": 25,
+   "lo": "Eltrombopag Tablets 25mg ₹299.06/7's",
+   "hi": "Revolade 25mg Tablet ₹7597/strip of 7 tablets"
+  },
+  {
+   "d": "abiraterone acetate=250 mg | tablet | immediate",
+   "ratio": 25,
+   "lo": "Abiraterone Acetate Tablets 250mg ₹6000/120's bottle",
+   "hi": "Zytiga 250mg Tablet ₹150000/bottle of 120 tablets"
+  },
+  {
+   "d": "tramadol=100 mg | tablet | sustained",
+   "ratio": 25,
+   "lo": "Tramacip 100mg Tablet SR ₹20.81/strip of 10 tablet sr",
+   "hi": "Trd Contin 100mg Tablet CR ₹526/strip of 10 tablet cr"
+  },
+  {
+   "d": "dexamethasone=4 mg | injection | immediate",
+   "ratio": 25,
+   "lo": "Dex 4mg Injection ₹3.5/vial of 2 ml Injection",
+   "hi": "Dexobet 4mg Injection ₹87.25/vial of 30 ml Injection"
+  },
+  {
+   "d": "itopride=150 mg; rabeprazole=20 mg | capsule | immediate",
+   "ratio": 25,
+   "lo": "StayHappi Rabeprazole+Itopride 20mg/150mg Capsule ₹30/strip of 10 capsules",
+   "hi": "Kenvizole IT 20mg/150mg Capsule ₹738/strip of 10 capsules"
+  },
+  {
+   "d": "diclofenac=100 mg | tablet | sustained",
+   "ratio": 25,
+   "lo": "Dicoliv 100mg Tablet SR ₹5.31/strip of 10 tablet sr",
+   "hi": "Voveran SR 100 Tablet ₹196.75/strip of 15 Tablet pr"
+  },
+  {
+   "d": "glimepiride=3 mg | tablet | immediate",
+   "ratio": 25,
+   "lo": "Glimepiride Tablets IP 3mg ₹6.81/10's",
+   "hi": "Zoryl 3mg Tablet ₹167/strip of 10 tablets"
+  },
+  {
+   "d": "gentamicin=0.3 % w/v | drops | immediate",
+   "ratio": 24,
+   "lo": "Gentamicin Eye Drops IP 0.3% w/v ₹5.63/10 ml",
+   "hi": "Optocin 0.3% Eye Drop ₹68/bottle of 5 ml Eye Drop"
+  },
+  {
+   "d": "tobramycin=0.3 % w/v | drops | immediate",
+   "ratio": 24,
+   "lo": "Toby Eye Drop ₹10.93/packet of 10 ml Eye Drop",
+   "hi": "Promycin 0.3% Eye Drop ₹130/bottle of 5 ml Eye Drop"
+  },
+  {
+   "d": "rivaroxaban=2.5 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Rivaroxaban Tablet 2.5 mg ₹42.19/14's",
+   "hi": "Ixarola 2.5mg Tablet ₹1015/strip of 14 tablets"
+  },
+  {
+   "d": "lincomycin=300 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "Linco 300mg Injection ₹9.38/vial of 2 ml Injection",
+   "hi": "Lincocin 300mg Injection ₹225/vial of 2 ml Injection"
+  },
+  {
+   "d": "faropenem=200 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Faro 200mg Tablet ₹70/strip of 10 tablets",
+   "hi": "Intrapam-F 200 Tablet ₹990/strip of 6 tablets"
+  },
+  {
+   "d": "divalproex=500 mg | tablet | sustained",
+   "ratio": 24,
+   "lo": "DavaIndia Divalproex 500mg Tablet ER ₹46/strip of 10 tablet er",
+   "hi": "Valmat 500mg Tablet ER ₹1089/strip of 10 tablet er"
+  },
+  {
+   "d": "ulipristal acetate=5 mg | capsule | immediate",
+   "ratio": 24,
+   "lo": "Uliwell 5mg Capsule ₹70/strip of 10 capsules",
+   "hi": "Frulite 5mg Capsule ₹1650/strip of 10 capsules"
+  },
+  {
+   "d": "cefuroxime=1500 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "Cefuroxime Injection IP 1500mg ₹65.63/Vial & Wfi",
+   "hi": "Claroxim 1500 Injection ₹1551/vial of 1 Injection"
+  },
+  {
+   "d": "progesterone=100 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "Novarel 100mg Injection ₹92.16/packet of 10 injections",
+   "hi": "Gestofit 100 Injection ₹224/ampoule of 1 ml Injection"
+  },
+  {
+   "d": "pentazocine=30 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "Susevin 30mg Injection ₹2.46/vial of 1 ml Injection",
+   "hi": "Zocifix Injection ₹59/ampoule of 1 ml Injection"
+  },
+  {
+   "d": "arteether=75 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "L Ther 75mg Injection ₹26/vial of 1 ml Injection",
+   "hi": "E Mal 75mg Injection ₹631.5/vial of 1 ml Injection"
+  },
+  {
+   "d": "quinine=300 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Nine 300mg Tablet ₹57.26/strip of 20 tablets",
+   "hi": "Quinax 300mg Tablet ₹699.6/strip of 10 tablets"
+  },
+  {
+   "d": "irinotecan=40 mg | injection | immediate",
+   "ratio": 24,
+   "lo": "Ertican 40mg Injection ₹81.11/vial of 1 Injection",
+   "hi": "Irinotraz 40mg Injection ₹1980/vial of 1 Injection"
+  },
+  {
+   "d": "flavoxate=200 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Urital 200mg Tablet ₹12.5/strip of 10 tablets",
+   "hi": "Urispas Tablet ₹456.58/strip of 15 tablets"
+  },
+  {
+   "d": "calcium=667 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Conciphos Tablet ₹39.5/strip of 10 tablets",
+   "hi": "Lowphos Tablet ₹95/strip of 1 Tablet"
+  },
+  {
+   "d": "tadalafil=5 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Tadalafil Tablets IP 5 mg ₹11.25/10's",
+   "hi": "Tadaflo 5 Tablet ₹402.62/strip of 15 tablets"
+  },
+  {
+   "d": "amitriptyline=25 mg | tablet | immediate",
+   "ratio": 24,
+   "lo": "Calmzee 25 Tablet ₹6/strip of 10 tablets",
+   "hi": "Tryline 25mg Tablet ₹145/strip of 10 tablets"
+  },
+  {
+   "d": "tramadol=50 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Tramatas Forte 50mg Tablet ₹7.5/strip of 10 tablets",
+   "hi": "Radol 50mg Tablet ₹175/strip of 10 tablets"
+  },
+  {
+   "d": "amoxicillin=125 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Moxray 125mg Tablet ₹6.96/strip of 10 tablets",
+   "hi": "Comoxyl 125mg Tablet ₹163.46/strip of 10 tablets"
+  },
+  {
+   "d": "faropenem=300 mg | tablet | sustained",
+   "ratio": 23,
+   "lo": "Faropam 300mg Tablet ER ₹92/strip of 10 tablet er",
+   "hi": "Ferroz 300 SR Tablet ₹1290/strip of 6 tablet er"
+  },
+  {
+   "d": "mefenamic acid=500 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Mefenamic Acid Tablets 500 mg ₹17.53/10's",
+   "hi": "Dologin 500mg Tablet ₹395.58/strip of 10 tablets"
+  },
+  {
+   "d": "domperidone=10 mg; pantoprazole=40 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Panon D 10 mg/40 mg Tablet ₹8.18/strip of 10 tablets",
+   "hi": "Pentalink L 10 mg/40 mg Tablet ₹187/strip of 10 tablets"
+  },
+  {
+   "d": "atenolol=50 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Intalol 50mg Tablet ₹4.87/strip of 14 tablets",
+   "hi": "Atpure 50mg Tablet ₹113.1/strip of 14 tablets"
+  },
+  {
+   "d": "nicotine=4 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Tobaquit 4mg Chewing Gums ₹52.83/packet of 10 chewing gums",
+   "hi": "Wiser Men Kick Chew& Park Nicotine 4mg Chewing Gums Sugar Free ₹1240/box of 10 chewing gums"
+  },
+  {
+   "d": "glycopyrrolate=0.2 mg | injection | immediate",
+   "ratio": 23,
+   "lo": "Glycopyrrolate Injection IP 0.2mg ₹6.56/1 ml",
+   "hi": "Varcolate Injection ₹153/vial of 10 ml Injection"
+  },
+  {
+   "d": "metronidazole=400 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Tosgyl 400mg Tablet ₹6/strip of 10 tablets",
+   "hi": "Balgyl 400mg Tablet ₹139.43/strip of 10 tablets"
+  },
+  {
+   "d": "levofloxacin=500 mg | injection | immediate",
+   "ratio": 23,
+   "lo": "Levoff 500mg Injection ₹40.99/packet of 5 injections",
+   "hi": "Levoglan 500mg Injection ₹184.8/vial of 1 Injection"
+  },
+  {
+   "d": "piroxicam=20 mg | injection | immediate",
+   "ratio": 23,
+   "lo": "Mizocam Injection ₹4.37/vial of 2 ml Injection",
+   "hi": "Cuxi 20mg Injection ₹99/ampoule of 2 ml Injection"
+  },
+  {
+   "d": "glipizide=5 mg; metformin=500 mg | tablet | immediate",
+   "ratio": 23,
+   "lo": "Bionase MF 5 mg/500 mg Tablet ₹6.2/strip of 10 tablets",
+   "hi": "Zidmin 5 mg/500 mg Tablet ₹140.52/strip of 10 tablets"
+  },
+  {
+   "d": "fosfomycin=4000 mg | injection | immediate",
+   "ratio": 23,
+   "lo": "Fludafos 4gm Injection ₹314/vial of 1 Injection",
+   "hi": "Fosfocide 4gm Injection ₹7217/vial of 1 Injection"
+  },
+  {
+   "d": "vardenafil=10 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Valif 10mg Tablet ₹20.18/strip of 10 tablets",
+   "hi": "Varimax 10 Tablet ₹176/strip of 4 tablets"
+  },
+  {
+   "d": "methotrexate=2.5 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Methotrexate Tablets IP 2.5mg ₹15/10's",
+   "hi": "Metrex 2.5mg Tablet ₹330/strip of 10 tablets"
+  },
+  {
+   "d": "bisacodyl=5 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Laxidyl Tablet ₹4.35/strip of 20 tablets",
+   "hi": "Julax 5mg Tablet ₹48.9/strip of 10 tablets"
+  },
+  {
+   "d": "cefadroxil=500 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Cefadroxil Tablets IP 500 mg ₹22.69/10's",
+   "hi": "Vistadrox 500mg Tablet ₹500/strip of 10 tablets"
+  },
+  {
+   "d": "amikacin=250 mg | injection | immediate",
+   "ratio": 22,
+   "lo": "Amipic 250mg Injection ₹6.87/vial of 2 ml Injection",
+   "hi": "Zencin 250mg Injection ₹152/vial of 2 ml Injection"
+  },
+  {
+   "d": "clomiphene=50 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "StayHappi Clomiphene 50mg Tablet ₹16.67/strip of 10 tablets",
+   "hi": "Bypro 50mg Tablet ₹375/strip of 10 tablets"
+  },
+  {
+   "d": "gemcitabine=200 mg | injection | immediate",
+   "ratio": 22,
+   "lo": "Gemcitabine Injection IP 200mg ₹225/Vial",
+   "hi": "Gemcetabibe 200mg Injection ₹5000/vial of 1 Injection"
+  },
+  {
+   "d": "ethamsylate=125 mg | injection | immediate",
+   "ratio": 22,
+   "lo": "ELYTE 125MG INJECTION ₹3.98/vial of 2 ml Injection",
+   "hi": "Sylate Injection ₹86.15/vial of 2 ml Injection"
+  },
+  {
+   "d": "domperidone=10 mg; rabeprazole=20 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Rado 10 mg/20 mg Tablet ₹5.81/strip of 10 tablets",
+   "hi": "Abgates D 10mg/20mg Tablet ₹130/strip of 10 tablets"
+  },
+  {
+   "d": "cefixime=250 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Fax 250mg Tablet ₹25/strip of 10 tablets",
+   "hi": "Raxim 250mg Tablet ₹331/strip of 6 tablets"
+  },
+  {
+   "d": "nimesulide=50 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Biogesic 50mg Tablet ₹2.37/strip of 10 tablets",
+   "hi": "Nimi Rapi Kid 50mg Tablet ₹53.1/strip of 10 tablets"
+  },
+  {
+   "d": "lenvatinib=4 mg | capsule | immediate",
+   "ratio": 22,
+   "lo": "Lenvatinib Capsules IP 4Mg ₹530/10's bottle",
+   "hi": "Lenvima 4mg Capsule ₹11770/strip of 10 capsules"
+  },
+  {
+   "d": "terazosin=2 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "DavaIndia Terazosin 2mg Tablet ₹15/strip of 10 tablets",
+   "hi": "Hytrin 2 Tablet ₹326.63/strip of 10 tablets"
+  },
+  {
+   "d": "ondansetron=4 mg | tablet | dissolving",
+   "ratio": 22,
+   "lo": "Onwon-MD Tablet ₹5/strip of 10 tablet md",
+   "hi": "Vominonn 4mg Tablet MD ₹110/strip of 10 tablet md"
+  },
+  {
+   "d": "roxithromycin=50 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Rithro 50mg Tablet ₹68.1/bottle of 100 tablets",
+   "hi": "Aurox Kid 50mg Tablet ₹151.54/strip of 10 tablets"
+  },
+  {
+   "d": "gliclazide=80 mg; metformin=500 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Bioformin 80mg/500mg Tablet ₹7.5/strip of 10 tablets",
+   "hi": "Zyloglic M 80mg/500mg Tablet ₹165/strip of 10 tablets"
+  },
+  {
+   "d": "paclitaxel=300 mg | injection | immediate",
+   "ratio": 22,
+   "lo": "Taxeleon 300mg Injection ₹1677.5/vial of 1 Injection",
+   "hi": "Bevetex 300mg Injection ₹37000/vial of 1 Injection"
+  },
+  {
+   "d": "nitroglycerin=2.6 mg | tablet | sustained",
+   "ratio": 22,
+   "lo": "Glyrate 2.6 Tablet CR ₹30/bottle of 50 tablet cr",
+   "hi": "Nitro 2.6mg Tablet SR ₹129/strip of 10 tablet sr"
+  },
+  {
+   "d": "timolol=0.25 % | drops | immediate",
+   "ratio": 22,
+   "lo": "Glucotim 0.25% Eye Drop ₹10.75/packet of 5 ml Eye Drop",
+   "hi": "Timona 0.25% Eye Drop ₹46.67/packet of 1 ml Eye Drop"
+  },
+  {
+   "d": "rivaroxaban=10 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Rivaroxaban Tablets 10mg ₹196.88/30's",
+   "hi": "Ixarola 10mg Tablet ₹1015/strip of 7 tablets"
+  },
+  {
+   "d": "piroxicam=10 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Inflavan 10mg Tablet ₹3.61/strip of 10 tablets",
+   "hi": "Greatin 10mg Tablet ₹78/strip of 10 tablets"
+  },
+  {
+   "d": "cefpodoxime proxetil=200 mg; potassium clavulanate=125 mg | tablet | immediate",
+   "ratio": 22,
+   "lo": "Lepod CV 200mg/125mg Tablet ₹30/strip of 10 tablets",
+   "hi": "Cianpod Plus 200mg/125mg Tablet ₹392/strip of 6 tablets"
+  },
+  {
+   "d": "paroxetine=12.5 mg | tablet | sustained",
+   "ratio": 21,
+   "lo": "Atext 12.5mg Tablet PR ₹10.5/strip of 10 Tablet pr",
+   "hi": "Xet CR 12.5 Tablet ₹220.3/strip of 10 Tablet pr"
+  },
+  {
+   "d": "nimesulide=200 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Nicip 200mg Tablet ₹3.75/strip of 10 tablets",
+   "hi": "Nimcit 200mg Tablet ₹80/strip of 10 tablets"
+  },
+  {
+   "d": "amoxicillin=250 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Germox Kid 250mg Tablet ₹13/strip of 10 tablets",
+   "hi": "Jime 250mg Tablet ₹275/strip of 10 tablets"
+  },
+  {
+   "d": "metoprolol succinate=50 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Mepol 50mg Tablet ₹7/strip of 10 tablets",
+   "hi": "Metamax 50mg Tablet ₹144/strip of 10 tablets"
+  },
+  {
+   "d": "vildagliptin=50 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Vildagliptin Tablets IP 50mg ₹20.63/15's",
+   "hi": "Viglipol 50 Tablet ₹290/strip of 10 tablets"
+  },
+  {
+   "d": "dosulepin=25 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Othipen 25mg Tablet ₹14/strip of 10 tablets",
+   "hi": "Nudoth 25mg Tablet ₹300/strip of 10 tablets"
+  },
+  {
+   "d": "prasugrel=10 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Prasugrel Tablets IP 10 mg ₹68.07/10's",
+   "hi": "Effient 10mg Tablet ₹2002/strip of 14 tablets"
+  },
+  {
+   "d": "dapagliflozin=5 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Dapagliflozin Tablets 5mg ₹25.78/10's",
+   "hi": "Gledepa 5mg Tablet ₹761.6/strip of 14 tablets"
+  },
+  {
+   "d": "cefixime=200 mg; potassium clavulanate=125 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Finus-CA 200mg/125mg Tablet ₹29.95/strip of 10 tablets",
+   "hi": "Zufix CV 200mg/125mg Tablet ₹380/strip of 6 tablets"
+  },
+  {
+   "d": "levocetirizine=10 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Levocetirizine Dihydrochloride Tablets IP 10mg ₹14.44/15's",
+   "hi": "Xyzal 10mg Tablet ₹200.75/strip of 10 tablets"
+  },
+  {
+   "d": "piperacillin=4000 mg; tazobactum=500 mg | injection | immediate",
+   "ratio": 21,
+   "lo": "Zobapip 4000mg/500mg Injection ₹38/vial of 1 Injection",
+   "hi": "Swiftaz 4000 mg/500 mg Injection ₹785/vial of 1 Injection"
+  },
+  {
+   "d": "diclofenac=25 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Diclomax 25mg Tablet ₹3.85/strip of 10 tablets",
+   "hi": "Justin 25mg Tablet ₹40/strip of 5 tablets"
+  },
+  {
+   "d": "paroxetine=25 mg | tablet | sustained",
+   "ratio": 21,
+   "lo": "Atext 25mg Tablet PR ₹14/strip of 10 Tablet pr",
+   "hi": "Xet CR 25 Tablet ₹297.25/strip of 10 Tablet pr"
+  },
+  {
+   "d": "rosuvastatin=10 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Rosuvastatin Tablets IP 10mg ₹19.28/15's",
+   "hi": "Rosuchol 10mg Tablet ₹267.7/strip of 10 tablets"
+  },
+  {
+   "d": "apixaban=5 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Apixaban Tablets 5mg ₹32.81/10's",
+   "hi": "Apxaban 5 Tablet ₹695/strip of 10 tablets"
+  },
+  {
+   "d": "amlodipine=5 mg | tablet | immediate",
+   "ratio": 21,
+   "lo": "Amoline 5mg Tablet ₹4.5/strip of 10 tablets",
+   "hi": "Numlo 5mg Tablet ₹94.75/strip of 10 tablets"
+  },
+  {
+   "d": "domperidone=1 mg/ml | syrup | immediate",
+   "ratio": 21,
+   "lo": "Toyodom 1mg Syrup ₹11.25/bottle of 30 ml Syrup",
+   "hi": "Domitin 1mg/ml Syrup ₹40/bottle of 5 ml Syrup"
+  },
+  {
+   "d": "ceftriaxone=1000 mg; sulbactam=500 mg | injection | immediate",
+   "ratio": 21,
+   "lo": "Cefarel SI 1000mg/500mg Injection ₹135/vial of 10 injections",
+   "hi": "Evacef SS 1000mg/500mg Injection ₹290/vial of 1 Injection"
+  },
+  {
+   "d": "hydroxypropylmethylcellulose=0.7 % w/v | drops | immediate",
+   "ratio": 21,
+   "lo": "Eysol 0.7% Eye Drop ₹16.25/packet of 10 ml Eye Drop",
+   "hi": "Mois Ant 0.7% Eye Drop ₹345/bottle of 10 ml Eye Drop"
+  },
+  {
+   "d": "diclofenac=50 mg | injection | immediate",
+   "ratio": 20,
+   "lo": "Adiflam 50mg Injection ₹4.45/vial of 3 ml Injection",
+   "hi": "Orthodex 50mg Injection ₹90/vial of 1 ml Injection"
+  },
+  {
+   "d": "sertraline=100 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Sertanil 100mg Tablet ₹20/strip of 10 tablets",
+   "hi": "Lincer 100mg Tablet ₹400/strip of 10 tablets"
+  },
+  {
+   "d": "gatifloxacin=400 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Gatop 400mg Tablet ₹36.92/strip of 10 tablets",
+   "hi": "Cetogat 400mg Tablet ₹375/strip of 5 tablets"
+  },
+  {
+   "d": "lamotrigine=50 mg | tablet | dispersible",
+   "ratio": 20,
+   "lo": "Lamolet 50mg Tablet DT ₹10/strip of 10 tablet dt",
+   "hi": "Lamitor DT 50 Tablet ₹201.15/strip of 10 tablet dt"
+  },
+  {
+   "d": "glimepiride=1 mg; metformin=1000 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Forminal G 1 mg/1000 mg Tablet ₹9.66/strip of 10 tablets",
+   "hi": "Glimipack M Forte 1mg/1000mg Tablet ₹198/strip of 10 tablets"
+  },
+  {
+   "d": "tranexamic acid=500 mg | injection | immediate",
+   "ratio": 20,
+   "lo": "Texabur 500mg Injection ₹68/vial of 5 injections",
+   "hi": "Transpace 500mg Injection ₹275/vial of 5 ml Injection"
+  },
+  {
+   "d": "glimepiride=0.5 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Glimepiride IP 0.5mg Tablets ₹3.28/10's",
+   "hi": "Zoryl 0.5 Tablet ₹100/strip of 15 tablets"
+  },
+  {
+   "d": "topiramate=50 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "DavaIndia Topiramate 50mg Tablet ₹11/strip of 10 tablets",
+   "hi": "Topamac 50mg Tablet ₹222/strip of 10 tablets"
+  },
+  {
+   "d": "ibuprofen=400 mg; paracetamol=325 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Ibunij 400 mg/325 mg Tablet ₹2.82/strip of 10 tablets",
+   "hi": "Tudofen Forte 400 mg/325 mg Tablet ₹56.78/strip of 10 tablets"
+  },
+  {
+   "d": "citicoline=500 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Texcolin 500 Tablet ₹37/strip of 10 tablets",
+   "hi": "Citistar Tablet ₹758.2/strip of 10 tablets"
+  },
+  {
+   "d": "hydrochlorothiazide=12.5 mg; ramipril=5 mg | tablet | immediate",
+   "ratio": 20,
+   "lo": "Ramipril 5mg and Hydrochlorothiazide 12.5mg Tablets IP ₹13.13/10's",
+   "hi": "Envamine H 5mg/12.5mg Tablet ₹267/strip of 10 tablets"
+  },
+  {
+   "d": "cefpodoxime proxetil=100 mg | tablet | dispersible",
+   "ratio": 20,
+   "lo": "Lepod 100mg Tablet DT ₹12/strip of 10 tablet dt",
+   "hi": "Pedoxin 100mg Tablet DT ₹145/strip of 6 tablet dt"
+  },
+  {
+   "d": "lidocaine=2 % | injection | immediate",
+   "ratio": 20,
+   "lo": "Biocaine 2% Injection ₹13.75/vial of 30 ml Injection",
+   "hi": "Lox Heavy 2% Injection ₹18.75/vial of 2 ml Injection"
+  },
+  {
+   "d": "valethamate=8 mg | injection | immediate",
+   "ratio": 20,
+   "lo": "Valeth 8mg Injection ₹8.48/vial of 1 ml Injection",
+   "hi": "Epidosin Injection ₹170/vial of 10 ml Injection"
+  }
+ ]
+}

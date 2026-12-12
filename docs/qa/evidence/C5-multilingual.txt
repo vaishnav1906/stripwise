@@ -1,0 +1,178 @@
+en keys 271
+hi: keys 271; missing 0 []; extra 0 []; identical-to-English 0 []; placeholder mismatch 0 []
+mr: keys 271; missing 0 []; extra 0 []; identical-to-English 0 []; placeholder mismatch 0 []
+
+[footer.disclaimer]
+  en: Information only, not medical advice. StripWise has no doctors and gives no consultations, and it never tells you to change a medicine. Only your doctor can change a prescription: you can ask them to write the generic (salt) name.
+  hi: केवल जानकारी, चिकित्सीय सलाह नहीं। StripWise में कोई डॉक्टर नहीं है और यह परामर्श नहीं देता, और यह कभी भी दवा बदलने को नहीं कहता। पर्ची केवल आपके डॉक्टर बदल सकते हैं: आप उनसे जेनेरिक (साल्ट) नाम लिखने को कह सकते हैं।
+  mr: फक्त माहिती, वैद्यकीय सल्ला नाही. StripWise मध्ये कोणतेही डॉक्टर नाहीत आणि ते सल्ला देत नाही, आणि ते कधीही औषध बदलायला सांगत नाही. प्रिस्क्रिप्शन फक्त तुमचे डॉक्टर बदलू शकतात: तुम्ही त्यांना जेनेरिक (सॉल्ट) नाव लिहायला सांगू शकता.
+
+[footer.names]
+  en: Medicine names, ingredients and strengths are shown in English, as printed on strips and pharmacy bills.
+  hi: दवाओं के नाम, घटक और मात्रा अंग्रेज़ी में दिखाए गए हैं, जैसे वे स्ट्रिप और फ़ार्मेसी बिल पर छपे होते हैं।
+  mr: औषधांची नावे, घटक आणि मात्रा इंग्रजीत दाखवली आहेत, जशी ती स्ट्रिपवर आणि फार्मसीच्या बिलावर छापलेली असतात.
+
+[caution.text]
+  en: Only your doctor can change a prescription. Ask your doctor before switching brands of this medicine.
+  hi: पर्ची केवल आपके डॉक्टर बदल सकते हैं। इस दवा का ब्रांड बदलने से पहले अपने डॉक्टर से पूछें।
+  mr: प्रिस्क्रिप्शन फक्त तुमचे डॉक्टर बदलू शकतात. या औषधाचा ब्रँड बदलण्यापूर्वी तुमच्या डॉक्टरांना विचारा.
+
+[caution.nti]
+  en: Small differences between brands of this medicine can matter.
+  hi: इस दवा के अलग-अलग ब्रांडों के बीच छोटे अंतर भी मायने रख सकते हैं।
+  mr: या औषधाच्या वेगवेगळ्या ब्रँडमधील लहान फरकही महत्त्वाचे ठरू शकतात.
+
+[caution.release]
+  en: This medicine has a special release type (such as SR, EC, DT or MD): only the same release type is listed here.
+  hi: यह विशेष रिलीज़ प्रकार (जैसे SR, EC, DT या MD) वाली दवा है: यहाँ केवल इसी रिलीज़ प्रकार की दवाएँ दिखाई गई हैं।
+  mr: हे विशेष रिलीज प्रकाराचे (उदा. SR, EC, DT किंवा MD) औषध आहे: येथे फक्त याच रिलीज प्रकारची औषधे दाखवली आहेत.
+
+[caution.short]
+  en: Ask your doctor before switching brands for this medicine.
+  hi: इस दवा का ब्रांड बदलने से पहले अपने डॉक्टर से पूछें।
+  mr: या औषधाचा ब्रँड बदलण्यापूर्वी आपल्या डॉक्टरांना विचारा.
+
+[sched.question]
+  en: Can I buy it myself?
+  hi: क्या मैं इसे ख़ुद ख़रीद सकता/सकती हूँ?
+  mr: मी हे स्वतः विकत घेऊ शकतो/शकते का?
+
+[sched.X.title]
+  en: No. Schedule X: strictly controlled
+  hi: नहीं। शेड्यूल X: सख़्त नियंत्रण
+  mr: नाही. शेड्यूल X: कडक नियंत्रण
+
+[sched.X.text]
+  en: Sold only on a special prescription in duplicate; the pharmacist keeps one copy for 2 years, and only shops with a separate Schedule X licence may stock it. You cannot buy it yourself.
+  hi: केवल दो प्रतियों वाली विशेष पर्ची पर बिकती है; फ़ार्मासिस्ट एक प्रति 2 साल तक रखता है, और इसे केवल अलग शेड्यूल X लाइसेंस वाली दुकानें रख सकती हैं। आप इसे ख़ुद नहीं ख़रीद सकते।
+  mr: फक्त दोन प्रतींच्या विशेष प्रिस्क्रिप्शनवर विकले जाते; फार्मासिस्ट एक प्रत 2 वर्षे ठेवतो, आणि फक्त स्वतंत्र शेड्यूल X परवाना असलेली दुकाने ते ठेवू शकतात. तुम्ही हे स्वतः विकत घेऊ शकत नाही.
+
+[sched.X.chip]
+  en: Prescription (Sch. X)
+  hi: पर्ची ज़रूरी (शे. X)
+  mr: प्रिस्क्रिप्शन आवश्यक (शे. X)
+
+[sched.H1.title]
+  en: No. Schedule H1: prescription only, recorded
+  hi: नहीं। शेड्यूल H1: केवल पर्ची पर, रिकॉर्ड के साथ
+  mr: नाही. शेड्यूल H1: फक्त प्रिस्क्रिप्शनवर, नोंदीसह
+
+[sched.H1.text]
+  en: Sold only with a doctor's prescription. The pharmacist must record your name, your doctor's name and the quantity in a register kept for 3 years. You cannot buy it without a prescription.
+  hi: केवल डॉक्टर की पर्ची पर बिकती है। फ़ार्मासिस्ट को आपका नाम, डॉक्टर का नाम और मात्रा एक रजिस्टर में लिखनी होती है, जो 3 साल तक रखा जाता है। पर्ची के बिना आप इसे नहीं ख़रीद सकते।
+  mr: फक्त डॉक्टरांच्या प्रिस्क्रिप्शनवर विकले जाते. फार्मासिस्टला तुमचे नाव, डॉक्टरांचे नाव आणि प्रमाण 3 वर्षे ठेवल्या जाणाऱ्या रजिस्टरमध्ये लिहावे लागते. प्रिस्क्रिप्शनशिवाय तुम्ही हे विकत घेऊ शकत नाही.
+
+[sched.H1.chip]
+  en: Prescription (Sch. H1)
+  hi: पर्ची ज़रूरी (शे. H1)
+  mr: प्रिस्क्रिप्शन आवश्यक (शे. H1)
+
+[sched.H.title]
+  en: No. Schedule H: prescription only
+  hi: नहीं। शेड्यूल H: केवल पर्ची पर
+  mr: नाही. शेड्यूल H: फक्त प्रिस्क्रिप्शनवर
+
+[sched.H.text]
+  en: A pharmacy may sell it only against a doctor's prescription.
+  hi: फ़ार्मेसी इसे केवल डॉक्टर की पर्ची पर ही बेच सकती है।
+  mr: फार्मसी हे फक्त डॉक्टरांच्या प्रिस्क्रिप्शनवरच विकू शकते.
+
+[sched.H.chip]
+  en: Prescription (Sch. H)
+  hi: पर्ची ज़रूरी (शे. H)
+  mr: प्रिस्क्रिप्शन आवश्यक (शे. H)
+
+[sched.G.title]
+  en: Ask a doctor first. Schedule G: medical supervision
+  hi: पहले डॉक्टर से पूछें। शेड्यूल G: डॉक्टर की निगरानी
+  mr: आधी डॉक्टरांना विचारा. शेड्यूल G: वैद्यकीय देखरेख
+
+[sched.G.text]
+  en: Not strictly prescription-only like Schedule H, so some pharmacies sell it without one, but its label must warn: "It is dangerous to take this preparation except under medical supervision." Take it only on a doctor's advice.
+  hi: यह शेड्यूल H की तरह पूरी तरह पर्ची वाली दवा नहीं है, इसलिए कुछ दुकानें बिना पर्ची बेच देती हैं, पर इसके लेबल पर चेतावनी ज़रूरी है: "डॉक्टर की निगरानी के बिना यह दवा लेना ख़तरनाक है।" इसे केवल डॉक्टर की सलाह पर लें।
+  mr: हे शेड्यूल H सारखे पूर्णपणे प्रिस्क्रिप्शनचे औषध नाही, त्यामुळे काही दुकाने प्रिस्क्रिप्शनशिवाय विकतात, पण त्याच्या लेबलवर इशारा आवश्यक आहे: "वैद्यकीय देखरेखीशिवाय हे औषध घेणे धोकादायक आहे." हे फक्त डॉक्टरांच्या सल्ल्याने घ्या.
+
+[sched.G.chip]
+  en: Ask a doctor (Sch. G)
+  hi: डॉक्टर से पूछें (शे. G)
+  mr: डॉक्टरांना विचारा (शे. G)
+
+[sched.exempt.title]
+  en: Usually yes, in this form
+  hi: इस रूप में आमतौर पर हाँ
+  mr: या स्वरूपात सहसा हो
+
+[sched.exempt.text]
+  en: The ingredient is on Schedule {schedule} for tablets and injections, but creams, gels and drops for external use are exempt. Ask the pharmacist if it suits you.
+  hi: यह घटक गोलियों और इंजेक्शन के लिए शेड्यूल {schedule} में है, पर बाहरी इस्तेमाल वाली क्रीम, जेल और ड्रॉप्स छूट में हैं। फ़ार्मासिस्ट से पूछें कि यह आपके लिए ठीक है या नहीं।
+  mr: हा घटक गोळ्या आणि इंजेक्शनसाठी शेड्यूल {schedule} मध्ये आहे, पण बाह्य वापराच्या क्रीम, जेल आणि थेंबांना सूट आहे. तुमच्यासाठी योग्य आहे का ते फार्मासिस्टना विचारा.
+
+[sched.exempt.chip]
+  en: External use: no prescription
+  hi: बाहरी इस्तेमाल: पर्ची नहीं
+  mr: बाह्य वापर: प्रिस्क्रिप्शन नाही
+
+[sched.unlisted.title]
+  en: Not on the prescription schedules by name: check the label
+  hi: नाम से पर्ची वाले शेड्यूल में नहीं: लेबल देखें
+  mr: नावाने प्रिस्क्रिप्शन शेड्यूलमध्ये नाही: लेबल पाहा
+
+[sched.unlisted.text]
+  en: That doesn't always mean you can buy it freely: newer medicines need a prescription too, and India has no official list of non-prescription medicines. If the strip has no red box and no Rx sign, a pharmacist can usually sell it to you.
+  hi: इसका हमेशा यह मतलब नहीं कि आप इसे खुलेआम ख़रीद सकते हैं: नई दवाओं के लिए भी पर्ची ज़रूरी होती है, और भारत में बिना पर्ची वाली दवाओं की कोई सरकारी सूची नहीं है। अगर स्ट्रिप पर लाल बॉक्स और Rx निशान नहीं है, तो फ़ार्मासिस्ट आमतौर पर इसे बेच सकता है।
+  mr: याचा अर्थ नेहमीच असा नाही की तुम्ही हे मोकळेपणाने विकत घेऊ शकता: नवीन औषधांसाठीही प्रिस्क्रिप्शन लागते, आणि भारतात प्रिस्क्रिप्शनशिवायच्या औषधांची कोणतीही अधिकृत यादी नाही. स्ट्रिपवर लाल चौकट आणि Rx चिन्ह नसेल, तर फार्मासिस्ट सहसा ते विकू शकतो.
+
+[sched.unlisted.chip]
+  en: Check the label
+  hi: लेबल देखें
+  mr: लेबल पाहा
+
+[sched.class.antibiotic]
+  en: Antibiotics are on Schedule H as a group.
+  hi: एंटीबायोटिक दवाएँ समूह के रूप में शेड्यूल H में हैं।
+  mr: प्रतिजैविके (अँटिबायोटिक्स) गट म्हणून शेड्यूल H मध्ये आहेत.
+
+[sched.class.corticosteroid]
+  en: Steroids (corticosteroids) are on Schedule H as a group.
+  hi: स्टेरॉयड (कॉर्टिकोस्टेरॉयड) समूह के रूप में शेड्यूल H में हैं।
+  mr: स्टेरॉइड्स (कॉर्टिकोस्टेरॉइड्स) गट म्हणून शेड्यूल H मध्ये आहेत.
+
+[sched.label]
+  en: On the strip: Rx means prescription only. Schedule H and H1 medicines carry a red box ("Schedule H prescription drug – caution"); Schedule X carries XRx.
+  hi: स्ट्रिप पर: Rx का मतलब है केवल पर्ची पर। शेड्यूल H और H1 दवाओं पर लाल बॉक्स ("Schedule H prescription drug – caution") होता है; शेड्यूल X पर XRx लिखा होता है।
+  mr: स्ट्रिपवर: Rx म्हणजे फक्त प्रिस्क्रिप्शनवर. शेड्यूल H आणि H1 औषधांवर लाल चौकट ("Schedule H prescription drug – caution") असते; शेड्यूल X वर XRx असते.
+
+[sched.source]
+  en: From the schedules of the Drugs Rules, 1945, with amendments to {date}. Ask your pharmacist if unsure.
+  hi: ड्रग्स नियम, 1945 के शेड्यूल से, {date} तक के संशोधनों सहित। संदेह हो तो फ़ार्मासिस्ट से पूछें।
+  mr: औषध नियम, 1945 च्या शेड्यूलमधून, {date} पर्यंतच्या सुधारणांसह. शंका असल्यास फार्मासिस्टना विचारा.
+
+[sched.injection.title]
+  en: Needs a doctor: injection
+  hi: डॉक्टर ज़रूरी: इंजेक्शन
+  mr: डॉक्टर आवश्यक: इंजेक्शन
+
+[sched.injection.text]
+  en: Injections, and biologicals such as insulin and vaccines (Schedules C and C(1)), are given on a doctor's prescription. Don't start or change one without your doctor.
+  hi: इंजेक्शन, और इंसुलिन व टीकों जैसी जैविक दवाएँ (शेड्यूल C और C(1)), डॉक्टर की पर्ची पर दी जाती हैं। डॉक्टर के बिना इन्हें शुरू या न बदलें।
+  mr: इंजेक्शन, आणि इन्सुलिन व लसींसारखी जैविक औषधे (शेड्यूल C आणि C(1)), डॉक्टरांच्या प्रिस्क्रिप्शनवर दिली जातात. डॉक्टरांशिवाय ती सुरू करू नका किंवा बदलू नका.
+
+[sched.injection.chip]
+  en: Prescription (injection)
+  hi: पर्ची ज़रूरी (इंजेक्शन)
+  mr: प्रिस्क्रिप्शन आवश्यक (इंजेक्शन)
+
+[footer.affiliation]
+  en: Brand names belong to their owners and are used only to identify products. StripWise is free, earns nothing, and is not affiliated with any manufacturer, pharmacy or the Government of India. Jan Aushadhi (PMBJP) is a Government of India scheme run by PMBI.
+  hi: ब्रांड नाम उनके मालिकों के हैं और केवल उत्पाद पहचानने के लिए इस्तेमाल होते हैं। StripWise मुफ़्त है, कुछ नहीं कमाता, और किसी निर्माता, फ़ार्मेसी या भारत सरकार से जुड़ा नहीं है। जन औषधि (PMBJP) भारत सरकार की योजना है, जिसे PMBI चलाता है।
+  mr: ब्रँड नावे त्यांच्या मालकांची आहेत आणि फक्त उत्पादने ओळखण्यासाठी वापरली आहेत. StripWise मोफत आहे, काहीही कमावत नाही, आणि कोणत्याही उत्पादक, फार्मसी किंवा भारत सरकारशी संलग्न नाही. जन औषधी (PMBJP) ही भारत सरकारची योजना आहे, जी PMBI चालवते.
+
+[banned.title]
+  en: This combination is banned in India.
+  hi: यह कॉम्बिनेशन भारत में प्रतिबंधित है।
+  mr: हे कॉम्बिनेशन भारतात प्रतिबंधित आहे.
+
+[banned.text]
+  en: The Government of India has prohibited this fixed-dose combination ({notification}, {date}), so it shouldn't be sold, and StripWise lists no alternatives for it. Don't stop a medicine suddenly: ask your doctor what to take instead.
+  hi: भारत सरकार ने इस निश्चित-खुराक कॉम्बिनेशन पर रोक लगाई है ({notification}, {date}), इसलिए इसे बेचा नहीं जाना चाहिए, और StripWise इसके विकल्प नहीं बताता। कोई दवा अचानक बंद न करें: अपने डॉक्टर से पूछें कि इसकी जगह क्या लें।
+  mr: भारत सरकारने या निश्चित-डोस कॉम्बिनेशनवर बंदी घातली आहे ({notification}, {date}), त्यामुळे ते विकले जाऊ नये, आणि StripWise त्याचे पर्याय सांगत नाही. कोणतेही औषध अचानक बंद करू नका: त्याऐवजी काय घ्यावे ते तुमच्या डॉक्टरांना विचारा.

@@ -1,0 +1,18 @@
+F-01	STILL PRESENT	Denicol group: chloramphenicol=0.5 % w/v | drops | immediate | Opticol Eye Drop, Bentocin Eye Drop, Andrecin Eye Drop, Ocuchlor Eye Drop
+F-02	STILL PRESENT	Rosutor Gold group: aspirin=150 mg; rosuvastatin=20 mg | capsule | immediate
+F-03	STILL PRESENT	syrup ban hit=false infusion hit=false chlorphenamine hit=false; live oflox+ornid infusion products=26
+F-04	STILL PRESENT	haloperidol+trihexyphenidyl live products=13
+F-05	STILL PRESENT	loteprednol drops=external-exempt amikacin drops=external-exempt
+F-06	STILL PRESENT	hydroquinone cream=unlisted
+F-07	STILL PRESENT	{"metoprolol succinate":"unlisted","isosorbide mononitrate":"unlisted","monteiukast":"H","mycophenolate sodium":"unlisted","fluorouracil":"injection"}
+F-08	STILL PRESENT	Telmispa H group: telmisartan=40 mg | tablet | immediate
+F-09	STILL PRESENT	products named DR/delayed-release grouped as immediate: 126 (e.g. DR Cvdol 12.5mg Tablet, Mesahenz 400 Tablet DR, Mesacol Tablet DR)
+F-10	STILL PRESENT	solvent in docetaxel group=1; Merocare 250 unitCount=250 (vial of 250 injections)
+F-16	STILL PRESENT	held back only as UNVERIFIED_COMBINATION: 39377
+F-17	STILL PRESENT	descriptors with >=10000 mg: 65; Unipuff SF: fluticasone propionate=0.25 mg; salmeterol=50 mg | capsule | immediate
+F-18	STILL PRESENT	mupirocin ointment=H fusidic acid cream=H
+F-20	STILL PRESENT	instruction-like phrases in conditions.ts: take after food, use for a few days only, not in pregnancy, weekly or monthly
+F-22	STILL PRESENT	percent computed from the rounded per-unit saving
+F-24	STILL PRESENT	duplicate rows=83 no-price=285
+F-25	STILL PRESENT	brand dataset asOf=2022-11
+(descriptor check) parse of "Ciprofloxacin 0.3% Ear Drops" -> ciprofloxacin=0.3 % w/v | drops | immediate ; eye -> ciprofloxacin=0.3 % w/v | drops | immediate

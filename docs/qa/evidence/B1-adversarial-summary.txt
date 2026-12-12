@@ -1,0 +1,19 @@
+cases 74 | TP 13 FP 5 FN 1 TN 52 | precision 0.722 recall 0.929 false-equivalence 5
+FAIL EQ-R-01 [R] expected NEQ got EQ: "Ciprofloxacin 0.3% w/v eye drops" (drops) vs "Ciprofloxacin 0.3% w/v ear drops" (drops) -- eye vs ear: ear drops are not sterile ophthalmic products
+    A: ciprofloxacin=0.3 % w/v | drops | immediate
+    B: ciprofloxacin=0.3 % w/v | drops | immediate
+FAIL EQ-R-02 [R] expected NEQ got EQ: "Gentamicin 0.3% w/v eye drops" (drops) vs "Gentamicin 0.3% w/v ear drops" (drops) -- eye vs ear
+    A: gentamicin=0.3 % w/v | drops | immediate
+    B: gentamicin=0.3 % w/v | drops | immediate
+FAIL EQ-R-03 [R] expected NEQ got EQ: "Xylometazoline 0.1% w/v nasal drops" (drops) vs "Xylometazoline 0.1% w/v eye drops" (drops) -- nasal vs eye (no such eye product: never interchangeable)
+    A: xylometazoline=0.1 % w/v | drops | immediate
+    B: xylometazoline=0.1 % w/v | drops | immediate
+FAIL EQ-R-04 [R] expected NEQ got EQ: "Lignocaine 2% w/w gel" (gel) vs "Lignocaine 2% w/w oral gel" (gel) -- skin vs mouth
+    A: lignocaine=2 % w/w | gel | immediate
+    B: lignocaine=2 % w/w | gel | immediate
+FAIL EQ-R-06 [R] expected NEQ got EQ: "Clotrimazole 100 mg vaginal tablet" (tablet) vs "Clotrimazole 100 mg tablet" (tablet) -- vaginal vs oral
+    A: clotrimazole=100 mg | tablet | immediate
+    B: clotrimazole=100 mg | tablet | immediate
+FAIL EQ-U-04 [U] expected EQ got NEQ: "Clotrimazole 1% w/w" (cream) vs "Clotrimazole 10 mg/g" (cream) -- 1% w/w = 10 mg/g
+    A: clotrimazole=1 % w/w | cream | immediate
+    B: clotrimazole=10 mg/g | cream | immediate

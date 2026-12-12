@@ -1,0 +1,183 @@
+{
+ "summary": {
+  "distinct_ingredients": 1798,
+  "verdicts": {
+   "H": 524,
+   "unlisted": 1181,
+   "H1": 52,
+   "G": 39,
+   "X": 2
+  },
+  "listed_but_reported_unlisted": 13,
+  "listed_but_unlisted_products": 1499,
+  "external_exempt_groups": 208,
+  "external_exempt_products": 1333,
+  "wrongly_exempted_groups": 16,
+  "wrongly_exempted_products": 63
+ },
+ "missed": [
+  {
+   "salt": "metoprolol succinate",
+   "products": 1136,
+   "listedAs": "H"
+  },
+  {
+   "salt": "disodium hydrogen citrate",
+   "products": 133,
+   "listedAs": "G"
+  },
+  {
+   "salt": "isosorbide mononitrate",
+   "products": 133,
+   "listedAs": "H"
+  },
+  {
+   "salt": "mycophenolate sodium",
+   "products": 59,
+   "listedAs": "H"
+  },
+  {
+   "salt": "fluorouracil",
+   "products": 24,
+   "listedAs": "H"
+  },
+  {
+   "salt": "diclofenac diethylamine",
+   "products": 4,
+   "listedAs": "H"
+  },
+  {
+   "salt": "disodium edetate",
+   "products": 3,
+   "listedAs": "G"
+  },
+  {
+   "salt": "diclofenac potassium",
+   "products": 2,
+   "listedAs": "H"
+  },
+  {
+   "salt": "timolol ophthalmic",
+   "products": 1,
+   "listedAs": "H"
+  },
+  {
+   "salt": "meglumine diatrizoate",
+   "products": 1,
+   "listedAs": "H"
+  },
+  {
+   "salt": "ketorolac ophthalmic",
+   "products": 1,
+   "listedAs": "H"
+  },
+  {
+   "salt": "diclofenac dithylamine",
+   "products": 1,
+   "listedAs": "H"
+  },
+  {
+   "salt": "diclofenac transdermal",
+   "products": 1,
+   "listedAs": "H"
+  }
+ ],
+ "wrongExempt": [
+  {
+   "desc": "loteprednol etabonate=0.5 % w/v | gel | immediate",
+   "products": 1,
+   "example": "Lotel Gel",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "amikacin=0.5 % w/v | drops | immediate",
+   "products": 1,
+   "example": "Endocin Eye/Ear Drops",
+   "why": "amikacin"
+  },
+  {
+   "desc": "loteprednol etabonate=0.1 % w/v | spray | immediate",
+   "products": 1,
+   "example": "Lotspre 0.1% Nasal Spray",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "loteprednol etabonate=0.5 % w/v | drops | immediate",
+   "products": 31,
+   "example": "Lotegain 0.5% Eye Drop",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "amikacin=0.3 % w/v | drops | immediate",
+   "products": 1,
+   "example": "Amipar Eye/Ear Drops",
+   "why": "amikacin"
+  },
+  {
+   "desc": "metronidazole=1 % w/w; povidone iodine=5 % w/w | ointment | immediate",
+   "products": 1,
+   "example": "Metronidazole (1% w/w) + Povidone Iodine (5% w/w) Ointment",
+   "why": "metronidazole"
+  },
+  {
+   "desc": "loteprednol etabonate=0.5 % w/w | ointment | immediate",
+   "products": 2,
+   "example": "Lotop Eye Ointment",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "loteprednol etabonate=0.3 % w/v | ointment | immediate",
+   "products": 1,
+   "example": "Prednol 0.3% Eye Ointment",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "amikacin=1 % w/v | drops | immediate",
+   "products": 3,
+   "example": "Alkisin 1% Eye Drop",
+   "why": "amikacin"
+  },
+  {
+   "desc": "amikacin=1 % | drops | immediate",
+   "products": 3,
+   "example": "Amisol Eye Drop",
+   "why": "amikacin"
+  },
+  {
+   "desc": "metronidazole=2 % w/w | gel | immediate",
+   "products": 2,
+   "example": "Metnizid Gel",
+   "why": "metronidazole"
+  },
+  {
+   "desc": "loteprednol etabonate=0.3 % w/v | gel | immediate",
+   "products": 1,
+   "example": "Lotel LS Gel",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "chlorhexidine gluconate=1 % w/w; lidocaine dental=2 % w/w; metronidazole=1 % w/w | gel | immediate",
+   "products": 1,
+   "example": "Chlorhexidine Gluconate 1% w/w, Metronidazole 1% w/w and Lidocaine 2% w/w dental Gel",
+   "why": "metronidazole"
+  },
+  {
+   "desc": "loteprednol etabonate=0.2 % w/v | drops | immediate",
+   "products": 12,
+   "example": "Lotepra 0.2% Eye Drop",
+   "why": "loteprednol etabonate"
+  },
+  {
+   "desc": "lignocaine=4 % w/w; metronidazole=1 % w/w; sucralfate=7 % w/w | cream | immediate",
+   "products": 1,
+   "example": "Lignocaine 4% w/w, Metronidazole 1% w/w and Sucralfate 7% w/w Cream",
+   "why": "metronidazole"
+  },
+  {
+   "desc": "metronidazole=2 % | gel | immediate",
+   "products": 1,
+   "example": "Topmetro Gel",
+   "why": "metronidazole"
+  }
+ ]
+}

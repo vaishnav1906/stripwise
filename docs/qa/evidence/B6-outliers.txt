@@ -1,0 +1,23 @@
+groups with >=3 same-unit priced products: 4024; cheapest under 10% of the group median (the item that would get the 'best saving' badge): 132 (3.3%)
+   cefpodoxime proxetil=200 mg; ofloxacin=200 | cheapest Lepod O 200mg/200mg Tablet ₹22/strip of 10 tablets = ₹2.20/u vs median ₹22.25/u
+   octreotide acetate=0.05 mg | injection | i | cheapest Octride Lactic Acid Formula 50 ₹1.25/vial of 1 Injection = ₹1.25/u vs median ₹260.00/u
+   ciprofloxacin=250 mg | tablet | immediate  | cheapest Dencip 250mg Tablet ₹3/strip of 10 tablets = ₹0.30/u vs median ₹3.16/u
+   artesunate=60 mg | injection | immediate   | cheapest Oxynate-AR 60mg Injection ₹17.8/vial of 1 Powder for Injecti = ₹17.80/u vs median ₹182.00/u
+   voriconazole=200 mg | tablet | immediate   | cheapest Voristil 200mg Tablet ₹449.9/strip of 6 tablets = ₹74.98/u vs median ₹852.50/u
+   clonazepam=0.5 mg; paroxetine=25 mg | tabl | cheapest Atext-F 25mg/0.5mg Tablet ₹15.3/strip of 10 tablets = ₹1.53/u vs median ₹15.72/u
+   faropenem=200 mg | tablet | immediate      | cheapest Faro 200mg Tablet ₹70/strip of 10 tablets = ₹7.00/u vs median ₹83.33/u
+   tadalafil=2.5 mg | tablet | immediate      | cheapest Tadalafil Tablets IP 2.5 mg ₹9.38/10's = ₹0.94/u vs median ₹10.50/u
+   cefpodoxime proxetil=200 mg | tablet | imm | cheapest Cefjoy 200mg Tablet ₹1.25/strip of 10 tablets = ₹0.12/u vs median ₹19.30/u
+   amikacin=500 mg | injection | immediate    | cheapest Comik 500mg Injection ₹59/vial of 10 injections = ₹5.90/u vs median ₹65.00/u
+   rabeprazole=20 mg | tablet | delayed       | cheapest Ruby 20mg Tablet ₹5.25/strip of 10 tablets = ₹0.53/u vs median ₹5.40/u
+   escitalopram oxalate=10 mg; flupenthixol=0 | cheapest Esjoy-FP 0.5mg/10mg Tablet ₹7.5/strip of 10 tablets = ₹0.75/u vs median ₹8.00/u
+
+solvent/diluent-only products filed in a drug group: 5
+   Solvent for Docetaxel 120 mg Injection -> alcohol=13 % w/v | injection | immediate
+   DOCETERE 120MG SOLVENT FOR INJECTION -> docetaxel=120 mg | injection | immediate
+   Romiplostim Powder and Solvent for solution for Injection 500mcg per vial -> romiplostim=0.5 mg | powder | immediate
+   Human Chorionic Gonadotrophin IP 5000 IU (Powder for injection with solvent) -> human chorionic gonadotrophin=5000 iu | powder | i
+   Romiplostim Powder and Solvent for solution for Injection 250mcg per 0.5 vial -> romiplostim=0.25 mg | powder | immediate
+
+injection packs read as 'vial of N injections' with N>=50: 1
+   Merocare 250mg Injection | vial of 250 injections | ₹850
