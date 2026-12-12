@@ -1,15 +1,17 @@
+import { useT } from "../lib/i18n";
 import { Link } from "react-router-dom";
 import { useTitle } from "../lib/useTitle";
 
 export default function NotFound({ what = "page" }: { what?: string }) {
-  useTitle("Not found");
+  const t = useT();
+  useTitle(t("notFound.title"));
   return (
     <div className="stack" data-testid="not-found-page">
-      <h1>That {what} doesn't exist</h1>
-      <p className="muted">The link may be old or mistyped.</p>
+      <h1>{what === "page" ? t("notFound.page") : t("notFound.medicine")}</h1>
+      <p className="muted">{t("notFound.text")}</p>
       <div className="row">
-        <Link className="btn" to="/">Search medicines</Link>
-        <Link className="btn secondary" to="/check">Check my strip</Link>
+        <Link className="btn" to="/">{t("list.searchMedicines")}</Link>
+        <Link className="btn secondary" to="/check">{t("nav.check")}</Link>
       </div>
     </div>
   );

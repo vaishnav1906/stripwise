@@ -1,0 +1,2 @@
+import { findRelease, parseMedicine } from "../../../src/lib/normalise";
+for (const t of ["DR Cvdol 12.5mg Tablet", "Mesacol Tablet DR", "Meslataj DR 400mg Tablet", "strip of 10 tablet dr", "Duloxetine 20 mg Capsule", "Divalproex 500 mg Tablet", "Metformin 500 mg sustained relase", "Pantoprazole 40 mg", "Dr. Reddy Paracetamol 500 mg Tablet", "Zylin D 50/20 Capsule DR", "Esole Delayed Release Granules"]) console.log(t.padEnd(40), findRelease(t).padEnd(10), parseMedicine(t).release);

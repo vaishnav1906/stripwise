@@ -1,0 +1,10 @@
+baseline release-stage1: 174267 products; now 174029; left 239; joined 1
+     151  AMBIGUOUS_RELEASE
+          e.g. Walasa 400mg Tablet {mesalazine=400 mg | tablet | immediate} | Mesalacure 400mg Tablet {mesalazine=400 mg | tablet | immediate} | Meslacare 400mg Tablet {mesalazine=400 mg | tablet | immediate} | Mezakool 400mg Tablet {mesalazine=400 mg | tablet | immediate}
+      83  (not in quarantine log: id changed or row gone)
+          e.g. Flaza 30mg Tablet {deflazacort=30 mg | tablet | immediate} | Satin 10mg Tablet {atorvastatin=10 mg | tablet | immediate} | Biotor 10mg Tablet {atorvastatin=10 mg | tablet | immediate} | Telmicalm AM 40mg/5mg Tablet {amlodipine=5 mg; telmisartan=40 mg | tablet | immediate}
+       3  UNPARSED_PACK
+          e.g. Gonastim 1500IU Injection {human chorionic gonadotropin=1500 iu | injection | immediate} | Merocare 250mg Injection {meropenem=250 mg | injection | immediate} | His Til 100mg Injection {hydrocortisone=100 mg | injection | immediate}
+       2  SOLVENT_ONLY
+          e.g. Solvent for Docetaxel 120 mg Injection {alcohol=13 % w/v | injection | immediate} | DOCETERE 120MG SOLVENT FOR INJECTION {docetaxel=120 mg | injection | immediate}
+joined e.g.: ['Mesalo OD Tablet']

@@ -148,3 +148,15 @@ describe("F-11/F-12/F-13: a query never matches medicines by strength alone, or 
     expect(isNearMiss("Telma 40 Tablet", "telma")).toBe(false);
   });
 });
+
+import { readFileSync } from "node:fs";
+describe("F-14: the Check and My medicines pages are fully translatable", () => {
+  it("no English sentence is written directly into their markup", () => {
+    for (const f of ["src/pages/Check.tsx", "src/pages/MyList.tsx", "src/pages/Search.tsx"]) {
+      const src = readFileSync(f, "utf8");
+      // text between tags, three or more words, at least one lowercase English word of 3+ letters
+      const literal = [...src.matchAll(/>\s*([A-Z][a-z]+(?:[ ,'’][A-Za-z’']+){2,}[^<{}]*)</g)].map((m) => m[1].trim());
+      expect(literal, f).toEqual([]);
+    }
+  });
+});

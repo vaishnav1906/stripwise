@@ -1,3 +1,4 @@
+import { useT } from "../lib/i18n";
 import { ScanLine } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -14,7 +15,8 @@ export default function Lookup() {
   const q = (params.get("q") ?? "").trim().replace(/\s+/g, " ");
   const navigate = useNavigate();
   const [text, setText] = useState(q);
-  useTitle(q ? `“${q}” isn't in our list yet` : "Look up a brand");
+  const tr = useT();
+  useTitle(q ? tr("lookup.notListed", { q }) : tr("lookup.title"));
   const live = useAsync(() => liveLookupEnabled(), []);
 
   const submit = (e: FormEvent) => {
@@ -26,12 +28,12 @@ export default function Lookup() {
   if (!q) {
     return (
       <div className="stack">
-        <h1>Look up a brand name</h1>
-        <p className="muted">Our list has official generic names. Type a brand (like “Pan 40”) and we'll try to find its composition.</p>
+        <h1>{tr("lookup.title")}</h1>
+        <p className="muted">{tr("lookup.intro")}</p>
         <form className="search" onSubmit={submit}>
-          <label className="sr-only" htmlFor="brand">Brand name</label>
-          <input id="brand" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Pan 40" autoComplete="off" />
-          <button className="btn" type="submit">Look up</button>
+          <label className="sr-only" htmlFor="brand">{tr("lookup.brandName")}</label>
+          <input id="brand" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("lookup.placeholder")} autoComplete="off" />
+          <button className="btn" type="submit">{tr("lookup.submit")}</button>
         </form>
       </div>
     );
@@ -40,20 +42,19 @@ export default function Lookup() {
   return (
     <div className="stack">
       <header>
-        <h1 data-testid="not-listed">“{q}” isn't in our list yet</h1>
+        <h1 data-testid="not-listed">{tr("lookup.notListed", { q })}</h1>
         <p className="muted">
-          We couldn't find it among the official Jan Aushadhi generics or the 170,000+ brands in our catalogue. Check the spelling,
-          or try one of these ways to keep going.
+          {tr("lookup.notListedText")}
         </p>
       </header>
 
       <section className="card">
-        <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> 1. Use your strip</h2>
-        <p className="muted">The composition and price are printed on it. Type them in and we'll find the official generic.</p>
-        <div className="row"><Link className="btn" to="/photo">Take a photo of it</Link><Link className="btn secondary" to="/check" data-testid="use-strip">Type it in</Link></div>
+        <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> {tr("lookup.useStrip")}</h2>
+        <p className="muted">{tr("lookup.useStripText")}</p>
+        <div className="row"><Link className="btn" to="/photo">{tr("lookup.takePhoto")}</Link><Link className="btn secondary" to="/check" data-testid="use-strip">{tr("lookup.typeIt")}</Link></div>
       </section>
 
-      <AskAI title="2. Check it yourself" prompt={buildNotFoundPrompt(q)} searches={notFoundSearches(q)} />
+      <AskAI title={tr("lookup.checkYourself")} prompt={buildNotFoundPrompt(q)} searches={notFoundSearches(q)} />
 
       {live.data === true && <LiveLookup query={q} />}
     </div>

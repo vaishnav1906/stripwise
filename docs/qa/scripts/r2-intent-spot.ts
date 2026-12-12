@@ -1,0 +1,4 @@
+import { productQuery, isWholeWordMatch, isNearMiss } from "../../../src/lib/searchIntent";
+for (const q of ["पैन 40", "40", "500", "sugar ki dawa", "bp ki goli", "sugar", "ORS", "hcq", "dolo ki goli", "pan 40 tablet", "Relide", "metformin goli", "10 mg", "goli"]) console.log(q.padEnd(16), JSON.stringify(productQuery(q)));
+for (const [n, q] of [["Dolo 650 Tablet", "dolo 650"], ["Dolo 650 Tablet", "dolo 65"], ["Dolo 650 Tablet", "dolo"], ["Relidep 10mg Tablet", "relide"], ["Pan 40 Tablet", "pan40"], ["Pan 40 Tablet", "pan4"], ["Panzol 40 Tablet", "pan"], ["Telma 40 Tablet", "telma 40"], ["Orsacot 6mg Tablet", "ors"]] as [string, string][]) console.log(`${n} <- ${q}: whole=${isWholeWordMatch(n, q)} near=${isNearMiss(n, q)}`);
+console.log("near Telma<-Tlma", isNearMiss("Telma 40 Tablet", "tlma 40"), "Telma<-Tela", isNearMiss("Telma 40", "tela"));

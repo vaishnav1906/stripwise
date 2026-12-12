@@ -22,39 +22,43 @@ import { useAsync } from "../lib/useAsync";
 
 // drops come in several routes, and ear drops are never the same medicine as eye drops: the route is part of the choice
 const FORMS: { value: string; form: Form; route?: Route; label: string; qty: string }[] = [
-  { value: "tablet", form: "tablet", label: "Tablet", qty: "Tablets in the strip" },
-  { value: "capsule", form: "capsule", label: "Capsule", qty: "Capsules in the strip" },
-  { value: "syrup", form: "syrup", label: "Syrup", qty: "ml in the bottle" },
-  { value: "suspension", form: "suspension", label: "Suspension", qty: "ml in the bottle" },
-  { value: "solution", form: "solution", label: "Solution", qty: "ml in the bottle" },
-  { value: "drops-eye", form: "drops", route: "eye", label: "Eye drops", qty: "ml in the bottle" },
-  { value: "drops-ear", form: "drops", route: "ear", label: "Ear drops", qty: "ml in the bottle" },
-  { value: "drops-eye-ear", form: "drops", route: "eye/ear", label: "Eye/ear drops", qty: "ml in the bottle" },
-  { value: "drops-nose", form: "drops", route: "nose", label: "Nasal drops", qty: "ml in the bottle" },
-  { value: "drops-oral", form: "drops", route: "oral", label: "Oral drops (by mouth)", qty: "ml in the bottle" },
-  { value: "drops", form: "drops", label: "Other drops", qty: "ml in the bottle" },
-  { value: "injection", form: "injection", label: "Injection", qty: "Vials in the pack" },
-  { value: "ointment", form: "ointment", label: "Ointment", qty: "Grams in the tube" },
-  { value: "cream", form: "cream", label: "Cream", qty: "Grams in the tube" },
-  { value: "gel", form: "gel", label: "Gel", qty: "Grams in the tube" },
-  { value: "powder", form: "powder", label: "Powder or sachet", qty: "Sachets in the pack" },
+  { value: "tablet", form: "tablet", label: "Tablet", qty: "tablet" },
+  { value: "capsule", form: "capsule", label: "Capsule", qty: "capsule" },
+  { value: "syrup", form: "syrup", label: "Syrup", qty: "ml" },
+  { value: "suspension", form: "suspension", label: "Suspension", qty: "ml" },
+  { value: "solution", form: "solution", label: "Solution", qty: "ml" },
+  { value: "drops-eye", form: "drops", route: "eye", label: "Eye drops", qty: "ml" },
+  { value: "drops-ear", form: "drops", route: "ear", label: "Ear drops", qty: "ml" },
+  { value: "drops-eye-ear", form: "drops", route: "eye/ear", label: "Eye/ear drops", qty: "ml" },
+  { value: "drops-nose", form: "drops", route: "nose", label: "Nasal drops", qty: "ml" },
+  { value: "drops-oral", form: "drops", route: "oral", label: "Oral drops (by mouth)", qty: "ml" },
+  { value: "drops", form: "drops", label: "Other drops", qty: "ml" },
+  { value: "injection", form: "injection", label: "Injection", qty: "vial" },
+  { value: "ointment", form: "ointment", label: "Ointment", qty: "g" },
+  { value: "cream", form: "cream", label: "Cream", qty: "g" },
+  { value: "gel", form: "gel", label: "Gel", qty: "g" },
+  { value: "powder", form: "powder", label: "Powder or sachet", qty: "sachet" },
 ];
 
 /** the route picked in the form, unless the typed text already says one ("Ciprofloxacin 0.3% Eye Drops") */
 const withRoute = (p: ReturnType<typeof parseMedicine>, route?: Route) => (route && !p.route && p.form === "drops" ? { ...p, route } : p);
+
+/** the locale key for each choice's label */
+const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsule", "syrup": "syrup", "suspension": "suspension", "solution": "solution", "drops-eye": "dropsEye", "drops-ear": "dropsEar", "drops-eye-ear": "dropsEyeEar", "drops-nose": "dropsNose", "drops-oral": "dropsOral", "drops": "dropsOther", "injection": "injection", "ointment": "ointment", "cream": "cream", "gel": "gel", "powder": "powder"};
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 
 function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: number; perDay: number }) {
   const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay }) : null;
   const [added, setAdded] = useState(false);
+  const t = useT();
   return (
     <article className="card" data-testid="check-match">
       <h3><Link to={`/m/${m.id}`}>{m.name}</Link></h3>
       <p className="small" style={{ marginBottom: 8 }}>
         <span className="price">{priceText(m)}</span>
         {m.perUnit !== null && <span className="muted"> · {perUnitText(m.perUnit, m.packUnit)}</span>}
-        <span className="muted"> · Jan Aushadhi code {m.drugCode}</span>
+        <span className="muted"> · {t("check.janCode", { code: m.drugCode })}</span>
       </p>
       <Flags flags={m.flags} />
       {s && m.perUnit !== null && (
@@ -77,9 +81,9 @@ function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: nu
             setAdded(true);
           }}
         >
-          {added ? "Added to My medicines" : "Add to My medicines"}
+          {added ? t("check.added") : t("check.add")}
         </button>
-        <Link className="btn secondary small" to={`/m/${m.id}`}>Details</Link>
+        <Link className="btn secondary small" to={`/m/${m.id}`}>{t("check.details")}</Link>
       </div>
     </article>
   );
@@ -87,7 +91,7 @@ function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: nu
 
 export default function Check() {
   const t = useT();
-  useTitle("Check my strip");
+  useTitle(t("nav.check"));
   const [params, setParams] = useSearchParams();
   const c = (params.get("c") ?? "").trim();
   const choice = FORMS.find((x) => x.value === params.get("f")) ?? FORMS.find((x) => x.form === params.get("f") && !x.route) ?? FORMS[0];
@@ -108,7 +112,7 @@ export default function Check() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (form.c.trim().length < 3) {
-      setError("Type the composition printed on the strip, for example “Pantoprazole 40 mg”.");
+      setError(t("check.errorShort"));
       return;
     }
     setError("");
@@ -128,26 +132,26 @@ export default function Check() {
   // drops with no route can't be matched to anything: say why instead of showing nothing
   const routeNeeded = parsed?.form === "drops" && !parsed.route;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
-  const qtyLabel = FORMS.find((x) => x.value === form.f)?.qty ?? "Pack size";
+  const qtyLabel = t(`check.qty.${FORMS.find((x) => x.value === form.f)?.qty ?? "tablet"}`);
   const havePack = Number.isFinite(qty) ? `${qty} per pack` : undefined;
 
   return (
     <div className="stack">
-      <h1>Check my strip</h1>
-      <p><Link className="btn secondary" to="/photo">Use a photo instead of typing</Link></p>
-      <p className="muted">Type what's printed on your strip or box. We look for the official generic with exactly the same composition.</p>
+      <h1>{t("nav.check")}</h1>
+      <p><Link className="btn secondary" to="/photo">{t("check.photoInstead")}</Link></p>
+      <p className="muted">{t("check.intro")}</p>
 
       <form className="card" onSubmit={submit} noValidate>
         <div className="grid two">
           <label className="field" htmlFor="c" style={{ gridColumn: "1 / -1" }}>
-            Composition on the strip
-            <small>The salt and strength, like “Paracetamol 500 mg”, or for a combination “Amoxycillin 500 mg + Clavulanic Acid 125 mg”.</small>
-            <input id="c" type="text" value={form.c} onChange={(e) => setForm({ ...form, c: e.target.value })} placeholder="e.g. Pantoprazole 40 mg" autoComplete="off" aria-describedby={error ? "c-err" : undefined} aria-invalid={error ? true : undefined} />
+            {t("check.composition")}
+            <small>{t("check.compositionHelp")}</small>
+            <input id="c" type="text" value={form.c} onChange={(e) => setForm({ ...form, c: e.target.value })} placeholder={t("check.placeholder")} autoComplete="off" aria-describedby={error ? "c-err" : undefined} aria-invalid={error ? true : undefined} />
           </label>
           <label className="field" htmlFor="f">
-            What is it?
+            {t("check.whatIsIt")}
             <select id="f" value={form.f} onChange={(e) => setForm({ ...form, f: e.target.value })}>
-              {FORMS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}
+              {FORMS.map((x) => <option key={x.value} value={x.value}>{t(`check.form.${FORM_KEY[x.value]}`)}</option>)}
             </select>
           </label>
           <label className="field" htmlFor="n">
@@ -155,24 +159,24 @@ export default function Check() {
             <input id="n" type="number" inputMode="numeric" min="1" value={form.n} onChange={(e) => setForm({ ...form, n: e.target.value })} placeholder="e.g. 10" />
           </label>
           <label className="field" htmlFor="p">
-            Price on the strip (₹)
+            {t("check.price")}
             <input id="p" type="number" inputMode="decimal" min="0" step="0.01" value={form.p} onChange={(e) => setForm({ ...form, p: e.target.value })} placeholder="e.g. 30" />
           </label>
           <label className="field" htmlFor="d">
-            Per day <small>(optional, for a monthly figure)</small>
+            {t("check.perDay")} <small>{t("check.perDayHelp")}</small>
             <input id="d" type="number" inputMode="decimal" min="0" step="0.5" value={form.d} onChange={(e) => setForm({ ...form, d: e.target.value })} placeholder="e.g. 2" />
           </label>
         </div>
         {error && <p id="c-err" role="alert" style={{ color: "var(--danger)", marginTop: 10 }}>{error}</p>}
         <div style={{ marginTop: 14 }}>
-          <button className="btn" type="submit">Find the official generic</button>
+          <button className="btn" type="submit">{t("check.submit")}</button>
         </div>
       </form>
 
       {parsed && matches && (
         <section aria-live="polite" className="stack" data-testid="check-results">
           <p>
-            We read: <strong>{describeComposition(parsed)}</strong> <span className="muted">({parsed.form}{parsed.release !== "immediate" ? `, ${parsed.release} release` : ""})</span>
+            {t("check.weRead")} <strong>{describeComposition(parsed)}</strong> <span className="muted">({parsed.form}{parsed.release !== "immediate" ? `, ${parsed.release} release` : ""})</span>
           </p>
           {banned ? (
             <BannedWarning ban={banned} />
@@ -180,27 +184,27 @@ export default function Check() {
           <>
           {routeNeeded && (
             <div className="callout warn" role="alert" data-testid="route-needed">
-              <span>Choose where the drops go (eye, ear, nose or by mouth). Drops for different uses are never the same medicine, so we only compare drops of the same kind.</span>
+              <span>{t("check.routeNeeded")}</span>
             </div>
           )}
           {noStrength && (
             <div className="callout warn" role="alert">
-              <span>I couldn't find a strength (like “500 mg”) in that text, so I can't call anything an equivalent. Add the strength printed on the strip.</span>
+              <span>{t("check.noStrength")}</span>
             </div>
           )}
 
           {matches.exact.length > 0 ? (
             <>
-              <h2>Official generic with the same composition</h2>
+              <h2>{t("check.officialSame")}</h2>
               {matches.exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} />)}
             </>
           ) : (
             !noStrength && (
               <div className="card" data-testid="no-exact">
-                <h2>No exact match in our list</h2>
+                <h2>{t("check.noExactTitle")}</h2>
                 <p>
-                  We don't have an official generic with exactly this ingredient, strength and form yet. If you typed a brand name rather than a composition,{" "}
-                  <Link to={`/lookup?q=${encodeURIComponent(c)}`}>try the brand lookup</Link>.
+                  {t("check.noExactText")}{" "}
+                  <Link to={`/lookup?q=${encodeURIComponent(c)}`}>{t("check.tryLookup")}</Link>
                 </p>
                 {!tiers.data && (
                   <Link className="btn secondary small" to="/stores?filter=all" data-testid="no-exact-stores">{t("store.findNearby")}</Link>
@@ -211,7 +215,7 @@ export default function Check() {
 
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
-              <h2>Every product with exactly this composition</h2>
+              <h2>{t("check.everyProduct")}</h2>
               <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) ? perDay : undefined} />
             </section>
           )}

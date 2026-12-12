@@ -1,3 +1,4 @@
+import { unitName, useT } from "../lib/i18n";
 import { Check, ListPlus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -24,7 +25,8 @@ import { useAsync } from "../lib/useAsync";
 export default function MedicinePage() {
   const { id = "" } = useParams();
   const m = data.byId.get(id);
-  useTitle(m ? m.name : "Medicine not found");
+  const t = useT();
+  useTitle(m ? m.name : t("notFound.medicine"));
   const list = useMyList();
   const [values, setValues] = useState<CalcValues>({ price: "", qty: m?.packQty ? String(m.packQty) : "", perDay: "" });
   const key = m?.canonicalKey ?? null;
@@ -47,14 +49,14 @@ export default function MedicinePage() {
   return (
     <div className="stack">
       <p className="small">
-        <Link to="/">← Search</Link>
+        <Link to="/">← {t("search.title")}</Link>
       </p>
       <header>
         <h1 style={{ marginBottom: 8 }}>{m.name}</h1>
         <div className="row">
           <span className="chip brand">{m.group}</span>
           <span className="chip">{m.parsed.form}</span>
-          {m.parsed.release !== "immediate" && <span className="chip">{m.parsed.release} release</span>}
+          {m.parsed.release !== "immediate" && <span className="chip">{t(`release.${m.parsed.release}`)}</span>}
         </div>
       </header>
 
@@ -65,25 +67,25 @@ export default function MedicinePage() {
       <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
 
       <section className="card" aria-labelledby="official">
-        <h2 id="official">Official price</h2>
+        <h2 id="official">{t("med.official")}</h2>
         <dl className="kv">
-          <dt>Composition</dt>
+          <dt>{t("med.composition")}</dt>
           <dd>{composition}</dd>
-          <dt>Pack</dt>
+          <dt>{t("med.pack")}</dt>
           <dd>{m.unitSize}</dd>
-          <dt>Price</dt>
+          <dt>{t("med.price")}</dt>
           <dd className="price" data-testid="price">{priceText(m)}</dd>
           {m.perUnit !== null && (
             <>
-              <dt>Per {m.packUnit}</dt>
+              <dt>{t("med.per", { unit: unitName(t.lang, m.packUnit) })}</dt>
               <dd className="price" data-testid="per-unit">{perUnitText(m.perUnit, m.packUnit)}</dd>
             </>
           )}
-          <dt>Jan Aushadhi code</dt>
+          <dt>{t("med.code")}</dt>
           <dd>{m.drugCode}</dd>
         </dl>
         <p className="small muted" style={{ marginBottom: 0 }}>
-          Source: Jan Aushadhi list (PMBI), as of {asOfText()}. Prices change: confirm at the Kendra.
+          {t("med.source", { date: asOfText() })}
         </p>
       </section>
 
@@ -92,22 +94,22 @@ export default function MedicinePage() {
       <div className="row">
         {inList ? (
           <>
-            <span className="chip brand"><Check size={14} aria-hidden="true" /> In My medicines</span>
-            <Link className="btn secondary small" to="/list">View my list</Link>
+            <span className="chip brand"><Check size={14} aria-hidden="true" /> {t("med.inList")}</span>
+            <Link className="btn secondary small" to="/list">{t("med.viewList")}</Link>
             <button className="btn danger small" type="button" onClick={() => removeFromList(m.id)}>
-              <Trash2 size={16} aria-hidden="true" /> Remove
+              <Trash2 size={16} aria-hidden="true" /> {t("list.remove")}
             </button>
           </>
         ) : (
           <button className="btn" type="button" onClick={save} data-testid="add-to-list">
-            <ListPlus size={18} aria-hidden="true" /> Add to My medicines
+            <ListPlus size={18} aria-hidden="true" /> {t("check.add")}
           </button>
         )}
       </div>
 
       {matches.exact.length > 0 && (
         <section data-testid="exact-others">
-          <h2>Same medicine, other packs</h2>
+          <h2>{t("med.otherPacks")}</h2>
           <ul className="result-list">
             {matches.exact.map((o) => (
               <li key={o.id}>
@@ -122,7 +124,7 @@ export default function MedicinePage() {
 
       {tiers.data && tiers.data.products.length > 1 && (
         <section className="stack">
-          <h2>Brands with exactly this composition</h2>
+          <h2>{t("med.brands")}</h2>
           <TierView group={tiers.data} referenceId={tiers.data.products.some((p) => p.id === m.id) ? m.id : null} perDay={Number(values.perDay) || undefined} />
         </section>
       )}
@@ -135,11 +137,11 @@ export default function MedicinePage() {
       />
 
       <p className="small muted">
-        Something looks wrong?{" "}
+        {t("med.wrong")}{" "}
         <a href={issue} target="_blank" rel="noopener noreferrer">
-          Tell us
+          {t("med.tellUs")}
         </a>
-        . How we match: <Link to="/about#matching">exact means same ingredient, strength, form and release type</Link>.
+        . {t("med.howMatch")} <Link to="/about#matching">{t("med.howMatchLink")}</Link>.
       </p>
     </div>
   );

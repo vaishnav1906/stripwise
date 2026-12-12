@@ -1,7 +1,7 @@
 import { Camera, ImageUp, Loader2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { canonicalDescriptor } from "../lib/canonical";
+import { canonicalDescriptor, canonicalKey, shardOf } from "../lib/canonical";
 import { FormBadge } from "../components/FormBadge";
 import { ScheduleNote, saltsFromDescriptor } from "../components/ScheduleNote";
 import { data } from "../lib/data";
@@ -32,9 +32,26 @@ type BrandMatch = { hit: NameHit; product: Product; group: ProductGroup };
  * (so "Storvas 10 CP", atorvastatin + clopidogrel, is never offered for atorvastatin alone). Returns every pack of
  * that brand with that composition, the one matching the pack size read first.
  */
-async function findBrands(words: string[], composition: string, form: Form, packQty: number | null): Promise<BrandMatch[]> {
-  const wanted = canonicalDescriptor(parseMedicine(composition, form));
+async function findBrands(words: string[], composition: string, form: Form, packQty: number | null, price: number | null = null): Promise<BrandMatch[]> {
+  const parsed = parseMedicine(composition, form);
+  const wanted = canonicalDescriptor(parsed);
   if (!wanted) return [];
+  const byWord = await findBrandsByWord(words, wanted, packQty);
+  if (byWord.length) return byWord;
+  // The brand's name wasn't read (a stylised or rotated heading is often missed), but the strip's exact composition,
+  // pack size AND printed price point to exactly one product: offer that one. The person still confirms, and the
+  // composition is the one read, so a mistake here can't change the medicine.
+  const key = canonicalKey(parsed);
+  if (!key || !packQty || !price) return [];
+  const group = await shards.group(key).catch(() => null);
+  if (!group) return [];
+  const same = group.products.filter((p) => p.source !== "pmbi" && p.unitCount === packQty && Math.abs(p.mrp - price) < 0.005);
+  if (same.length !== 1) return [];
+  const p = same[0];
+  return [{ hit: { name: p.name, id: p.id, shard: shardOf(key), pack: p.unitSize, form: group.form, release: group.release }, product: p, group }];
+}
+
+async function findBrandsByWord(words: string[], wanted: string, packQty: number | null): Promise<BrandMatch[]> {
   for (const w of words.slice(0, 8)) {
     const hits = (await shards.searchNames(w, 60).catch(() => [])).filter((h) => h.name.toLowerCase().split(/[^a-z0-9]+/)[0] === w);
     const same: BrandMatch[] = [];
@@ -233,7 +250,7 @@ export default function Photo() {
       const g = guessFromText(text, vocab);
       // the form only counts with a composition: in a reading with no medicine it is just a stray word
       setF({ c: g.composition, form: (g.composition && g.form) || "tablet", n: g.packQty ? String(g.packQty) : "", p: g.price ? String(g.price) : "" });
-      setBrands(await findBrands(g.brandWords, g.composition, g.form ?? "tablet", g.packQty));
+      setBrands(await findBrands(g.brandWords, g.composition, g.form ?? "tablet", g.packQty, g.price));
       setEditing(false);
       setState({ kind: "done", preview: previewUrl.current, raw: text });
     } catch {

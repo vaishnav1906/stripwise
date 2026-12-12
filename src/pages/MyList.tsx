@@ -16,7 +16,7 @@ import type { Product, ProductGroup } from "../lib/shardTypes";
 import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
-import { useT } from "../lib/i18n";
+import { unitName, useT } from "../lib/i18n";
 import { householdSpeech } from "../lib/speech";
 import { ListenButton } from "../components/ListenButton";
 
@@ -95,7 +95,9 @@ export function lineFor(r: Resolved): HouseholdLine {
 function Row({ r }: { r: Resolved }) {
   const { item } = r;
   const line = lineFor(r);
+  const t = useT();
   const unit = r.current?.unitType ?? "unit";
+  const unitWord = unitName(t.lang, unit);
   const freq = item.perMonth !== undefined ? "custom" : item.perDay !== undefined ? String(item.perDay) : "";
   const link = r.current && r.current.source !== "pmbi" ? `/p/${item.shard ?? shardOf(r.group?.key ?? "")}/${item.id}` : `/m/${item.id}`;
 
@@ -103,15 +105,15 @@ function Row({ r }: { r: Resolved }) {
     <li className="card" data-testid="list-item">
       <div className="row between">
         <h3 style={{ margin: 0 }}><Link to={link}>{r.name}</Link></h3>
-        <button className="btn danger small" type="button" onClick={() => removeFromList(item.id)} aria-label={`Remove ${r.name}`}>
-          <Trash2 size={16} aria-hidden="true" /> Remove
+        <button className="btn danger small" type="button" onClick={() => removeFromList(item.id)} aria-label={t("list.removeName", { name: r.name })}>
+          <Trash2 size={16} aria-hidden="true" /> {t("list.remove")}
         </button>
       </div>
       {r.group && <p className="small" style={{ margin: "4px 0" }}><FormBadge form={r.group.form} release={r.group.release} /></p>}
-      {r.careful && <p className="small warn-text">Ask your doctor before switching brands for this medicine.</p>}
+      {r.careful && <p className="small warn-text">{t("caution.short")}</p>}
       <div className="grid two">
         <label className="field">
-          How often
+          {t("list.howOften")}
           <select
             value={freq}
             onChange={(e) => {
@@ -121,48 +123,48 @@ function Row({ r }: { r: Resolved }) {
             }}
             data-testid="frequency"
           >
-            <option value="">Choose…</option>
-            <option value="1">1 {unit} a day</option>
-            <option value="2">2 a day</option>
-            <option value="3">3 a day</option>
-            <option value="custom">Custom amount a month</option>
+            <option value="">{t("list.choose")}</option>
+            <option value="1">{t("list.perDay", { n: 1, unit: unitWord })}</option>
+            <option value="2">{t("list.perDay", { n: 2, unit: unitWord })}</option>
+            <option value="3">{t("list.perDay", { n: 3, unit: unitWord })}</option>
+            <option value="custom">{t("list.custom")}</option>
           </select>
         </label>
         {freq === "custom" && (
           <label className="field">
-            {unit === "ml" || unit === "g" ? unit : `${unit}s`} a month
+            {t("list.unitsMonth", { unit: unitWord })}
             <input type="number" min="1" step="1" inputMode="numeric" defaultValue={item.perMonth ?? ""} onChange={(e) => updateItem(item.id, { perMonth: num(e.target.value) })} data-testid="per-month" />
           </label>
         )}
         <label className="field">
-          Option
+          {t("list.option")}
           <select value={item.choice ?? "current"} onChange={(e) => updateItem(item.id, { choice: e.target.value as Choice })} data-testid="choice">
-            <option value="current">Keep current{r.current?.unitPrice ? ` (${rupeesShort(r.current.unitPrice)}/${unit})` : ""}</option>
-            <option value="brand" disabled={!r.brand}>{r.brand ? `Cheaper brand: ${r.brand.name} (${rupeesShort(r.brand.unitPrice ?? 0)}/${unit})` : "Cheaper brand (none cheaper found)"}</option>
+            <option value="current">{t("list.keepCurrent")}{r.current?.unitPrice ? ` (${rupeesShort(r.current.unitPrice)}/${unitWord})` : ""}</option>
+            <option value="brand" disabled={!r.brand}>{r.brand ? `${t("list.cheaperBrand")}: ${r.brand.name} (${rupeesShort(r.brand.unitPrice ?? 0)}/${unitWord})` : t("list.cheaperBrandNone")}</option>
             <option value="generic" disabled={!r.generic}>
               {r.generic
-                ? `${r.generic.source === "pmbi" ? "Jan Aushadhi" : r.generic.chain ?? "Generic chain"}: ${r.generic.name} (${rupeesShort(r.generic.unitPrice ?? 0)}/${unit})`
-                : "Jan Aushadhi / generic chain (none cheaper found)"}
+                ? `${r.generic.source === "pmbi" ? t("list.janAushadhi") : r.generic.chain ?? t("list.genericChain")}: ${r.generic.name} (${rupeesShort(r.generic.unitPrice ?? 0)}/${unitWord})`
+                : t("list.genericNone")}
             </option>
           </select>
         </label>
         <label className="field">
-          Your price for a pack (₹) <small>(optional)</small>
+          {t("list.yourPrice")} <small>{t("list.optional")}</small>
           <input type="number" min="0" step="0.01" inputMode="decimal" defaultValue={item.yourPrice ?? ""} onChange={(e) => updateItem(item.id, { yourPrice: num(e.target.value) })} />
         </label>
         <label className="field">
-          {unit === "ml" || unit === "g" ? unit : `${unit}s`} in that pack
+          {t("list.unitsInPack", { unit: unitWord })}
           <input type="number" min="1" step="1" inputMode="numeric" defaultValue={item.yourQty ?? ""} onChange={(e) => updateItem(item.id, { yourQty: num(e.target.value) })} />
         </label>
       </div>
       <p className="small" style={{ margin: "10px 0 0" }} data-testid="item-monthly">
         {line.currentMonthly === null
-          ? "Choose how often it's taken to see the monthly cost."
+          ? t("list.chooseHowOften")
           : line.unitMismatch
-            ? "The option chosen is priced in a different unit, so it isn't compared."
+            ? t("list.unitMismatch")
             : line.monthlySaving !== null && line.monthlySaving > 0
-              ? `Now about ${rupees(line.currentMonthly)} a month; with this option about ${rupees(line.chosenMonthly ?? 0)}: ${rupees(line.monthlySaving)} less.`
-              : `About ${rupees(line.currentMonthly)} a month.`}
+              ? t("list.nowWith", { now: rupees(line.currentMonthly), with: rupees(line.chosenMonthly ?? 0), less: rupees(line.monthlySaving) })
+              : t("list.about", { amount: rupees(line.currentMonthly) })}
       </p>
     </li>
   );
@@ -199,11 +201,11 @@ export default function MyList() {
   if (list.length === 0) {
     return (
       <div className="stack" data-testid="list-empty">
-        <h1>My medicines</h1>
-        <p className="muted">Nothing here yet. Add the medicines your household takes, and see what they cost each month next to exact equivalents. Your list stays on this device.</p>
+        <h1>{t("household.title")}</h1>
+        <p className="muted">{t("list.emptyText")}</p>
         <div className="row">
-          <Link className="btn" to="/">Search medicines</Link>
-          <Link className="btn secondary" to="/check">Check my strip</Link>
+          <Link className="btn" to="/">{t("list.searchMedicines")}</Link>
+          <Link className="btn secondary" to="/check">{t("nav.check")}</Link>
         </div>
       </div>
     );
@@ -211,8 +213,8 @@ export default function MyList() {
 
   return (
     <div className="stack">
-      <h1>My medicines</h1>
-      <p className="muted small">Saved only on this device. Prices: Jan Aushadhi list as of {asOfText()}; brand prices are listed MRPs (Nov 2022).</p>
+      <h1>{t("household.title")}</h1>
+      <p className="muted small">{t("list.savedOnly", { date: asOfText() })}</p>
 
       <section className="stat household" data-testid="list-totals" aria-live="polite">
         {summary.counted === 0 ? (
@@ -238,7 +240,7 @@ export default function MyList() {
         </div>
       </section>
 
-      {state.loading && resolved.length === 0 ? <p className="muted" role="status">Loading your medicines…</p> : (
+      {state.loading && resolved.length === 0 ? <p className="muted" role="status">{t("list.loading")}</p> : (
         <ul className="result-list">
           {resolved.map((r) => <Row key={r.item.id} r={r} />)}
         </ul>
@@ -246,15 +248,15 @@ export default function MyList() {
 
       <div className="row no-print">
         <button className="btn" type="button" onClick={() => setShowCard(true)} data-testid="list-card-open">
-          <IdCard size={18} aria-hidden="true" /> Card for the pharmacist
+          <IdCard size={18} aria-hidden="true" /> {t("list.cardButton")}
         </button>
-        <Link className="btn secondary" to="/list/print"><Printer size={18} aria-hidden="true" /> Show my pharmacist</Link>
+        <Link className="btn secondary" to="/list/print"><Printer size={18} aria-hidden="true" /> {t("list.showPharmacist")}</Link>
         <button className="btn secondary" type="button" onClick={() => void copyAll()}>
-          <Copy size={18} aria-hidden="true" /> {copied ? "Copied" : "Copy as text"}
+          <Copy size={18} aria-hidden="true" /> {copied ? t("list.copied") : t("list.copy")}
         </button>
       </div>
       {showCard && <CardPanel card={card} fileName="stripwise-my-medicines.png" shareText={card.list?.map((i) => `• ${i.name}: ${i.composition}. ${i.choice}`).join("\n") ?? ""} />}
-      <p className="small muted">Savings are estimates from listed prices. Ask your doctor or pharmacist before switching any medicine.</p>
+      <p className="small muted">{t("list.footer")}</p>
     </div>
   );
 }

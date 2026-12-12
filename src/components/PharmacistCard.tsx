@@ -1,3 +1,4 @@
+import { useT } from "../lib/i18n";
 // "Save / Share Card for Pharmacist": a 1080x1350 PNG made on the phone (works offline), to download or send.
 import { Download, IdCard, Share2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -34,6 +35,7 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
   const [url, setUrl] = useState<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [status, setStatus] = useState("");
+  const t = useT();
 
   useEffect(() => {
     let live = true;
@@ -55,11 +57,11 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
 
   return (
     <div className="card-panel" data-testid="card-panel">
-      {url ? <img src={url} alt="Card for the pharmacist" className="card-preview" data-testid="card-preview" /> : <p className="muted small">Making the card…</p>}
+      {url ? <img src={url} alt={t("list.cardButton")} className="card-preview" data-testid="card-preview" /> : <p className="muted small">{t("card.making")}</p>}
       <div className="row" style={{ marginTop: 10 }}>
         {url && (
           <a className="btn" href={url} download={fileName} data-testid="card-download">
-            <Download size={18} aria-hidden="true" /> Download PNG
+            <Download size={18} aria-hidden="true" /> {t("card.download")}
           </a>
         )}
         {blob && (
@@ -68,13 +70,13 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
             type="button"
             onClick={() =>
               void shareCard(blob, shareText, fileName).then(
-                (how) => setStatus(how === "shared" ? "Shared." : "Opened WhatsApp with the details. Attach the downloaded card there."),
-                () => setStatus("Sharing was cancelled."),
+                (how) => setStatus(how === "shared" ? t("card.shared") : t("card.whatsapp")),
+                () => setStatus(t("card.cancelled")),
               )
             }
             data-testid="card-share"
           >
-            <Share2 size={18} aria-hidden="true" /> Share
+            <Share2 size={18} aria-hidden="true" /> {t("card.share")}
           </button>
         )}
       </div>
@@ -88,6 +90,7 @@ export function PharmacistCardButton({ group, comparison, prescribed }: { group:
     () => [...comparison.tier3.janAushadhi, ...comparison.tier3.chains, ...comparison.tier2].map((a) => a.product),
     [comparison],
   );
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [chosenId, setChosenId] = useState<string>(() => options[0]?.id ?? "");
   const chosen = options.find((p) => p.id === chosenId) ?? options[0] ?? null;
@@ -106,11 +109,11 @@ export function PharmacistCardButton({ group, comparison, prescribed }: { group:
 
   return (
     <section className="card" data-testid="pharmacist-card">
-      <h2 className="row" style={{ gap: 8 }}><IdCard size={22} aria-hidden="true" /> Card for the pharmacist</h2>
-      <p className="small muted">A picture to save or send on WhatsApp, and show at the counter, even without internet.</p>
+      <h2 className="row" style={{ gap: 8 }}><IdCard size={22} aria-hidden="true" /> {t("list.cardButton")}</h2>
+      <p className="small muted">{t("card.intro")}</p>
       {options.length > 1 && (
         <label className="field">
-          Equivalent to put on the card
+          {t("card.equivalent")}
           <select value={chosen?.id} onChange={(e) => setChosenId(e.target.value)} data-testid="card-equivalent">
             {options.slice(0, 40).map((p) => (
               <option key={p.id} value={p.id}>
@@ -124,7 +127,7 @@ export function PharmacistCardButton({ group, comparison, prescribed }: { group:
         <CardPanel card={card} fileName={`stripwise-${(prescribed?.name ?? chosen?.name ?? "medicine").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}.png`} shareText={shareText} />
       ) : (
         <button className="btn" type="button" onClick={() => setOpen(true)} data-testid="card-open">
-          <IdCard size={18} aria-hidden="true" /> Save / Share Card for Pharmacist
+          <IdCard size={18} aria-hidden="true" /> {t("card.open")}
         </button>
       )}
     </section>
