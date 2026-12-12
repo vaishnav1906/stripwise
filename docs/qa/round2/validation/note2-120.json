@@ -1,0 +1,702 @@
+{
+ "note": "Note 2: external-use exemption does not apply to ophthalmic and ear/nose preparations containing antibiotics and/or steroids",
+ "cases": [
+  {
+   "product": "Moxifame 0.5% w/v Eye Drop",
+   "route": "eye",
+   "salts": [
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Ofdi Eye/Ear Drop",
+   "route": "eye/ear",
+   "salts": [
+    "ofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ofloxacin"
+   ]
+  },
+  {
+   "product": "Icip 0.3% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "ciprofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ciprofloxacin"
+   ]
+  },
+  {
+   "product": "Gatitop Eye Drop",
+   "route": "eye",
+   "salts": [
+    "gatifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "gatifloxacin"
+   ]
+  },
+  {
+   "product": "Ofet E Eye Drop",
+   "route": "eye",
+   "salts": [
+    "ofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ofloxacin"
+   ]
+  },
+  {
+   "product": "Zoxan Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "ciprofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ciprofloxacin"
+   ]
+  },
+  {
+   "product": "Eyebrex 0.3% Liquifilm",
+   "route": "eye",
+   "salts": [
+    "tobramycin"
+   ],
+   "form": "solution",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "tobramycin"
+   ]
+  },
+  {
+   "product": "Optichlor Eye Drop",
+   "route": "eye",
+   "salts": [
+    "chloramphenicol"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "chloramphenicol"
+   ]
+  },
+  {
+   "product": "Tobramycin 0.3% w/v and Fluoromethalone 0.1% w/v Opthalmic Solution IP",
+   "route": "eye",
+   "salts": [
+    "fluoromethalone opthalmic",
+    "tobramycin"
+   ],
+   "form": "solution",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "tobramycin"
+   ]
+  },
+  {
+   "product": "Nordip Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "norfloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "norfloxacin"
+   ]
+  },
+  {
+   "product": "Diflucare 0.05% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "difluprednate"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "difluprednate"
+   ]
+  },
+  {
+   "product": "Momeprl Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "mometasone"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "mometasone"
+   ]
+  },
+  {
+   "product": "Leegenta Eye Drop",
+   "route": "eye",
+   "salts": [
+    "gentamicin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "gentamicin"
+   ]
+  },
+  {
+   "product": "Lotopar 0.5% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "loteprednol etabonate"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "loteprednol etabonate"
+   ]
+  },
+  {
+   "product": "Levobia 0.5% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "levofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "levofloxacin"
+   ]
+  },
+  {
+   "product": "Pradon Opthalmic Suspension",
+   "route": "eye",
+   "salts": [
+    "prednisolone"
+   ],
+   "form": "suspension",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "prednisolone"
+   ]
+  },
+  {
+   "product": "Flomist-F 0.055%w/w Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "fluticasone furoate"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "fluticasone furoate"
+   ]
+  },
+  {
+   "product": "Zyflace 0.1% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "fluorometholone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "fluorometholone"
+   ]
+  },
+  {
+   "product": "Moxifloxacin 0.5 %w/v and Prednisolone Acetate 1%w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "moxifloxacin",
+    "prednisolone acetate"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin",
+    "prednisolone acetate"
+   ]
+  },
+  {
+   "product": "Himycin Eye Ointment",
+   "route": "eye",
+   "salts": [
+    "azithromycin"
+   ],
+   "form": "ointment",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "azithromycin"
+   ]
+  },
+  {
+   "product": "Besivance Opthalmic Suspension",
+   "route": "eye",
+   "salts": [
+    "besifloxacin"
+   ],
+   "form": "suspension",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "besifloxacin"
+   ]
+  },
+  {
+   "product": "Mometasone Aqueous Nasal Spray IP 0.05%w/v (nasal suspension in a pressurise container)",
+   "route": "nose",
+   "salts": [
+    "mometasone aqueous"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "mometasone aqueous"
+   ]
+  },
+  {
+   "product": "Wizfloxy Eye/Ear Drop",
+   "route": "eye/ear",
+   "salts": [
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Sino Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "fluticasone propionate"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "fluticasone propionate"
+   ]
+  },
+  {
+   "product": "Moxiking 0.5% Ear Drop",
+   "route": "ear",
+   "salts": [
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Dexacip 0.1% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "dexamethasone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone"
+   ]
+  },
+  {
+   "product": "Loxone 0.3% Eye Drop",
+   "route": "eye",
+   "salts": [
+    "norfloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "norfloxacin"
+   ]
+  },
+  {
+   "product": "Aminogen Eye Drop",
+   "route": "eye",
+   "salts": [
+    "amikacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "amikacin"
+   ]
+  },
+  {
+   "product": "Simercetin Ear Drop",
+   "route": "ear",
+   "salts": [
+    "chloramphenicol"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "chloramphenicol"
+   ]
+  },
+  {
+   "product": "Tobacin Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "tobramycin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "tobramycin"
+   ]
+  },
+  {
+   "product": "Cortispray Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "triamcinolone"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "triamcinolone"
+   ]
+  },
+  {
+   "product": "Prednisolone Sodium Phosphate Eye Drops IP 1%w/v",
+   "route": "eye",
+   "salts": [
+    "prednisolone sodium phosphate"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "prednisolone sodium phosphate"
+   ]
+  },
+  {
+   "product": "Gentoson Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "gentamicin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "gentamicin"
+   ]
+  },
+  {
+   "product": "Gatifloxacin 0.3% w/v and Dexamethasone 0.1% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "dexamethasone",
+    "gatifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone",
+    "gatifloxacin"
+   ]
+  },
+  {
+   "product": "Kapiflo Ear Drop",
+   "route": "ear",
+   "salts": [
+    "ofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ofloxacin"
+   ]
+  },
+  {
+   "product": "Milbeta Ear Drop",
+   "route": "ear",
+   "salts": [
+    "betamethasone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "betamethasone"
+   ]
+  },
+  {
+   "product": "Otolev Ear Drop",
+   "route": "ear",
+   "salts": [
+    "levofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "levofloxacin"
+   ]
+  },
+  {
+   "product": "Moxifloxacin 0.5% w/v and Dexamethasone 0.1% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "dexamethasone",
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone",
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Albumycetin 0.4% Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "chloramphenicol"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "chloramphenicol"
+   ]
+  },
+  {
+   "product": "Gatifloxacin 0.3 % w/v and Prednisolone 1% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "gatifloxacin",
+    "prednisolone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "gatifloxacin",
+    "prednisolone"
+   ]
+  },
+  {
+   "product": "Ketorolac (0.5% W/V) and Moxifloxacin (0.5% W/V) Eye Drops",
+   "route": "eye",
+   "salts": [
+    "ketorolac",
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Levox Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "levofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "levofloxacin"
+   ]
+  },
+  {
+   "product": "Lotspre 0.1% Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "loteprednol etabonate"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "loteprednol etabonate"
+   ]
+  },
+  {
+   "product": "Betameth Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "betamethasone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "betamethasone"
+   ]
+  },
+  {
+   "product": "Azelastine Hydrochloride 140mcg and Fluticasone Propionate 50mcg Nasal Spray",
+   "route": "nose",
+   "salts": [
+    "azelastine",
+    "fluticasone propionate"
+   ],
+   "form": "spray",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "fluticasone propionate"
+   ]
+  },
+  {
+   "product": "Amipar Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "amikacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "amikacin"
+   ]
+  },
+  {
+   "product": "Chloramphenicol 0.5% w/v and Dexamethasone 0.1% w/v Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "chloramphenicol",
+    "dexamethasone eye"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "chloramphenicol",
+    "dexamethasone eye"
+   ]
+  },
+  {
+   "product": "Ofloxacin 0.3% w/v, Dexamethasone 0.1% w/v, Benzalkonium Chloride (As Preservative) 0.005% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "benzalkonium chloride",
+    "dexamethasone",
+    "ofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone",
+    "ofloxacin"
+   ]
+  },
+  {
+   "product": "Ciprovit Ear Drop",
+   "route": "ear",
+   "salts": [
+    "ciprofloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ciprofloxacin"
+   ]
+  },
+  {
+   "product": "Gentamicin 0.3% w/v and Dexamethasone 0.1% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "dexamethasone",
+    "gentamicin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone",
+    "gentamicin"
+   ]
+  },
+  {
+   "product": "Dexasone 0.10% Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "dexamethasone"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "dexamethasone"
+   ]
+  },
+  {
+   "product": "Betamethasone Sodium Phosphate 0.1% w/v and Neomycin Sulphate 0.5% w/v Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "betamethasone sodium phosphate",
+    "neomycin sulphate eye"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "betamethasone sodium phosphate",
+    "neomycin sulphate eye"
+   ]
+  },
+  {
+   "product": "Betamethasone Sodium Phosphate 0.1% w/v and Ofloxacin 0.3% w/v Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "betamethasone sodium phosphate",
+    "ofloxacin eye"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "betamethasone sodium phosphate",
+    "ofloxacin eye"
+   ]
+  },
+  {
+   "product": "Bromfenac 0.09% w/v and Moxifloxacin 0.5% w/v Eye Drops",
+   "route": "eye",
+   "salts": [
+    "bromfenac",
+    "moxifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "moxifloxacin"
+   ]
+  },
+  {
+   "product": "Ciprofloxacin 0.3% w/v and Dexamethasone 0.1% w/v Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "ciprofloxacin",
+    "dexamethasone eye"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "ciprofloxacin",
+    "dexamethasone eye"
+   ]
+  },
+  {
+   "product": "Gxn Eye/Ear Drops",
+   "route": "eye/ear",
+   "salts": [
+    "gatifloxacin"
+   ],
+   "form": "drops",
+   "expected": "PRESCRIPTION (Schedule H, Note 2 exception)",
+   "class_ingredients": [
+    "gatifloxacin"
+   ]
+  }
+ ]
+}

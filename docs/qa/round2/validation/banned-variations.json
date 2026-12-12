@@ -1,0 +1,1973 @@
+{
+ "note": "positives from the notification text; controls are single ingredients (an FDC ban never covers one drug alone)",
+ "cases": [
+  {
+   "notification": "S.O. 3313(E)",
+   "as_notified": "Chlorphenesin + Zinc oxide + Starch",
+   "variant": "as notified",
+   "input": "Chlorphenesin + Zinc oxide + Starch",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3313(E)",
+   "as_notified": "Chlorphenesin + Zinc oxide + Starch",
+   "variant": "reversed order",
+   "input": "Starch + Zinc oxide + Chlorphenesin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3313(E)",
+   "as_notified": "Chlorphenesin + Zinc oxide + Starch",
+   "variant": "control: first ingredient alone",
+   "input": "Chlorphenesin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 213(E)",
+   "as_notified": "Atorvastatin + Ubidecarenone",
+   "variant": "as notified",
+   "input": "Atorvastatin + Ubidecarenone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 213(E)",
+   "as_notified": "Atorvastatin + Ubidecarenone",
+   "variant": "reversed order",
+   "input": "Ubidecarenone + Atorvastatin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 213(E)",
+   "as_notified": "Atorvastatin + Ubidecarenone",
+   "variant": "control: first ingredient alone",
+   "input": "Atorvastatin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3418(E)",
+   "as_notified": "Diclofenac sodium + Thiocolchicoside Injection",
+   "variant": "as notified",
+   "input": "Diclofenac sodium + Thiocolchicoside",
+   "form": "injection",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3418(E)",
+   "as_notified": "Diclofenac sodium + Thiocolchicoside Injection",
+   "variant": "reversed order",
+   "input": "Thiocolchicoside + Diclofenac sodium",
+   "form": "injection",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3418(E)",
+   "as_notified": "Diclofenac sodium + Thiocolchicoside Injection",
+   "variant": "form family (infusion)",
+   "input": "Diclofenac sodium + Thiocolchicoside",
+   "form": "infusion",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3418(E)",
+   "as_notified": "Diclofenac sodium + Thiocolchicoside Injection",
+   "variant": "control: first ingredient alone",
+   "input": "Diclofenac sodium",
+   "form": "injection",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3294(E)",
+   "as_notified": "Omeprazole Magnesium + Dicyclomine HCl",
+   "variant": "as notified",
+   "input": "Omeprazole Magnesium + Dicyclomine HCl",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3294(E)",
+   "as_notified": "Omeprazole Magnesium + Dicyclomine HCl",
+   "variant": "reversed order",
+   "input": "Dicyclomine HCl + Omeprazole Magnesium",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3294(E)",
+   "as_notified": "Omeprazole Magnesium + Dicyclomine HCl",
+   "variant": "official synonym spelling",
+   "input": "Omeprazole Magnesium + dicycloverine HCl",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3294(E)",
+   "as_notified": "Omeprazole Magnesium + Dicyclomine HCl",
+   "variant": "control: first ingredient alone",
+   "input": "Omeprazole Magnesium",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 2399(E)",
+   "as_notified": "Ammomium Chloride + Bromhexine + Dextromethorphan",
+   "variant": "as notified",
+   "input": "Ammomium Chloride + Bromhexine + Dextromethorphan",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 2399(E)",
+   "as_notified": "Ammomium Chloride + Bromhexine + Dextromethorphan",
+   "variant": "reversed order",
+   "input": "Dextromethorphan + Bromhexine + Ammomium Chloride",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 2399(E)",
+   "as_notified": "Ammomium Chloride + Bromhexine + Dextromethorphan",
+   "variant": "control: first ingredient alone",
+   "input": "Ammomium Chloride",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4476(E)",
+   "as_notified": "Voglibose + Pioglitazone + Metformin",
+   "variant": "as notified",
+   "input": "Voglibose + Pioglitazone + Metformin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4476(E)",
+   "as_notified": "Voglibose + Pioglitazone + Metformin",
+   "variant": "reversed order",
+   "input": "Metformin + Pioglitazone + Voglibose",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4476(E)",
+   "as_notified": "Voglibose + Pioglitazone + Metformin",
+   "variant": "control: first ingredient alone",
+   "input": "Voglibose",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3430(E)",
+   "as_notified": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source (oyster shell) eq. to elemental calcium + Vitamin D3",
+   "variant": "as notified",
+   "input": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source eq. to elemental calcium + Vitamin D3",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3430(E)",
+   "as_notified": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source (oyster shell) eq. to elemental calcium + Vitamin D3",
+   "variant": "reversed order",
+   "input": "Vitamin D3 + Calcium Carbonate from an organic source eq. to elemental calcium + Glucosamine Sulphate Potassium chloride",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3430(E)",
+   "as_notified": "Glucosamine Sulphate Potassium chloride + Calcium Carbonate from an organic source (oyster shell) eq. to elemental calcium + Vitamin D3",
+   "variant": "control: first ingredient alone",
+   "input": "Glucosamine Sulphate Potassium chloride",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3327(E)",
+   "as_notified": "Miconazole +Tinidazole",
+   "variant": "as notified",
+   "input": "Miconazole + Tinidazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3327(E)",
+   "as_notified": "Miconazole +Tinidazole",
+   "variant": "reversed order",
+   "input": "Tinidazole + Miconazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3327(E)",
+   "as_notified": "Miconazole +Tinidazole",
+   "variant": "control: first ingredient alone",
+   "input": "Miconazole",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3405(E)",
+   "as_notified": "Aminophylline + Ammonium Chloride + Sodium Citrate",
+   "variant": "as notified",
+   "input": "Aminophylline + Ammonium Chloride + Sodium Citrate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3405(E)",
+   "as_notified": "Aminophylline + Ammonium Chloride + Sodium Citrate",
+   "variant": "reversed order",
+   "input": "Sodium Citrate + Ammonium Chloride + Aminophylline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3405(E)",
+   "as_notified": "Aminophylline + Ammonium Chloride + Sodium Citrate",
+   "variant": "control: first ingredient alone",
+   "input": "Aminophylline",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4511(E)",
+   "as_notified": "Zinc Carnosine + Oxetacaine",
+   "variant": "as notified",
+   "input": "Zinc Carnosine + Oxetacaine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4511(E)",
+   "as_notified": "Zinc Carnosine + Oxetacaine",
+   "variant": "reversed order",
+   "input": "Oxetacaine + Zinc Carnosine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4511(E)",
+   "as_notified": "Zinc Carnosine + Oxetacaine",
+   "variant": "control: first ingredient alone",
+   "input": "Zinc Carnosine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3345(E)",
+   "as_notified": "Divalproex Sodium +Oxcarbazepine",
+   "variant": "as notified",
+   "input": "Divalproex Sodium + Oxcarbazepine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3345(E)",
+   "as_notified": "Divalproex Sodium +Oxcarbazepine",
+   "variant": "reversed order",
+   "input": "Oxcarbazepine + Divalproex Sodium",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3345(E)",
+   "as_notified": "Divalproex Sodium +Oxcarbazepine",
+   "variant": "control: first ingredient alone",
+   "input": "Divalproex Sodium",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3342(E)",
+   "as_notified": "Primerose Oil +Cod liver oil",
+   "variant": "as notified",
+   "input": "Primerose Oil + Cod liver oil",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3342(E)",
+   "as_notified": "Primerose Oil +Cod liver oil",
+   "variant": "reversed order",
+   "input": "Cod liver oil + Primerose Oil",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3342(E)",
+   "as_notified": "Primerose Oil +Cod liver oil",
+   "variant": "control: first ingredient alone",
+   "input": "Primerose Oil",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4461(E)",
+   "as_notified": "Drotaverine + Clidinium + Chlordiazepoxide",
+   "variant": "as notified",
+   "input": "Drotaverine + Clidinium + Chlordiazepoxide",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4461(E)",
+   "as_notified": "Drotaverine + Clidinium + Chlordiazepoxide",
+   "variant": "reversed order",
+   "input": "Chlordiazepoxide + Clidinium + Drotaverine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4461(E)",
+   "as_notified": "Drotaverine + Clidinium + Chlordiazepoxide",
+   "variant": "control: first ingredient alone",
+   "input": "Drotaverine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 227(E)",
+   "as_notified": "Glucosamine + Calcium Carbonate",
+   "variant": "as notified",
+   "input": "Glucosamine + Calcium Carbonate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 227(E)",
+   "as_notified": "Glucosamine + Calcium Carbonate",
+   "variant": "reversed order",
+   "input": "Calcium Carbonate + Glucosamine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 227(E)",
+   "as_notified": "Glucosamine + Calcium Carbonate",
+   "variant": "control: first ingredient alone",
+   "input": "Glucosamine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4553(E)",
+   "as_notified": "Dextromethorphen + Promethazine",
+   "variant": "as notified",
+   "input": "Dextromethorphen + Promethazine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4553(E)",
+   "as_notified": "Dextromethorphen + Promethazine",
+   "variant": "reversed order",
+   "input": "Promethazine + Dextromethorphen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4553(E)",
+   "as_notified": "Dextromethorphen + Promethazine",
+   "variant": "control: first ingredient alone",
+   "input": "Dextromethorphen",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3346(E)",
+   "as_notified": "Divalproex Sodium + Levetiracitam",
+   "variant": "as notified",
+   "input": "Divalproex Sodium + Levetiracitam",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3346(E)",
+   "as_notified": "Divalproex Sodium + Levetiracitam",
+   "variant": "reversed order",
+   "input": "Levetiracitam + Divalproex Sodium",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3346(E)",
+   "as_notified": "Divalproex Sodium + Levetiracitam",
+   "variant": "control: first ingredient alone",
+   "input": "Divalproex Sodium",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4620(E)",
+   "as_notified": "Caffeine + Paracetamol + Chlorpheniramine",
+   "variant": "as notified",
+   "input": "Caffeine + Paracetamol + Chlorpheniramine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4620(E)",
+   "as_notified": "Caffeine + Paracetamol + Chlorpheniramine",
+   "variant": "reversed order",
+   "input": "Chlorpheniramine + Paracetamol + Caffeine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4620(E)",
+   "as_notified": "Caffeine + Paracetamol + Chlorpheniramine",
+   "variant": "official synonym spelling",
+   "input": "Caffeine + acetaminophen + chlorphenamine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4620(E)",
+   "as_notified": "Caffeine + Paracetamol + Chlorpheniramine",
+   "variant": "control: first ingredient alone",
+   "input": "Caffeine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 251(E)",
+   "as_notified": "Ranitidine + Drotaverine",
+   "variant": "as notified",
+   "input": "Ranitidine + Drotaverine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 251(E)",
+   "as_notified": "Ranitidine + Drotaverine",
+   "variant": "reversed order",
+   "input": "Drotaverine + Ranitidine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 251(E)",
+   "as_notified": "Ranitidine + Drotaverine",
+   "variant": "control: first ingredient alone",
+   "input": "Ranitidine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3438(E)",
+   "as_notified": "Sulfaquinoxaline +Diaveridine HCl+ Vitamin K",
+   "variant": "as notified",
+   "input": "Sulfaquinoxaline + Diaveridine HCl + Vitamin K",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3438(E)",
+   "as_notified": "Sulfaquinoxaline +Diaveridine HCl+ Vitamin K",
+   "variant": "reversed order",
+   "input": "Vitamin K + Diaveridine HCl + Sulfaquinoxaline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3438(E)",
+   "as_notified": "Sulfaquinoxaline +Diaveridine HCl+ Vitamin K",
+   "variant": "control: first ingredient alone",
+   "input": "Sulfaquinoxaline",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4438(E)",
+   "as_notified": "Combikit of Fluconazole Tablet, Azithromycin Tablet and Ornidazole Tablets",
+   "variant": "as notified",
+   "input": "Fluconazole + Azithromycin + Ornidazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4438(E)",
+   "as_notified": "Combikit of Fluconazole Tablet, Azithromycin Tablet and Ornidazole Tablets",
+   "variant": "reversed order",
+   "input": "Ornidazole + Azithromycin + Fluconazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4438(E)",
+   "as_notified": "Combikit of Fluconazole Tablet, Azithromycin Tablet and Ornidazole Tablets",
+   "variant": "official synonym spelling",
+   "input": "Fluconazole + Azithromycin + ornidazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4438(E)",
+   "as_notified": "Combikit of Fluconazole Tablet, Azithromycin Tablet and Ornidazole Tablets",
+   "variant": "control: first ingredient alone",
+   "input": "Fluconazole",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3417(E)",
+   "as_notified": "Paracetamol+ Diclofenac Potassium + Caffeine Anhydrous",
+   "variant": "as notified",
+   "input": "Paracetamol + Diclofenac Potassium + Caffeine Anhydrous",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3417(E)",
+   "as_notified": "Paracetamol+ Diclofenac Potassium + Caffeine Anhydrous",
+   "variant": "reversed order",
+   "input": "Caffeine Anhydrous + Diclofenac Potassium + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3417(E)",
+   "as_notified": "Paracetamol+ Diclofenac Potassium + Caffeine Anhydrous",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Diclofenac Potassium + Caffeine Anhydrous",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3417(E)",
+   "as_notified": "Paracetamol+ Diclofenac Potassium + Caffeine Anhydrous",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4598(E)",
+   "as_notified": "Terbutaline +Bromhexine +Etofylline",
+   "variant": "as notified",
+   "input": "Terbutaline + Bromhexine + Etofylline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4598(E)",
+   "as_notified": "Terbutaline +Bromhexine +Etofylline",
+   "variant": "reversed order",
+   "input": "Etofylline + Bromhexine + Terbutaline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4598(E)",
+   "as_notified": "Terbutaline +Bromhexine +Etofylline",
+   "variant": "control: first ingredient alone",
+   "input": "Terbutaline",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3439(E)",
+   "as_notified": "Tramadol HCl +Dicyclomine HCl + Domperidone",
+   "variant": "as notified",
+   "input": "Tramadol HCl + Dicyclomine HCl + Domperidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3439(E)",
+   "as_notified": "Tramadol HCl +Dicyclomine HCl + Domperidone",
+   "variant": "reversed order",
+   "input": "Domperidone + Dicyclomine HCl + Tramadol HCl",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3439(E)",
+   "as_notified": "Tramadol HCl +Dicyclomine HCl + Domperidone",
+   "variant": "official synonym spelling",
+   "input": "Tramadol HCl + dicycloverine HCl + Domperidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3439(E)",
+   "as_notified": "Tramadol HCl +Dicyclomine HCl + Domperidone",
+   "variant": "control: first ingredient alone",
+   "input": "Tramadol HCl",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4496(E)",
+   "as_notified": "Rabeprazole + Zinccarnosine",
+   "variant": "as notified",
+   "input": "Rabeprazole + Zinccarnosine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4496(E)",
+   "as_notified": "Rabeprazole + Zinccarnosine",
+   "variant": "reversed order",
+   "input": "Zinccarnosine + Rabeprazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4496(E)",
+   "as_notified": "Rabeprazole + Zinccarnosine",
+   "variant": "control: first ingredient alone",
+   "input": "Rabeprazole",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4555(E)",
+   "as_notified": "Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "variant": "as notified",
+   "input": "Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4555(E)",
+   "as_notified": "Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "variant": "reversed order",
+   "input": "Cetirizine + Dextromethorphan + Pseudoephedrine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4555(E)",
+   "as_notified": "Pseudoephedrine + Dextromethorphan + Cetirizine",
+   "variant": "control: first ingredient alone",
+   "input": "Pseudoephedrine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4485(E)",
+   "as_notified": "Metformin + Gliclazide + Chromium Polynicotinate",
+   "variant": "as notified",
+   "input": "Metformin + Gliclazide + Chromium Polynicotinate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4485(E)",
+   "as_notified": "Metformin + Gliclazide + Chromium Polynicotinate",
+   "variant": "reversed order",
+   "input": "Chromium Polynicotinate + Gliclazide + Metformin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4485(E)",
+   "as_notified": "Metformin + Gliclazide + Chromium Polynicotinate",
+   "variant": "control: first ingredient alone",
+   "input": "Metformin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3079(E)",
+   "as_notified": "Paracetamol + Lignocaine",
+   "variant": "as notified",
+   "input": "Paracetamol + Lignocaine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3079(E)",
+   "as_notified": "Paracetamol + Lignocaine",
+   "variant": "reversed order",
+   "input": "Lignocaine + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3079(E)",
+   "as_notified": "Paracetamol + Lignocaine",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Lignocaine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3079(E)",
+   "as_notified": "Paracetamol + Lignocaine",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4437(E)",
+   "as_notified": "Diphenoxylate + Atropine + Furazolidone",
+   "variant": "as notified",
+   "input": "Diphenoxylate + Atropine + Furazolidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4437(E)",
+   "as_notified": "Diphenoxylate + Atropine + Furazolidone",
+   "variant": "reversed order",
+   "input": "Furazolidone + Atropine + Diphenoxylate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4437(E)",
+   "as_notified": "Diphenoxylate + Atropine + Furazolidone",
+   "variant": "control: first ingredient alone",
+   "input": "Diphenoxylate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4473(E)",
+   "as_notified": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "variant": "as notified",
+   "input": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4473(E)",
+   "as_notified": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "variant": "reversed order",
+   "input": "Glimepiride 2mg + Pioglitazone 7.5mg + Metformin 850mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4473(E)",
+   "as_notified": "Metformin 850mg + Pioglitazone 7.5mg + Glimepiride 2mg",
+   "variant": "control: first ingredient alone",
+   "input": "Metformin 850mg",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4618(E)",
+   "as_notified": "Salbutamol+ Theophylline +Bromhexine",
+   "variant": "as notified",
+   "input": "Salbutamol + Theophylline + Bromhexine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4618(E)",
+   "as_notified": "Salbutamol+ Theophylline +Bromhexine",
+   "variant": "reversed order",
+   "input": "Bromhexine + Theophylline + Salbutamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4618(E)",
+   "as_notified": "Salbutamol+ Theophylline +Bromhexine",
+   "variant": "official synonym spelling",
+   "input": "albuterol + Theophylline + Bromhexine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4618(E)",
+   "as_notified": "Salbutamol+ Theophylline +Bromhexine",
+   "variant": "control: first ingredient alone",
+   "input": "Salbutamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3351(E)",
+   "as_notified": "Ginseng Extract +Dried extract of Ginkgo Biloba",
+   "variant": "as notified",
+   "input": "Ginseng Extract + Dried extract of Ginkgo Biloba",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3351(E)",
+   "as_notified": "Ginseng Extract +Dried extract of Ginkgo Biloba",
+   "variant": "reversed order",
+   "input": "Dried extract of Ginkgo Biloba + Ginseng Extract",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3351(E)",
+   "as_notified": "Ginseng Extract +Dried extract of Ginkgo Biloba",
+   "variant": "control: first ingredient alone",
+   "input": "Ginseng Extract",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4443(E)",
+   "as_notified": "Cefuroxime + Linezolid",
+   "variant": "as notified",
+   "input": "Cefuroxime + Linezolid",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4443(E)",
+   "as_notified": "Cefuroxime + Linezolid",
+   "variant": "reversed order",
+   "input": "Linezolid + Cefuroxime",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4443(E)",
+   "as_notified": "Cefuroxime + Linezolid",
+   "variant": "control: first ingredient alone",
+   "input": "Cefuroxime",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4525(E)",
+   "as_notified": "Dextromethorphan + bromhexine + Guaiphenesin",
+   "variant": "as notified",
+   "input": "Dextromethorphan + bromhexine + Guaiphenesin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4525(E)",
+   "as_notified": "Dextromethorphan + bromhexine + Guaiphenesin",
+   "variant": "reversed order",
+   "input": "Guaiphenesin + bromhexine + Dextromethorphan",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4525(E)",
+   "as_notified": "Dextromethorphan + bromhexine + Guaiphenesin",
+   "variant": "control: first ingredient alone",
+   "input": "Dextromethorphan",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 186(E)",
+   "as_notified": "Chlormezanone +Paracetamol + Ibuprofen",
+   "variant": "as notified",
+   "input": "Chlormezanone + Paracetamol + Ibuprofen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 186(E)",
+   "as_notified": "Chlormezanone +Paracetamol + Ibuprofen",
+   "variant": "reversed order",
+   "input": "Ibuprofen + Paracetamol + Chlormezanone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 186(E)",
+   "as_notified": "Chlormezanone +Paracetamol + Ibuprofen",
+   "variant": "official synonym spelling",
+   "input": "Chlormezanone + acetaminophen + Ibuprofen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 186(E)",
+   "as_notified": "Chlormezanone +Paracetamol + Ibuprofen",
+   "variant": "control: first ingredient alone",
+   "input": "Chlormezanone",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4583(E)",
+   "as_notified": "Diethylcarbamazine +Cetirizine + Ambroxol",
+   "variant": "as notified",
+   "input": "Diethylcarbamazine + Cetirizine + Ambroxol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4583(E)",
+   "as_notified": "Diethylcarbamazine +Cetirizine + Ambroxol",
+   "variant": "reversed order",
+   "input": "Ambroxol + Cetirizine + Diethylcarbamazine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4583(E)",
+   "as_notified": "Diethylcarbamazine +Cetirizine + Ambroxol",
+   "variant": "control: first ingredient alone",
+   "input": "Diethylcarbamazine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4679(E)",
+   "as_notified": "Menthol + Anesthetic Ether",
+   "variant": "as notified",
+   "input": "Menthol + Anesthetic Ether",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4679(E)",
+   "as_notified": "Menthol + Anesthetic Ether",
+   "variant": "reversed order",
+   "input": "Anesthetic Ether + Menthol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4679(E)",
+   "as_notified": "Menthol + Anesthetic Ether",
+   "variant": "control: first ingredient alone",
+   "input": "Menthol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 180(E)",
+   "as_notified": "5-bromosalicyl-4-chloranilide + Salicylic acid",
+   "variant": "as notified",
+   "input": "5-bromosalicyl-4-chloranilide + Salicylic acid",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 180(E)",
+   "as_notified": "5-bromosalicyl-4-chloranilide + Salicylic acid",
+   "variant": "reversed order",
+   "input": "Salicylic acid + 5-bromosalicyl-4-chloranilide",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 180(E)",
+   "as_notified": "5-bromosalicyl-4-chloranilide + Salicylic acid",
+   "variant": "control: first ingredient alone",
+   "input": "5-bromosalicyl-4-chloranilide",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3344(E)",
+   "as_notified": "Tranexamic acid +Mefenamic acid + Vitamin K1",
+   "variant": "as notified",
+   "input": "Tranexamic acid + Mefenamic acid + Vitamin K1",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3344(E)",
+   "as_notified": "Tranexamic acid +Mefenamic acid + Vitamin K1",
+   "variant": "reversed order",
+   "input": "Vitamin K1 + Mefenamic acid + Tranexamic acid",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3344(E)",
+   "as_notified": "Tranexamic acid +Mefenamic acid + Vitamin K1",
+   "variant": "control: first ingredient alone",
+   "input": "Tranexamic acid",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3317(E)",
+   "as_notified": "Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30 % w/w",
+   "variant": "as notified",
+   "input": "Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30 % w/w",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3317(E)",
+   "as_notified": "Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30 % w/w",
+   "variant": "reversed order",
+   "input": "Oxybenzone 30 % w/w + Octyl Methoxycinnamate 5.0% w/w + Hydroxyquinone 2.0%w/w",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3317(E)",
+   "as_notified": "Hydroxyquinone 2.0%w/w + Octyl Methoxycinnamate 5.0% w/w + Oxybenzone 30 % w/w",
+   "variant": "control: first ingredient alone",
+   "input": "Hydroxyquinone 2.0%w/w",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3410(E)",
+   "as_notified": "Adenosine triphosphate diphosphate + Magnesium Orotate",
+   "variant": "as notified",
+   "input": "Adenosine triphosphate diphosphate + Magnesium Orotate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3410(E)",
+   "as_notified": "Adenosine triphosphate diphosphate + Magnesium Orotate",
+   "variant": "reversed order",
+   "input": "Magnesium Orotate + Adenosine triphosphate diphosphate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3410(E)",
+   "as_notified": "Adenosine triphosphate diphosphate + Magnesium Orotate",
+   "variant": "control: first ingredient alone",
+   "input": "Adenosine triphosphate diphosphate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3396(E)",
+   "as_notified": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "variant": "as notified",
+   "input": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3396(E)",
+   "as_notified": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "variant": "reversed order",
+   "input": "Ambroxol HCl + Theophylline anhydrous eq. to Theophylline hydrate + Etofylline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3396(E)",
+   "as_notified": "Etofylline + Theophylline anhydrous eq. to Theophylline hydrate + Ambroxol HCl",
+   "variant": "control: first ingredient alone",
+   "input": "Etofylline",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 246(E)",
+   "as_notified": "Ornidazole + Fluconazole + Azithromycin",
+   "variant": "as notified",
+   "input": "Ornidazole + Fluconazole + Azithromycin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 246(E)",
+   "as_notified": "Ornidazole + Fluconazole + Azithromycin",
+   "variant": "reversed order",
+   "input": "Azithromycin + Fluconazole + Ornidazole",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 246(E)",
+   "as_notified": "Ornidazole + Fluconazole + Azithromycin",
+   "variant": "official synonym spelling",
+   "input": "ornidazole + Fluconazole + Azithromycin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 246(E)",
+   "as_notified": "Ornidazole + Fluconazole + Azithromycin",
+   "variant": "control: first ingredient alone",
+   "input": "Ornidazole",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3339(E)",
+   "as_notified": "Combikit of Clomiphene Citrate + Estradiol Valerate",
+   "variant": "as notified",
+   "input": "Clomiphene Citrate + Estradiol Valerate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3339(E)",
+   "as_notified": "Combikit of Clomiphene Citrate + Estradiol Valerate",
+   "variant": "reversed order",
+   "input": "Estradiol Valerate + Clomiphene Citrate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3339(E)",
+   "as_notified": "Combikit of Clomiphene Citrate + Estradiol Valerate",
+   "variant": "control: first ingredient alone",
+   "input": "Clomiphene Citrate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4394(E)",
+   "as_notified": "Tamsulosin +Diclofenac",
+   "variant": "as notified",
+   "input": "Tamsulosin + Diclofenac",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4394(E)",
+   "as_notified": "Tamsulosin +Diclofenac",
+   "variant": "reversed order",
+   "input": "Diclofenac + Tamsulosin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4394(E)",
+   "as_notified": "Tamsulosin +Diclofenac",
+   "variant": "control: first ingredient alone",
+   "input": "Tamsulosin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4385(E)",
+   "as_notified": "Dicyclomine + Paracetamol+ Domperidone",
+   "variant": "as notified",
+   "input": "Dicyclomine + Paracetamol + Domperidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4385(E)",
+   "as_notified": "Dicyclomine + Paracetamol+ Domperidone",
+   "variant": "reversed order",
+   "input": "Domperidone + Paracetamol + Dicyclomine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4385(E)",
+   "as_notified": "Dicyclomine + Paracetamol+ Domperidone",
+   "variant": "official synonym spelling",
+   "input": "dicycloverine + acetaminophen + Domperidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4385(E)",
+   "as_notified": "Dicyclomine + Paracetamol+ Domperidone",
+   "variant": "control: first ingredient alone",
+   "input": "Dicyclomine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 209(E)",
+   "as_notified": "Acriflavine + Gentian violet + Brilliant green",
+   "variant": "as notified",
+   "input": "Acriflavine + Gentian violet + Brilliant green",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 209(E)",
+   "as_notified": "Acriflavine + Gentian violet + Brilliant green",
+   "variant": "reversed order",
+   "input": "Brilliant green + Gentian violet + Acriflavine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 209(E)",
+   "as_notified": "Acriflavine + Gentian violet + Brilliant green",
+   "variant": "control: first ingredient alone",
+   "input": "Acriflavine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4487(E)",
+   "as_notified": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "variant": "as notified",
+   "input": "Metformin 500mg + Pioglitazone5mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4487(E)",
+   "as_notified": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "variant": "reversed order",
+   "input": "Pioglitazone5mg + Metformin 500mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4487(E)",
+   "as_notified": "Metformin (SR) 500mg + Pioglitazone5mg",
+   "variant": "control: first ingredient alone",
+   "input": "Metformin 500mg",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4405(E)",
+   "as_notified": "Paracetamol + Tapentadol",
+   "variant": "as notified",
+   "input": "Paracetamol + Tapentadol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4405(E)",
+   "as_notified": "Paracetamol + Tapentadol",
+   "variant": "reversed order",
+   "input": "Tapentadol + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4405(E)",
+   "as_notified": "Paracetamol + Tapentadol",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Tapentadol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4405(E)",
+   "as_notified": "Paracetamol + Tapentadol",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4624(E)",
+   "as_notified": "Terbutaline Sulphate + Etofylline + Ambroxol",
+   "variant": "as notified",
+   "input": "Terbutaline Sulphate + Etofylline + Ambroxol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4624(E)",
+   "as_notified": "Terbutaline Sulphate + Etofylline + Ambroxol",
+   "variant": "reversed order",
+   "input": "Ambroxol + Etofylline + Terbutaline Sulphate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4624(E)",
+   "as_notified": "Terbutaline Sulphate + Etofylline + Ambroxol",
+   "variant": "control: first ingredient alone",
+   "input": "Terbutaline Sulphate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 225(E)",
+   "as_notified": "Glucosamine + Ascorbic Acid",
+   "variant": "as notified",
+   "input": "Glucosamine + Ascorbic Acid",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 225(E)",
+   "as_notified": "Glucosamine + Ascorbic Acid",
+   "variant": "reversed order",
+   "input": "Ascorbic Acid + Glucosamine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 225(E)",
+   "as_notified": "Glucosamine + Ascorbic Acid",
+   "variant": "control: first ingredient alone",
+   "input": "Glucosamine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 196(E)",
+   "as_notified": "Ibuprofen + Paracetamol + Colchicine",
+   "variant": "as notified",
+   "input": "Ibuprofen + Paracetamol + Colchicine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 196(E)",
+   "as_notified": "Ibuprofen + Paracetamol + Colchicine",
+   "variant": "reversed order",
+   "input": "Colchicine + Paracetamol + Ibuprofen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 196(E)",
+   "as_notified": "Ibuprofen + Paracetamol + Colchicine",
+   "variant": "official synonym spelling",
+   "input": "Ibuprofen + acetaminophen + Colchicine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 196(E)",
+   "as_notified": "Ibuprofen + Paracetamol + Colchicine",
+   "variant": "control: first ingredient alone",
+   "input": "Ibuprofen",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4457(E)",
+   "as_notified": "Paracetamol + Promethazine",
+   "variant": "as notified",
+   "input": "Paracetamol + Promethazine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4457(E)",
+   "as_notified": "Paracetamol + Promethazine",
+   "variant": "reversed order",
+   "input": "Promethazine + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4457(E)",
+   "as_notified": "Paracetamol + Promethazine",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Promethazine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4457(E)",
+   "as_notified": "Paracetamol + Promethazine",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3076(E)",
+   "as_notified": "Aloe vera + Orange oil",
+   "variant": "as notified",
+   "input": "Aloe vera + Orange oil",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3076(E)",
+   "as_notified": "Aloe vera + Orange oil",
+   "variant": "reversed order",
+   "input": "Orange oil + Aloe vera",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3076(E)",
+   "as_notified": "Aloe vera + Orange oil",
+   "variant": "control: first ingredient alone",
+   "input": "Aloe vera",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 195(E)",
+   "as_notified": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "variant": "as notified",
+   "input": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 195(E)",
+   "as_notified": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "variant": "reversed order",
+   "input": "Paracetamol + Dextropropoxyphene + Ibuprofen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 195(E)",
+   "as_notified": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "variant": "official synonym spelling",
+   "input": "Ibuprofen + Dextropropoxyphene + acetaminophen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 195(E)",
+   "as_notified": "Ibuprofen + Dextropropoxyphene + Paracetamol",
+   "variant": "control: first ingredient alone",
+   "input": "Ibuprofen",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 191(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Chlordiazepoxide",
+   "variant": "as notified",
+   "input": "Dicyclomine + Paracetamol + Chlordiazepoxide",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 191(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Chlordiazepoxide",
+   "variant": "reversed order",
+   "input": "Chlordiazepoxide + Paracetamol + Dicyclomine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 191(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Chlordiazepoxide",
+   "variant": "official synonym spelling",
+   "input": "dicycloverine + acetaminophen + Chlordiazepoxide",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 191(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Chlordiazepoxide",
+   "variant": "control: first ingredient alone",
+   "input": "Dicyclomine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4512(E)",
+   "as_notified": "Oxetacaine + Magaldrate + Famotidine",
+   "variant": "as notified",
+   "input": "Oxetacaine + Magaldrate + Famotidine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4512(E)",
+   "as_notified": "Oxetacaine + Magaldrate + Famotidine",
+   "variant": "reversed order",
+   "input": "Famotidine + Magaldrate + Oxetacaine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4512(E)",
+   "as_notified": "Oxetacaine + Magaldrate + Famotidine",
+   "variant": "control: first ingredient alone",
+   "input": "Oxetacaine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4599(E)",
+   "as_notified": "Ketotifen + Theophylline",
+   "variant": "as notified",
+   "input": "Ketotifen + Theophylline",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4599(E)",
+   "as_notified": "Ketotifen + Theophylline",
+   "variant": "reversed order",
+   "input": "Theophylline + Ketotifen",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4599(E)",
+   "as_notified": "Ketotifen + Theophylline",
+   "variant": "control: first ingredient alone",
+   "input": "Ketotifen",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4649(E)",
+   "as_notified": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "variant": "as notified",
+   "input": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4649(E)",
+   "as_notified": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "variant": "reversed order",
+   "input": "Pseudoephedrine + Levocetirizine + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4649(E)",
+   "as_notified": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Levocetirizine + Pseudoephedrine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4649(E)",
+   "as_notified": "Paracetamol + Levocetirizine + Pseudoephedrine",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 238(E)",
+   "as_notified": "Glucosamine + Mecobalamin + Milk calcium",
+   "variant": "as notified",
+   "input": "Glucosamine + Mecobalamin + Milk calcium",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 238(E)",
+   "as_notified": "Glucosamine + Mecobalamin + Milk calcium",
+   "variant": "reversed order",
+   "input": "Milk calcium + Mecobalamin + Glucosamine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 238(E)",
+   "as_notified": "Glucosamine + Mecobalamin + Milk calcium",
+   "variant": "control: first ingredient alone",
+   "input": "Glucosamine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3415(E)",
+   "as_notified": "Cetyl Myristoleate + glucosamine Sulphate Potassium +Methyl Sulfonyl methane",
+   "variant": "as notified",
+   "input": "Cetyl Myristoleate + glucosamine Sulphate Potassium + Methyl Sulfonyl methane",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3415(E)",
+   "as_notified": "Cetyl Myristoleate + glucosamine Sulphate Potassium +Methyl Sulfonyl methane",
+   "variant": "reversed order",
+   "input": "Methyl Sulfonyl methane + glucosamine Sulphate Potassium + Cetyl Myristoleate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3415(E)",
+   "as_notified": "Cetyl Myristoleate + glucosamine Sulphate Potassium +Methyl Sulfonyl methane",
+   "variant": "control: first ingredient alone",
+   "input": "Cetyl Myristoleate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 220(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "variant": "as notified",
+   "input": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 220(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "variant": "reversed order",
+   "input": "Dimethylpolysiloxane + Paracetamol + Dicyclomine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 220(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "variant": "official synonym spelling",
+   "input": "dicycloverine + acetaminophen + Dimethylpolysiloxane",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 220(E)",
+   "as_notified": "Dicyclomine + Paracetamol + Dimethylpolysiloxane",
+   "variant": "control: first ingredient alone",
+   "input": "Dicyclomine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 212(E)",
+   "as_notified": "Atorvastatin + Omega 3 Fatty Acid 250mg",
+   "variant": "as notified",
+   "input": "Atorvastatin + Omega 3 Fatty Acid 250mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 212(E)",
+   "as_notified": "Atorvastatin + Omega 3 Fatty Acid 250mg",
+   "variant": "reversed order",
+   "input": "Omega 3 Fatty Acid 250mg + Atorvastatin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 212(E)",
+   "as_notified": "Atorvastatin + Omega 3 Fatty Acid 250mg",
+   "variant": "control: first ingredient alone",
+   "input": "Atorvastatin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4520(E)",
+   "as_notified": "Thyroxine + Pyridoxine + Folic Acid",
+   "variant": "as notified",
+   "input": "Thyroxine + Pyridoxine + Folic Acid",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4520(E)",
+   "as_notified": "Thyroxine + Pyridoxine + Folic Acid",
+   "variant": "reversed order",
+   "input": "Folic Acid + Pyridoxine + Thyroxine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4520(E)",
+   "as_notified": "Thyroxine + Pyridoxine + Folic Acid",
+   "variant": "control: first ingredient alone",
+   "input": "Thyroxine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 240(E)",
+   "as_notified": "Glucosamine + Methyl sulfonyl methane + Cetyl Myristate",
+   "variant": "as notified",
+   "input": "Glucosamine + Methyl sulfonyl methane + Cetyl Myristate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 240(E)",
+   "as_notified": "Glucosamine + Methyl sulfonyl methane + Cetyl Myristate",
+   "variant": "reversed order",
+   "input": "Cetyl Myristate + Methyl sulfonyl methane + Glucosamine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 240(E)",
+   "as_notified": "Glucosamine + Methyl sulfonyl methane + Cetyl Myristate",
+   "variant": "control: first ingredient alone",
+   "input": "Glucosamine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4448(E)",
+   "as_notified": "Cephalexin + Neomycin + Prednisolone",
+   "variant": "as notified",
+   "input": "Cephalexin + Neomycin + Prednisolone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4448(E)",
+   "as_notified": "Cephalexin + Neomycin + Prednisolone",
+   "variant": "reversed order",
+   "input": "Prednisolone + Neomycin + Cephalexin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4448(E)",
+   "as_notified": "Cephalexin + Neomycin + Prednisolone",
+   "variant": "official synonym spelling",
+   "input": "cefalexin + Neomycin + Prednisolone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4448(E)",
+   "as_notified": "Cephalexin + Neomycin + Prednisolone",
+   "variant": "control: first ingredient alone",
+   "input": "Cephalexin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4655(E)",
+   "as_notified": "Paracetamol + Pheniramine",
+   "variant": "as notified",
+   "input": "Paracetamol + Pheniramine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4655(E)",
+   "as_notified": "Paracetamol + Pheniramine",
+   "variant": "reversed order",
+   "input": "Pheniramine + Paracetamol",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4655(E)",
+   "as_notified": "Paracetamol + Pheniramine",
+   "variant": "official synonym spelling",
+   "input": "acetaminophen + Pheniramine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4655(E)",
+   "as_notified": "Paracetamol + Pheniramine",
+   "variant": "control: first ingredient alone",
+   "input": "Paracetamol",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4412(E)",
+   "as_notified": "Combi kit of 3 tablets of Serratiopeptidase (enteric coated 20000 units) + Diclofenac Potassium & 2 tablets of Doxycycline",
+   "variant": "as notified",
+   "input": "Serratiopeptidase + Diclofenac Potassium + Doxycycline",
+   "form": "tablets",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4412(E)",
+   "as_notified": "Combi kit of 3 tablets of Serratiopeptidase (enteric coated 20000 units) + Diclofenac Potassium & 2 tablets of Doxycycline",
+   "variant": "reversed order",
+   "input": "Doxycycline + Diclofenac Potassium + Serratiopeptidase",
+   "form": "tablets",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4412(E)",
+   "as_notified": "Combi kit of 3 tablets of Serratiopeptidase (enteric coated 20000 units) + Diclofenac Potassium & 2 tablets of Doxycycline",
+   "variant": "control: first ingredient alone",
+   "input": "Serratiopeptidase",
+   "form": "tablets",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4509(E)",
+   "as_notified": "Ranitidine + Magaldrate",
+   "variant": "as notified",
+   "input": "Ranitidine + Magaldrate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4509(E)",
+   "as_notified": "Ranitidine + Magaldrate",
+   "variant": "reversed order",
+   "input": "Magaldrate + Ranitidine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4509(E)",
+   "as_notified": "Ranitidine + Magaldrate",
+   "variant": "control: first ingredient alone",
+   "input": "Ranitidine",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 3302(E)",
+   "as_notified": "Sucralfate + Domperidone",
+   "variant": "as notified",
+   "input": "Sucralfate + Domperidone",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3302(E)",
+   "as_notified": "Sucralfate + Domperidone",
+   "variant": "reversed order",
+   "input": "Domperidone + Sucralfate",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3302(E)",
+   "as_notified": "Sucralfate + Domperidone",
+   "variant": "control: first ingredient alone",
+   "input": "Sucralfate",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 257(E)",
+   "as_notified": "Ofloxacin + Diclofenac + Lignocaine",
+   "variant": "as notified",
+   "input": "Ofloxacin + Diclofenac + Lignocaine",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 257(E)",
+   "as_notified": "Ofloxacin + Diclofenac + Lignocaine",
+   "variant": "reversed order",
+   "input": "Lignocaine + Diclofenac + Ofloxacin",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 257(E)",
+   "as_notified": "Ofloxacin + Diclofenac + Lignocaine",
+   "variant": "control: first ingredient alone",
+   "input": "Ofloxacin",
+   "form": "tablet",
+   "expected": "NOT_BANNED"
+  },
+  {
+   "notification": "S.O. 4684(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml",
+   "form": "syrup",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4684(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Ofloxacin 10 mg/ml + Ornidazole 25 mg/ml",
+   "form": "suspension",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4703(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Ofloxacin 200 mg + Ornidazole 500 mg",
+   "form": "infusion",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3408(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Aceclofenac 50 mg/5 ml + Paracetamol 125 mg/5 ml",
+   "form": "suspension",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 3408(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Aceclofenac 10 mg/ml + Paracetamol 25 mg/ml",
+   "form": "oral suspension",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4456(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Escitalopram 10 mg + L-Methylfolate 7.5 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 4456(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Escitalopram 10 mg + L-5-Methyltetrahydrofolate Calcium 7.5 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "S.O. 2398(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Chlorphenamine Maleate 4 mg/5 ml + Codeine Phosphate 10 mg/5 ml",
+   "form": "syrup",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 170(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Haloperidol 5 mg + Trihexyphenidyl 2 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 170(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Haloperidol 1.5 mg + Benzhexol 2 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 170(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Loperamide 2 mg + Furazolidone 100 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 170(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Nalidixic Acid 300 mg + Metronidazole 100 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 170(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Nitrofurantoin 100 mg + Trimethoprim 200 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 169(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Diazepam 2 mg + Diphenhydramine 25 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 405(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Analgin 500 mg + Paracetamol 325 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  },
+  {
+   "notification": "G.S.R. 377(E)/498(E)",
+   "as_notified": "Round 1 failure or category entry, see notification",
+   "variant": "round-1 / category",
+   "input": "Flupentixol 0.5 mg + Melitracen 10 mg",
+   "form": "tablet",
+   "expected": "BANNED"
+  }
+ ]
+}

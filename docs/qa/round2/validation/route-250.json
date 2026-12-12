@@ -1,0 +1,2715 @@
+{
+ "note": "route read from each product's own label text; expected NEQ when the label routes differ or one label states none",
+ "cases": [
+  {
+   "a": "Oromox Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Romoxi 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxirav Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Oeilmox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxipic 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oftab 0.3% Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Bekker Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ceepro Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ciprovit Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mxy Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Emlone 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxl Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Mfx 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Gbo Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oftal DPS Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zanocin Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Festive Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxiford Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Bioff 0.3% Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "M Ocin Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Sunflox Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Lifobid DPS 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Juflox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofrex Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofx Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ocris 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Nuflucon Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Otova-F Eye/Ear Drop",
+   "b_pack": "bottle of 5 ml Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Mofoco 0.5% Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Kitmox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Omeflox Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "OQN DPS Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Saiflox Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Lifobid DPS 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Aflox Eye Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Festive Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oflox Eye/Ear Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye/ear",
+   "b": "Iyflox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Flovix 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofx Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tobacin Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Tycin 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Maxirest 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Mxy Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ciprocon Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Igcip Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ciprodrop 0.3% Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ciproview 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Genfour 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Isiflox 0.3% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zenflox Eye/Ear Drop",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zynoff Eye/Ear Drop",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Eldeflox 0.3% Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxiking 0.5% Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Ufimox Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Oseflox 0.3% Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Niolox Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Wizfloxy Eye/Ear Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye/ear",
+   "b": "Zetamox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Amoflox Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zenflox Eye/Ear Drop",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofron Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Offensia 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "EEshmox Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moximark 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ciprovit Ear Drop",
+   "a_pack": "bottle of 10 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Ciproview 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Ofoxx Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye/ear",
+   "b": "Otex Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Maxflow Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Aegamox 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Rebrex Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tobacin Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "O2Or 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tariflox Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zymox Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Nayantob D Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Toby Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tobreb 0.3% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tobacin Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Kapiflo Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Toro 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Cifran Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ulticept 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ceflox Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ceelox 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mobact 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Maxflow Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofet E Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oflobe Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oxycin 0.5% Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "MO 4 Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Nasivion Child Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Optolin Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Ocris 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oseflox 0.3% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Oflobe Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Kapiflo Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Ofel 0.3% Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Oflonem 0.3% Eye Drop",
+   "b_pack": "vial of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Baclox 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zoxan Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tobaprex 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Nayatob 0.3% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ocris 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofdi Eye/Ear Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Esterflox 0.3% Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Zanocin Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxybid 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oromox Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Jenmox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Mofoco 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Vetob Eye/Ear Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye/ear",
+   "b": "Tobramycin Eye Drops 0.3%w/v",
+   "b_pack": "5 ml Vial",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Lupitob Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tobacin Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Genta Swift Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Gentapar Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Cinflox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Okflox 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zobra Eye Drops",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Nayatob 0.3% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Coniflox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Maxflow Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Cfc Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Cipcos 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofbiotic B 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofly Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Clprodica Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "I Cip Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Gentapar Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Gentamicin Eye Drops IP 0.3% w/v",
+   "b_pack": "10 ml",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofrex Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Offiking 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Alicon Eye Drop",
+   "a_pack": "vial of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "FZ Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oxasil 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Optiox 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Cifbax Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ceelox 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Flowcam Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Sarfi Lox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moximark 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mflotas Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Nosigard Eye Drop",
+   "a_pack": "bottle of 20 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Hynasal Drops",
+   "b_pack": "bottle of 20 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Canto Mox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxirav Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Unin 0.3% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "ZO ED Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oflowin 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oflobe Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oculone Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Kapiflo Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Floxil O Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zynoff Eye/Ear Drop",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Choroid M Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Oeilmox Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Offcip 0.3% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofdi Eye/Ear Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Toro 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Festive Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxzil Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moximark 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oseflox 0.3% Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Optiox 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Arflox 0.3% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zecip 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Okflox 0.3% Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Dibflox 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oocc 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zenflox Eye/Ear Drop",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Biomoxi 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Kitmox Unit dose Eye Drop",
+   "a_pack": "packet of 4 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moximark 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "C Flox Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Cipromark Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tobrative Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Tobcon 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mofil 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tisol Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Amoflox Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Qumoxi Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Seriflox Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tariflox Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ketopar Eye/Ear Drops",
+   "a_pack": "bottle of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Nsaid-K Eye Drop",
+   "b_pack": "packet of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Flemox Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Nitflox M Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Movidone Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Igcip Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye/ear",
+   "b": "Cipad Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "M Ocin Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oftal DPS Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Sofloxa 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "ZO ED Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ciprovit Ear Drop",
+   "a_pack": "bottle of 10 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Ciprodrop 0.3% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Akuvitis Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxirav Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxa 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "OFC Eye Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Flan Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Teflin 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Vetob Eye/Ear Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tubro 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Vetob Eye/Ear Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Francip Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Esipflox 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofking 0.3% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofdi Eye/Ear Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Dexasone 0.10% Eye/Ear Drops",
+   "a_pack": "packet of 3 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Ocugate DX Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ofelia 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Okflox 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zocon Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Klinear AF Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Offensia 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oftal DPS Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Renicol Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Denicol 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Otoflox Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofrex Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mfed 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moximark 0.5% Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Nuflucon Ear Drop",
+   "a_pack": "bottle of 5 ml Ear Drop",
+   "a_route": "ear",
+   "b": "Flucocid Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Velflox 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Boxer Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Ishflox Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oromox Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxdom Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Oftrix 0.3% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Boxer Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Onemox 5ml Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Maxflow Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Offiking 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zenflox Eye/Ear Drop",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Gxn Eye/Ear Drops",
+   "a_pack": "packet of 5 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Divigat Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mahagenta Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Gentapar Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxtif Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Hiflox Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofdi Eye/Ear Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Moxplore Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Molfox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiking 0.5% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Zecip 0.3% Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Cipcos 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Zevid Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ofax Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Monarquin Eye Drop",
+   "a_pack": "bottle of 5 ml Opthalmic Suspension",
+   "a_route": "eye",
+   "b": "Oxycin 0.5% Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Kindercin Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Tobastar Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oflowin 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oseflox 0.3% Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Eldeflox 0.3% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "ZO ED Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Geflox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "ZO Eye/Ear Drops",
+   "b_pack": "packet of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "OQN DPS Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Earzet OF 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Tobnut 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tobacin Eye/Ear Drops",
+   "b_pack": "bottle of 5 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oculone Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Amoflox Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Conflu Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Otova-F Eye/Ear Drop",
+   "b_pack": "bottle of 5 ml Solution",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Casflox 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Oftal DPS Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Cinflox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Kapiflo Ear Drop",
+   "b_pack": "bottle of 5 ml Ear Drop",
+   "b_route": "ear",
+   "expected": "NEQ",
+   "kind": "safety-critical"
+  },
+  {
+   "a": "Microflox 0.3% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Cifran Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Fabuflox Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Bioff 0.3% Eye/Ear Drops",
+   "b_pack": "bottle of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Oltef 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Festive Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Mep-Orva Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tariflox Eye/Ear Drops",
+   "b_pack": "packet of 10 ml Eye/Ear Drops",
+   "b_route": "eye/ear",
+   "expected": "NEQ",
+   "kind": "policy (eye vs eye/ear: kept separate as a precaution)"
+  },
+  {
+   "a": "Crofresh Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Opsim Eye Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Nozolev 0.1% Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Nanso 0.1% Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Divisol Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Octear 0.5% Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxzer Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "DavaIndia Moxifloxacin 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Tizta Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Flogel HA Lubricating Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moximac Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Opomox Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "I-Dew Soothe Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Magmoist 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Pearl Tears Lubricating Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubrify 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Rimycold 0.1% Nasal Drops",
+   "a_pack": "packet of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Otistar Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Hyla Fusion Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Hayo Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Histpat Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Olovak Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Bioqfresh Gel Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lacrivue Gel",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxivail Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Kitmox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Cbmc 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Biolube 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxi 0.5% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxflin 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxidex Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Imf Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Apdrops XG Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxap 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Bell Pentolate Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Cp Dilate 1% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Tearsole Liquigel",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Pearl Tears DS Lubricating Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Kyramox 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxisoft Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxiblu Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Welcam 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Megabrom Eye Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Bromica Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Mflorax 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Senzmox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Zivifresh 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubrix 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Wet Eye Drop",
+   "a_pack": "vial of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Celumac Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Rft Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "C Art Eye Drop",
+   "b_pack": "packet of 10 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxieye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxtif Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Aquaray Eye Drop",
+   "a_pack": "bottle of 15 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Vibtears Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxipic 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Dmoxin Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Damnoz 0.1% Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Xylometazoline Nasal Drops IP 0.1%w/v",
+   "b_pack": "10 ml",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Juflox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Sofloxa 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Asrugen Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubistar-CMC Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Tobrabact Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Fytobra Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Self-Quin Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Lupin's Mxg Eye Drop",
+   "b_pack": "bottle of 3 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Hydrous Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Hylumist 0.1% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Mokbiotic 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Floxview Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Azemox 0.5% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ankmox 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Extears 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Sanofresh Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "HA-Soft Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Ocuvana HA Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Newquin 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Genfour 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moonfresh Lubricant Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Lubrivis 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Meloease Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Celumac Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Oocc 0.3% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Auroflox 0.3% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxiyst Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Elmoc 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "X-Tears 0.5% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Eyemac Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxistar 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Maxiflo 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Mesol 0.05% Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Nozy Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxitif Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Elmoc 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Oflo G 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Omeflox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Olopat BAK Free Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Oldiga Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Contromax-M Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxoft Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Noxaplat Eye Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Kitmox Unit dose Eye Drop",
+   "b_pack": "packet of 4 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxipan Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Forfloxacin Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Veldrop Gel",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moss Fresh Gel Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Eyeklen Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Eryxolub-DS Lubricant Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Arodor Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Dorcare 2% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Vivoflox-M Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Moxinom Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "F Tears 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "C-Click Eye Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "MO 4 Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxi 4G Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Flomo 0.5% Eye Ointment",
+   "a_pack": "tube of 5 gm Eye Ointment",
+   "a_route": "eye",
+   "b": "Self-Quin Eye Ointment",
+   "b_pack": "tube of 5 gm Eye Ointment",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Wat-R Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "I Pearls 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Senzmox Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiring 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Hydrous T Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Vyosoft HA Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Vibonep Eye Drop",
+   "a_pack": "bottle of 5 ml Opthalmic Suspension",
+   "a_route": "eye",
+   "b": "Nepadip 0.1% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Hyrute Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Hymoist Eye Drop",
+   "b_pack": "bottle of 10 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Meditears Eye Drop",
+   "a_pack": "bottle of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Keedrop Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Isibrex 0.5% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubcar Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxsi 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxiopth Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Mocflox 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Homoflox-OP Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Monarquin Eye Drop",
+   "a_pack": "bottle of 5 ml Opthalmic Suspension",
+   "a_route": "eye",
+   "b": "Moxivail Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Laclox Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubinak 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxitop Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxikan 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Amy-F 0.5% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moses 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Weteye Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Carboclear 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Mflotas Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxzen Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Xylotem 0.1% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Optec 0.1% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Aquaray Eye Drop",
+   "a_pack": "bottle of 15 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Pixelub Multi Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Purewet 0.5% w/v Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Addwet Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Ionosight 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Aqueous Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Eye Star 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Snark Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Care Tears Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Lubrivis 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxiage 0.5% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Movidone Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "I-Vtec Eye Drop",
+   "a_pack": "packet of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Thomoxx Eye Drop",
+   "b_pack": "bottle of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Celumac Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "C-Omc Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxflox 0.5% Eye Drop",
+   "a_pack": "bottle of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Elmoc 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Arogat Eye Drop",
+   "a_pack": "bottle of 5 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Gativis 0.3% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Xylopalm-P Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Xylover P 0.05% Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Lucant 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Tearwell 0.5 Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "C Art Eye Drop",
+   "a_pack": "packet of 10 ml Ophthalmic Solution",
+   "a_route": "eye",
+   "b": "Compu 0.5% Eye Drop",
+   "b_pack": "bottle of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Armoxy 0.5% Eye Drop",
+   "a_pack": "packet of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Mox F 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Fentistat Vaginal Capsule",
+   "a_pack": "strip of 1 Vaginal Capsule",
+   "a_route": "vaginal",
+   "b": "Fentiguard 600mg Vaginal Capsule",
+   "b_pack": "strip of 1 Vaginal Capsule",
+   "b_route": "vaginal",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Rhynomet 0.05% Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Nazojoy P Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxi Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxicin 0.5% Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxflin 0.5% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Moxve Eye Drop",
+   "b_pack": "packet of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Zylonasal Kid Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Nasovol X 0.05% Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Tobrox 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Saptob Eye Drop",
+   "b_pack": "packet of 5 ml Ophthalmic Solution",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Aftee Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Locula TR Eye Drop",
+   "b_pack": "packet of 10 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Nasoran 0.1% Nasal Drops",
+   "a_pack": "bottle of 10 ml Nasal Drops",
+   "a_route": "nose",
+   "b": "Xylomet Nasal Drops",
+   "b_pack": "bottle of 10 ml Nasal Drops",
+   "b_route": "nose",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Apdrops XG Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Maxim Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Moxifax Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "QP Flox Eye Drop",
+   "b_pack": "bottle of 5 ml Eye Drop",
+   "b_route": "eye",
+   "expected": "EQ",
+   "kind": "same route"
+  },
+  {
+   "a": "Fentifung 600mg Vaginal Capsule",
+   "a_pack": "strip of 1 Vaginal Capsule",
+   "a_route": "vaginal",
+   "b": "Fentispor 600mg Capsule",
+   "b_pack": "strip of 1 Capsule",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Tacrefite Eye Ointment",
+   "a_pack": "tube of 5 gm Eye Ointment",
+   "a_route": "eye",
+   "b": "Tbis 0.1% Ointment",
+   "b_pack": "tube of 30 gm Ointment",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Hexigel Mouth Gel",
+   "a_pack": "tube of 15 gm Mouth Paint",
+   "a_route": "mouth",
+   "b": "Augmexin Gel",
+   "b_pack": "tube of 15 gm Gel",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Nufon 100mg/100mg Vaginal Capsule",
+   "a_pack": "strip of 7 Vaginal Capsules",
+   "a_route": "vaginal",
+   "b": "Alvi 100mg/100mg Capsule",
+   "b_pack": "strip of 10 capsules",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Gatiblu Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Biogat Oral Drops",
+   "b_pack": "bottle of 5 ml Oral Drops",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "IO-Limus Eye Ointment",
+   "a_pack": "tube of 5 gm Eye Ointment",
+   "a_route": "eye",
+   "b": "Tacrofit 0.03% Ointment",
+   "b_pack": "tube of 5 gm Ointment",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Predmet 1% Eye Drop",
+   "a_pack": "packet of 10 ml Eye Drop",
+   "a_route": "eye",
+   "b": "Zivipred 1% Drop",
+   "b_pack": "bottle of 10 ml Drop",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Cosfen Vaginal Cream",
+   "a_pack": "tube of 30 gm Vaginal Cream",
+   "a_route": "vaginal",
+   "b": "Fentizia Cream",
+   "b_pack": "tube of 30 gm Cream",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Canticid 2% Vaginal gel",
+   "a_pack": "tube of 20 gm Vaginal gel",
+   "a_route": "vaginal",
+   "b": "Miconit 2% Gel",
+   "b_pack": "tube of 20 gm Gel",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Leezole Gel",
+   "a_pack": "tube of 30 gm Vaginal gel",
+   "a_route": "vaginal",
+   "b": "Mazoderm V Gel",
+   "b_pack": "tube of 30 gm Gel",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Gynaemed Vaginal Tablet",
+   "a_pack": "strip of 6 tablet vt",
+   "a_route": "vaginal",
+   "b": "Myconorm V 6 Tablet VT",
+   "b_pack": "strip of 6 tablet vt",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Vagivib 100mg/200mg Vaginal Capsule",
+   "a_pack": "strip of 7 Vaginal Capsules",
+   "a_route": "vaginal",
+   "b": "Ageclin C 100mg/200mg Capsule",
+   "b_pack": "strip of 3 capsules",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Norquin 0.3% Eye Drop",
+   "a_pack": "bottle of 5 ml Eye Drop",
+   "a_route": "eye",
+   "b": "N F X Oral Drops",
+   "b_pack": "packet of 5 ml Oral Drops",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Gyn 2% Vaginal Cream",
+   "a_pack": "tube of 30 gm Vaginal Cream",
+   "a_route": "vaginal",
+   "b": "Daad-Raaath Cream",
+   "b_pack": "tube of 30 gm Cream",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "E 2 Gel",
+   "a_pack": "tube of 3 gm Vaginal gel",
+   "a_route": "vaginal",
+   "b": "Estogel",
+   "b_pack": "bottle of 80 gm Gel",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Momeprl Nasal Spray",
+   "a_pack": "bottle of 100 MDI Nasal Spray",
+   "a_route": "nose",
+   "b": "Nasoshine M 50mcg Spray",
+   "b_pack": "bottle of 120 MDI Spray",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Vaginil 1% Vaginal Cream",
+   "a_pack": "tube of 10 gm Vaginal Cream",
+   "a_route": "vaginal",
+   "b": "Septozole Cream",
+   "b_pack": "tube of 15 gm Cream",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Synpirox Vaginal Cream",
+   "a_pack": "tube of 30 gm Vaginal Cream",
+   "a_route": "vaginal",
+   "b": "Eroluz C Cream",
+   "b_pack": "tube of 30 gm Cream",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Cipropen Eye/Ear Drops",
+   "a_pack": "bottle of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Eldequin Drop",
+   "b_pack": "packet of 5 ml Drop",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Nicoflox 0.3% Eye/Ear Drops",
+   "a_pack": "packet of 10 ml Eye/Ear Drops",
+   "a_route": "eye/ear",
+   "b": "Oltaur Drop",
+   "b_pack": "packet of 10 ml Drop",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  },
+  {
+   "a": "Ultiflox Eye Ointment",
+   "a_pack": "tube of 5 gm Eye Ointment",
+   "a_route": "eye",
+   "b": "Adiflox Ointment",
+   "b_pack": "tube of 1 gm Ointment",
+   "b_route": "not stated",
+   "expected": "NEQ",
+   "kind": "labelled vs unlabelled"
+  }
+ ]
+}

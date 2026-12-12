@@ -1,0 +1,1252 @@
+[
+ {
+  "query": "Grilinctus-BM Tablet",
+  "expected_composition": "Terbutaline (2.5mg) + Bromhexine (8mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Intacoxia P 60mg/325mg Tablet",
+  "expected_composition": "Etoricoxib (60mg) + Paracetamol (325mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Histacross L 10mg Tablet",
+  "expected_composition": "Levocetirizine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Cartigen Duo Tablet",
+  "expected_composition": "Diacerein (50mg) + Glucosamine (1500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Easyfour-TT Paediatric Vaccine",
+  "expected_composition": "Diphtheria Toxoid (30IU) + Haemophilus Type B Conjugate Vaccine (10mcg) + Pertussis Toxoid (4IU) + Tetanus Toxoid (60IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sulpitac 50 Tablet",
+  "expected_composition": "Amisulpride (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Saliderm CL Face Wash",
+  "expected_composition": "Salicylic Acid (2% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nise Mdt 100mg Tablet MD",
+  "expected_composition": "Nimesulide (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Rosuva Gold 20 Capsule",
+  "expected_composition": "Aspirin (75mg) + Rosuvastatin (20mg) + Clopidogrel (75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ozomet-PG 2 Tablet ER",
+  "expected_composition": "Glimepiride (2mg) + Metformin (500mg) + Pioglitazone (15mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Renvorab-DSR Capsule",
+  "expected_composition": "Domperidone (30mg) + Rabeprazole (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sarpot AM Tablet",
+  "expected_composition": "Losartan (50mg) + Amlodipine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Venphylin-M Tablet SR",
+  "expected_composition": "Acebrophylline (200mg) + Montelukast (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Advog 0.3 Tablet",
+  "expected_composition": "Voglibose (0.3mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Biodens Hair Lotion",
+  "expected_composition": "Minoxidil (5% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Degalyn 120 Injection",
+  "expected_composition": "Degarelix (120mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "L Montus Abl Tablet SR",
+  "expected_composition": "Ambroxol (75mg) + Levocetirizine (5mg) + Montelukast (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tonact D 10 Tablet",
+  "expected_composition": "Atorvastatin (10mg) + Vitamin D3 (1000IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nebasulf Sprinkling Powder",
+  "expected_composition": "Sulphacetamide (60mg) + Neomycin (5mg) + Bacitracin (250IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fungizole Cream",
+  "expected_composition": "Ketoconazole (2% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tolagin 4 Tablet",
+  "expected_composition": "Thiocolchicoside (4mg) + Aceclofenac (100mg) + Paracetamol (325mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nortipan-M Tablet SR",
+  "expected_composition": "Pregabalin (75mg) + Nortriptyline (10mg) + Methylcobalamin (1500mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Xylocaine Adrenaline 2% Injection",
+  "expected_composition": "Lidocaine (2%)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lotechek-LS Eye Drop",
+  "expected_composition": "Loteprednol etabonate (0.2% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ifomid M 1G Injection",
+  "expected_composition": "Mesna (200mg) + Ifosfamide (1gm)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Primigyn 0.5mg Gel",
+  "expected_composition": "Dinoprostone (0.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Carmazole 10mg Tablet",
+  "expected_composition": "Carbimazole (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Okeron 0.1mg Injection",
+  "expected_composition": "Octreotide acetate (0.1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Mirator 0.5 Tablet",
+  "expected_composition": "Pramipexole (0.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Pantodac L Capsule SR",
+  "expected_composition": "Levosulpiride (75mg) + Pantoprazole (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Valanext 1000mg Tablet",
+  "expected_composition": "Valacyclovir (1000mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Norfagyl Plus Oral Suspension",
+  "expected_composition": "Ofloxacin (100mg/5ml) + Metronidazole (200mg/5ml) + Lactic acid bacillus (60Million spores)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Mirator 0.25 Tablet",
+  "expected_composition": "Pramipexole (0.25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sibastin Tablet",
+  "expected_composition": "Ebastine (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Goodova-L 5mg Tablet",
+  "expected_composition": "Letrozole (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ketovate Tablet",
+  "expected_composition": "Ketoconazole (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Isryl-M1 Tablet SR",
+  "expected_composition": "Glimepiride (1mg) + Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Pred Forte Opthalmic Suspension",
+  "expected_composition": "Prednisolone (1% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Calpsor  Lotion",
+  "expected_composition": "Calcipotriol (0.005% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Budecort 1mg Respules 2 ml",
+  "expected_composition": "Budesonide (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Vinlep 300 Tablet",
+  "expected_composition": "Oxcarbazepine (300mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sizopin 25 Tablet",
+  "expected_composition": "Clozapine (25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Persol Plus Gel",
+  "expected_composition": "Adapalene (0.1% w/w) + Benzoyl Peroxide (2.5% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tyfusin 500mg Tablet",
+  "expected_composition": "Disulfiram (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Temoside 20 Capsule",
+  "expected_composition": "Temozolomide (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tincher-OZ Ointment",
+  "expected_composition": "Povidone Iodine (5% w/w) + Ornidazole (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sensiclav 375 Tablet",
+  "expected_composition": "Amoxycillin  (250mg) +  Clavulanic Acid (125mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Epstat 150mg Tablet SR",
+  "expected_composition": "Epalrestat (150mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Axogurd-SR Tablet",
+  "expected_composition": "Methylcobalamin (1500mcg) + Pregabalin (75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lamez 50 Tablet DT",
+  "expected_composition": "Lamotrigine (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lotechek Eye Drop",
+  "expected_composition": "Loteprednol etabonate (0.5% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Risdone 1 Tablet",
+  "expected_composition": "Risperidone (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Decatrolin 25mg Injection",
+  "expected_composition": "Nandrolone Decanoate (25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Dizone Tablet",
+  "expected_composition": "Disulfiram (250mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zeet DX Syrup",
+  "expected_composition": "Phenylephrine (5mg/5ml) + Chlorpheniramine Maleate (2mg/5ml) + Dextromethorphan Hydrobromide (10mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Retino-A 0.025% Cream",
+  "expected_composition": "Tretinoin (0.025% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Prothiaden 50 Tablet",
+  "expected_composition": "Dosulepin (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Galvus Met 50mg/1000mg Tablet",
+  "expected_composition": "Metformin  (1000mg) +  Vildagliptin (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Acitrom 1 Tablet",
+  "expected_composition": "Acenocoumarol (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Celecel Injection",
+  "expected_composition": "Chromium Chloride (0.4mg) + Copper Sulphate (0.4mg) + Manganese Sulphate (1mg) + selenious acid (0.02mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Adriamycin RTU 50mg Injection",
+  "expected_composition": "Doxorubicin (Plain) (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Cefakind-CV 500 Tablet",
+  "expected_composition": "Cefuroxime (500mg) + Clavulanic Acid (125mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Gluformin 500 Tablet",
+  "expected_composition": "Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Comvac 3 Vaccine",
+  "expected_composition": "Diphtheria Toxoid (2520LF) + Tetanus Toxoid (57.5LF) + Pertussis Toxoid (1520IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Edinase-D  Tablet",
+  "expected_composition": "Trypsin (48mg) + Bromelain (90mg) + Rutoside (100mg) + Diclofenac (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Mega-CV 228.5mg Dry Syrup",
+  "expected_composition": "Amoxycillin  (200mg) +  Clavulanic Acid (28.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "MHG 6mg Lotion",
+  "expected_composition": "Deca Peptide (6mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Recofast Syrup",
+  "expected_composition": "Phenylephrine (5mg) + Triprolidine (0.625mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Udcament Oral Suspension",
+  "expected_composition": "Ursodeoxycholic Acid (125mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Turgoderm Cream",
+  "expected_composition": "Beclometasone (0.025% w/w) + Neomycin (0.5% w/w) + Clotrimazole (1% w/w) + Chlorocresol (0.1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glutaup 500mg Tablet",
+  "expected_composition": "Glutathione (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tacrotor 0.03% Ointment",
+  "expected_composition": "Tacrolimus (0.03% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Olay 2.5 Tablet",
+  "expected_composition": "Olanzapine (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Olzic 2.5mg Tablet",
+  "expected_composition": "Olanzapine (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Serenace 10 Tablet",
+  "expected_composition": "Haloperidol (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tyrodin Cream",
+  "expected_composition": "Tranexamic Acid (10% w/w) + Kojic Acid (2% w/w) + Arbutin (1.5% w/w) + Magnesium (1% w/w) + Vitamin E (1% w/w) + Mulberry extract (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Otide 0.05mg Injection",
+  "expected_composition": "Octreotide acetate (0.05mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Amrolmac Cream",
+  "expected_composition": "Amorolfine (0.25% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lazine Tablet",
+  "expected_composition": "Levocetirizine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Diabend-MR 30 Tablet",
+  "expected_composition": "Gliclazide (30mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Letisha Tablet",
+  "expected_composition": "Letrozole (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glador M1 Tablet PR",
+  "expected_composition": "Glimepiride (1mg) + Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Granirex Injection",
+  "expected_composition": "Granisetron (NA)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tacloran 1 Capsule",
+  "expected_composition": "Tacrolimus (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Metpure -XL 25 Tablet",
+  "expected_composition": "S-Metoprolol Succinate (23.75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Medicaine Oral Gel",
+  "expected_composition": "Oxetacaine (10mg/5ml) + Aluminium Hydroxide (0.291mg/5ml) + Milk Of Magnesia (98mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Moxclav BD 228.5mg Powder for Oral Suspension",
+  "expected_composition": "Amoxycillin  (200mg) +  Clavulanic Acid (28.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sigmachrome 5mg Injection",
+  "expected_composition": "Adrenochrome Monosemicarbazone (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Viagra 100mg Tablet",
+  "expected_composition": "Sildenafil (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Evaparin Injection",
+  "expected_composition": "Enoxaparin (300mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ferotide 0.1mg Injection",
+  "expected_composition": "Octreotide acetate (0.1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Leucovorin 15mg Injection",
+  "expected_composition": "Calcium Leucovorin (15mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zott P Tablet",
+  "expected_composition": "Paracetamol (325mg) + Zaltoprofen (80mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zolitas ODS 2.5 Strip",
+  "expected_composition": "Zolmitriptan (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Torcoxia BCD 90 Tablet",
+  "expected_composition": "Etoricoxib (90mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Bilacad M Tablet",
+  "expected_composition": "Bilastine (20mg) + Montelukast (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Biovac A Vaccine",
+  "expected_composition": "Freeze-dried Live Attenuated Hepatitis A Vaccine (6.5ccid50)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lipicure 40 Tablet",
+  "expected_composition": "Atorvastatin (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glotret 20 Tablet",
+  "expected_composition": "Isotretinoin (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Hamsyl Injection",
+  "expected_composition": "Pegaspargase (3750IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Hepadot Injection",
+  "expected_composition": "Protamine sulfate (NA)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nitrolong 6.4 Tablet CR",
+  "expected_composition": "Nitroglycerin (6.4mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zilokem 40 Tablet",
+  "expected_composition": "Azilsartan medoxomil (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "GP 2 Tablet",
+  "expected_composition": "Glimepiride (2mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "ZEEBEE 200 MG SUSPENSION",
+  "expected_composition": "Albendazole (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Myotop 450 SR Tablet",
+  "expected_composition": "Tolperisone (450mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lonitab 10 Tablet",
+  "expected_composition": "Minoxidil (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Forcutril Plus Cream",
+  "expected_composition": "Ofloxacin (0.75% w/w) + Ornidazole (2% w/w) + Itraconazole (1% w/w) + Clobetasol (0.05% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "MSN Mirabig-S 50 Combikit",
+  "expected_composition": "Mirabegron (50mg) + Solifenacin (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Surac 0.5% Eye Drop",
+  "expected_composition": "Proparacaine (0.5% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Eplerite 25 Tablet",
+  "expected_composition": "Eplerenone (25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Defcort Oral Suspension",
+  "expected_composition": "Deflazacort (6mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Pantafol DSR 30mg/40mg Capsule PR",
+  "expected_composition": "Domperidone (30mg) + Pantoprazole (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Iviglob 2.5gm Infusion",
+  "expected_composition": "Human Normal Immunoglobulin (2.5gm)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Bromvue Eye Drops",
+  "expected_composition": "Bromfenac (0.09% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Olay 5 Tablet",
+  "expected_composition": "Olanzapine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Olmy 10 Tablet",
+  "expected_composition": "Olmesartan Medoxomil (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Obenow 10mg Tablet",
+  "expected_composition": "Obeticholic acid (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sternon-S Ointment",
+  "expected_composition": "Betamethasone (0.05% w/w) + Salicylic Acid (3% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tacmod Lotion",
+  "expected_composition": "Tacrolimus (0.1% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Kofarest-PD Syrup",
+  "expected_composition": "Ambroxol (15mg/5ml) + Guaifenesin (50mg/5ml) + Terbutaline (1.25mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ziglim Plus 1 Tablet SR",
+  "expected_composition": "Glimepiride (1mg) + Metformin (500mg) + Pioglitazone (15mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Femcinol A Gel",
+  "expected_composition": "Clindamycin (1% w/w) + Nicotinamide (4% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Jidox 200mg Tablet",
+  "expected_composition": "Cefixime (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nioclean AD Gel",
+  "expected_composition": "Adapalene (0.1% w/w) + Clindamycin (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sevapik 400 Tablet",
+  "expected_composition": "Sevelamer (400mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Keto Soap",
+  "expected_composition": "Ketoconazole (2% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lupipara 650mg Tablet",
+  "expected_composition": "Paracetamol (650mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lupigest 200 Soft Gelatin Capsule",
+  "expected_composition": "Progesterone (Natural Micronized) (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Voglimet-Gm Tablet SR",
+  "expected_composition": "Glimepiride (2mg) + Metformin (500mg) + Voglibose (0.2mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Geminor M 0.5 Tablet PR",
+  "expected_composition": "Glimepiride (0.5mg) + Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Refresh Liquigel Eye Drop",
+  "expected_composition": "Carboxymethylcellulose (1% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Arbitel-H Tablet",
+  "expected_composition": "Telmisartan (40mg) + Hydrochlorothiazide (12.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Olan 10 Tablet",
+  "expected_composition": "Olanzapine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Itaphyte 200 Capsule",
+  "expected_composition": "Itraconazole (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fertyl Super 100mg Tablet",
+  "expected_composition": "Clomiphene (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sevgia 800mg Tablet",
+  "expected_composition": "Sevelamer (800mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Deferataj 250mg Tablet DT",
+  "expected_composition": "Deferasirox (250mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tosti Oral Gel",
+  "expected_composition": "Triamcinolone (0.1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Telsartan-H Tablet",
+  "expected_composition": "Telmisartan (40mg) + Hydrochlorothiazide (12.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Thyronorm 62.5mcg Tablet",
+  "expected_composition": "Thyroxine (62.5mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Supacef 750mg Injection",
+  "expected_composition": "Cefuroxime (750mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Gabapin 100 Tablet",
+  "expected_composition": "Gabapentin (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Stalopam 5 Tablet",
+  "expected_composition": "Escitalopram Oxalate (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fluticone-FT Nasal Spray",
+  "expected_composition": "Fluticasone Furoate (27.5mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Razel Gold 20 Capsule",
+  "expected_composition": "Aspirin (75mg) + Rosuvastatin (20mg) + Clopidogrel (75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nootropil C Tablet",
+  "expected_composition": "Citicoline (500mg) + Piracetam (800mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Trunap Syrup",
+  "expected_composition": "Melatonin (3mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Telma-Beta 50 Tablet ER",
+  "expected_composition": "Telmisartan (40mg) + Metoprolol Succinate (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Voveran SR 100 Tablet",
+  "expected_composition": "Diclofenac (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Gudcef Dry Syrup",
+  "expected_composition": "Cefpodoxime Proxetil (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Pregalift NT Tablet",
+  "expected_composition": "Pregabalin (75mg) + Nortriptyline (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Gemidro Tablet",
+  "expected_composition": "Ibandronic Acid (150mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Goodflo 110mg Capsule",
+  "expected_composition": "Dabigatran Etexilate (110mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Insulatard 100IU/ml Flexpen",
+  "expected_composition": "Insulin Isophane (100IU/ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Telura Tablet",
+  "expected_composition": "Lamivudine (300mg) + Tenofovir disoproxil fumarate (300mg) + Efavirenz (600mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ivabid 5 Tablet",
+  "expected_composition": "Ivabradine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Amicin 500mg Injection",
+  "expected_composition": "Amikacin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Hopecard-H 5/12.5 Capsule",
+  "expected_composition": "Ramipril (5mg) + Hydrochlorothiazide (12.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Terramycin SF Capsule",
+  "expected_composition": "Oxytetracycline (250mg) + Vitamin B6 (Pyridoxine) (0.5mg) + Vitamin B3(Nicotinic Acid) (25mg) + Vitamin B2 (2.5mg) + Calcium (5mg) + Folic Acid (0.375mg) + Methylcobalamin (3mcg) + Thiamine(Vitamin B1) (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Metapro -XL 25 Tablet",
+  "expected_composition": "Metoprolol Succinate (23.75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Levorid D Tablet",
+  "expected_composition": "Levocetirizine (2.5mg) + Phenylephrine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Genexglob Infusion",
+  "expected_composition": "Human Normal Immunoglobulin (5gm)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sertaspor Cream",
+  "expected_composition": "Sertaconazole (2% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lofatin Cream",
+  "expected_composition": "Luliconazole (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Wokadine 10% Ointment",
+  "expected_composition": "Povidone Iodine (10% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zincold Tablet",
+  "expected_composition": "Chlorpheniramine Maleate (2mg) + Paracetamol (500mg) + Phenylephrine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Oxcq 300 Tablet",
+  "expected_composition": "Hydroxychloroquine (300mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sucral Suspension",
+  "expected_composition": "Sucralfate (1000mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Numbex Cream",
+  "expected_composition": "Prilocaine (2.5% w/w) + Lidocaine (2.5% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glycinorm Total 60 Tablet SR",
+  "expected_composition": "Gliclazide (60mg) + Pioglitazone (15mg) + Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Aceloflam Plus Tablet",
+  "expected_composition": "Aceclofenac (100mg) + Paracetamol (325mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Humog 75 HP Injection",
+  "expected_composition": "Menotrophin (75IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zerodol TH OD 200 mg/8 mg Capsule SR",
+  "expected_composition": "Aceclofenac (200mg) + Thiocolchicoside (8mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Giftan 50 Tablet",
+  "expected_composition": "Losartan (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Prozactin 1000mg Tablet",
+  "expected_composition": "Secnidazole (1000mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Genericart Metformin Hydrochloride 1000mg Tablet SR",
+  "expected_composition": "Metformin (1000mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Rabez D 30 mg/20 mg Capsule",
+  "expected_composition": "Domperidone (30mg) + Rabeprazole (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Amvibast 20mg Tablet",
+  "expected_composition": "Ebastine (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Pregaba NT 75 mg/10 mg Tablet",
+  "expected_composition": "Pregabalin (75mg) + Nortriptyline (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Teleact AM Tablet",
+  "expected_composition": "Telmisartan (40mg) + Amlodipine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Flurbin Eye Drop",
+  "expected_composition": "Flurbiprofen (0.03% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Espin H 2.5 mg/12.5 mg Tablet",
+  "expected_composition": "Amlodipine (2.5mg) + Hydrochlorothiazide (12.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Alorti Tablet",
+  "expected_composition": "Loratadine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Rantac Mps LA Oral Suspension",
+  "expected_composition": "Magaldrate (540mg) + Simethicone (50mg) + Oxetacaine (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zincula Eye Drop",
+  "expected_composition": "Naphazoline (0.02% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Livopill Tablet",
+  "expected_composition": "Metadoxine (250mg) + Silymarin (70mg) + L-Ornithine L-Aspartate (75mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Isryl 1 Tablet",
+  "expected_composition": "Glimepiride (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Onbrez 300mcg Breezhaler",
+  "expected_composition": "Indacaterol (300mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Paracain Ophthalmic Solution",
+  "expected_composition": "Proparacaine (0.5% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Flox 100mg Syrup",
+  "expected_composition": "Norfloxacin (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Katadol Capsule",
+  "expected_composition": "Flupirtine (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "FXR 10 Tablet",
+  "expected_composition": "Obeticholic acid (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Modlip 10 Tablet",
+  "expected_composition": "Atorvastatin (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Broclear Tablet",
+  "expected_composition": "Acebrophylline (100mg) + Acetylcysteine (600mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Oxyspas 2.5 Tablet",
+  "expected_composition": "Oxybutynin (2.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glyxambi 25mg/5mg Tablet",
+  "expected_composition": "Empagliflozin (25mg) + Linagliptin (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Voglitab-M 0.2 Tablet SR",
+  "expected_composition": "Metformin (500mg) + Voglibose (0.2mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ramistar-M XL 50 Tablet",
+  "expected_composition": "Metoprolol Succinate (50mg) + Ramipril (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lupirtin -SR Tablet",
+  "expected_composition": "Flupirtine (400mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lipophage 60 Capsule",
+  "expected_composition": "Orlistat (60mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Dysport 500IU Injection",
+  "expected_composition": "Clostridium botulinum type A toxin-haemagglutinin complex (500IU)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fertyl Tablet",
+  "expected_composition": "Clomiphene (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ketafung Lotion",
+  "expected_composition": "Ketoconazole (2% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Glimp 2 Tablet",
+  "expected_composition": "Glimepiride (2mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Flonida 5% Cream",
+  "expected_composition": "Fluorouracil (5% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ozoderm Cream",
+  "expected_composition": "Beclometasone (0.025% w/w) + Clotrimazole (1% w/w) + Gentamicin (0.1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Hyla PF Eye Drop",
+  "expected_composition": "Sodium Hyaluronate (0.1% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fensupp 100 Suppository",
+  "expected_composition": "Diclofenac (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Suminat 25 Tablet",
+  "expected_composition": "Sumatriptan (25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nexpro Fast 20 Tablet",
+  "expected_composition": "Esomeprazole (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Macsart H Tablet",
+  "expected_composition": "Telmisartan (40mg) + Hydrochlorothiazide (12.5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Octatide 50mcg Injection",
+  "expected_composition": "Octreotide acetate (50mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Famonext 40mg Tablet",
+  "expected_composition": "Famotidine (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Naprosyn SR Tablet",
+  "expected_composition": "Naproxen (750mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zentel Oral Suspension",
+  "expected_composition": "Albendazole (400mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zefretol 400 Tablet",
+  "expected_composition": "Eslicarbazepine (400mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "HH Sone Lotion",
+  "expected_composition": "Mometasone (0.1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Niftas Tablet SR",
+  "expected_composition": "Nitrofurantoin (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Rami Race 5 Tablet",
+  "expected_composition": "Ramipril (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "J-Ring M Forte Tablet ER",
+  "expected_composition": "Metformin (1000mg) + Teneligliptin (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ziram 5 Tablet",
+  "expected_composition": "Ramipril (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Novacor Cream",
+  "expected_composition": "Clobetasol (0.05% w/w) + Miconazole (2% w/w) + Neomycin (0.5% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Omnacortil 5 Tablet DT",
+  "expected_composition": "Prednisolone (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Lowcap 40mg Injection",
+  "expected_composition": "Enoxaparin (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Voriways Tablet",
+  "expected_composition": "Voriconazole (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Androsure Gel",
+  "expected_composition": "Testosterone (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Minirab-D Capsule SR",
+  "expected_composition": "Domperidone (30mg) + Rabeprazole (20mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Urikem Syrup",
+  "expected_composition": "Magnesium Citrate (1100mg) + Potassium Citrate (375mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sodium Chloride Infusion",
+  "expected_composition": "Dextrose (5% w/v) + Sodium Chloride (0.9% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tiomate Transcaps",
+  "expected_composition": "Formoterol (12mcg) + Tiotropium (18mcg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Nanoxel 100mg Injection",
+  "expected_composition": "Paclitaxel (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Doxypal 100mg Capsule DR",
+  "expected_composition": "Doxycycline (100mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Ursetor SR 450 Tablet",
+  "expected_composition": "Ursodeoxycholic Acid (450mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Reclimet OD 30 Tablet ER",
+  "expected_composition": "Gliclazide (30mg) + Metformin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zady 500 Tablet",
+  "expected_composition": "Azithromycin (500mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zelgor 250mg Tablet",
+  "expected_composition": "Abiraterone Acetate (250mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Enoxarin 40 Injection",
+  "expected_composition": "Enoxaparin (40mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sandimmun Neoral 50mg Soft Gelatin Capsule",
+  "expected_composition": "Ciclosporin (50mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Gerbisa L Syrup",
+  "expected_composition": "Sodium Picosulfate (5mg/5ml)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "MCM Gel Eye Drop",
+  "expected_composition": "Carboxymethylcellulose (0.5% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Respicure-M Tablet",
+  "expected_composition": "Levocetirizine (5mg) + Montelukast (10mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Sertima 25mg Tablet",
+  "expected_composition": "Sertraline (25mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Zocef Dry syrup",
+  "expected_composition": "Cefuroxime (125mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Fungdid B Cream",
+  "expected_composition": "Beclometasone (0.025% w/w) + Clotrimazole (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Cytocristin 1mg Injection",
+  "expected_composition": "Vincristine (1mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Bimat LS Eye Drop",
+  "expected_composition": "Bimatoprost (0.01% w/v)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Tozam Tablet",
+  "expected_composition": "Losartan (50mg) + Amlodipine (5mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Milixim 200 Tablet",
+  "expected_composition": "Cefixime (200mg)",
+  "source": "independent dataset (held-out half)"
+ },
+ {
+  "query": "Kansel-B Cream",
+  "expected_composition": "Beclometasone (0.025% w/w) + Clotrimazole (1% w/w)",
+  "source": "independent dataset (held-out half)"
+ }
+]
