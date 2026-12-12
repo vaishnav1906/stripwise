@@ -56,6 +56,7 @@ function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product 
       )}{" "}
       {t("saving.save", { amount: rupeesShort(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
       {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
+      {a.unusuallyCheap && <span className="muted" data-testid="unusual-price"> · {t("saving.unusual")}</span>}
     </p>
   );
 }

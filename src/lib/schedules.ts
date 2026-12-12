@@ -14,7 +14,7 @@ import type { Form } from "./types";
 export type Schedule = "X" | "H1" | "H" | "G";
 export type ScheduleInfo =
   /** a named (or class) schedule applies */
-  | { kind: "scheduled"; schedule: Schedule; byClass?: "antibiotic" | "corticosteroid"; salts: string[] }
+  | { kind: "scheduled"; schedule: Schedule; byClass?: "antibiotic" | "corticosteroid"; salts: string[]; variantOf?: string }
   /** the ingredient is scheduled, but creams, gels and drops for external use are exempt (Schedule H Note 2, G Note) */
   | { kind: "external-exempt"; schedule: Schedule; salts: string[] }
   /** an injection or biological (insulin, vaccines: Schedules C and C(1)) not on a stricter schedule: needs a doctor */
@@ -27,8 +27,28 @@ const lists = raw as unknown as Lists;
 export const SCHEDULES_AS_OF = lists.asOf;
 export const SCHEDULES_SOURCE_URL = "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf";
 
-/** Spelling slips in the published schedule text (kept as printed in the source file). */
-const TYPOS: Record<string, string> = { pantopiazole: "pantoprazole", aliopurinol: "allopurinol", cerdinir: "cefdinir", tniacetazone: "thiacetazone" };
+/** Spelling slips in the published schedule text (kept as printed in the source file). Each one checked against the
+ *  CDSCO PDF of the Drugs Rules, 1945 (Schedule H entry numbers in brackets). */
+const TYPOS: Record<string, string> = {
+  pantopiazole: "pantoprazole", aliopurinol: "allopurinol", cerdinir: "cefdinir", tniacetazone: "thiacetazone",
+  clopidogre: "clopidogrel", // H 128 "Clopidogre! Bisulphate"
+  monteiukast: "montelukast", // H 336 "Monteiukast Sodium"
+  danazole: "danazol", // H 139
+  digoxine: "digoxin", // H 152
+};
+
+/**
+ * A different salt of a substance the schedule names ("Metoprolol Tartrate" is listed; metoprolol succinate is not).
+ * Note 2 covers "the salts, esters, derivatives ... of the above substances", so these are shown as prescription-only,
+ * the cautious reading, but marked as an interpretation awaiting a regulatory reviewer: never as settled.
+ */
+const SALT_VARIANTS: Record<string, string> = {
+  "metoprolol succinate": "metoprolol tartrate",
+  "s metoprolol succinate": "metoprolol tartrate",
+  "mycophenolate sodium": "mycophenolate mofetil",
+  "valproic acid": "sodium valproate",
+  "alendronic acid": "alendronate sodium",
+};
 const RANK: Record<Schedule, number> = { X: 4, H1: 3, H: 2, G: 1 };
 /** Words that name a salt part or a kind of preparation, never a medicine on their own */
 const GENERIC_WORDS = new Set([
@@ -37,12 +57,22 @@ const GENERIC_WORDS = new Set([
   "preparations", "preparation", "its", "their", "derivatives", "esters", "oral", "injectable", "forms", "form",
 ]);
 
+/** "Isosorbide Dinitrate/Mononitrate" names two substances, isosorbide dinitrate and isosorbide mononitrate;
+ *  "Diclofenac Sodium/Potassium/Acid" names three. */
+function splitAlternatives(part: string): string[] {
+  const m = part.trim().match(/^(.*\s)?([A-Za-z-]+(?:\/[A-Za-z-]+)+)$/);
+  if (!m) return [part];
+  return m[2].split("/").map((alt) => `${m[1] ?? ""}${alt}`);
+}
+
 export const keys = new Map<string, Schedule>();
 for (const s of ["G", "H", "H1", "X"] as Schedule[]) {
   for (const name of lists[s]) {
-    for (const part of name.split(/\s+and\s+|,|;/)) {
+    for (const part of name.split(/\s+and\s+|,|;/).flatMap(splitAlternatives)) {
       let k = canonicalSalt(part.replace(/\(.*?\)/g, " ").replace(/\binjection\b/gi, " "));
       k = k.split(" ").map((w) => TYPOS[w] ?? w).join(" ");
+      // a leading locant or stereo prefix isn't part of how products name it: "5-Fluorouracil", "D-Penicillamine"
+      k = k.replace(/^(?:\d+|d) (?=[a-z]{4})/, "");
       // a key must name a substance: "sodium" (left from "Sodium and meglumine iothalamates") or "all types" (from
       // "Insulin, all types") would otherwise make ORS's sodium chloride "Schedule H"
       if (k.length < 4 || k.split(" ").every((w) => GENERIC_WORDS.has(w))) continue;
@@ -60,8 +90,11 @@ if (!keys.has("hydroquinone")) keys.set("hydroquinone", "H");
 const ANTIBIOTIC = /(cillin|mycin|micin|cycline|floxacin|^cef|^ceph|penem|bactam|^sulfa|sulfameth|trimethoprim|linezolid|vancomycin|teicoplanin|colistin|polymyxin|nitrofurantoin|fosfomycin|clavulan|rifa(mpicin|ximin)|fusidic|mupirocin|chloramphenicol|tigecycline|aztreonam|^amikacin|^framycetin|^bacitracin|^gramicidin|^ozenoxacin|^retapamulin|^natamycin)/;
 const CORTICOSTEROID = /(sone$|solone|olone$|^budesonide|^fluticasone|^beclomet|^mometasone|^clobetasol|^ciclesonide|cortisone|^cortisol|^hydrocortisone|^deflazacort|^triamcinolone|^fluocinolone|^fluocinonide|^halobetasol|^desonide|^loteprednol|^difluprednate|^fluorometholone|^flunisolide|^halcinonide|^rimexolone)/;
 
-function forSalt(salt: string): { schedule: Schedule; byClass?: "antibiotic" | "corticosteroid" } | null {
+function forSalt(salt: string): { schedule: Schedule; byClass?: "antibiotic" | "corticosteroid"; variantOf?: string } | null {
   const s = salt.toLowerCase();
+  const listed = SALT_VARIANTS[s];
+  const listedSchedule = listed ? keys.get(listed) : undefined;
+  if (listed && listedSchedule) return { schedule: listedSchedule, variantOf: listed };
   // the exact name, else every listed name it starts with (or that starts with it): the strictest of those counts
   // ("insulin glargine": "Insulin, all types" is G, but no stricter entry names it)
   const exact = keys.get(s);
@@ -99,5 +132,5 @@ export function scheduleFor(salts: string[], form: Form): ScheduleInfo {
     const stillCovered = salts.some((s) => ANTIBIOTIC.test(s.split(" ")[0]) || CORTICOSTEROID.test(s.split(" ")[0]) || s.startsWith("hydroquinone"));
     if (!stillCovered) return { kind: "external-exempt", schedule: top.hit.schedule, salts: sameTop };
   }
-  return { kind: "scheduled", schedule: top.hit.schedule, byClass: top.hit.byClass, salts: sameTop };
+  return { kind: "scheduled", schedule: top.hit.schedule, byClass: top.hit.byClass, salts: sameTop, ...(top.hit.variantOf ? { variantOf: top.hit.variantOf } : {}) };
 }

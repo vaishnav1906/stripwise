@@ -35,7 +35,12 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
 
   const files = new Map<string, ShardFile>();
   const names = new Map<string, NameEntry[]>();
+  // exact duplicates (same group, name, pack and price) are listed once
+  const seenRows = new Set<string>();
   for (const s of skus) {
+    const dupKey = `${s.canonicalKey}|${s.name.toLowerCase()}|${s.unitSize.toLowerCase()}|${s.mrp}|${s.source}`;
+    if (seenRows.has(dupKey)) continue;
+    seenRows.add(dupKey);
     const descriptor = canonicalDescriptor(s.parsed);
     if (descriptor === null) throw new Error(`${s.id} has a key but no descriptor`);
     const file = files.get(shardOf(s.canonicalKey)) ?? { v: SHARD_VERSION, g: {} };

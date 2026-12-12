@@ -2,7 +2,7 @@
 // equivalence index only when its ingredients, every strength, its form and its pack are read with confidence.
 // Anything less goes to the quarantine log with a reason, and is never offered as an equivalent.
 import { canonicalKey } from "../../src/lib/canonical";
-import { findRelease, findRoute, parseMedicine } from "../../src/lib/normalise";
+import { findRelease, findRoute, parseMedicine, SEVERAL_MODIFIED } from "../../src/lib/normalise";
 import { parsePackSize, unitBasis } from "../../src/lib/pack";
 import { corroborate } from "./corroborate";
 import { banFor, loadBanned, type BannedRule } from "./banned";
@@ -11,7 +11,11 @@ import { banFor, loadBanned, type BannedRule } from "./banned";
 let BANNED: BannedRule[] | null = null;
 import type { Quarantined, QuarantineReason, Sku, SourceRow } from "./types";
 
-export type GateResult = { ok: true; sku: Sku } | { ok: false; quarantined: Quarantined };
+const SOLVENT_WORD = /\b(?:solvent|diluent)\b/i;
+const SOLVENT_KIT = /\b(?:powder|lyophili[sz]ed)\b[^,]*\b(?:and|&|with|\+)\s*(?:solvent|diluent)\b|\bwith\s+(?:solvent|diluent)\b/i;
+const PARENTERAL_PACK = /\b(?:vial|ampoule|injection)/i;
+
+export type GateResult ={ ok: true; sku: Sku } | { ok: false; quarantined: Quarantined };
 
 /** A salt name we can trust: letters, at least 3 of them, and not a leftover of noise like "x" or "and". */
 function trustworthySalt(salt: string): boolean {
@@ -38,6 +42,10 @@ export function gateRow(row: SourceRow): GateResult {
     // "OD" (once daily) is often, but not always, an extended-release tablet: we can't tell which
     if (/\bOD\b/.test(row.name) && parsed.release === "immediate") reasons.push("AMBIGUOUS_RELEASE");
   }
+  // divalproex and mesalazine come in more than one modified-release form: a listing that doesn't say which can't be compared
+  if (parsed.release === "immediate" && ["tablet", "capsule", "granules", "sachet"].includes(parsed.form) && parsed.components.some((c) => SEVERAL_MODIFIED.has(c.salt)) && !reasons.includes("AMBIGUOUS_RELEASE")) {
+    reasons.push("AMBIGUOUS_RELEASE");
+  }
   if (parsed.components.length === 0 || !parsed.components.every((c) => trustworthySalt(c.salt))) reasons.push("AMBIGUOUS_SALT");
   // a combination from a source that may have dropped a third ingredient must be confirmed by the product name
   if (row.compositionMaybeTruncated && parsed.components.length >= 2) {
@@ -61,6 +69,11 @@ export function gateRow(row: SourceRow): GateResult {
   }
   // drops whose label doesn't say eye, ear, nose or oral could be any of them: never compared
   if (parsed.form === "drops" && !parsed.route) reasons.push("AMBIGUOUS_ROUTE");
+  // a solvent or diluent sold on its own is not the medicine it is meant for ("Solvent for Docetaxel 120 mg"); a kit of
+  // "powder and solvent" is the medicine and stays
+  if (SOLVENT_WORD.test(row.name) && !SOLVENT_KIT.test(row.name)) {
+    reasons.push("SOLVENT_ONLY");
+  }
   BANNED ??= loadBanned();
   const ban = banFor(parsed, BANNED);
   if (ban?.kind === "banned") reasons.push("BANNED_FDC");
@@ -69,6 +82,12 @@ export function gateRow(row: SourceRow): GateResult {
 
   const pack = unitBasis(parsed, parsePackSize(row.unitSize, parsed.form));
   if (pack.qty === null || !(pack.qty > 0)) reasons.push("UNPARSED_PACK");
+  // "Merocare 250mg Injection | vial of 250 injections": a pack count equal to the strength, 50 or more, is the
+  // strength misread as a count
+  const only = parsed.components.length === 1 ? parsed.components[0].strength : undefined;
+  if (pack.qty !== null && pack.qty >= 50 && only && only.value === pack.qty && PARENTERAL_PACK.test(row.unitSize) && !reasons.includes("UNPARSED_PACK")) {
+    reasons.push("UNPARSED_PACK");
+  }
 
   if (reasons.length > 0 || key === null || pack.qty === null) {
     return {

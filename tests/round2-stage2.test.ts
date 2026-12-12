@@ -1,0 +1,118 @@
+// Round 2, Stage 2 regression tests (P1 fixes). Each test names the failure it guards (docs/qa/round2/stage2-plan.md).
+import { describe, expect, it } from "vitest";
+import { scheduleFor } from "../src/lib/schedules";
+
+const sched = (salt: string, form: Parameters<typeof scheduleFor>[1] = "tablet") => {
+  const r = scheduleFor([salt], form);
+  return r.kind === "scheduled" ? `${r.schedule}${r.variantOf ? "-review" : ""}` : r.kind;
+};
+
+describe("F-07: substances the official Schedule H names, however the list prints them", () => {
+  it("misprints in the official text are read as the substance (CDSCO Drugs Rules, 1945)", () => {
+    expect(sched("clopidogrel")).toBe("H"); // H 128 "Clopidogre! Bisulphate"
+    expect(sched("montelukast")).toBe("H"); // H 336 "Monteiukast Sodium"
+    expect(sched("danazol")).toBe("H"); // H 139 "Danazole"
+    expect(sched("digoxin")).toBe("H"); // H 152 "Digoxine"
+  });
+  it("entries naming alternatives with '/' cover each alternative", () => {
+    expect(sched("isosorbide mononitrate")).toBe("H"); // H 265 "Isosorbide Dinitrate/Mononitrate"
+    expect(sched("isosorbide dinitrate")).toBe("H");
+    expect(sched("diclofenac potassium")).toBe("H"); // "Diclofenac Sodium/Potassium/Acid"
+  });
+  it("a leading locant or stereo prefix is not part of the name", () => {
+    expect(sched("fluorouracil", "injection")).toBe("H"); // "5-Fluorouracil"
+    expect(sched("penicillamine")).toBe("H"); // "D-Penicillamine"
+  });
+  it("another salt of a listed substance is prescription-only, marked for review, never settled", () => {
+    expect(sched("metoprolol succinate")).toBe("H-review");
+    expect(sched("mycophenolate sodium")).toBe("H-review");
+  });
+  it("a different drug with a similar name is never given the listed drug's schedule", () => {
+    expect(sched("progesterone")).toBe("unlisted"); // only medroxyprogesterone acetate is named
+    expect(sched("loratadine")).toBe("unlisted"); // only desloratadine is named
+    expect(sched("phenytoin")).toBe("unlisted"); // only fosphenytoin is named
+  });
+});
+
+import { findRelease, parseMedicine } from "../src/lib/normalise";
+import { gateRow } from "../scripts/ingest/gate";
+import type { SourceRow } from "../scripts/ingest/types";
+const row = (name: string, composition: string, unitSize: string): SourceRow => ({
+  source: "brand", id: `t-${name}`, rowNumber: 1, name, composition, unitSize, mrp: 50, sourceName: "test", sourceDate: "2026-12-13",
+});
+
+describe("F-09: release type", () => {
+  it("'DR' next to the dosage form is delayed release; at the start of a brand it is a name", () => {
+    expect(findRelease("Mesacol Tablet DR")).toBe("delayed");
+    expect(findRelease("strip of 10 tablet dr")).toBe("delayed");
+    expect(findRelease("Zylin D 50/20 Capsule DR")).toBe("delayed");
+    expect(findRelease("DR Cvdol 12.5mg Tablet")).toBe("immediate");
+    expect(findRelease("Dr. Reddy Paracetamol 500 mg Tablet")).toBe("immediate");
+  });
+  it("misspelt release words are still read", () => {
+    expect(findRelease("Metformin 500 mg sustained relase")).toBe("sustained");
+    expect(findRelease("Gliclazide 60 mg sustain release")).toBe("sustained");
+  });
+  it("a medicine sold only as delayed release is delayed even when the listing doesn't say", () => {
+    expect(parseMedicine("Duloxetine 20 mg", "capsule").release).toBe("delayed");
+  });
+  it("a medicine with several modified-release forms is held back when the listing doesn't say which", () => {
+    const r = gateRow(row("Divalproex 500 Tablet", "Divalproex (500mg)", "strip of 10 tablets"));
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.quarantined.reasons).toContain("AMBIGUOUS_RELEASE");
+    const e = gateRow(row("Valparin 500 Tablet ER", "Divalproex (500mg)", "strip of 10 tablet er"));
+    expect(e.ok && e.sku.parsed.release).toBe("sustained");
+  });
+});
+
+import { compareGroup } from "../src/lib/compare";
+import type { Product, ProductGroup } from "../src/lib/shardTypes";
+import { buildShards } from "../scripts/ingest/shards";
+
+const prod = (id: string, mrp: number, unitCount = 10, source: Product["source"] = "brand"): Product => ({ id, source, name: id, manufacturer: "x", unitSize: `strip of ${unitCount} tablets`, unitCount, unitType: "tablet", mrp, unitPrice: Math.round((mrp / unitCount) * 10000) / 10000 });
+const grp = (products: Product[]): ProductGroup => ({ key: "k", descriptor: "x=1 mg | tablet | immediate", form: "tablet", release: "immediate", nti: false, products });
+
+describe("F-10: implausible prices and pack misreads", () => {
+  it("a price under a tenth of the group median is shown but never wins the best-saving badge", () => {
+    const c = compareGroup(grp([prod("REF", 200), prod("A", 150), prod("B", 120), prod("C", 100), prod("CHEAP", 1.25)]), "REF");
+    const cheap = c.tier2.find((a) => a.product.id === "CHEAP")!;
+    expect(cheap.unusuallyCheap).toBe(true);
+    expect(cheap.savingPerUnit).toBeGreaterThan(0);
+    expect(c.bestSavingId).toBe("C");
+  });
+  it("a solvent sold on its own is held back; a powder-and-solvent kit is not", () => {
+    const s = gateRow({ ...row("DOCETERE 120MG SOLVENT FOR INJECTION", "Docetaxel (120mg)", "vial of 1 Solvent for Injection"), formHint: "injection" });
+    expect(s.ok).toBe(false);
+    if (!s.ok) expect(s.quarantined.reasons).toContain("SOLVENT_ONLY");
+    expect(/SOLVENT_ONLY/.test(JSON.stringify(gateRow({ ...row("Romiplostim Powder and Solvent for solution for Injection 250mcg", "Romiplostim (250mcg)", "1 vial"), formHint: "injection" })))).toBe(false);
+  });
+  it("a pack count equal to the strength is a misread, not 250 vials", () => {
+    const r = gateRow({ ...row("Merocare 250mg Injection", "Meropenem (250mg)", "vial of 250 injections"), formHint: "injection" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.quarantined.reasons).toContain("UNPARSED_PACK");
+  });
+});
+
+describe("F-22: percentages come from the exact difference, not the rounded one", () => {
+  it("a ₹0.004 saving per unit on ₹0.03 is 13%, not the 0% the difference rounded to ₹0.00 used to give", () => {
+    const c = compareGroup(grp([prod("REF", 0.3, 10), prod("ALT", 0.26, 10)]), "REF");
+    expect(c.tier2[0].savingPercent).toBe(13);
+  });
+});
+
+describe("F-24: duplicates and missing prices", () => {
+  it("no-price products never get a saving, a badge or a monthly figure", () => {
+    const c = compareGroup(grp([prod("REF", 100), { ...prod("NOPRICE", 0), unitPrice: null }]), "REF", { perDay: 2 });
+    const a = c.tier2[0];
+    expect(a.comparable).toBe(false);
+    expect(a.savingPerUnit).toBeNull();
+    expect(a.savingPerMonth).toBeNull();
+    expect(c.bestSavingId).toBeNull();
+  });
+  it("exact duplicate rows are listed once", () => {
+    const sku = (id: string) => ({ id, source: "brand" as const, name: "Same 10mg Tablet", parsed: { components: [{ salt: "x", strength: { value: 10, unit: "mg" } }], form: "tablet" as const, release: "immediate" as const }, canonicalKey: "abcdefghijk00", unitSize: "strip of 10 tablets", unitCount: 10, unitType: "tablet" as const, mrp: 50, unitPrice: 5, sourceName: "t", sourceDate: "2026-12-13" });
+    const out = buildShards([sku("a"), sku("b")], [], { pmbi: { name: "p", asOf: "2026-12" }, brands: null });
+    const items = Object.values(JSON.parse([...out.shards.values()][0]).g)[0] as unknown[];
+    expect((items[4] as unknown[]).length).toBe(1);
+  });
+});

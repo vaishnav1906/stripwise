@@ -137,8 +137,10 @@ export function findForm(text: string): { form: Form; index: number } | null {
 }
 
 const RELEASE: [RegExp, Release][] = [
-  [/\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\((?:sr|er|xr|xl|cr|mr|pr)\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR)\b|\bretard\b/i, "sustained"],
-  [/\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\((?:dr|ec)\)|\bEC\b/i, "delayed"],
+  // misspellings seen in the sources count too ("sustained relase", "sustain release", "prolong release")
+  [/\b(?:sustain(?:ed)?|prolong(?:ed)?|extend(?:ed)?|control(?:led)?|modified|slow)[\s-]*(?:release|relase|realease|releas)\b|\((?:sr|er|xr|xl|cr|mr|pr)\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR)\b|\bretard\b/i, "sustained"],
+  // "DR" counts only next to the dosage form ("Tablet DR", "DR Capsule"): at the start of a brand ("DR Cvdol") it's a name
+  [/\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*(?:release|relase|realease)\b|\((?:dr|ec)\)|\bEC\b|\b(?:tablets?|capsules?|tab|cap)\s+DR\b|\bDR\s+(?:tablets?|capsules?)\b/i, "delayed"],
   [/\bchewable\b/i, "chewable"],
   [/\bdispersible\b|\beffervescent\b|\bsoluble\b|\bDT\b/i, "dispersible"],
   [/\boral(?:ly)?[\s-]*disintegrating\b|\bmouth[\s-]*dissolving\b|\bsublingual\b|\bmelt\b|\((?:md|od)\)|\b(?:MD|ODT)\b/i, "dissolving"],
@@ -181,7 +183,7 @@ export function findRelease(text: string): Release {
 }
 
 const NOISE =
-  /\b(?:IP|BP|USP|JP|Ph\.?\s?Eur\.?)\b\.?|\bfilm[\s-]*coated\b|\bsugar[\s-]*coated\b|\buncoated\b|\bcoated\b|\b(?:sustained|prolonged|extended|controlled|modified|slow)[\s-]*release\b|\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*release\b|\bchewable\b|\bdispersible\b|\beffervescent\b|\boral(?:ly)?[\s-]*disintegrating\b(?![\s-]*(?:strips?|films?))|\bmouth[\s-]*dissolving\b|\bsublingual\b|\(\s*(?:sr|er|xr|xl|cr|mr|pr|dr|ec|md|od)\s*\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR|EC|DT|MD|ODT)\b/gi;
+  /\b(?:IP|BP|USP|JP|Ph\.?\s?Eur\.?)\b\.?|\bfilm[\s-]*coated\b|\bsugar[\s-]*coated\b|\buncoated\b|\bcoated\b|\b(?:sustain(?:ed)?|prolong(?:ed)?|extend(?:ed)?|control(?:led)?|modified|slow)[\s-]*(?:release|relase|realease|releas)\b|\bgastro[\s-]*resistant\b|\benteric(?:[\s-]*coated)?\b|\bdelayed[\s-]*(?:release|relase|realease)\b|\bchewable\b|\bdispersible\b|\beffervescent\b|\boral(?:ly)?[\s-]*disintegrating\b(?![\s-]*(?:strips?|films?))|\bmouth[\s-]*dissolving\b|\bsublingual\b|\(\s*(?:sr|er|xr|xl|cr|mr|pr|dr|ec|md|od)\s*\)|\b(?:SR|ER|XR|XL|CR|MR|PR|DSR|LSR|EC|DT|MD|ODT)\b/gi;
 
 // ---------------------------------------------------------------- parse a name or a composition
 
@@ -265,11 +267,26 @@ export function parseMedicine(text: string, formHint?: Form): Parsed {
   ) {
     releaseType = "delayed";
   }
+  if (releaseType === "immediate" && (form === "tablet" || form === "capsule") && components.some((c) => ONLY_DELAYED.has(c.salt))) {
+    releaseType = "delayed";
+  }
   const route = findRoute(source, form);
   return { ...(route ? { route } : {}), components, total, form, release: releaseType };
 }
 
 const ALWAYS_GASTRO_RESISTANT = new Set(["pantoprazole", "rabeprazole", "esomeprazole", "omeprazole", "lansoprazole"]);
+
+/**
+ * Medicines sold by mouth only in ONE modified-release form: a listing that doesn't say so is still that form.
+ * Duloxetine and dimethyl fumarate exist only as delayed-release (gastro-resistant) capsules.
+ * (A pharmacological fact recorded for pharmacist review: docs/qa/round2/pharmacist-review.)
+ */
+export const ONLY_DELAYED = new Set(["duloxetine", "dimethyl fumarate"]);
+/**
+ * Medicines sold by mouth in SEVERAL modified-release forms and no ordinary one: a listing that doesn't say which can't
+ * be compared (divalproex: delayed- or extended-release; mesalazine: delayed- or prolonged-release).
+ */
+export const SEVERAL_MODIFIED = new Set(["divalproex", "mesalazine", "mesalamine"]);
 
 /** Stable order so "paracetamol + aceclofenac" equals "aceclofenac + paracetamol". */
 export function sortedComponents(p: Parsed): Component[] {

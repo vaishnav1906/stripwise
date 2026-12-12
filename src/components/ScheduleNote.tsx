@@ -46,6 +46,7 @@ export function ScheduleNote({ salts, form, compact = false }: { salts: string[]
               ? t("sched.exempt.text", { schedule: info.schedule })
               : t(`sched.${info.schedule}.text`)}
           {info.kind === "scheduled" && info.byClass && <> {t(`sched.class.${info.byClass}`)}</>}
+          {info.kind === "scheduled" && info.variantOf && <span data-testid="schedule-variant"> {t("sched.variant", { listed: info.variantOf })}</span>}
         </p>
         <p className="small sched-label">{t("sched.label")}</p>
         <p className="small muted sched-src">

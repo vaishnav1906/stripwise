@@ -45,6 +45,9 @@ export type Alternative = {
   savingPerUnit: number | null;
   savingPercent: number | null;
   savingPerMonth: number | null;
+  /** Priced under a tenth of the median unit price of the group's products (3+ priced in the same unit): shown, but
+   *  never given the "best saving" badge, and flagged so the person confirms the price first */
+  unusuallyCheap?: boolean;
 };
 
 export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
@@ -95,13 +98,14 @@ function alternative(p: Product, ref: Product | null, perDay?: number): Alternat
   if (!comparable || !ref || ref.unitPrice === null || p.unitPrice === null) {
     return { product: p, comparable, savingPerUnit: null, savingPercent: null, savingPerMonth: null };
   }
-  const per = round2(ref.unitPrice - p.unitPrice);
+  // round only what is shown: the percentage and monthly figure come from the exact difference
+  const exact = ref.unitPrice - p.unitPrice;
   return {
     product: p,
     comparable: true,
-    savingPerUnit: per,
-    savingPercent: ref.unitPrice > 0 ? Math.round((per / ref.unitPrice) * 100) : null,
-    savingPerMonth: perDay && perDay > 0 ? round2(per * perDay * 30) : null,
+    savingPerUnit: round2(exact),
+    savingPercent: ref.unitPrice > 0 ? Math.round((exact / ref.unitPrice) * 100) : null,
+    savingPerMonth: perDay && perDay > 0 ? round2(exact * perDay * 30) : null,
   };
 }
 
@@ -157,6 +161,17 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   const janAushadhi = others.filter((p) => p.source === "pmbi").sort(byUnitPrice).map(alt);
   const chains = others.filter((p) => p.source === "chain").sort(byUnitPrice).map(alt);
 
+  // a price far below the rest of the group is often a data error: it is shown, but can't win the badge
+  const medianByUnit = new Map<string, number>();
+  for (const unit of new Set(group.products.map((p) => p.unitType))) {
+    const prices = group.products.filter((p) => p.unitType === unit && p.unitPrice !== null && p.unitPrice > 0).map((p) => p.unitPrice!).sort((a, b) => a - b);
+    if (prices.length >= 3) medianByUnit.set(unit, prices.length % 2 ? prices[(prices.length - 1) / 2] : (prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2);
+  }
+  for (const a of [...tier2, ...janAushadhi, ...chains]) {
+    const m = medianByUnit.get(a.product.unitType);
+    if (m !== undefined && a.product.unitPrice !== null && a.product.unitPrice < 0.1 * m) a.unusuallyCheap = true;
+  }
+
   const nti = group.nti;
   const modifiedRelease = MODIFIED.includes(group.release);
   const careful = nti || modifiedRelease;
@@ -164,7 +179,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   let bestSavingId: string | null = null;
   if (!careful && ref) {
     const best = [...tier2, ...janAushadhi, ...chains]
-      .filter((a) => a.comparable && a.savingPerUnit !== null && a.savingPerUnit > 0)
+      .filter((a) => a.comparable && !a.unusuallyCheap && a.savingPerUnit !== null && a.savingPerUnit > 0)
       .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
     bestSavingId = best?.product.id ?? null;
   }
