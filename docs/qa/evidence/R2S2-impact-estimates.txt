@@ -1,0 +1,21 @@
+F-09 immediate-release groups: products whose label says DR/EC/delayed/enteric/gastro-resistant next to the form: 90 (e.g. ['Mesahenz 400 Tablet DR', 'Mesacol Tablet DR', 'Meslataj DR 400mg Tablet', 'Mosart 400mg Tablet DR', 'Mesazed 400 Tablet DR', 'Zylin D 50/20 Capsule DR']); release misspellings: 2
+   duloxetine: products by release {'immediate': 341, 'delayed': 2, 'dispersible': 2}
+   mesalazine: products by release {'immediate': 43, 'sustained': 29, 'delayed': 1}
+   mesalamine: products by release {'delayed': 1}
+   sulfasalazine: products by release {'immediate': 33, 'delayed': 2}
+   divalproex: products by release {'sustained': 320, 'immediate': 131}
+   dimethyl fumarate: products by release {'immediate': 10}
+   pancreatin: products by release {'immediate': 117}
+F-10 groups with >=3 priced same-unit products: 4016; products priced <10% of median: 189; >10x median: 166; solvent/diluent rows in drug groups: 5; 'vial of N>=50 injections' packs: 1
+F-10 independent price check (ashraf dataset, third-party, undated): outlier products found 14, price agrees within 25%: 11; ordinary products found 3528, agree: 1580 (45%)
+   outlier: Iverpan 12mg Tablet | StripWise MRP 15 | independent 12.75
+   outlier: Cyendiv 150mg Soft Gelatin Capsule | StripWise MRP 25985 | independent 22087.25
+   outlier: Octride Lactic Acid Formula 50mcg Injection | StripWise MRP 1.25 | independent 1.06
+   outlier: Viagra 100mg Tablet | StripWise MRP 1055 | independent 896.75
+   outlier: Xeljanz 5mg Tablet | StripWise MRP 66344 | independent 61344.0
+   outlier: Olumiant 4mg Tablet | StripWise MRP 21144 | independent 58432.0
+   outlier: Sprycel 50mg Tablet | StripWise MRP 197238.1 | independent 192238.1
+   outlier: Nucort 5mg Tablet | StripWise MRP 156 | independent 132.6
+   outlier: Viagra 50mg Tablet | StripWise MRP 525 | independent 446.25
+   outlier: Lippod 50mg Injection | StripWise MRP 18200 | independent 15470.0
+independent price / StripWise MRP over 4093 products: most common ratios [(0.85, 1530), (0.7, 380), (0.76, 312), (0.77, 285), (0.71, 201), (0.78, 156)]; share exactly 0.85: 37%
