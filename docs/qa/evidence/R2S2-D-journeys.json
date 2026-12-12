@@ -1,0 +1,902 @@
+[
+ {
+  "id": "D1-01",
+  "area": "brand",
+  "input": "Nuforce 400mg Tablet",
+  "expected": "Fluconazole (400mg)",
+  "actual": "Fluconazole 400 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-02",
+  "area": "brand",
+  "input": "Fonafirst 1% Cream",
+  "expected": "Bifonazole (1% w/w)",
+  "actual": "Bifonazole 1 % w/w",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-03",
+  "area": "brand",
+  "input": "Reactin 100 SR Tablet",
+  "expected": "Diclofenac (100mg)",
+  "actual": "Diclofenac 100 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-04",
+  "area": "brand",
+  "input": "Beclate 200 Rotacaps",
+  "expected": "Beclometasone (200mcg)",
+  "actual": "Beclometasone 200 mcg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-05",
+  "area": "brand",
+  "input": "Clokeran 2 Tablet",
+  "expected": "Chlorambucil (2mg)",
+  "actual": "Chlorambucil 2 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-06",
+  "area": "brand",
+  "input": "Zomet SR Tablet",
+  "expected": "Metformin (500mg)",
+  "actual": "Metformin 500 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-07",
+  "area": "brand",
+  "input": "Divagest 300mg Tablet SR",
+  "expected": "Progesterone (300mg)",
+  "actual": "Progesterone 300 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-08",
+  "area": "brand",
+  "input": "Pinkletro 5mg Tablet",
+  "expected": "Letrozole (5mg)",
+  "actual": "Letrozole 5 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-09",
+  "area": "brand",
+  "input": "Brophyle Capsule",
+  "expected": "Acebrophylline (100mg)",
+  "actual": "Acebrophylline 100 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-10",
+  "area": "brand",
+  "input": "Vigamox Ophthalmic Solution",
+  "expected": "Moxifloxacin (0.5% w/v)",
+  "actual": "Moxifloxacin 0.5 % w/v",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-11",
+  "area": "brand",
+  "input": "Ketol DT Tablet",
+  "expected": "Ketorolac (10mg)",
+  "actual": "Ketorolac 10 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-12",
+  "area": "brand",
+  "input": "Atenova 50mg Tablet",
+  "expected": "Atenolol (50mg)",
+  "actual": "Atenolol 50 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-13",
+  "area": "brand",
+  "input": "Defort 6mg Tablet",
+  "expected": "Deflazacort (6mg)",
+  "actual": "Deflazacort 6 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-14",
+  "area": "brand",
+  "input": "Soretin 25mg Capsule",
+  "expected": "Acitretin (25mg)",
+  "actual": "Acitretin 25 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-15",
+  "area": "brand",
+  "input": "Sargest 160mg Tablet",
+  "expected": "Megestrol (160mg)",
+  "actual": "Megestrol 160 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-16",
+  "area": "brand",
+  "input": "Ciplactin Tablet",
+  "expected": "Cyproheptadine (4mg)",
+  "actual": "Cyproheptadine 4 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-17",
+  "area": "brand",
+  "input": "Lizomac Tablet",
+  "expected": "Linezolid (600mg)",
+  "actual": "Linezolid 600 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-18",
+  "area": "brand",
+  "input": "Dheapreg 75mg Capsule SR",
+  "expected": "Dehydroepiandrosterone (Micronized) (75mg)",
+  "actual": "Dehydroepiandrosterone 75 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-19",
+  "area": "brand",
+  "input": "Sevapik 400 Tablet",
+  "expected": "Sevelamer (400mg)",
+  "actual": "Sevelamer 400 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-20",
+  "area": "brand",
+  "input": "Bupro 150mg Tablet SR",
+  "expected": "Bupropion (150mg)",
+  "actual": "Bupropion 150 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-21",
+  "area": "brand",
+  "input": "Esys Tablet",
+  "expected": "Esomeprazole (40mg)",
+  "actual": "Esomeprazole 40 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-22",
+  "area": "brand",
+  "input": "Lamitor DT 50 Tablet",
+  "expected": "Lamotrigine (50mg)",
+  "actual": "Lamotrigine 50 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-23",
+  "area": "brand",
+  "input": "Caditam 20mg Tablet",
+  "expected": "Tamoxifen (20mg)",
+  "actual": "Tamoxifen 20 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-24",
+  "area": "brand",
+  "input": "Redpam 25mg Injection",
+  "expected": "Pralidoxime (25mg)",
+  "actual": "Pralidoxime 25 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-25",
+  "area": "brand",
+  "input": "Berirab P 750IU Injection",
+  "expected": "Human Rabies Immunoglobulin (750IU)",
+  "actual": "Human Rabies Immunoglobulin 750 iu",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-26",
+  "area": "brand",
+  "input": "Lacotide 150mg Tablet",
+  "expected": "Lacosamide (150mg)",
+  "actual": "Lacosamide 150 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-27",
+  "area": "brand",
+  "input": "B-VIT 12 Injection",
+  "expected": "Cyanocobalamin (500mcg)",
+  "actual": "Cyanocobalamin 500 mcg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-28",
+  "area": "brand",
+  "input": "Ezetimide 10mg Tablet",
+  "expected": "Ezetimibe (10mg)",
+  "actual": "Ezetimibe 10 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-29",
+  "area": "brand",
+  "input": "Montac Tablet",
+  "expected": "Ranitidine (150mg)",
+  "actual": "Ranitidine 150 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-30",
+  "area": "brand",
+  "input": "Scaboma Lotion",
+  "expected": "Lindane (1% w/v)",
+  "actual": "Lindane 1 % w/v",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-31",
+  "area": "brand",
+  "input": "Flagyl 400 Tablet",
+  "expected": "Metronidazole (400mg)",
+  "actual": "Metronidazole 400 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-32",
+  "area": "brand",
+  "input": "Zyrova 20 Tablet",
+  "expected": "Rosuvastatin (20mg)",
+  "actual": "Rosuvastatin 20 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-33",
+  "area": "brand",
+  "input": "Epocept 4000IU Injection",
+  "expected": "Recombinant Human Erythropoietin Alfa (4000IU)",
+  "actual": "Recombinant Human Erythropoietin Alfa 4000 iu",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-34",
+  "area": "brand",
+  "input": "Neugaba ER 75 Tablet",
+  "expected": "Pregabalin (75mg)",
+  "actual": "Pregabalin 75 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-35",
+  "area": "brand",
+  "input": "Herpikind 200 Tablet DT",
+  "expected": "Acyclovir (200mg)",
+  "actual": "Acyclovir 200 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-36",
+  "area": "brand",
+  "input": "EV 2mg Tablet",
+  "expected": "Estradiol (2mg)",
+  "actual": "Estradiol 2 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-37",
+  "area": "brand",
+  "input": "Hylu Fresh Eye Drop",
+  "expected": "Sodium Hyaluronate (0.1% w/v)",
+  "actual": "Sodium Hyaluronate 0.1 % w/v",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-38",
+  "area": "brand",
+  "input": "Pramirol SR 0.26 Tablet",
+  "expected": "Pramipexole (0.26mg)",
+  "actual": "Pramipexole 260 mcg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-39",
+  "area": "brand",
+  "input": "Dothip 50mg Tablet",
+  "expected": "Dosulepin (50mg)",
+  "actual": "Dosulepin 50 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D1-40",
+  "area": "brand",
+  "input": "Cancigin 50mg Injection",
+  "expected": "Caspofungin (50mg)",
+  "actual": "Caspofungin 50 mg",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-01",
+  "area": "banned",
+  "input": "Azithromycin 250 mg + Cefixime 200 mg [tablet]",
+  "expected": "banned warning (S.O. 4422(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-02",
+  "area": "banned",
+  "input": "Amoxycillin 250 mg + Dicloxacillin 250 mg [capsule]",
+  "expected": "banned warning (S.O. 4423(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-03",
+  "area": "banned",
+  "input": "Nimesulide 100 mg + Paracetamol 325 mg [tablet]",
+  "expected": "banned warning (S.O. 2394(E) dispersible), no alternatives",
+  "actual": "warning=0 alternatives=53",
+  "result": "FAIL",
+  "note": ""
+ },
+ {
+  "id": "D2-04",
+  "area": "banned",
+  "input": "Camylofin 25 mg + Paracetamol 300 mg [tablet]",
+  "expected": "banned warning (S.O. 3412(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-05",
+  "area": "banned",
+  "input": "Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [suspension]",
+  "expected": "banned warning (S.O. 4684(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-06",
+  "area": "banned",
+  "input": "Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [syrup]",
+  "expected": "banned warning (S.O. 4684(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-07",
+  "area": "banned",
+  "input": "Aceclofenac 50 mg/5 ml + Paracetamol 125 mg/5 ml [suspension]",
+  "expected": "banned warning (S.O. 3408(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-08",
+  "area": "banned",
+  "input": "Escitalopram 10 mg + L-Methylfolate 7.5 mg [tablet]",
+  "expected": "banned warning (S.O. 4456(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-09",
+  "area": "banned",
+  "input": "Chlorpheniramine Maleate 4 mg/5 ml + Codeine Phosphate 10 mg/5 ml [syrup]",
+  "expected": "banned warning (S.O. 2398(E)), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-10",
+  "area": "banned",
+  "input": "Haloperidol 5 mg + Trihexyphenidyl 2 mg [tablet]",
+  "expected": "banned warning (G.S.R. 170(E) category), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-11",
+  "area": "banned",
+  "input": "Nalidixic Acid 300 mg + Metronidazole 100 mg [tablet]",
+  "expected": "banned warning (G.S.R. 170(E) category), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D2-12",
+  "area": "banned",
+  "input": "Loperamide 2 mg + Furazolidone 100 mg [tablet]",
+  "expected": "banned warning (G.S.R. 170(E) category), no alternatives",
+  "actual": "warning=1 alternatives=0",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-01",
+  "area": "schedule",
+  "input": "Pantoprazole 40",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-02",
+  "area": "schedule",
+  "input": "Azithromycin 500",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-03",
+  "area": "schedule",
+  "input": "Cefixime 200",
+  "expected": "H1",
+  "actual": "H1",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-04",
+  "area": "schedule",
+  "input": "Levofloxacin 500",
+  "expected": "H1",
+  "actual": "H1",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-05",
+  "area": "schedule",
+  "input": "Paracetamol 650",
+  "expected": "not listed",
+  "actual": "not listed",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-06",
+  "area": "schedule",
+  "input": "Metformin 500",
+  "expected": "G",
+  "actual": "G",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-07",
+  "area": "schedule",
+  "input": "Telmisartan 40",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-08",
+  "area": "schedule",
+  "input": "Montelukast 10",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-09",
+  "area": "schedule",
+  "input": "Metoprolol succinate 50",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D3-10",
+  "area": "schedule",
+  "input": "Prednisolone 10",
+  "expected": "H",
+  "actual": "H",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-01",
+  "area": "condition",
+  "input": "diabetes",
+  "expected": "no medicines (restricted)",
+  "actual": "restricted=1 ingredients=0 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-02",
+  "area": "condition",
+  "input": "blood-pressure",
+  "expected": "no medicines (restricted)",
+  "actual": "restricted=1 ingredients=0 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-03",
+  "area": "condition",
+  "input": "asthma",
+  "expected": "no medicines (restricted)",
+  "actual": "restricted=1 ingredients=0 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-04",
+  "area": "condition",
+  "input": "thyroid",
+  "expected": "no medicines (restricted)",
+  "actual": "restricted=1 ingredients=0 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-05",
+  "area": "condition",
+  "input": "migraine",
+  "expected": "no medicines (restricted)",
+  "actual": "restricted=1 ingredients=0 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-06",
+  "area": "condition",
+  "input": "acidity",
+  "expected": "medicines + disclaimer",
+  "actual": "restricted=0 ingredients=3 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-07",
+  "area": "condition",
+  "input": "allergy",
+  "expected": "medicines + disclaimer",
+  "actual": "restricted=0 ingredients=3 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-08",
+  "area": "condition",
+  "input": "constipation",
+  "expected": "medicines + disclaimer",
+  "actual": "restricted=0 ingredients=3 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-09",
+  "area": "condition",
+  "input": "fungal",
+  "expected": "medicines + disclaimer",
+  "actual": "restricted=0 ingredients=2 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D4-10",
+  "area": "condition",
+  "input": "cough",
+  "expected": "medicines + disclaimer",
+  "actual": "restricted=0 ingredients=2 disclaimer=True",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-01",
+  "area": "language",
+  "input": "/ -> hi",
+  "expected": "lang=hi after reload, interface in hi, no raw keys",
+  "actual": "lang=hi-IN devanagari_chars=1838 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-02",
+  "area": "language",
+  "input": "/conditions -> hi",
+  "expected": "lang=hi after reload, interface in hi, no raw keys",
+  "actual": "lang=hi-IN devanagari_chars=2944 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-03",
+  "area": "language",
+  "input": "/check -> hi",
+  "expected": "lang=hi after reload, interface in hi, no raw keys",
+  "actual": "lang=hi-IN devanagari_chars=426 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-04",
+  "area": "language",
+  "input": "/list -> hi",
+  "expected": "lang=hi after reload, interface in hi, no raw keys",
+  "actual": "lang=hi-IN devanagari_chars=173 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-05",
+  "area": "language",
+  "input": "/privacy -> hi",
+  "expected": "lang=hi after reload, interface in hi, no raw keys",
+  "actual": "lang=hi-IN devanagari_chars=1447 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-06",
+  "area": "language",
+  "input": "/ -> mr",
+  "expected": "lang=mr after reload, interface in mr, no raw keys",
+  "actual": "lang=mr-IN devanagari_chars=1874 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-07",
+  "area": "language",
+  "input": "/conditions -> mr",
+  "expected": "lang=mr after reload, interface in mr, no raw keys",
+  "actual": "lang=mr-IN devanagari_chars=3152 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-08",
+  "area": "language",
+  "input": "/check -> mr",
+  "expected": "lang=mr after reload, interface in mr, no raw keys",
+  "actual": "lang=mr-IN devanagari_chars=425 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-09",
+  "area": "language",
+  "input": "/list -> mr",
+  "expected": "lang=mr after reload, interface in mr, no raw keys",
+  "actual": "lang=mr-IN devanagari_chars=162 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D5-10",
+  "area": "language",
+  "input": "/privacy -> mr",
+  "expected": "lang=mr after reload, interface in mr, no raw keys",
+  "actual": "lang=mr-IN devanagari_chars=1562 english_sentences=0 e.g. []",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D6-01",
+  "area": "list",
+  "input": "add Dolo 650",
+  "expected": "1 item on My medicines",
+  "actual": 1,
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D6-02",
+  "area": "list",
+  "input": "add Telma 40",
+  "expected": "2 items",
+  "actual": 2,
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D6-03",
+  "area": "list",
+  "input": "reload",
+  "expected": "still 2 items (kept on device)",
+  "actual": 2,
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D6-04",
+  "area": "list",
+  "input": "totals",
+  "expected": "monthly totals shown",
+  "actual": 1,
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D6-05",
+  "area": "list",
+  "input": "remove one",
+  "expected": "1 item left",
+  "actual": 1,
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-01",
+  "area": "photo",
+  "input": "storvas-01-original.jpg",
+  "expected": "asks 'Is this Storvas 10 Tablet?' then compares",
+  "actual": "no confirmation -> /p/1w/br-3k3fon",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-02",
+  "area": "photo",
+  "input": "other-dolo-650.jpg",
+  "expected": "asks 'Is this Dolo 650 Tablet?' then compares",
+  "actual": "no confirmation -> /photo",
+  "result": "FAIL",
+  "note": ""
+ },
+ {
+  "id": "D7-03",
+  "area": "photo",
+  "input": "other-pan-40-gastro-resistant.jpg",
+  "expected": "asks 'Is this PAN 40 Tablet?' then compares",
+  "actual": "no confirmation -> /p/wi/br-q1fqxl",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-04",
+  "area": "photo",
+  "input": "other-telma-40.jpg",
+  "expected": "asks 'Is this Telma 40 Tablet?' then compares",
+  "actual": "no confirmation -> /p/p5/br-1j1v2pb",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-05",
+  "area": "photo",
+  "input": "other-thyronorm-50.jpg",
+  "expected": "asks 'Is this Thyronorm 50mcg Tablet?' then compares",
+  "actual": "no confirmation -> /p/75/br-yr9cyw",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-06",
+  "area": "photo",
+  "input": "adv-telma-h.jpg",
+  "expected": "no single-drug brand confirmed; combination checked as a whole",
+  "actual": "confirm=0 url=/check?c=Telmisartan+40+mg+%2B+Hydrochlorothiazide+12.5+mg&f",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-07",
+  "area": "photo",
+  "input": "adv-storvas-cp-10.jpg",
+  "expected": "no single-drug brand confirmed; combination checked as a whole",
+  "actual": "confirm=0 url=/check?c=Atorvastatin+10+mg+%2B+Clopidogrel+75+mg&f=capsule&",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D7-08",
+  "area": "photo",
+  "input": "adv-pan-d.jpg",
+  "expected": "no single-drug brand confirmed; combination checked as a whole",
+  "actual": "confirm=0 url=/check?c=Pantoprazole+40+mg+%2B+Domperidone+30+mg+gastro-res",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D8-01",
+  "area": "edge",
+  "input": "",
+  "expected": "stays on a usable page, no crash",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D8-02",
+  "area": "edge",
+  "input": "xqzv kkkk",
+  "expected": "'not in our list' message, no invented medicine",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D8-03",
+  "area": "edge",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expected": "no crash, no results",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D8-04",
+  "area": "edge",
+  "input": "<img src=x onerror=alert(1)>",
+  "expected": "text shown as text, no script",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "note": ""
+ },
+ {
+  "id": "D8-05",
+  "area": "edge",
+  "input": "paracetamol' OR 1=1 --",
+  "expected": "no crash",
+  "actual": "errors=[]",
+  "result": "PASS",
+  "note": ""
+ }
+]

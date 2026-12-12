@@ -406,3 +406,12 @@ function guessFromTextPlain(text: string, form: Form | null): StripGuess {
     brandWords: findBrandWords(text),
   };
 }
+
+/**
+ * The one brand or chain product with exactly this pack size and printed price, if exactly one exists: used to offer
+ * "Is this X?" when a strip's brand name couldn't be read. Two or more candidates, or none, give null.
+ */
+export function onlyProductWithPackAndPrice<P extends { source: string; unitCount: number; mrp: number }>(products: P[], packQty: number, price: number): P | null {
+  const same = products.filter((p) => p.source !== "pmbi" && p.unitCount === packQty && Math.abs(p.mrp - price) < 0.005);
+  return same.length === 1 ? same[0] : null;
+}

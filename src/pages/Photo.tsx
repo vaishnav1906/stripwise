@@ -13,7 +13,7 @@ import type { Product, ProductGroup } from "../lib/shardTypes";
 import { VIEWFINDER, type Frame, type Mode } from "../lib/ocrPreprocess";
 import { readPhoto } from "../lib/readPhoto";
 import { shards, type NameHit } from "../lib/shards";
-import { catalogVocabulary, guessFromText } from "../lib/stripText";
+import { catalogVocabulary, guessFromText, onlyProductWithPackAndPrice } from "../lib/stripText";
 import type { Form } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
 
@@ -45,9 +45,8 @@ async function findBrands(words: string[], composition: string, form: Form, pack
   if (!key || !packQty || !price) return [];
   const group = await shards.group(key).catch(() => null);
   if (!group) return [];
-  const same = group.products.filter((p) => p.source !== "pmbi" && p.unitCount === packQty && Math.abs(p.mrp - price) < 0.005);
-  if (same.length !== 1) return [];
-  const p = same[0];
+  const p = onlyProductWithPackAndPrice(group.products, packQty, price);
+  if (!p) return [];
   return [{ hit: { name: p.name, id: p.id, shard: shardOf(key), pack: p.unitSize, form: group.form, release: group.release }, product: p, group }];
 }
 

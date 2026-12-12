@@ -160,3 +160,15 @@ describe("F-14: the Check and My medicines pages are fully translatable", () => 
     }
   });
 });
+
+import { onlyProductWithPackAndPrice } from "../src/lib/stripText";
+describe("F-21: a brand is offered from the strip's pack and price only when exactly one product fits", () => {
+  const ps = [prod("Dolo 650 Tablet", 34.27, 15), prod("Calpol 650 Tablet", 34.27, 10), prod("Pacimol 650", 20, 15), prod("JA", 34.27, 15, "pmbi")];
+  it("a unique brand with that pack and price is offered (the person still confirms)", () => {
+    expect(onlyProductWithPackAndPrice(ps, 15, 34.27)?.id).toBe("Dolo 650 Tablet");
+  });
+  it("a different printed price (e.g. a newer MRP), or two candidates, offer nothing", () => {
+    expect(onlyProductWithPackAndPrice(ps, 15, 33.6)).toBeNull();
+    expect(onlyProductWithPackAndPrice([...ps, prod("Other 650", 34.27, 15)], 15, 34.27)).toBeNull();
+  });
+});

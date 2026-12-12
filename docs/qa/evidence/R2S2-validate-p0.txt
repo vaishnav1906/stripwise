@@ -1,0 +1,15 @@
+frozen sets: manifest verified
+
+BANNED VARIATIONS: detection 172/176 = 97.7% [94.3, 99.1] (0 more withheld as 'review'); controls correctly not banned 70/70 = 100.0% [94.8, 100.0]
+  MISS  S.O. 4487(E) | as notified | Metformin 500mg + Pioglitazone5mg [tablet] -> no match
+  MISS  S.O. 4487(E) | reversed order | Pioglitazone5mg + Metformin 500mg [tablet] -> no match
+  MISS  S.O. 4412(E) | as notified | Serratiopeptidase + Diclofenac Potassium + Doxycycline [tablets] -> no match
+  MISS  S.O. 4412(E) | reversed order | Doxycycline + Diclofenac Potassium + Serratiopeptidase [tablets] -> no match
+
+NOTE 2 (eye/ear/nose with antibiotic or steroid must be prescription-only): 56/56 = 100.0% [93.6, 100.0]
+
+ROUTE PAIRS (NEQ passes when the pair is never shown as the same medicine; EQ needs both still grouped together):
+  policy (eye vs eye/ear: kept separate as a precaution)   122/122 = 100.0% [96.9, 100.0]  (one or both held back: 0)
+  safety-critical                                          28/28 = 100.0% [87.9, 100.0]  (one or both held back: 0)
+  same route                                               100/100 = 100.0% [96.3, 100.0]  (one or both held back: 0)
+  labelled vs unlabelled                                   21/21 = 100.0% [84.5, 100.0]  (one or both held back: 3)
