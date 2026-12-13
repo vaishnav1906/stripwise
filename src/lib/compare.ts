@@ -6,7 +6,8 @@
 import { STORES, type StoreId } from "./pharmacyLinks";
 import type { StoreAggregate } from "./priceReports";
 import type { Product, ProductGroup } from "./shardTypes";
-import type { Release } from "./types";
+import type { Release } from "./types";import { conflictingPrices } from "./priceStatus";
+
 
 export const ESTABLISHED_MANUFACTURERS = [
   "Sun Pharma", "Cipla", "Dr. Reddy", "Mankind", "Alkem", "Lupin", "Torrent", "Zydus", "Intas", "Abbott", "GSK",
@@ -48,6 +49,9 @@ export type Alternative = {
   /** Priced under a tenth of the median unit price of the group's products (3+ priced in the same unit): shown, but
    *  never given the "best saving" badge, and flagged so the person confirms the price first */
   unusuallyCheap?: boolean;
+  /** The same name and pack is listed more than once in the source at different prices: [lowest, highest]. Shown as
+   *  a range; never wins the badge, since which figure is right is not known */
+  conflictRange?: [number, number];
 };
 
 export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
@@ -167,7 +171,10 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     const prices = group.products.filter((p) => p.unitType === unit && p.unitPrice !== null && p.unitPrice > 0).map((p) => p.unitPrice!).sort((a, b) => a - b);
     if (prices.length >= 3) medianByUnit.set(unit, prices.length % 2 ? prices[(prices.length - 1) / 2] : (prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2);
   }
+  const conflicts = conflictingPrices(group.products);
   for (const a of [...tier2, ...janAushadhi, ...chains]) {
+    const range = conflicts.get(a.product.id);
+    if (range) a.conflictRange = range;
     const m = medianByUnit.get(a.product.unitType);
     if (m !== undefined && a.product.unitPrice !== null && a.product.unitPrice < 0.1 * m) a.unusuallyCheap = true;
   }
@@ -179,7 +186,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   let bestSavingId: string | null = null;
   if (!careful && ref) {
     const best = [...tier2, ...janAushadhi, ...chains]
-      .filter((a) => a.comparable && !a.unusuallyCheap && a.savingPerUnit !== null && a.savingPerUnit > 0)
+      .filter((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)
       .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
     bestSavingId = best?.product.id ?? null;
   }

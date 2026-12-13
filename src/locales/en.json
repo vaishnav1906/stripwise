@@ -436,5 +436,11 @@
   "card.share": "Share",
   "card.equivalent": "Equivalent to put on the card",
   "card.open": "Save / Share Card for Pharmacist",
-  "search.sharedName": "Different medicines are sold under this name: check the composition on your strip before choosing."
+  "search.sharedName": "Different medicines are sold under this name: check the composition on your strip before choosing.",
+  "price.official": "Official price · current list ({month})",
+  "price.checked": "Price checked by hand · {month}",
+  "price.historical": "Historical price ({month}) · not today's shop price",
+  "price.unavailable": "No price available",
+  "price.conflict": "Listed more than once in the source at different prices ({low} to {high}): check the printed MRP.",
+  "saving.mixedDates": "(compares a {a} price with a {b} price: today's difference may be different)"
 }

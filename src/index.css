@@ -537,3 +537,9 @@ h2 svg { vertical-align: -3px; }
 .sched-chip.rx { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
 .sched-chip.ok { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 40%, var(--rule)); }
 .sched-chip.unknown { color: var(--muted); }
+
+/* price status (Round 2, Stage 3): what kind of price a figure is */
+.price-status { display: block; margin-top: 2px; }
+.price-status.ps-official, .price-status.ps-checked { color: var(--ok, #1a7f37); }
+.price-status.ps-historical { color: var(--warn, #9a6700); }
+.price-status.ps-unavailable { color: var(--muted, #666); }

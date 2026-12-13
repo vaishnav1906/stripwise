@@ -21,3 +21,8 @@ export function asOfText(): string {
   if (data.meta.sample) return "sample data";
   return new Date(`${data.meta.asOf}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
+
+/** The date of the official Jan Aushadhi list, "2026-12-09" */
+export function pmbiAsOf(): string {
+  return data.meta.asOf;
+}

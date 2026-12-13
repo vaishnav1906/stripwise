@@ -23,6 +23,8 @@ import { ReportPrice } from "./ReportPrice";
 import { ScheduleNote, saltsFromDescriptor } from "./ScheduleNote";
 import { ReviewNote } from "./BannedWarning";
 import { scheduleFor } from "../lib/schedules";
+import { priceMonth, priceStatus } from "../lib/priceStatus";
+import { pmbiAsOf } from "../lib/data";
 
 const unitWord = (p: Product) => p.unitType;
 
@@ -30,6 +32,18 @@ export function sourceLabel(p: Product): string {
   if (p.source === "pmbi") return `PMBI official list, ${asOfText()}`;
   if (p.checkedAsOf) return `Listed MRP (as of ${monthLabel(p.checkedAsOf)}, hand-checked)`;
   return LISTED_MRP_LABEL;
+}
+
+/** What kind of price this is: official and current, hand-checked, historical (not today's), or none */
+function PriceStatusChip({ p }: { p: Product }) {
+  const t = useT();
+  const st = priceStatus(p);
+  const month = monthLabel(priceMonth(p, pmbiAsOf()) ?? "");
+  return (
+    <span className={`small price-status ps-${st}`} data-testid="price-status" data-status={st}>
+      {t(`price.${st}`, { month })}
+    </span>
+  );
 }
 
 function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product | null; badge: boolean }) {
@@ -56,6 +70,11 @@ function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product 
       )}{" "}
       {t("saving.save", { amount: rupeesShort(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
       {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
+      {priceMonth(a.product, pmbiAsOf()) !== priceMonth(refProduct, pmbiAsOf()) && (
+        <span className="muted" data-testid="mixed-dates">
+          {" "}{t("saving.mixedDates", { a: monthLabel(priceMonth(refProduct, pmbiAsOf()) ?? ""), b: monthLabel(priceMonth(a.product, pmbiAsOf()) ?? "") })}
+        </span>
+      )}
       {a.unusuallyCheap && <span className="muted" data-testid="unusual-price"> · {t("saving.unusual")}</span>}
     </p>
   );
@@ -104,6 +123,12 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
         )}
         {p.mrp > 0 && <span className="small muted pack">{t("tiers.for", { price: rupees(p.mrp), pack: p.unitSize })}</span>}
         <span className="source">{sourceLabel(p)}</span>
+        <PriceStatusChip p={p} />
+        {a.conflictRange && (
+          <span className="small warn-text" data-testid="price-conflict">
+            {t("price.conflict", { low: rupees(a.conflictRange[0]), high: rupees(a.conflictRange[1]) })}
+          </span>
+        )}
       </div>
     </li>
   );

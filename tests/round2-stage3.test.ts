@@ -66,3 +66,36 @@ describe("S3-2: typo search reads one small index and only the files it needs", 
     expect(fetched.every((p) => p.includes("typo-"))).toBe(true);
   });
 });
+
+import { compareGroup } from "../src/lib/compare";
+import { priceMonth, priceStatus } from "../src/lib/priceStatus";
+import type { Product, ProductGroup } from "../src/lib/shardTypes";
+const prod = (id: string, mrp: number, extra: Partial<Product> = {}): Product => ({ id, source: "brand", name: id, manufacturer: "x", unitSize: "strip of 10 tablets", unitCount: 10, unitType: "tablet", mrp, unitPrice: mrp / 10, ...extra });
+const grp = (products: Product[]): ProductGroup => ({ key: "k", descriptor: "x=1 mg | tablet | immediate", form: "tablet", release: "immediate", nti: false, products });
+
+describe("S3-3: every price says what kind of price it is", () => {
+  it("official (Jan Aushadhi list), checked by hand, historical (2022 catalogue), or unavailable", () => {
+    expect(priceStatus(prod("J", 10, { source: "pmbi" }))).toBe("official");
+    expect(priceStatus(prod("H", 30, { checkedAsOf: "2026-12" }))).toBe("checked");
+    expect(priceStatus(prod("B", 30))).toBe("historical");
+    expect(priceStatus(prod("Z", 0, { source: "pmbi" }))).toBe("unavailable");
+    expect(priceMonth(prod("B", 30), "2026-12-09")).toBe("2022-11");
+    expect(priceMonth(prod("J", 10, { source: "pmbi" }), "2026-12-09")).toBe("2026-12");
+    expect(priceMonth(prod("Z", 0), "2026-12-09")).toBeNull();
+  });
+});
+
+describe("S3-4: the same product listed twice at different prices", () => {
+  it("both rows stay, each carries the price range, and neither wins the best-saving badge", () => {
+    const c = compareGroup(grp([prod("REF", 200), prod("dup-a", 50, { name: "Same 10 Tablet" }), prod("dup-b", 80, { name: "Same 10 Tablet" }), prod("other", 120)]), "REF");
+    const a = c.tier2.find((x) => x.product.id === "dup-a")!;
+    expect(a.conflictRange).toEqual([50, 80]);
+    expect(c.tier2.find((x) => x.product.id === "dup-b")!.conflictRange).toEqual([50, 80]);
+    expect(c.tier2.find((x) => x.product.id === "other")!.conflictRange).toBeUndefined();
+    expect(c.bestSavingId).toBe("other");
+  });
+  it("a different pack of the same name is not a conflict", () => {
+    const c = compareGroup(grp([prod("REF", 200), prod("p10", 50, { name: "Same" }), prod("p15", 75, { name: "Same", unitSize: "strip of 15 tablets", unitCount: 15, unitPrice: 5 })]), "REF");
+    expect(c.tier2.every((x) => !x.conflictRange)).toBe(true);
+  });
+});
