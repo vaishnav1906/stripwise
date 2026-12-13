@@ -153,7 +153,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
   return (
-    <section className="stack tiers" aria-label="Same medicine, compared" data-testid="tiers">
+    <section className="stack tiers" aria-label={t("tiers.ariaCompared")} data-testid="tiers">
       {c.caution.text && (
         <div className="callout warn caution-banner" role="alert" data-testid="caution-banner">
           <AlertTriangle size={22} aria-hidden="true" />
@@ -200,11 +200,11 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
                 <span className="store-name">{s.store === "local" ? t("tiers.local") : s.name}</span>
                 <span className="store-price">
                   {s.price.kind === "mrp" && <>{rupees(s.price.value)} <span className="muted small">· {s.price.asOf}</span></>}
-                  {s.price.kind === "cached" && <>{rupees(s.price.value)} <span className="muted small">(seen {s.price.ageDays} days ago)</span></>}
+                  {s.price.kind === "cached" && <>{rupees(s.price.value)} <span className="muted small">{t("tiers.seenAgo", { days: s.price.ageDays })}</span></>}
                   {s.price.kind === "community" && (
                     <>
-                      {rupeesShort(s.price.unitPrice)} per {unitWord(c.tier1!.product)}{" "}
-                      <span className="muted small">(your reports: {s.price.count}, last 30 days)</span>
+                      {t("tiers.perUnit", { price: rupeesShort(s.price.unitPrice), unit: t.lang === "en" ? unitWord(c.tier1!.product) : unitName(t.lang, unitWord(c.tier1!.product)) })}{" "}
+                      <span className="muted small">{t("tiers.yourReports", { count: s.price.count })}</span>
                     </>
                   )}
                   {s.price.kind === "unknown" && s.url && <span className="muted small">{t("tiers.noPrice")}</span>}
@@ -236,7 +236,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         <div className="row between">
           <h2 className="tier-title"><span className="tier-num">2</span> {ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
             <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-2">{t("kinds.k2.title")}</Link></h2>
-          <div className="segmented" role="group" aria-label="Which brands">
+          <div className="segmented" role="group" aria-label={t("tiers.ariaWhichBrands")}>
             <button type="button" aria-pressed={!establishedOnly} onClick={() => setEstablishedOnly(false)} data-testid="filter-all">{t("tiers.all")}</button>
             <button type="button" aria-pressed={establishedOnly} onClick={() => setEstablishedOnly(true)} data-testid="filter-established">{t("tiers.established")}</button>
           </div>

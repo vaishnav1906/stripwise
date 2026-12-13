@@ -1,36 +1,43 @@
+import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
-import { BRANDS_CREDIT, LISTED_MRP_LABEL, PMBI_CREDIT } from "../lib/sources";
+import { useT } from "../lib/i18n";
+import { BRANDS_CREDIT, PMBI_CREDIT, monthLabel } from "../lib/sources";
 import { useTitle } from "../lib/useTitle";
 
+/** Puts elements into a translated sentence at its {name} placeholders. */
+function fill(text: string, parts: Record<string, ReactNode>): ReactNode {
+  return text.split(/\{(\w+)\}/).map((s, i) => (i % 2 ? <Fragment key={i}>{s in parts ? parts[s] : `{${s}}`}</Fragment> : s));
+}
+
 export default function Coverage() {
-  useTitle("What's covered");
+  const t = useT();
+  useTitle(t("nav.coverage"));
   const total = data.catalog.length;
   const priced = data.catalog.filter((m) => m.mrp > 0).length;
 
   return (
     <div className="stack">
-      <h1>What's covered</h1>
+      <h1>{t("nav.coverage")}</h1>
       <div className="callout warn">
         <span>
-          StripWise covers the <strong>official Jan Aushadhi range</strong>, not every medicine sold in India. Most brands aren't in it, and no single open
-          list of every brand and price exists. For anything missing, use <Link to="/check">Check my strip</Link> or the live lookup.
+          {fill(t("coverage.callout"), { range: <strong>{t("coverage.range")}</strong>, check: <Link to="/check">{t("nav.check")}</Link> })}
         </span>
       </div>
 
       <section className="grid two">
-        <div className="stat"><div className="big" data-testid="cov-total">{total.toLocaleString("en-IN")}</div>official medicines</div>
-        <div className="stat"><div className="big" data-testid="cov-priced">{priced.toLocaleString("en-IN")}</div>with a price today</div>
-        <div className="stat"><div className="big">{data.groups.length}</div>groups</div>
-        <div className="stat"><div className="big" style={{ fontSize: "1.2rem" }}>{asOfText()}</div>list downloaded</div>
+        <div className="stat"><div className="big" data-testid="cov-total">{total.toLocaleString("en-IN")}</div>{t("coverage.statTotal")}</div>
+        <div className="stat"><div className="big" data-testid="cov-priced">{priced.toLocaleString("en-IN")}</div>{t("coverage.statPriced")}</div>
+        <div className="stat"><div className="big">{data.groups.length}</div>{t("coverage.statGroups")}</div>
+        <div className="stat"><div className="big" style={{ fontSize: "1.2rem" }}>{asOfText()}</div>{t("coverage.statDownloaded")}</div>
       </section>
 
       <section className="card">
-        <h2>By group</h2>
+        <h2>{t("coverage.byGroup")}</h2>
         <div className="table-scroll">
           <table data-testid="coverage-table">
             <thead>
-              <tr><th scope="col">Group</th><th scope="col" className="num">Medicines</th><th scope="col" className="num">With a price</th><th scope="col">Forms</th></tr>
+              <tr><th scope="col">{t("coverage.colGroup")}</th><th scope="col" className="num">{t("coverage.colMedicines")}</th><th scope="col" className="num">{t("coverage.colPriced")}</th><th scope="col">{t("coverage.colForms")}</th></tr>
             </thead>
             <tbody>
               {data.groups.map((g) => (
@@ -45,26 +52,37 @@ export default function Coverage() {
           </table>
         </div>
         <p className="small muted" style={{ marginBottom: 0 }}>
-          “Without a price” means the official list says the price is still being processed. Groups are the official Jan Aushadhi groups.
+          {t("coverage.noPriceNote")}
         </p>
       </section>
 
       <section className="card" id="sources" data-testid="sources">
-        <h2>Sources and licences</h2>
+        <h2>{t("coverage.sourcesTitle")}</h2>
         <ul>
           <li>
-            <strong>Official generics and prices:</strong>{" "}
-            <a href={PMBI_CREDIT.url} target="_blank" rel="noopener noreferrer">{PMBI_CREDIT.name}</a>, {PMBI_CREDIT.author}, as of {asOfText()}.
+            <strong>{t("coverage.pmbiLabel")}</strong>{" "}
+            {fill(t("coverage.pmbiSource", { author: PMBI_CREDIT.author, date: asOfText() }), {
+              name: <a href={PMBI_CREDIT.url} target="_blank" rel="noopener noreferrer">{PMBI_CREDIT.name}</a>,
+            })}
           </li>
           <li>
-            <strong>Brands and manufacturers:</strong>{" "}
-            <a href={BRANDS_CREDIT.url} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.name}</a> by {BRANDS_CREDIT.author},{" "}
-            <a href={BRANDS_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.licence}</a>. Prices shown from it are the{" "}
-            {LISTED_MRP_LABEL}. {BRANDS_CREDIT.changes} The derived data is shared under {BRANDS_CREDIT.licence}.
+            <strong>{t("coverage.brandsLabel")}</strong>{" "}
+            {fill(
+              t("coverage.brandsSource", {
+                author: BRANDS_CREDIT.author,
+                label: t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf) }),
+                changes: t("source.changes"),
+                licenceName: BRANDS_CREDIT.licence,
+              }),
+              {
+                name: <a href={BRANDS_CREDIT.url} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.name}</a>,
+                licence: <a href={BRANDS_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{BRANDS_CREDIT.licence}</a>,
+              },
+            )}
           </li>
         </ul>
         <p className="small muted" style={{ marginBottom: 0 }}>
-          StripWise is independent and not affiliated with any of these sources or with any pharmacy.
+          {t("coverage.independent")}
         </p>
       </section>
     </div>

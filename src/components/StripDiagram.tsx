@@ -23,8 +23,8 @@ export function StripDiagram() {
       <div className={`flip ${back ? "back" : ""}`} data-testid="strip" data-side={back ? "back" : "front"}>
         <div className="flip-inner">
           <div className="flip-face front" aria-hidden={back}>
-            <button className="face" type="button" onClick={() => setBack(true)} tabIndex={back ? -1 : 0} aria-label="Show the back of the strip">
-              <svg viewBox="0 0 320 140" role="img" aria-label="Front of a medicine strip: brand name and composition">
+            <button className="face" type="button" onClick={() => setBack(true)} tabIndex={back ? -1 : 0} aria-label={t("strip.showBackLabel")}>
+              <svg viewBox="0 0 320 140" role="img" aria-label={t("strip.frontLabel")}>
                 <rect x="2" y="2" width="316" height="136" rx="12" fill="#f5f7f6" stroke="#93a8a4" strokeWidth="2" />
                 <rect x="2" y="2" width="316" height="42" rx="12" fill="#0f766e" />
                 <text x="16" y="29" fill="#fff" fontSize="18" fontWeight="800">BRANDNAME 500</text>
@@ -36,8 +36,8 @@ export function StripDiagram() {
             </button>
           </div>
           <div className="flip-face back" aria-hidden={!back}>
-            <button className="face" type="button" onClick={() => setBack(false)} tabIndex={back ? 0 : -1} aria-label="Show the front of the strip">
-              <svg viewBox="0 0 320 140" role="img" aria-label="Back of a medicine strip: batch, dates, price and maker">
+            <button className="face" type="button" onClick={() => setBack(false)} tabIndex={back ? 0 : -1} aria-label={t("strip.showFrontLabel")}>
+              <svg viewBox="0 0 320 140" role="img" aria-label={t("strip.backLabel")}>
                 <rect x="2" y="2" width="316" height="136" rx="12" fill="#e9eeed" stroke="#93a8a4" strokeWidth="2" />
                 <text x="16" y="28" fill="#1c2b29" fontSize="11" fontWeight="700">Batch No.: AB1234</text>
                 <text x="16" y="45" fill="#1c2b29" fontSize="11">Mfg.: 08/2026   Exp.: 07/2028</text>

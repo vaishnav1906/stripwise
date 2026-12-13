@@ -1,6 +1,7 @@
 import { Printer } from "lucide-react";
 import { Link } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
+import { useT } from "../lib/i18n";
 import { describeComposition } from "../lib/normalise";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { shards } from "../lib/shards";
@@ -8,11 +9,13 @@ import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
 
-type Row = { id: string; composition: string; form: string; release: string; note: string };
+type Note = { kind: "official"; name: string; code: string } | { kind: "brand"; name: string; maker?: string };
+type Row = { id: string; composition: string; form: string; release: string; note: Note };
 
 /** A clean page to show a pharmacist: composition first (how generics are asked for), not brand names. */
 export default function Print() {
-  useTitle("Show my pharmacist");
+  const t = useT();
+  useTitle(t("list.showPharmacist"));
   const list = useMyList();
   const ids = list.map((i) => i.id).join(",");
   const state = useAsync(async (): Promise<Row[]> => {
@@ -20,7 +23,7 @@ export default function Print() {
       list.map(async (i): Promise<Row | null> => {
         const m = data.byId.get(i.id);
         if (m) {
-          return { id: m.id, composition: describeComposition(m.parsed), form: m.parsed.form, release: m.parsed.release, note: `Official generic name: ${m.name} · Jan Aushadhi code ${m.drugCode}` };
+          return { id: m.id, composition: describeComposition(m.parsed), form: m.parsed.form, release: m.parsed.release, note: { kind: "official", name: m.name, code: String(m.drugCode) } };
         }
         if (!i.shard) return null;
         const found = await shards.product(i.id, i.shard).catch(() => null);
@@ -30,45 +33,50 @@ export default function Print() {
           composition: ingredientsFromDescriptor(found.group.descriptor).join(" + "),
           form: found.group.form,
           release: found.group.release,
-          note: `Brand now taken: ${found.product.name}${found.product.manufacturer ? ` (${found.product.manufacturer})` : ""}`,
+          note: { kind: "brand", name: found.product.name, maker: found.product.manufacturer || undefined },
         };
       }),
     );
     return rows.filter((r): r is Row => r !== null);
   }, [ids]);
   const rows = state.data ?? [];
+  const noteText = (n: Note) =>
+    n.kind === "official"
+      ? t("print.officialName", { name: n.name, code: n.code })
+      : n.maker
+        ? t("print.brandNowMaker", { name: n.name, maker: n.maker })
+        : t("print.brandNow", { name: n.name });
 
   return (
     <div className="stack">
       <div className="row between no-print">
-        <h1 style={{ margin: 0 }}>Show my pharmacist</h1>
+        <h1 style={{ margin: 0 }}>{t("list.showPharmacist")}</h1>
         <div className="row">
-          <Link className="btn secondary" to="/list">← My list</Link>
-          <button className="btn" type="button" onClick={() => window.print()}><Printer size={18} aria-hidden="true" /> Print</button>
+          <Link className="btn secondary" to="/list">← {t("print.myList")}</Link>
+          <button className="btn" type="button" onClick={() => window.print()}><Printer size={18} aria-hidden="true" /> {t("print.print")}</button>
         </div>
       </div>
 
       <section className="card" data-testid="pharmacist-sheet">
-        <h2>I'd like to ask about these medicines, by composition</h2>
+        <h2>{t("print.heading")}</h2>
         {state.loading && rows.length === 0 ? (
-          <p className="muted" role="status">Loading…</p>
+          <p className="muted" role="status">{t("common.loading")}</p>
         ) : rows.length === 0 ? (
-          <p className="muted">Your list is empty. Add medicines first.</p>
+          <p className="muted">{t("print.empty")}</p>
         ) : (
           <ol>
             {rows.map((r) => (
               <li key={r.id} style={{ marginBottom: 10 }}>
                 <strong>{r.composition}</strong> {r.form}
-                {r.release !== "immediate" && `, ${r.release} release`}
+                {r.release !== "immediate" && `, ${t("print.release", { release: r.release })}`}
                 <br />
-                <span className="small muted">{r.note}</span>
+                <span className="small muted">{noteText(r.note)}</span>
               </li>
             ))}
           </ol>
         )}
         <p className="small muted" style={{ marginBottom: 0 }}>
-          Printed from StripWise, with the Jan Aushadhi list as of {asOfText()}. Information only: please confirm each medicine with the
-          pharmacist or your doctor before any change.
+          {t("print.footer", { date: asOfText() })}
         </p>
       </section>
     </div>

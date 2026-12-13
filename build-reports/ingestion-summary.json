@@ -34,8 +34,8 @@
       "sourceName": "A-Z Medicine Dataset of India",
       "rows": 253973,
       "duplicates": 285,
-      "accepted": 172015,
-      "quarantined": 81673,
+      "accepted": 172011,
+      "quarantined": 81677,
       "byReason": {
         "UNVERIFIED_COMBINATION": 55878,
         "MISSING_STRENGTH": 22505,
@@ -48,18 +48,19 @@
         "AMBIGUOUS_RELEASE": 739,
         "NAME_SUGGESTS_COMBINATION": 356,
         "AMBIGUOUS_SALT": 12,
-        "SOLVENT_ONLY": 7
+        "SOLVENT_ONLY": 7,
+        "NAME_COMPOSITION_CONFLICT": 4
       },
       "packParsed": 252387,
       "packParseRate": 99.38
     }
   },
   "totalRows": 256449,
-  "acceptedSkus": 174029,
-  "quarantinedRows": 82135,
+  "acceptedSkus": 174025,
+  "quarantinedRows": 82139,
   "duplicateRows": 285,
-  "canonicalGroups": 9563,
-  "groupsWithAlternatives": 5254,
+  "canonicalGroups": 9562,
+  "groupsWithAlternatives": 5252,
   "ceilings": null,
   "kendras": {
     "loaded": 21963,

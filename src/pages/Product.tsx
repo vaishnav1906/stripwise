@@ -20,12 +20,12 @@ export default function ProductPage() {
   const t = useT();
   const state = useAsync(() => shards.product(id, shard), [id, shard]);
   const found = state.data;
-  useTitle(found ? found.product.name : state.loading ? "Loading…" : "Medicine not found");
+  useTitle(found ? found.product.name : state.loading ? t("common.loading") : t("product.notFoundTitle"));
   const list = useMyList();
 
   if (state.loading && !found) {
     return (
-      <div className="skeleton-page" role="status" aria-label="Loading" data-testid="loading">
+      <div className="skeleton-page" role="status" aria-label={t("common.loadingLabel")} data-testid="loading">
         <div className="skeleton title" />
         <div className="skeleton short" />
         <div className="skeleton block" />
@@ -37,7 +37,7 @@ export default function ProductPage() {
   if (state.error) {
     return (
       <div className="callout warn" role="alert">
-        <span>Couldn't load this medicine{navigator.onLine ? "" : " (you seem to be offline)"}. Please try again.</span>
+        <span>{navigator.onLine ? t("product.loadError") : t("product.loadErrorOffline")}</span>
       </div>
     );
   }
@@ -60,7 +60,7 @@ export default function ProductPage() {
           <div className="meta">
             <FormBadge form={group.form} release={group.release} />
             {product.manufacturer && <span>{product.manufacturer}</span>}
-            {product.source === "chain" && <span className="chip brand">{product.chain} generic</span>}
+            {product.source === "chain" && <span className="chip brand">{t("tiers.chainGeneric", { chain: product.chain ?? "" })}</span>}
           </div>
           <p className="small" style={{ margin: "10px 0 0" }}>{ingredientsFromDescriptor(group.descriptor).join(" + ")}</p>
         </div>
@@ -90,12 +90,12 @@ export default function ProductPage() {
       <div className="row">
         {inList ? (
           <>
-            <span className="chip brand"><Check size={14} aria-hidden="true" /> In My medicines</span>
-            <Link className="btn secondary small" to="/list">View my list</Link>
+            <span className="chip brand"><Check size={14} aria-hidden="true" /> {t("med.inList")}</span>
+            <Link className="btn secondary small" to="/list">{t("med.viewList")}</Link>
           </>
         ) : (
           <button className="btn secondary small" type="button" onClick={() => addToList(product.id, shard)} data-testid="add-to-list">
-            <ListPlus size={16} aria-hidden="true" /> Add to My medicines
+            <ListPlus size={16} aria-hidden="true" /> {t("check.add")}
           </button>
         )}
       </div>

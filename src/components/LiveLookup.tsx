@@ -1,14 +1,16 @@
 import { Check, Loader2, Minus, Radar, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useT } from "../lib/i18n";
 import { streamLookup, type LookupEvent, type LookupMatch, type StepState } from "../lib/lookupClient";
 import { LiveResults } from "./LiveResults";
 
 type Step = { id: string; label: string; state: StepState; detail?: string };
 type Phase =
-  | { kind: "idle"; note?: string }
+  | { kind: "idle"; noteKey?: string }
   | { kind: "running"; steps: Step[] }
   | { kind: "ok"; steps: Step[]; matches: LookupMatch[]; source: string; at: string }
-  | { kind: "sorry"; steps: Step[]; message: string; status: string };
+  // messageKey: a message of our own (translated); message: the lookup service's own words
+  | { kind: "sorry"; steps: Step[]; message: string; messageKey?: string; status: string };
 
 const MAX_WAIT_MS = 50_000;
 
@@ -18,13 +20,15 @@ function withStep(steps: Step[], e: Extract<LookupEvent, { type: "step" }>): Ste
 }
 
 function StepIcon({ state }: { state: StepState }) {
-  if (state === "running") return <Loader2 size={18} className="spin" aria-label="working" />;
-  if (state === "done") return <Check size={18} color="var(--ok)" aria-label="done" />;
-  if (state === "failed") return <X size={18} color="var(--danger)" aria-label="stopped" />;
-  return <Minus size={18} aria-label="skipped" />;
+  const t = useT();
+  if (state === "running") return <Loader2 size={18} className="spin" aria-label={t("live.stepRunning")} />;
+  if (state === "done") return <Check size={18} color="var(--ok)" aria-label={t("live.stepDone")} />;
+  if (state === "failed") return <X size={18} color="var(--danger)" aria-label={t("live.stepFailed")} />;
+  return <Minus size={18} aria-label={t("live.stepSkipped")} />;
 }
 
 export function LiveLookup({ query }: { query: string }) {
+  const t = useT();
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [seconds, setSeconds] = useState(0);
   const abort = useRef<AbortController | null>(null);
@@ -65,18 +69,18 @@ export function LiveLookup({ query }: { query: string }) {
           return;
         }
       }
-      setPhase({ kind: "sorry", steps, status: "error", message: "The lookup ended without an answer." });
+      setPhase({ kind: "sorry", steps, status: "error", message: "The lookup ended without an answer.", messageKey: "live.errNoAnswer" });
     } catch (err) {
       if (controller.signal.aborted && !(controller.signal.reason instanceof DOMException && controller.signal.reason.name === "TimeoutError")) {
-        setPhase({ kind: "idle", note: "Cancelled." });
+        setPhase({ kind: "idle", noteKey: "live.cancelled" });
       } else {
         const tooLong = controller.signal.aborted;
-        setPhase({
-          kind: "sorry",
-          steps,
-          status: "error",
-          message: tooLong ? "That took too long, so I stopped." : err instanceof Error && /fetch|network/i.test(err.message) ? "I couldn't reach the lookup service." : "Something went wrong while looking it up.",
-        });
+        const [message, messageKey] = tooLong
+          ? ["That took too long, so I stopped.", "live.errTooLong"]
+          : err instanceof Error && /fetch|network/i.test(err.message)
+            ? ["I couldn't reach the lookup service.", "live.errNetwork"]
+            : ["Something went wrong while looking it up.", "live.errOther"];
+        setPhase({ kind: "sorry", steps, status: "error", message, messageKey });
       }
     } finally {
       window.clearTimeout(timeout);
@@ -86,31 +90,28 @@ export function LiveLookup({ query }: { query: string }) {
   return (
     <section className="card" aria-labelledby="live-title" data-testid="live-lookup">
       <h2 id="live-title" className="row" style={{ gap: 8 }}>
-        <Radar size={22} aria-hidden="true" /> Look it up live <span className="chip">beta</span>
+        <Radar size={22} aria-hidden="true" /> {t("live.title")} <span className="chip">{t("live.beta")}</span>
       </h2>
 
       {phase.kind === "idle" && (
         <>
-          <p className="muted small">
-            We'll open a pharmacy's public page in a private browser and read this brand's composition and price. It takes a few
-            seconds. Only the name you typed is sent. We obey the site's rules, and if a site says no, we stop.
-          </p>
+          <p className="muted small">{t("live.intro")}</p>
           <button className="btn" type="button" onClick={() => void start()} data-testid="live-start">
-            Look up “{query}” live
+            {t("live.start", { query })}
           </button>
-          {phase.note && <span className="small muted" style={{ marginLeft: 10 }}>{phase.note}</span>}
+          {phase.noteKey && <span className="small muted" style={{ marginLeft: 10 }}>{t(phase.noteKey)}</span>}
         </>
       )}
 
       {phase.kind === "running" && (
         <div role="status" aria-live="polite" data-testid="live-running">
           <p style={{ marginBottom: 4 }}>
-            <strong>Looking up “{query}”…</strong>
+            <strong>{t("live.looking", { query })}</strong>
           </p>
           <ul className="progress">
             {phase.steps.length === 0 && (
               <li>
-                <Loader2 size={18} className="spin" aria-hidden="true" /> Starting
+                <Loader2 size={18} className="spin" aria-hidden="true" /> {t("live.starting")}
               </li>
             )}
             {phase.steps.map((s) => (
@@ -125,9 +126,9 @@ export function LiveLookup({ query }: { query: string }) {
           </ul>
           <div className="skeleton" aria-hidden="true" />
           <div className="row between" style={{ marginTop: 12 }}>
-            <span className="small muted">{seconds}s · usually under 15 seconds</span>
+            <span className="small muted">{t("live.seconds", { seconds })}</span>
             <button className="btn secondary small" type="button" onClick={() => abort.current?.abort()} data-testid="live-cancel">
-              Cancel
+              {t("live.cancel")}
             </button>
           </div>
         </div>
@@ -137,7 +138,7 @@ export function LiveLookup({ query }: { query: string }) {
         <>
           <LiveResults matches={phase.matches} source={phase.source} at={phase.at} />
           <p className="small muted" style={{ marginTop: 12 }}>
-            Doesn't look right? <button className="btn secondary small" type="button" onClick={() => void start()}>Look again</button>
+            {t("live.wrong")} <button className="btn secondary small" type="button" onClick={() => void start()}>{t("live.again")}</button>
           </p>
         </>
       )}
@@ -146,13 +147,12 @@ export function LiveLookup({ query }: { query: string }) {
         <div role="alert" data-testid="live-sorry">
           <div className="callout warn">
             <span>
-              <strong>Sorry, I couldn't find “{query}” live.</strong> {phase.message} Try one of the other ways to check: the Google
-              searches or the copy-and-paste question on this page, or your strip.
+              <strong>{t("live.sorryTitle", { query })}</strong> {phase.messageKey ? t(phase.messageKey) : phase.message} {t("live.sorryText")}
             </span>
           </div>
           <div className="row" style={{ marginTop: 12 }}>
             <button className="btn secondary small" type="button" onClick={() => void start()} disabled={phase.status === "busy"}>
-              Try again
+              {t("search.retry")}
             </button>
           </div>
         </div>
