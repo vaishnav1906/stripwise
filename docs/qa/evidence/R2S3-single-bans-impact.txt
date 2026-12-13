@@ -1,0 +1,70 @@
+   2 banned  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=150 mg | tablet | immediate | Nimulex 150mg Tablet; Nmd 150mg Tablet
+  40 banned  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=200 mg | tablet | immediate | Ostonim 200mg Tablet; Twinease 200mg Tablet
+   1 banned  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=200 mg; racemethionine=100 mg | tablet | immediate | Nam Safe 200 mg/100 mg Tablet
+   1 banned  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=500 mg; paracetamol=250 mg | tablet | immediate | Nano 500 mg/250 mg Tablet
+   6 banned  Astemizole | astemizole=10 mg | tablet | immediate | Astelong 10mg Tablet; Astem 10mg Tablet
+  27 banned  Cisapride and its formulations for human use. | cisapride=10 mg | tablet | immediate | Pride 10mg Tablet; Cisarose 10mg Tablet
+   4 banned  Cisapride and its formulations for human use. | cisapride=10 mg; methylpolysiloxane=125 mg | tablet | immediate | Ezamps 10mg/125mg Tablet; Cisa MPS 10mg/125mg Tablet
+   9 banned  Cisapride and its formulations for human use. | cisapride=10 mg; simethicone=125 mg | tablet | immediate | Cisapid Mps 125mg/10mg Tablet; Cisacone 125mg/10mg Tablet
+   1 banned  Cisapride and its formulations for human use. | cisapride=125 mg; methylpolysiloxane=10 mg | tablet | immediate | Syspride Mps 125mg/10mg Tablet
+   1 banned  Cisapride and its formulations for human use. | cisapride=125 mg; simethicone=10 mg | tablet | immediate | Cisade Mps 10 mg/125 mg Tablet
+   4 banned  Cisapride and its formulations for human use. | cisapride=20 mg | tablet | immediate | Gastropen 20mg Tablet; Ciza 20mg Tablet
+   3 banned  Cisapride and its formulations for human use. | cisapride=5 mg | tablet | immediate | Peristil 5mg Tablet; Ceaseall 5mg Tablet
+   1 banned  Fenfluramine | fenfluramine=20 mg | tablet | immediate | Ponderax 20mg Tablet
+   4 banned  Gatifloxacin formulation for systemic use in human by any ro | ambroxol=60 mg; gatifloxacin=400 mg | tablet | immediate | Lyflox A 60mg/400mg Tablet; Amgat 60 mg/400 mg Tablet
+   3 banned  Gatifloxacin formulation for systemic use in human by any ro | ambroxol=75 mg; gatifloxacin=400 mg | tablet | immediate | Floxigat M 75 mg/400 mg Tablet; Ecogat A 75 mg/400 mg Tablet
+   2 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=0.3 % w/v | infusion | immediate | Gatisafe Infusion; Gatilox DF Infusion
+   1 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=200 mg | infusion | immediate | Gatidex 200mg Infusion
+  72 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=200 mg | tablet | immediate | Tag 200mg Tablet; Gizat 200mg Tablet
+  15 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=200 mg; ornidazole=500 mg | tablet | immediate | Gto 200 mg/500 mg Tablet; Revigat OZ 200 mg/500 mg Tablet
+   1 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=250 mg | tablet | immediate | Apogat 250mg Tablet
+   1 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=320 mg | tablet | immediate | Gamidian 320mg Tablet
+   5 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=400 mg | infusion | immediate | Victobax 400mg Infusion; Zyquin 400mg Infusion
+ 164 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=400 mg | tablet | immediate | Abgate 400mg Tablet; Gatitru 400mg Tablet
+   1 banned  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=500 mg; ornidazole=200 mg | tablet | immediate | Intragat O 500mg/200mg Tablet
+   9 banned  Rimonabant. | rimonabant=20 mg | tablet | immediate | Rimobest 20mg Tablet; Rimoslim 20mg Tablet
+   3 banned  Rofecoxib and its formulations | paracetamol=500 mg; rofecoxib=25 mg | tablet | immediate | Rofinol P 25mg/500mg Tablet; Rofiz Plus 25mg/500mg Tablet
+   2 banned  Rofecoxib and its formulations | rofecoxib=1 % | gel | immediate | Ozex 1% Gel; Rofica 1% Gel
+   1 banned  Rofecoxib and its formulations | rofecoxib=10 mg | tablet | immediate | Oslol 10mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=100 mg | tablet | immediate | Flexib 100mg Tablet
+   2 banned  Rofecoxib and its formulations | rofecoxib=12.5 mg | injection | immediate | Roff 12.5mg Injection; Zyrof 12.5mg Injection
+   1 banned  Rofecoxib and its formulations | rofecoxib=12.5 mg | tablet | dissolving | Orthorof 12.5mg Tablet MD
+  25 banned  Rofecoxib and its formulations | rofecoxib=12.5 mg | tablet | immediate | Rofica 12.5mg Tablet; Rofegesic 12.5mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=20 mg | tablet | immediate | Oslol 20mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=25 mg | capsule | immediate | Semiroff 25mg Capsule
+   3 banned  Rofecoxib and its formulations | rofecoxib=25 mg | injection | immediate | Roff 25mg Injection; Rofejet 25mg Injection
+   3 banned  Rofecoxib and its formulations | rofecoxib=25 mg | tablet | dissolving | Rofegee 25mg Tablet MD; Orthorof 25mg Tablet MD
+  35 banned  Rofecoxib and its formulations | rofecoxib=25 mg | tablet | immediate | Vegadol 25mg Tablet; Certane Forte 25mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=400 mg | tablet | immediate | Reducin A 400mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=50 mg | tablet | dispersible | Dolib 50mg Tablet DT
+   1 banned  Rofecoxib and its formulations | rofecoxib=50 mg | tablet | dissolving | Dolib 50mg Tablet MD
+  25 banned  Rofecoxib and its formulations | rofecoxib=50 mg | tablet | immediate | Ninja 50mg Tablet; Acrobat 50mg Tablet
+   1 banned  Rofecoxib and its formulations | rofecoxib=500 mg | tablet | immediate | Rofiz 500mg Tablet
+   1 banned  Rosiglitazone | gliclazide=2 mg; rosiglitazone=80 mg | tablet | immediate | Rosinorm G 2mg/80mg Tablet
+   1 banned  Rosiglitazone | metformin=1000 mg; rosiglitazone=2 mg | tablet | immediate | Enselin MF Forte 2mg/1000mg Tablet
+   4 banned  Rosiglitazone | metformin=500 mg; rosiglitazone=2 mg | tablet | immediate | Mintide G2 2 mg/500 mg Tablet; Enselin MF 2mg/500mg Tablet
+   3 banned  Rosiglitazone | metformin=500 mg; rosiglitazone=4 mg | tablet | immediate | Mintide G4 4 mg/500 mg Tablet; Enselin MF 4mg/500mg Tablet
+   1 banned  Rosiglitazone | rosiglitazone=1 mg | tablet | immediate | Rositus 1mg Tablet
+   5 banned  Rosiglitazone | rosiglitazone=2 mg | tablet | immediate | Enselin 2mg Tablet; Reglit 2mg Tablet
+   4 banned  Rosiglitazone | rosiglitazone=4 mg | tablet | immediate | Enselin 4mg Tablet; Rosinorm 4mg Tablet
+   3 banned  Rosiglitazone | rosiglitazone=8 mg | tablet | immediate | Senzia 8mg Tablet; Enselin 8mg Tablet
+   2 banned  Tegaserod and its formulations | tegaserod=2 mg | tablet | immediate | Ibsinorm 2mg Tablet; Tegibs 2mg Tablet
+   6 banned  Tegaserod and its formulations | tegaserod=6 mg | tablet | immediate | Tegod 6mg Tablet; Tegaser 6mg Tablet
+   1 banned  Terfinadine | terfenadine=120 mg | tablet | immediate | Tedin 120mg Tablet
+   4 banned  Terfinadine | terfenadine=60 mg | tablet | immediate | Tefdin 60mg Tablet; Tedin 60mg Tablet
+   3 banned  Valdecoxib and its formulations | paracetamol=500 mg; valdecoxib=10 mg | tablet | immediate | Valcox Plus 10mg/500mg Tablet; Valoflam P 10 mg/500 mg Tablet
+   3 banned  Valdecoxib and its formulations | paracetamol=500 mg; valdecoxib=20 mg | tablet | immediate | Vacox Plus 20 mg/500 mg Tablet; Valk Plus 20mg/500mg Tablet
+   1 banned  Valdecoxib and its formulations | serratiopeptidase=15 mg; valdecoxib=20 mg | tablet | immediate | Valosol 20 mg/15 mg Tablet
+   1 banned  Valdecoxib and its formulations | tizanidine=2 mg; valdecoxib=10 mg | tablet | immediate | Valoflam TZ 10 mg/2 mg Tablet
+   1 banned  Valdecoxib and its formulations | tizanidine=2 mg; valdecoxib=10 mg | tablet | sustained | Coxval MR 10mg/2mg Tablet
+   2 banned  Valdecoxib and its formulations | tizanidine=2 mg; valdecoxib=20 mg | tablet | immediate | Zulu V 20mg/2mg Tablet; Valdy TZ 20mg/2mg Tablet
+   1 banned  Valdecoxib and its formulations | tizanidine=2 mg; valdecoxib=20 mg | tablet | sustained | VC MR 20mg/2mg Tablet
+   1 banned  Valdecoxib and its formulations | valdecoxib=10 mg | tablet | dissolving | Valdixx 10mg Tablet MD
+  16 banned  Valdecoxib and its formulations | valdecoxib=10 mg | tablet | immediate | Valto 10mg Tablet; Valtic 10mg Tablet
+   1 banned  Valdecoxib and its formulations | valdecoxib=20 mg | tablet | dissolving | Valdixx MD 20mg Tablet
+  28 banned  Valdecoxib and its formulations | valdecoxib=20 mg | tablet | immediate | Tpveld 20mg Tablet; Valigud 20mg Tablet
+   1 banned  Valdecoxib and its formulations | valdecoxib=40 mg | injection | immediate | Valcox 40mg Injection
+   5 banned  Valdecoxib and its formulations | valdecoxib=40 mg | tablet | immediate | Vorth 40mg Tablet; Creval 40mg Tablet
+   4 review  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=200 mg | tablet | dispersible | Ladex 200mg Tablet DT; Niq 200mg Tablet DT
+   2 review  All oral formulations containing Nimesulide above 100 mg in  | nimesulide=200 mg | tablet | dissolving | Nemis 200mg Tablet MD; Tylen 200mg Tablet MD
+   1 review  Gatifloxacin formulation for systemic use in human by any ro | gatifloxacin=0.3 % w/v | drops | immediate | oral | Biogat Oral Drops

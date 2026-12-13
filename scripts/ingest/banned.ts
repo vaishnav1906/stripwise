@@ -93,8 +93,33 @@ function classRules(fdcs: Fdc[], file: ClassFile): BannedRule[] {
   });
 }
 
-export function loadBanned(path = "data/curated/banned-fdcs.json", classPath = "data/curated/banned-classes.json"): BannedRule[] {
+type SingleFile = { rules: { entry: string; salts: string[]; kind: "banned" | "review"; forms: string[] | null; release?: string; above_mg?: number; why?: string }[] };
+
+/** Single-drug prohibitions (banned-fdcs.json "singles"), applied as set out, entry by entry, in banned-singles.json */
+function singleRules(path: string, file: SingleFile): BannedRule[] {
+  const singles = (JSON.parse(readFileSync(path, "utf8")) as { singles: { name: string; notification: string; date: string; status: string }[] }).singles;
+  return file.rules.map((r) => {
+    const official = singles.find((x) => x.status === "in force" && x.name.toLowerCase().replace(/\s+/g, " ").includes(r.entry.toLowerCase()));
+    if (!official) throw new Error(`banned-singles.json: no single prohibition in force contains "${r.entry}"`);
+    return {
+      kind: r.kind,
+      salts: [r.salts],
+      extra: "allowed" as const,
+      variants: [],
+      forms: r.forms,
+      release: (r.release ?? null) as BannedRule["release"],
+      ...(r.above_mg !== undefined ? { above: [r.above_mg] } : {}),
+      ...(r.why ? { why: r.why } : {}),
+      notification: official.notification,
+      date: official.date,
+      label: official.name,
+    };
+  });
+}
+
+export function loadBanned(path = "data/curated/banned-fdcs.json", classPath = "data/curated/banned-classes.json", singlesPath = "data/curated/banned-singles.json"): BannedRule[] {
   const fdcs = (JSON.parse(readFileSync(path, "utf8")) as { fdcs: Fdc[] }).fdcs;
   const file = JSON.parse(readFileSync(classPath, "utf8")) as ClassFile;
-  return [...specificRules(fdcs), ...classRules(fdcs, file)];
+  const singles = JSON.parse(readFileSync(singlesPath, "utf8")) as SingleFile;
+  return [...specificRules(fdcs), ...classRules(fdcs, file), ...singleRules(path, singles)];
 }

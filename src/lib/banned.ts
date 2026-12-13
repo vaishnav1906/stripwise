@@ -34,6 +34,10 @@ export type BannedRule = {
   date: string;
   /** the category wording, for category rules */
   label?: string;
+  /** single-drug rules: only strengths above these (mg, one per position), e.g. "Nimesulide above 100 mg" */
+  above?: number[];
+  /** why a "review" rule needs a reviewer */
+  why?: string;
 };
 
 export type BanMatch = { rule: BannedRule; kind: BanKind };
@@ -143,7 +147,9 @@ function assign(comps: Parsed["components"], positions: string[][]): number[] | 
 
 function matchOne(parsed: Parsed, r: BannedRule, route?: string | null): BanKind | null {
   const comps = parsed.components;
-  if (comps.length < 2 || comps.length < r.salts.length) return null;
+  // a combination rule needs a combination; a single-drug rule (one position, extra "allowed") also covers products
+  // that contain the drug with anything else
+  if ((comps.length < 2 && r.salts.length > 1) || comps.length === 0 || comps.length < r.salts.length) return null;
   if (r.extra === "exact" && comps.length !== r.salts.length) return null;
   // fill named positions before wildcards, so "*" never takes the ingredient a named position needs
   const sortedPositions = r.salts.map((s, i) => ({ s, i })).sort((a, b) => Number(a.s.includes("*")) - Number(b.s.includes("*")));
@@ -152,8 +158,12 @@ function matchOne(parsed: Parsed, r: BannedRule, route?: string | null): BanKind
   const byPosition: number[] = new Array(r.salts.length);
   sortedPositions.forEach((x, k) => (byPosition[x.i] = order[k]));
   if (r.forms && !r.forms.includes(formFamily(parsed.form, route))) return null;
+  // a single-drug rule on oral liquids never covers an eye, ear or nose product listed as a "solution" (Zymaxid
+  // ophthalmic solution is gatifloxacin, but not "for systemic use")
+  if (r.salts.length === 1 && route && route !== "oral" && formFamily(parsed.form, route) === "oral-liquid") return null;
   if (r.release && r.release !== parsed.release) return null;
   if (r.except?.some((set) => set.length === comps.length && set.every((m) => comps.some((c) => saltMatches(c.salt, m))))) return null;
+  if (r.above && !r.above.every((mg, k) => toMg(comps[byPosition[k]].strength) > mg)) return null;
   const readings = strengthReadings(parsed, byPosition);
   if (r.variants.length && !anyVariantMatches(readings, r.variants)) return null;
   if (r.allowedVariants?.length && anyVariantMatches(readings, r.allowedVariants)) return null;

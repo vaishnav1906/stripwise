@@ -151,3 +151,42 @@ describe("S3-3: the best-saving badge only goes between prices of the same kind"
     expect(compareGroup(grp([prod("REF", 200), prod("ja", 20, { source: "pmbi" })]), "REF").bestSavingId).toBeNull();
   });
 });
+
+import { banFor } from "../src/lib/banned";
+import { loadBanned } from "../scripts/ingest/banned";
+import { parseMedicine } from "../src/lib/normalise";
+describe("Single-drug prohibitions (found investigating D2-03): applied exactly as worded", () => {
+  const rules = loadBanned();
+  const ban = (c: string, f: Parameters<typeof parseMedicine>[1]) => banFor(parseMedicine(c, f), rules);
+  it("withdrawn drugs are banned in any form, alone or combined", () => {
+    expect(ban("Rofecoxib 25 mg", "tablet")?.kind).toBe("banned");
+    expect(ban("Metformin 500 mg + Rosiglitazone 2 mg", "tablet")?.kind).toBe("banned");
+    expect(ban("Cisapride 10 mg + Simethicone 125 mg", "tablet")?.kind).toBe("banned");
+  });
+  it("nimesulide: banned above 100 mg immediate release only; 100 mg, sustained release and paracetamol tablets are not", () => {
+    expect(ban("Nimesulide 200 mg", "tablet")?.kind).toBe("banned");
+    expect(ban("Nimesulide 100 mg", "tablet")).toBeNull();
+    expect(ban("Nimesulide 200 mg SR", "tablet")).toBeNull();
+    expect(ban("Nimesulide 100 mg + Paracetamol 325 mg", "tablet")).toBeNull();
+    expect(ban("Nimesulide 200 mg dispersible", "tablet")?.kind).toBe("review");
+  });
+  it("nimesulide + paracetamol: banned as dispersible tablets, suspension, injection (S.O. 2394, 4413, 4393)", () => {
+    expect(ban("Nimesulide 100 mg + Paracetamol 325 mg dispersible", "tablet")?.rule.notification).toBe("S.O. 2394(E)");
+    expect(ban("Nimesulide 50 mg/5ml + Paracetamol 125 mg/5ml", "suspension")?.rule.notification).toBe("S.O. 4413(E)");
+  });
+  it("conditional bans keep their condition: tetracycline only as an oral liquid; gatifloxacin eye drops not banned", () => {
+    expect(ban("Tetracycline 500 mg", "capsule")).toBeNull();
+    expect(ban("Tetracycline 125 mg/5ml", "syrup")?.kind).toBe("banned");
+    expect(ban("Gatifloxacin 400 mg", "tablet")?.kind).toBe("banned");
+    expect(banFor(parseMedicine("Gatifloxacin 0.3% w/v", "drops"), rules, "eye")).toBeNull();
+  });
+  it("use-limited entries are not product bans: letrozole and mepacrine stay", () => {
+    expect(ban("Letrozole 2.5 mg", "tablet")).toBeNull();
+  });
+});
+
+describe("Single-drug prohibitions: an eye solution is not a systemic product", () => {
+  it("gatifloxacin ophthalmic solution is not banned or under review", () => {
+    expect(banFor(parseMedicine("Gatifloxacin 0.5% w/v", "solution"), loadBanned(), "eye")).toBeNull();
+  });
+});

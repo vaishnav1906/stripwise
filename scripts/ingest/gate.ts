@@ -76,7 +76,7 @@ export function gateRow(row: SourceRow): GateResult {
   }
   BANNED ??= loadBanned();
   const ban = banFor(parsed, BANNED);
-  if (ban?.kind === "banned") reasons.push("BANNED_FDC");
+  if (ban?.kind === "banned") reasons.push(ban.rule.salts.length === 1 ? "BANNED_SINGLE" : "BANNED_FDC");
   const key = canonicalKey(parsed);
   if (key === null && !reasons.includes("AMBIGUOUS_SALT") && !reasons.includes("AMBIGUOUS_ROUTE")) reasons.push("MISSING_STRENGTH");
 
@@ -123,7 +123,8 @@ export function gateRow(row: SourceRow): GateResult {
       sourceName: row.sourceName,
       sourceDate: row.sourceDate,
       // a category ban that needs a reviewer's judgement: listed, but never compared or given a saving
-      ...(ban?.kind === "review" ? { review: `${ban.rule.notification} (${ban.rule.date})` } : {}),
+      // a single-drug rule is marked "single:" so the app explains it as a medicine, not a combination
+      ...(ban?.kind === "review" ? { review: `${ban.rule.salts.length === 1 ? "single:" : ""}${ban.rule.notification} (${ban.rule.date})` } : {}),
     },
   };
 }

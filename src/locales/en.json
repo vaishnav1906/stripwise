@@ -582,5 +582,8 @@
   "report.errLow": "That's less than 5% of the MRP. Please check the price and pack size.",
   "report.errPlace": "Enter a 6-digit PIN code or a city name, or leave it empty.",
   "offline.note": "You're offline. What you see comes from data saved on this phone and may be out of date; anything not saved yet can't load.",
-  "speech.mixedDates": "These two prices are from different dates, so today's difference may be different."
+  "speech.mixedDates": "These two prices are from different dates, so today's difference may be different.",
+  "banned.singleTitle": "This medicine is banned in India.",
+  "banned.singleText": "The Government of India has prohibited it ({notification}, {date}: “{wording}”), so it shouldn't be sold, and StripWise lists no alternatives or savings for it. Don't stop a medicine suddenly: ask your doctor what to take instead.",
+  "banned.singleReviewText": "This medicine may fall under a prohibition in India ({notification}). Whether it does needs a qualified reviewer's judgement, so for now StripWise shows no alternatives or savings for it. Don't stop a medicine suddenly: ask your doctor or pharmacist."
 }

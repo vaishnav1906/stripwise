@@ -26,12 +26,14 @@ export function useBanned(parsed: Parsed | null): BanMatch | null | undefined {
 export function BannedWarning({ ban }: { ban: BanMatch }) {
   const t = useT();
   const { rule } = ban;
-  if (ban.kind === "review") return <ReviewNote notification={`${rule.notification} (${rule.date})`} />;
+  const single = rule.salts.length === 1;
+  if (ban.kind === "review") return <ReviewNote notification={`${single ? "single:" : ""}${rule.notification} (${rule.date})`} />;
   return (
     <div className="callout danger" role="alert" data-testid="banned-warning">
       <Ban size={22} aria-hidden="true" />
       <span>
-        <strong>{t("banned.title")}</strong> {t("banned.text", { notification: rule.notification, date: rule.date })}{" "}
+        <strong>{t(single ? "banned.singleTitle" : "banned.title")}</strong>{" "}
+        {single ? t("banned.singleText", { notification: rule.notification, date: rule.date, wording: rule.label ?? "" }) : t("banned.text", { notification: rule.notification, date: rule.date })}{" "}
         <a href="https://cdsco.gov.in/opencms/opencms/en/Drugs/Banned-Drugs/" target="_blank" rel="noopener noreferrer">CDSCO</a>
       </span>
     </div>
@@ -39,13 +41,15 @@ export function BannedWarning({ ban }: { ban: BanMatch }) {
 }
 
 /** "Under review": shown on a comparison or check of a composition a category ban may cover. */
-export function ReviewNote({ notification }: { notification: string }) {
+export function ReviewNote({ notification: raw }: { notification: string }) {
   const t = useT();
+  const single = raw.startsWith("single:");
+  const notification = single ? raw.slice("single:".length) : raw;
   return (
     <div className="callout warn" role="note" data-testid="review-warning">
       <Scale size={22} aria-hidden="true" />
       <span>
-        <strong>{t("banned.reviewTitle")}</strong> {t("banned.reviewText", { notification })}
+        <strong>{t("banned.reviewTitle")}</strong> {t(single ? "banned.singleReviewText" : "banned.reviewText", { notification })}
       </span>
     </div>
   );
