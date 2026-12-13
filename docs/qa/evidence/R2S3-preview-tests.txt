@@ -1,0 +1,63 @@
+Stage 3 tests on the ACTUAL Vercel preview (13 Dec 2026)
+=======================================================
+Deployment: dpl_JAq6xLESsAN6LENS7nPMmC5yqwAW (commit 6dc4b4c), protected by Vercel Authentication.
+Access: the user signed in to Vercel themselves in the app's browser pane; no bypass token, share link or protection
+change was used. Served data: digest b4a0f70a, 173,441 products (read from /data/manifest.json on the preview).
+Production untouched: 2e9399c, data 540e8fec (checked read-only).
+
+How: the tests ran inside the signed-in tab, moving the app between routes (history.pushState + popstate, the way its
+own links do) and reading the page. Hidden frames were not possible (the app sends X-Frame-Options: DENY, correct).
+The Python Playwright suites (488 checks, 100 journeys, offline scenarios) cannot run here: they use a separate browser
+without the user's sign-in. They ran on a local production build of the same commit (see R2S3-final-*.txt).
+
+Earlier preview builds were also tested; each found something fixed before the final build:
+  dpl_BkZEPWhdvzEd8U6aL96cv5W6ConT (4d826a9): a drawn "STORVAS CP 10" strip was offered "Etorvas CV" (wrong brand,
+    same composition) -> fixed in 5235041.
+  dpl_E93uaoGnoEdTmM5napmoToeHGPDh (5235041): "N Clomi 100" listed clomipramine (an antidepressant) as an answer
+    (pre-existing; production does the same) -> fixed in 6dc4b4c.
+
+RESULTS ON THE FINAL PREVIEW
+----------------------------
+Typo search, frozen set (60): 56/60 pass, 60/60 settle (none stuck).
+  Failures: lOmark 10, uLpibose 62.5, TIRAGEN 200MG (first-letter slips: not covered); Supimocin Ointment (answer is
+  Mupirocin Ointment IP: the right ingredient, not the brand). No unrelated medicine shown first.
+  In-session timing (app already loaded, user's own network, files cached as a person's would be): p50 0.59 s,
+  p95 1.13 s, max 1.25 s. NOT a cold first-visit measurement.
+Hindi 20/20, Marathi 20/20 (frozen, developer-written): 27 open a condition page, 13 give "not in our list";
+  no medicine is shown as an answer. Limitation: brand names written in Devanagari (पैन 40, डोलो 650) are not
+  recognised.
+Common searches: Dolo 650, paracetamol, Pan 40, Telma 40, metformin 500, Augmentin 625, Thyronorm 50, azithromycin,
+  ORS -> the right medicine first (0.15-0.69 s). "xqzv kkkk" -> "not in our list". "N Clomi 100" -> "not in our
+  list" (held rows not shown; clomipramine no longer listed). "Rin 150" -> 2 results, each with the shared-name
+  warning and its maker.
+Composition matching: Dolo 650 page shows "Paracetamol 650 mg"; Telma 40 "Telmisartan 40 mg".
+Prescription status: Telma 40 -> Schedule H; Combiflam -> Schedule H.
+Banned combinations (Check page):
+  nimesulide 100 + paracetamol 325 dispersible tablet -> banned (S.O. 2394(E)); suspension -> banned (S.O. 4413(E));
+  plain tablet -> not banned, 1 match (the notification names dispersible tablets only; see D2-03).
+  amoxycillin + clavulanic acid -> not banned (control).
+Single-drug prohibitions (new): rofecoxib 25 mg -> banned (G.S.R. 810(E)); nimesulide 200 mg -> banned
+  (S.O. 6091(E)); nimesulide 200 mg dispersible -> under review; nimesulide 100 mg -> not banned; letrozole 2.5 mg
+  -> not banned (use-limited entry).
+Price labels: Dolo 650 page, 54 product cards, 54 price-status labels (official / historical); 1 mixed-date note on
+  the Jan Aushadhi saving; 1 best-saving badge.
+Duplicate-price warning: 1 card shows "Listed more than once in the source at different prices (₹13.00 to ₹20.00)".
+Held rows: Zextra 600mg and N Clomi 100mg do not appear in search.
+Photo upload and OCR (images drawn on a canvas in the page, uploaded through the real file input; synthetic, NOT a
+  real-photo measurement):
+  Dolo-650 layout -> "Dolo 650 Tablet" (paracetamol 650 mg), 8.3 s
+  PAN 40 -> "PAN 40 Tablet" (pantoprazole 40 mg), 3.2 s
+  STORVAS CP 10 (atorvastatin + clopidogrel) -> no brand offered; composition form "Atorvastatin 10 mg + Clopidogrel
+    75 mg", 18.2 s
+  ROFICA 25 (rofecoxib) -> "couldn't read a medicine" + retake tips (rofecoxib is not in the official salt
+    vocabulary the reader corrects against). Limitation: a photo of a banned single drug is not warned; typing it is.
+  blank -> "couldn't read" + retake tips, 9.6 s
+Layouts: mobile 375 px and desktop 969 px: no horizontal overflow on home, search, product, check, photo, my list,
+  about, coverage, stores; Hindi product, about and photo pages also checked at 375 px.
+Console errors: only "An unknown error occurred when fetching the script" (service-worker registration). The same
+  error appears on PRODUCTION in this pane: the app's built-in browser does not allow service workers. Not a preview
+  or app defect; it means offline behaviour could not be tested on the preview.
+Network failure: with the page's /data/ requests made to fail (in-page fetch stub), a new search showed "We couldn't
+  load the medicine list: you may be offline" in 0.1 s; after restoring, Retry gave the result in 0.1 s.
+Not tested on the preview: offline scenarios (no service worker or network switch in this pane), cold-load latency,
+  real photos (none exist), camera capture.

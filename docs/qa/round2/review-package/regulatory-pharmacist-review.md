@@ -72,3 +72,16 @@ sign section E.
 |---|---|---|---|---|
 | A (⚖ regulatory) | | | | |
 | A11, B, C, D (pharmacist) | | | | |
+
+## F. Added in the Stage 3 final validation (13 Dec 2026)
+
+| # | Medicine | Current classification in StripWise | Official source | Rule | Reason uncertain | Proposed interpretation | Decision required |
+|---|---|---|---|---|---|---|---|
+| F1 | Nimesulide + paracetamol, plain (non-dispersible) tablets | not banned; compared | S.O. 2394(E), 02.06.2023 | "Nimesulide + Paracetamol dispersible tablets" prohibited | the order names dispersible tablets only; injection (S.O. 4393(E)) and suspension (S.O. 4413(E)) are separate orders | apply as worded: plain tablets not covered | Does S.O. 2394(E) cover plain tablets? |
+| F2 | Nimesulide + paracetamol mouth-dissolving (MD) tablets (2 products) | not banned | S.O. 2394(E) | as F1 | is an MD tablet "dispersible"? | not covered | Yes / no |
+| F3 | Nimesulide 200 mg dispersible (4) and MD (2) tablets | under review (no comparison) | S.O. 6091(E), 29.12.2025 | oral nimesulide above 100 mg "in immediate release dosage form" prohibited | are DT / MD "immediate release dosage forms"? | likely yes (both release at once), but held as review | Banned / not banned |
+| F4 | Nimesulide in children under 12 | not applied (shown normally) | G.S.R. 82(E), 10.02.2011 | prohibited for children below 12 | an age restriction, not a product ban | add a warning on nimesulide products instead of a ban | How should it be shown? |
+| F5 | Gatifloxacin "oral drops" 0.3% w/v (Biogat) | under review | G.S.R. 218(E) | gatifloxacin for systemic use (oral, injectable) prohibited | 0.3% w/v is an eye-drop strength; the name says oral | check the label | Eye drop (allowed) or oral (banned)? |
+| F6 | Nano 500 mg/250 mg tablet (nimesulide 500 + paracetamol 250 as listed) | banned (over-100 mg rule) | S.O. 6091(E) | as F3 | strengths may be swapped in the source data | keep held until the label is seen | Label check |
+| F7 | All 29 single-drug rules (data/curated/banned-singles.json) | 584 products held back | the 'singles' entries of the CDSCO banned list | each rule quotes its entry | applied by the developer, not a qualified reviewer | as written | Confirm or correct each rule |
+| F8 | Human placental extract | under review (none found in the data) | G.S.R. 418(E) | banned except topical wound healing and injection for pelvic inflammatory disease | exceptions need product-level judgement | review each product | — |

@@ -1,0 +1,32 @@
+SEARCH indic_hinglish  60/60 = 100.0% [94.0, 100.0]
+SEARCH alias           40/40 = 100.0% [91.2, 100.0]
+SEARCH typo            42/50 = 84.0% [71.5, 91.7]
+IDENTIFICATION (held-out 250): in the comparison data 162/250 (coverage); of those, found by exact name with the independent composition: 158/162 = 97.5% [93.8, 99.0]
+
+SEARCH FAILURES:
+  typo | Ginosan VP (target Ginkosan VP 60mg/800mg/5mg Tablet) -> no-match:  offered=False
+  typo | Staace Capsule (target Stamace Capsule) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo | Doinate -G (target Doxinate -G Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo | Repilite Tablet (target Respilite Tablet) -> no-match:  offered=False
+  typo | Aceac SP (target Acenac SP 100mg/325mg/15mg Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo | Rosl Eye (target Rosal Eye Drop) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo | Cpon Syrup (target Cypon Syrup) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo | Dicovs-GM Tablet (target Dicovis-GM Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+
+IDENTIFICATION FAILURES:
+  Sensiclav 375 Tablet -> composition shown 'amoxicillin 250 mg + potassium clavulanate 125 mg' vs independent 'Amoxycillin  (250mg) +  Clavulanic Acid (125mg)'
+  Metpure -XL 25 Tablet -> composition shown 's metoprolol succinate 23.75 mg' vs independent 'S-Metoprolol Succinate (23.75mg)'
+  Moxclav BD 228.5mg Powder for Oral Suspension -> composition shown 'amoxicillin 200 mg + potassium clavulanate 28.5 mg' vs independent 'Amoxycillin  (200mg) +  Clavulanic Acid (28.5mg)'
+  Sandimmun Neoral 50mg Soft Gelatin Capsule -> composition shown 'cyclosporine 50 mg' vs independent 'Ciclosporin (50mg)'
