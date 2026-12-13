@@ -1,0 +1,349 @@
+{
+ "note": "pass: right medicine, or explicit no-match / did-you-mean / condition; never an unrelated medicine first. Indic queries developer-written, NOT independent.",
+ "typo": [
+  {
+   "query": "Pariwvae CR",
+   "target_brand": "Pariwave CR 12.5 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Dopakote XR",
+   "target_brand": "Depakote XR 250 Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "lOmark 10",
+   "target_brand": "Olmark 10 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Pionrm 30",
+   "target_brand": "Pionorm 30 Tablet",
+   "kind": "del"
+  },
+  {
+   "query": "Metrlogyl Gel",
+   "target_brand": "Metrogyl Gel",
+   "kind": "ins"
+  },
+  {
+   "query": "Penlav 625",
+   "target_brand": "Penclav 625 Tablet",
+   "kind": "del"
+  },
+  {
+   "query": "Roseoday 40",
+   "target_brand": "Roseday 40 Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Ticacllav 3000mg/100mg",
+   "target_brand": "Ticalclav 3000mg/100mg Injection",
+   "kind": "swap"
+  },
+  {
+   "query": "uLpibose 62.5",
+   "target_brand": "Lupibose 62.5 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Byaet 500mg",
+   "target_brand": "Bymet 500mg Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "Rpoark XL",
+   "target_brand": "Ropark XL 2 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Lntechek Eye",
+   "target_brand": "Lotechek Eye Drop",
+   "kind": "sub"
+  },
+  {
+   "query": "Acurtrol 800",
+   "target_brand": "Acutrol 800 Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Tidlian Retard",
+   "target_brand": "Tidilan Retard Tablet SR",
+   "kind": "swap"
+  },
+  {
+   "query": "Lanoixn Tablet",
+   "target_brand": "Lanoxin Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Gnyazol 100mg",
+   "target_brand": "Gynazol 100mg Capsule",
+   "kind": "swap"
+  },
+  {
+   "query": "Zoucon -C",
+   "target_brand": "Zocon -C Cream",
+   "kind": "ins"
+  },
+  {
+   "query": "Ktonext AF",
+   "target_brand": "Ketonext AF Lotion",
+   "kind": "del"
+  },
+  {
+   "query": "Aquaedol Spas",
+   "target_brand": "Aquadol Spas 20mg/50mg Injection",
+   "kind": "ins"
+  },
+  {
+   "query": "Telsate 40mg",
+   "target_brand": "Telsite 40mg Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "Rritrod 10mg",
+   "target_brand": "Ritrod 10mg Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Fuusirose 2%",
+   "target_brand": "Fusirose 2% Cream",
+   "kind": "ins"
+  },
+  {
+   "query": "Inoset 100",
+   "target_brand": "Inosert 100 Tablet",
+   "kind": "del"
+  },
+  {
+   "query": "Avarzine 25mg",
+   "target_brand": "Averzine 25mg Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "Supimocin Ointment",
+   "target_brand": "Supirocin Ointment",
+   "kind": "sub"
+  },
+  {
+   "query": "Granifmorce 1mg",
+   "target_brand": "Graniforce 1mg Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Rablt 10",
+   "target_brand": "Rablet 10 Tablet",
+   "kind": "del"
+  },
+  {
+   "query": "Tasctead 1.0",
+   "target_brand": "Tacstead 1.0 Capsule",
+   "kind": "swap"
+  },
+  {
+   "query": "Zmprax 100mg",
+   "target_brand": "Ziprax 100mg Dry Syrup Strawberry",
+   "kind": "sub"
+  },
+  {
+   "query": "Oofer FCM",
+   "target_brand": "Orofer FCM 1K Injection",
+   "kind": "del"
+  },
+  {
+   "query": "Zyrvoa 20",
+   "target_brand": "Zyrova 20 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Godflo 150mg",
+   "target_brand": "Goodflo 150mg Capsule",
+   "kind": "del"
+  },
+  {
+   "query": "Sorbrdiol 150",
+   "target_brand": "Sorbidiol 150 Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "Almo-xCV 625",
+   "target_brand": "Almox-CV 625 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Mysoone Tablet",
+   "target_brand": "Myosone Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Tazoen 4.5",
+   "target_brand": "Tazoren 4.5 gm Injection",
+   "kind": "del"
+  },
+  {
+   "query": "Truecepsol Capsule",
+   "target_brand": "Trueceprol Capsule",
+   "kind": "sub"
+  },
+  {
+   "query": "TIRAGEN 200MG",
+   "target_brand": "ITRAGEN 200MG CAPSULE",
+   "kind": "swap"
+  },
+  {
+   "query": "Stancirt 40mg",
+   "target_brand": "Stancort 40mg Injection",
+   "kind": "sub"
+  },
+  {
+   "query": "Metal 250mg",
+   "target_brand": "Meftal 250mg Tablet DT",
+   "kind": "del"
+  },
+  {
+   "query": "Zestasmil 100",
+   "target_brand": "Zestasil 100 Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Panpoaz 40",
+   "target_brand": "Panopaz 40 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Loaskind 25",
+   "target_brand": "Losakind 25 Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Oleputiss 360mg",
+   "target_brand": "Oleptiss 360mg Tablet DT",
+   "kind": "ins"
+  },
+  {
+   "query": "Ziltsar 40",
+   "target_brand": "Zilsar 40 Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Epalriadse 50mg",
+   "target_brand": "Epalridase 50mg Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Clfaz 100mg",
+   "target_brand": "Clofaz 100mg Soft Gelatin Capsule",
+   "kind": "del"
+  },
+  {
+   "query": "Vaspoar 20IU",
+   "target_brand": "Vasopar 20IU Injection",
+   "kind": "swap"
+  },
+  {
+   "query": "Febiuric 20",
+   "target_brand": "Feburic 20 Tablet",
+   "kind": "ins"
+  },
+  {
+   "query": "Nexpride 25",
+   "target_brand": "Nexipride 25 Tablet",
+   "kind": "del"
+  },
+  {
+   "query": "Fulderm Cream",
+   "target_brand": "Fuderm Cream",
+   "kind": "ins"
+  },
+  {
+   "query": "Primiwa-E4 Tablet",
+   "target_brand": "Primiwal-E4 Tablet SR",
+   "kind": "del"
+  },
+  {
+   "query": "Jdiox 200mg",
+   "target_brand": "Jidox 200mg Tablet",
+   "kind": "swap"
+  },
+  {
+   "query": "Prnmate Capsule",
+   "target_brand": "Panmate Capsule",
+   "kind": "sub"
+  },
+  {
+   "query": "Iserpan 12mg",
+   "target_brand": "Iverpan 12mg Tablet",
+   "kind": "sub"
+  },
+  {
+   "query": "Hiect Syrup",
+   "target_brand": "Hicet Syrup",
+   "kind": "swap"
+  },
+  {
+   "query": "Timcn 3000",
+   "target_brand": "Timcyn 3000 mg/100 mg Injection",
+   "kind": "del"
+  },
+  {
+   "query": "Wokaaine 5%",
+   "target_brand": "Wokadine 5% Ointment",
+   "kind": "sub"
+  },
+  {
+   "query": "Derol 12%",
+   "target_brand": "Dersol 12% Ointment",
+   "kind": "del"
+  },
+  {
+   "query": "Flcort 6mg",
+   "target_brand": "Flacort 6mg Tablet",
+   "kind": "del"
+  }
+ ],
+ "hindi": [
+  "पैन 40",
+  "डोलो 650",
+  "क्रोसिन",
+  "पैरासिटामोल 500",
+  "मेटफॉर्मिन",
+  "टेल्मा 40",
+  "अम्लोडिपिन 5",
+  "बुखार की दवा",
+  "सर दर्द की गोली",
+  "खांसी की दवा",
+  "पेट दर्द",
+  "शुगर की दवा",
+  "बीपी की गोली",
+  "एसिडिटी",
+  "कब्ज़",
+  "दस्त की दवा",
+  "उल्टी",
+  "एलर्जी की दवा",
+  "विटामिन डी",
+  "आयरन की गोली"
+ ],
+ "marathi": [
+  "पॅन ४०",
+  "डोलो ६५०",
+  "पॅरासिटामॉल",
+  "मेटफॉर्मिन ५००",
+  "ताप",
+  "डोकेदुखी",
+  "खोकला",
+  "पोटदुखी",
+  "मधुमेह",
+  "रक्तदाब",
+  "आम्लपित्त",
+  "बद्धकोष्ठता",
+  "जुलाब",
+  "उलटी",
+  "ॲलर्जी",
+  "सर्दी",
+  "जंत",
+  "खाज",
+  "तोंड येणे",
+  "चक्कर"
+ ]
+}

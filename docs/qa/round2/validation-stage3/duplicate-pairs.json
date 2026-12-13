@@ -1,0 +1,4505 @@
+{
+ "note": "adjudicate: same product (duplicate) or different product",
+ "pairs": [
+  {
+   "kind": "candidate",
+   "a": [
+    "Azil 500 Tablet",
+    "Lanark Laboratories Pvt Ltd",
+    "strip of 3 tablets",
+    65
+   ],
+   "b": [
+    "Azil 500 Tablet",
+    "Shilar Pharmaceuticals",
+    "strip of 3 tablets",
+    59
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Vancozen 500mg Injection",
+    "Unimark Remedies Ltd",
+    "vial of 1 Injection",
+    326.92
+   ],
+   "b": [
+    "Vancozen 500mg Injection",
+    "Zen Pharma Pvt Ltd",
+    "vial of 1 Injection",
+    313
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Levozin M 5mg/10mg Tablet",
+    "Bioassure Healthcare Private Limited",
+    "strip of 10 tablets",
+    85
+   ],
+   "b": [
+    "Levozin M 5mg/10mg Tablet",
+    "Healing India Life Sciences",
+    "strip of 10 tablets",
+    79.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Difisal Plus 50mg/325mg Tablet",
+    "Kramer Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    9.48
+   ],
+   "b": [
+    "Difisal Plus 50mg/325mg Tablet",
+    "Kopran Ltd",
+    "strip of 10 tablets",
+    14.25
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Levom 500mg Tablet",
+    "Norwest Pharmaceuticals Inc",
+    "strip of 10 tablets",
+    97.56
+   ],
+   "b": [
+    "Levo-M 500mg Tablet",
+    "Bonsai Pharma",
+    "strip of 10 tablets",
+    85.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Europan D 10mg/40mg Tablet",
+    "Euro Health & Biosearch Pvt Ltd",
+    "strip of 10 tablets",
+    55
+   ],
+   "b": [
+    "Europan D 10mg/40mg Tablet",
+    "Euro Organics",
+    "strip of 10 tablets",
+    70
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Zithro 250mg Tablet",
+    "Care Organics Ltd.",
+    "strip of 10 tablets",
+    131.6
+   ],
+   "b": [
+    "Zithro 250mg Tablet",
+    "Ritz Pharma",
+    "strip of 10 tablets",
+    62.96
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Depeo M 80mg Injection",
+    "I.I.F.A Health Care",
+    "vial of 1 Injection",
+    127
+   ],
+   "b": [
+    "Depeo M 80mg Injection",
+    "Syska Healthcare",
+    "vial of 1 Injection",
+    113
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Lulisun 1% Cream",
+    "Atsun Life Sciences",
+    "tube of 10 gm Cream",
+    155
+   ],
+   "b": [
+    "Lulisun 1% Cream",
+    "Sunwin Healthcare",
+    "tube of 10 gm Cream",
+    149
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Zithronic 500mg Tablet",
+    "Mednic Healthcare",
+    "strip of 3 tablets",
+    68
+   ],
+   "b": [
+    "Zithronic 500mg Tablet",
+    "Bionics Remedies",
+    "strip of 3 tablets",
+    66.51
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Clindol 300mg Capsule",
+    "Dolvis Bio Pharma Pvt Ltd",
+    "strip of 10 capsules",
+    221
+   ],
+   "b": [
+    "Clindol 300mg Capsule",
+    "Venus Remedies Ltd",
+    "strip of 10 capsules",
+    317.31
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rxone-S 1000mg/500mg Injection",
+    "RK Medicare Pvt Ltd",
+    "vial of 1 Injection",
+    130
+   ],
+   "b": [
+    "R Xone S 1000mg/500mg Injection",
+    "Magma Allianz Laboratories Ltd",
+    "vial of 1 Injection",
+    124
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amisure 50mg Tablet",
+    "Esteem Pharmaceuticals",
+    "strip of 10 tablets",
+    45
+   ],
+   "b": [
+    "Amisure 50mg Tablet",
+    "Sanity Pharma",
+    "strip of 10 tablets",
+    61.4
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "A Rex 25mg Tablet",
+    "Intel Pharmaceuticals",
+    "strip of 10 tablets",
+    45
+   ],
+   "b": [
+    "A Rex 25mg Tablet",
+    "Gnosis Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    19.2
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Govert 16mg Tablet",
+    "Orchid Chemicals & Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    44.15
+   ],
+   "b": [
+    "Govert 16mg Tablet",
+    "Cubit Healthcare",
+    "strip of 10 tablets",
+    83.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amulid 100mg Tablet",
+    "Romark Health Care",
+    "strip of 10 tablets",
+    16.5
+   ],
+   "b": [
+    "Amulid 100mg Tablet",
+    "Calyx Medicare",
+    "strip of 10 tablets",
+    20
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Lans 30mg Capsule",
+    "Zydus Cadila",
+    "strip of 10 capsules",
+    70
+   ],
+   "b": [
+    "Lans 30mg Capsule",
+    "Medipol Pharmaceuticals India Pvt Ltd",
+    "strip of 10 capsules",
+    45
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Colcet 5mg Tablet",
+    "Rosswelt Biosciences",
+    "strip of 10 tablets",
+    35
+   ],
+   "b": [
+    "Colcet 5mg Tablet",
+    "Colard Healthcare",
+    "strip of 10 tablets",
+    20
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Gm 2mg/500mg Tablet",
+    "Beulah Biomedics Ltd",
+    "strip of 10 tablets",
+    47.25
+   ],
+   "b": [
+    "GM 2mg/500mg Tablet",
+    "Diligence Pharma",
+    "strip of 10 tablets",
+    59
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Indlide 100mg/500mg Tablet",
+    "Biosciences Pharmakon",
+    "strip of 10 tablets",
+    30
+   ],
+   "b": [
+    "Indlide 100mg/500mg Tablet",
+    "Ind Biosciences",
+    "strip of 10 tablets",
+    29.95
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Flocare 200mg Tablet",
+    "Elis Pharmaceuticals India Pvt Ltd",
+    "strip of 10 tablets",
+    49
+   ],
+   "b": [
+    "Flocare 200mg Tablet",
+    "Mandevis Pharma",
+    "strip of 10 tablets",
+    47.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Dyloop 20mg Tablet",
+    "Zyphar's Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    51.9
+   ],
+   "b": [
+    "Dyloop 20mg Tablet",
+    "Sinsan Pharmaceuticals",
+    "strip of 10 tablets",
+    75
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Meron 1000mg Injection",
+    "Astonea Labs Private Limited",
+    "vial of 1 Injection",
+    1903
+   ],
+   "b": [
+    "Meron 1000mg Injection",
+    "Novus Life Sciences Pvt Ltd",
+    "vial of 1 Injection",
+    2100
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Merocare 500mg Injection",
+    "Biosena Lifescience",
+    "vial of 1 Injection",
+    1298.07
+   ],
+   "b": [
+    "Merocare 500mg Injection",
+    "Carezone Healthcare",
+    "vial of 1 Injection",
+    1400
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Opex 200mg Tablet",
+    "Petrosolv India Ltd",
+    "strip of 10 tablets",
+    30
+   ],
+   "b": [
+    "Opex 200mg Tablet",
+    "Vista Health Care",
+    "strip of 10 tablets",
+    50
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amro CV 500mg/125mg Tablet",
+    "Servocare Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    260
+   ],
+   "b": [
+    "Amro CV 500mg/125mg Tablet",
+    "Ambromide Pharma Private Limited",
+    "strip of 10 tablets",
+    280
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Fexibast 10mg/120mg Tablet",
+    "Uninor Biotech",
+    "strip of 10 tablets",
+    135
+   ],
+   "b": [
+    "Fexibast 10mg/120mg Tablet",
+    "SA Remedies",
+    "strip of 10 tablets",
+    125
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nepar 100mg/325mg Tablet",
+    "Starzac Formulations",
+    "strip of 10 tablets",
+    40
+   ],
+   "b": [
+    "Nepar 100 mg/325 mg Tablet",
+    "Rusan Pharma Ltd",
+    "strip of 10 tablets",
+    35
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Morpred 8 Tablet",
+    "Morecare Pharmatec Pvt Ltd",
+    "strip of 10 tablets",
+    52
+   ],
+   "b": [
+    "Morpred 8 Tablet",
+    "Biodiscovery Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    75
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Lezine M 5mg/10mg Tablet",
+    "Jpee Healthcare",
+    "strip of 10 tablets",
+    90
+   ],
+   "b": [
+    "Lezine M 5mg/10mg Tablet",
+    "Elixir Pharmacon",
+    "strip of 10 tablets",
+    110
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Flacort 6mg Tablet",
+    "Hi-Cure Biotech",
+    "strip of 10 tablets",
+    75
+   ],
+   "b": [
+    "Flacort 6mg Tablet",
+    "Solvate Laboratries Pvt Ltd",
+    "strip of 10 tablets",
+    124.45
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rabechem D 30mg/20mg Capsule SR",
+    "Jchem Pharmaceuticals",
+    "strip of 10 capsule sr",
+    87
+   ],
+   "b": [
+    "Rabechem D 30mg/20mg Capsule SR",
+    "Cheminnova Life Sciences",
+    "strip of 10 capsule sr",
+    82.45
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Omtech 20mg Capsule",
+    "Pharmatech Healthcare",
+    "strip of 10 capsules",
+    39.8
+   ],
+   "b": [
+    "Omtech 20mg Capsule",
+    "The Pharmed Research Lab Pvt Ltd",
+    "strip of 10 capsules",
+    39.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Floxar OZ 200mg/500mg Tablet",
+    "Cian Health Care Pvt Ltd",
+    "strip of 10 tablets",
+    78.2
+   ],
+   "b": [
+    "Floxar-OZ 200mg/500mg Tablet",
+    "Forgo Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    69
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "K Azithro 500mg Tablet",
+    "Greek Pharma",
+    "strip of 3 tablets",
+    67
+   ],
+   "b": [
+    "Kazithro 500mg Tablet",
+    "Kansas Labs",
+    "strip of 3 tablets",
+    64
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Hiflox Plus 500mg/600mg Tablet",
+    "Hinglaj Laboratories",
+    "strip of 10 tablets",
+    72
+   ],
+   "b": [
+    "Hiflox Plus 500 mg/600 mg Tablet",
+    "Helios Pharmaceuticals",
+    "strip of 10 tablets",
+    102.6
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Kocip 500mg Tablet",
+    "Elkos Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    36
+   ],
+   "b": [
+    "Kocip 500mg Tablet",
+    "Ester Formulations",
+    "strip of 10 tablets",
+    60
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Clonzy 0.5mg Tablet",
+    "Vega Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    15.48
+   ],
+   "b": [
+    "Clonzy 0.5mg Tablet",
+    "Mcastro Pharma",
+    "strip of 10 tablets",
+    26.72
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Histadin 5mg Tablet",
+    "Vrevive Medicure Pvt. Ltd.",
+    "strip of 10 tablets",
+    80
+   ],
+   "b": [
+    "Histadin 5mg Tablet",
+    "Vts Life Sciences",
+    "strip of 10 tablets",
+    98
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Bio AZ 250mg Tablet",
+    "Bioworld Pharma",
+    "strip of 6 tablets",
+    66.5
+   ],
+   "b": [
+    "Bio AZ 250mg Tablet",
+    "Biomax Biotechnics Pvt Ltd",
+    "strip of 6 tablets",
+    64
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Prodom 10mg Tablet",
+    "Wallace Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    18.51
+   ],
+   "b": [
+    "Prodom 10mg Tablet",
+    "Zoic Lifesciences",
+    "strip of 10 tablets",
+    29.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Olanz 5mg Tablet",
+    "Riasma Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    26
+   ],
+   "b": [
+    "Olan Z 5mg Tablet",
+    "Ambience Pharma",
+    "strip of 10 tablets",
+    34
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Itralin 200 Capsule",
+    "Lincoln Pharmaceuticals Ltd",
+    "strip of 10 capsules",
+    264
+   ],
+   "b": [
+    "Itralin 200 Capsule",
+    "Allenchem",
+    "strip of 10 capsules",
+    265
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Vas 20mg Tablet",
+    "Johnlee Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    146.45
+   ],
+   "b": [
+    "Vas 20mg Tablet",
+    "World Wide Pharma",
+    "strip of 10 tablets",
+    109
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Etosan 90mg Tablet",
+    "Sanity Pharma",
+    "strip of 10 tablets",
+    96.8
+   ],
+   "b": [
+    "Etosan 90mg Tablet",
+    "Tuttsan Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    85.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Zmont FX 10mg/120mg Tablet",
+    "Benedic Pharmaceutical Pvt Ltd",
+    "strip of 10 tablets",
+    138
+   ],
+   "b": [
+    "Z Mont FX 10mg/120mg Tablet",
+    "Med Manor Organics Pvt Ltd",
+    "strip of 10 tablets",
+    160
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Weldec 50mg Injection",
+    "Treatwell Biotech",
+    "vial of 1 Injection",
+    175
+   ],
+   "b": [
+    "Weldec 50mg Injection",
+    "Martyn Nikk Pharma Private Limited",
+    "vial of 1 Injection",
+    122
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Biotor 10mg Tablet",
+    "United Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    57
+   ],
+   "b": [
+    "Biotor 10mg Tablet",
+    "Biosys Medisciences",
+    "strip of 10 tablets",
+    53
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Reton DS 8mg Tablet MD",
+    "Briscon Remedies",
+    "strip of 10 tablet md",
+    79
+   ],
+   "b": [
+    "Reton DS 8mg Tablet MD",
+    "Insight Labz",
+    "strip of 10 tablet md",
+    79.56
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Pantra 40mg Tablet",
+    "Tesni Pharmaceuticals",
+    "strip of 10 tablets",
+    55
+   ],
+   "b": [
+    "Pantra 40mg Tablet",
+    "Windlas Biotech Ltd",
+    "strip of 10 tablets",
+    91.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Flubit 150mg Tablet",
+    "Biobrick Pharma",
+    "strip of 1 Tablet",
+    11.5
+   ],
+   "b": [
+    "Flubit 150mg Tablet",
+    "Cubit Healthcare",
+    "strip of 1 Tablet",
+    13
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ator 20mg Tablet",
+    "Medicraft Group",
+    "strip of 10 tablets",
+    115
+   ],
+   "b": [
+    "Ator 20mg Tablet",
+    "Veritaz Healthcare Ltd",
+    "strip of 10 tablets",
+    105
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Citicon 500mg Tablet",
+    "Sentosa Geigy (India) Labs Limited",
+    "strip of 10 tablets",
+    464
+   ],
+   "b": [
+    "Citicon 500mg Tablet",
+    "Mova Pharmaceutical Pvt Ltd",
+    "strip of 10 tablets",
+    430
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Zythro 250mg Tablet",
+    "Aelida Healthcare",
+    "strip of 6 tablets",
+    64.3
+   ],
+   "b": [
+    "Zythro 250mg Tablet",
+    "Medsyn Lab Biotech",
+    "strip of 6 tablets",
+    67
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ampod 200mg Tablet",
+    "Matins Pharma",
+    "strip of 10 tablets",
+    189
+   ],
+   "b": [
+    "Ampod 200mg Tablet",
+    "Amplec Healthcare Pvt. Ltd.",
+    "strip of 10 tablets",
+    205
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Acemol P 100mg/325mg Tablet",
+    "Positive Medicare Pvt Ltd",
+    "strip of 10 tablets",
+    49.5
+   ],
+   "b": [
+    "Acemol P 100mg/325mg Tablet",
+    "Yaxon BioCare Pvt Ltd",
+    "strip of 10 tablets",
+    78
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Winkast L 5mg/10mg Tablet",
+    "Orwin Biotech Pvt. Ltd.",
+    "strip of 10 tablets",
+    110
+   ],
+   "b": [
+    "Winkast L 5mg/10mg Tablet",
+    "Intra Life",
+    "strip of 10 tablets",
+    99
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ultramust-P 37.5mg/325mg Tablet",
+    "Tas Med India Pvt Ltd",
+    "strip of 10 tablets",
+    66
+   ],
+   "b": [
+    "Ultramust P 37.5mg/325mg Tablet",
+    "Tulsi Medi Sciences",
+    "strip of 10 tablets",
+    76
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Citicode P 500mg/800mg Tablet",
+    "Biophar Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    499.5
+   ],
+   "b": [
+    "Citicodep 500mg/800mg Tablet",
+    "Biophar Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    446.33
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Tellme H 40mg/12.5mg Tablet",
+    "Edinburgh Pharmaceuticals",
+    "strip of 10 tablets",
+    88
+   ],
+   "b": [
+    "Tellme H 40mg/12.5mg Tablet",
+    "Queen Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    76
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Steclo TH 100mg/4mg Tablet",
+    "Aster Medipharm Pvt Ltd",
+    "strip of 10 tablets",
+    139.9
+   ],
+   "b": [
+    "Steclo TH 100mg/4mg Tablet",
+    "Steadcare Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    142
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Deflakan 6mg Tablet",
+    "Kansas Labs",
+    "strip of 10 tablets",
+    88
+   ],
+   "b": [
+    "Deflakan 6mg Tablet",
+    "Fortune Life Sciences Private Limited",
+    "strip of 10 tablets",
+    90
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Sirox 150mg Tablet",
+    "Sbp Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    64
+   ],
+   "b": [
+    "Sirox 150mg Tablet",
+    "SIRI",
+    "strip of 10 tablets",
+    67.95
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Prodine 5mg Tablet",
+    "VGR Bio Lab",
+    "strip of 10 tablets",
+    33.07
+   ],
+   "b": [
+    "Prodine 5mg Tablet",
+    "Psycormedies",
+    "strip of 10 tablets",
+    45
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Contromax M Eye Drop",
+    "Neiss Labs Pvt Ltd",
+    "bottle of 5 ml Eye Drop",
+    39
+   ],
+   "b": [
+    "Contromax-M Eye Drop",
+    "Neiss Labs Pvt Ltd",
+    "bottle of 5 ml Eye Drop",
+    82
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "BP Tel AM 40 mg/5 mg Tablet",
+    "Kanad Labs",
+    "strip of 10 tablets",
+    77
+   ],
+   "b": [
+    "BP Tel AM 40mg/5mg Tablet",
+    "Paras Impex",
+    "strip of 10 tablets",
+    73
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Azikem 500mg Tablet",
+    "Alkem Laboratories Ltd",
+    "strip of 3 tablets",
+    71.7
+   ],
+   "b": [
+    "Azikem 500mg Tablet",
+    "Synokem Pharmaceuticals Ltd",
+    "strip of 3 tablets",
+    71.33
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Azital 250mg Tablet",
+    "Talson Pharmaceuticals",
+    "strip of 6 tablets",
+    75
+   ],
+   "b": [
+    "Azital 250mg Tablet",
+    "Jarson Pharmaceuticals",
+    "strip of 6 tablets",
+    81.12
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Elmy 40mg Tablet",
+    "Altruist Pharmacia Pvt Ltd",
+    "strip of 10 tablets",
+    50.7
+   ],
+   "b": [
+    "Elmy 40mg Tablet",
+    "Jabs Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    64
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Baclin 10mg Tablet",
+    "Nexkem Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    135
+   ],
+   "b": [
+    "Baclin 10mg Tablet",
+    "Lee Chem Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    98
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Divisol Eye Drop",
+    "Flagship Biotech International",
+    "packet of 10 ml Eye Drop",
+    110
+   ],
+   "b": [
+    "Divisol Eye Drop",
+    "RKM Health Care",
+    "packet of 10 ml Eye Drop",
+    60
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rabidix 20mg Tablet",
+    "Tri Medix Pharma",
+    "strip of 10 tablets",
+    55
+   ],
+   "b": [
+    "Rabidix 20mg Tablet",
+    "Caddix Healthcare",
+    "strip of 10 tablets",
+    51.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Cefxtrue 200mg Tablet",
+    "Avighna Medicare Pvt. Ltd.",
+    "strip of 10 tablets",
+    107.5
+   ],
+   "b": [
+    "Cefxtrue 200mg Tablet",
+    "East African (India) Overseas",
+    "strip of 10 tablets",
+    120
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Aspan-D 10mg/40mg Tablet",
+    "Aspire Remedies",
+    "strip of 10 tablets",
+    52.37
+   ],
+   "b": [
+    "Aspan D 10mg/40mg Tablet",
+    "Assure Pharma",
+    "strip of 10 tablets",
+    64
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Aziton 500mg Tablet",
+    "Proton Remedies Pvt Ltd",
+    "strip of 3 tablets",
+    52.55
+   ],
+   "b": [
+    "Aziton 500mg Tablet",
+    "Vellinton Healthcare",
+    "strip of 3 tablets",
+    74.6
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Aclovin-P 100mg/325mg Tablet",
+    "Vinca Lifesciences",
+    "strip of 10 tablets",
+    17.5
+   ],
+   "b": [
+    "Aclovin P 100mg/325mg Tablet",
+    "Nexocare Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    35
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Roon 20mg Tablet",
+    "Jagsam Pharma",
+    "strip of 10 tablets",
+    240
+   ],
+   "b": [
+    "RO ON 20mg Tablet",
+    "Jagsam Pharma",
+    "strip of 10 tablets",
+    225
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Prasilex Plus 0.5 mg/10 mg Tablet",
+    "Molekule India Pvt Ltd",
+    "strip of 10 tablets",
+    85.71
+   ],
+   "b": [
+    "Prasilex Plus 0.5mg/10mg Tablet",
+    "Wiscon Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    95
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Azicon 500mg Tablet",
+    "Catholicon Pharmaceuticals Pvt Ltd",
+    "strip of 3 tablets",
+    64
+   ],
+   "b": [
+    "Azicon 500mg Tablet",
+    "Aztec Lifescience Pvt Ltd",
+    "strip of 3 tablets",
+    68.85
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Oflomed 200mg Tablet",
+    "Medsyn Lab Biotech",
+    "strip of 10 tablets",
+    54
+   ],
+   "b": [
+    "Oflomed 200mg Tablet",
+    "Medimind Drugs and Chemicals",
+    "strip of 10 tablets",
+    47.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Xcef 200mg Tablet",
+    "Maxamus Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    89.04
+   ],
+   "b": [
+    "X Cef 200mg Tablet",
+    "Alcare Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    155
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Itzo 200mg Capsule",
+    "JV Healthcare",
+    "strip of 4 capsules",
+    182
+   ],
+   "b": [
+    "Itzo 200mg Capsule",
+    "Dee Gradibus Life Care Pvt Ltd",
+    "strip of 4 capsules",
+    89
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nicoral 5 Tablet",
+    "Rhophic Health Care",
+    "strip of 10 tablets",
+    109
+   ],
+   "b": [
+    "Nicoral 5 Tablet",
+    "Fawn Incorporation",
+    "strip of 10 tablets",
+    90
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ondit 4mg Tablet MD",
+    "Amista Labs Pvt Ltd",
+    "strip of 10 tablet md",
+    45
+   ],
+   "b": [
+    "Ondit 4mg Tablet MD",
+    "Torainse Life Care Pvt Ltd",
+    "strip of 10 tablet md",
+    50
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Vincef 200mg Tablet",
+    "Vinca Lifesciences",
+    "strip of 10 tablets",
+    125
+   ],
+   "b": [
+    "Vincef 200mg Tablet",
+    "Vinayak Care Solution Pvt Ltd",
+    "strip of 10 tablets",
+    150
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Mfx 0.5% Eye Drop",
+    "Marsha Pharma Pvt Ltd",
+    "bottle of 5 ml Eye Drop",
+    125
+   ],
+   "b": [
+    "Mfx 0.5% Eye Drop",
+    "Skymax Life Science Pvt Ltd",
+    "bottle of 5 ml Eye Drop",
+    57
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Tezus 4000mg/500mg Injection",
+    "Ablus Pharma",
+    "vial of 1 Injection",
+    480
+   ],
+   "b": [
+    "Tezus 4000mg/500mg Injection",
+    "Ecstasy Healthcare Private Limited",
+    "vial of 1 Injection",
+    445
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amox 250mg Capsule",
+    "Synchem Lab",
+    "strip of 10 capsules",
+    35
+   ],
+   "b": [
+    "Amox 250mg Capsule",
+    "Aan Pharma Pvt Ltd",
+    "strip of 10 capsules",
+    29
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Marixime 200mg Tablet",
+    "Mars Therapeutics & Chemicals Ltd",
+    "strip of 10 tablets",
+    198
+   ],
+   "b": [
+    "Marixime 200mg Tablet",
+    "Mars Life Sciences Ltd",
+    "strip of 10 tablets",
+    150.1
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Gabatol 300mg Capsule",
+    "Cyril Pharmaceuticals",
+    "strip of 10 capsules",
+    94
+   ],
+   "b": [
+    "Gabatol 300mg Capsule",
+    "Zeus Pharma",
+    "strip of 10 capsules",
+    98.75
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Conimont L 5mg/10mg Tablet",
+    "Coniak Lifesciences",
+    "strip of 10 tablets",
+    120
+   ],
+   "b": [
+    "Conimont L 5mg/10mg Tablet",
+    "Medconic Healthcare",
+    "strip of 10 tablets",
+    102
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Lyncet 5mg Tablet",
+    "Dowell Pharmaceutical",
+    "strip of 10 tablets",
+    39.6
+   ],
+   "b": [
+    "Lyncet 5mg Tablet",
+    "Helplab Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    35
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amcin 500mg Injection",
+    "Ambromide Pharma Private Limited",
+    "vial of 1 Injection",
+    95
+   ],
+   "b": [
+    "Amcin 500mg Injection",
+    "Vinsha Pharmaceuticals",
+    "vial of 1 Injection",
+    66
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Alpram 0.5mg Tablet",
+    "Torino Labs (P) Ltd",
+    "strip of 10 tablets",
+    20
+   ],
+   "b": [
+    "Alpram 0.5mg Tablet",
+    "Trio Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    18
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Uflox 200mg Tablet",
+    "Zubit Lifecare",
+    "strip of 10 tablets",
+    46
+   ],
+   "b": [
+    "Uflox 200mg Tablet",
+    "Dr Alson Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    50
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Deflac 6mg Tablet",
+    "Accilex Nutricorp",
+    "strip of 10 tablets",
+    92.6
+   ],
+   "b": [
+    "Deflac 6mg Tablet",
+    "Truecure Healthcare Private Limited",
+    "strip of 10 tablets",
+    90
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Misoclear 200mcg Tablet",
+    "Knoll Pharmaceuticals Ltd",
+    "strip of 4 tablets",
+    70.19
+   ],
+   "b": [
+    "Misoclear 200mcg Tablet",
+    "Sentosa Geigy (India) Labs Limited",
+    "strip of 4 tablets",
+    65
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Olox 200mg Tablet",
+    "Instant Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    54
+   ],
+   "b": [
+    "Olox 200mg Tablet",
+    "Cipla Ltd",
+    "strip of 10 tablets",
+    66.55
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Oflamed 200 Tablet",
+    "Medofy Pharmaceutical",
+    "strip of 10 tablets",
+    44
+   ],
+   "b": [
+    "Oflamed 200 Tablet",
+    "Aglowmed Limited",
+    "strip of 10 tablets",
+    53.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ofmed OZ 200mg/500mg Tablet",
+    "Euromed Laboratories",
+    "strip of 10 tablets",
+    77.7
+   ],
+   "b": [
+    "Ofmed-OZ 200mg/500mg Tablet",
+    "Mediez Pharma",
+    "strip of 10 tablets",
+    66
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nocid 20mg Capsule",
+    "Zee Laboratories",
+    "strip of 10 capsules",
+    40
+   ],
+   "b": [
+    "Nocid 20mg Capsule",
+    "Nac International",
+    "strip of 10 capsules",
+    38
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nodep 20mg Capsule",
+    "Betamax Remedies",
+    "strip of 10 capsules",
+    37
+   ],
+   "b": [
+    "Nodep 20mg Capsule",
+    "S H Pharmaceuticals Ltd",
+    "strip of 10 capsules",
+    14.55
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amlosil AT 5mg/50mg Tablet",
+    "Silicon Pharma",
+    "strip of 10 tablets",
+    39
+   ],
+   "b": [
+    "Amlosil AT 5mg/50mg Tablet",
+    "Asiltus Biopharma",
+    "strip of 10 tablets",
+    45
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Cgflox 400mg Tablet",
+    "Cmg Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    118
+   ],
+   "b": [
+    "Cg Flox 400mg Tablet",
+    "Cmg Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    115
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Pedo 5mg Tablet",
+    "Dexter Labratories",
+    "strip of 10 tablets",
+    39.42
+   ],
+   "b": [
+    "Ped O 5mg Tablet",
+    "Dexter Labratories",
+    "strip of 10 tablets",
+    51.7
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Udimax 300mg Tablet",
+    "Johnlee Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    350
+   ],
+   "b": [
+    "Udimax 300mg Tablet",
+    "Lemford Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    300
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Normal Saline 0.9% Infusion",
+    "Otsuka Pharmaceuticals Pvt Ltd",
+    "bottle of 100 ml Infusion",
+    17.33
+   ],
+   "b": [
+    "Normal Saline 0.9% Infusion",
+    "Alkem Laboratories Ltd",
+    "bottle of 100 ml Infusion",
+    16.6
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Govert 8mg Tablet",
+    "Cubit Healthcare",
+    "strip of 10 tablets",
+    49.5
+   ],
+   "b": [
+    "Govert 8mg Tablet",
+    "Orchid Chemicals & Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    22.05
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "C Flox TZ 500 mg/600 mg Tablet",
+    "Intas Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    60
+   ],
+   "b": [
+    "Cflox-TZ 500mg/600mg Tablet",
+    "Vaishali Pharmaceuticals",
+    "strip of 10 tablets",
+    69
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "R Xone 250mg Injection",
+    "Magma Allianz Laboratories Ltd",
+    "vial of 1 Injection",
+    29
+   ],
+   "b": [
+    "Rxone 250mg Injection",
+    "Haustus Biotech Pvt Ltd",
+    "vial of 1 Injection",
+    36
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Closis 0.25mg Tablet",
+    "Gnosis Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    10.5
+   ],
+   "b": [
+    "Closis 0.25mg Tablet",
+    "Intel Pharmaceuticals",
+    "strip of 10 tablets",
+    17.11
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Cefotax 500mg Injection",
+    "Modern Laboratories",
+    "vial of 1 Injection",
+    19
+   ],
+   "b": [
+    "Cefotax 500mg Injection",
+    "Abbott",
+    "vial of 1 Injection",
+    13.75
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Aceclocare 100mg Tablet",
+    "Bindlysh Biotec Ltd",
+    "strip of 10 tablets",
+    22
+   ],
+   "b": [
+    "Aceclocare 100mg Tablet",
+    "Punjab Formulations Ltd",
+    "strip of 10 tablets",
+    19.85
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Amiton 500mg Injection",
+    "Proton Remedies Pvt Ltd",
+    "vial of 1 Injection",
+    58
+   ],
+   "b": [
+    "Amiton 500mg Injection",
+    "Baxton Pharmacia",
+    "vial of 1 Injection",
+    85
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Reflox 200mg Tablet",
+    "Rasco Life Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    60
+   ],
+   "b": [
+    "Reflox 200mg Tablet",
+    "Healthy Life Medicare",
+    "strip of 10 tablets",
+    59
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Alpraquil 0.25mg Tablet",
+    "Lupin Ltd",
+    "strip of 10 tablets",
+    16.07
+   ],
+   "b": [
+    "Alpraquil 0.25mg Tablet",
+    "Maxx Farmacia (India) Lip",
+    "strip of 10 tablets",
+    10.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Mikcin 500mg Injection",
+    "Anvicure Drugs",
+    "vial of 1 Injection",
+    68
+   ],
+   "b": [
+    "MIkcin 500mg Injection",
+    "Zencus Pharma",
+    "vial of 1 Injection",
+    63.36
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Fzole 150mg Tablet",
+    "Bill Cure Pharma Pvt Ltd",
+    "strip of 1 Tablet",
+    22.5
+   ],
+   "b": [
+    "F-Zole 150mg Tablet",
+    "Ethix Healthcare",
+    "strip of 1 Tablet",
+    15
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rosuvoiza 10mg/75mg Tablet",
+    "Ellanjey Lifesciences",
+    "strip of 10 tablets",
+    59
+   ],
+   "b": [
+    "Rosuvoiz A 10mg/75mg Tablet",
+    "Voizmed Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    110
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Litholite 300mg Tablet",
+    "Digmedi Pvt Ltd",
+    "strip of 10 tablets",
+    14.6
+   ],
+   "b": [
+    "Litholite 300mg Tablet",
+    "Elite Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    13
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Etoro 90mg Tablet",
+    "Him Pharmaceuticals Private Limited",
+    "strip of 10 tablets",
+    101
+   ],
+   "b": [
+    "Etoro 90mg Tablet",
+    "Hetero Drugs Ltd",
+    "strip of 10 tablets",
+    120
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Levocin 500mg Tablet",
+    "Dutech Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    80
+   ],
+   "b": [
+    "Levocin 500mg Tablet",
+    "Biocin Genetics & Pharma",
+    "strip of 10 tablets",
+    85
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nanodec 25mg Injection",
+    "Minot Pharma Pvt Ltd",
+    "vial of 1 Injection",
+    65
+   ],
+   "b": [
+    "Nanodec 25mg Injection",
+    "Aconwell Pharma Pvt Ltd",
+    "vial of 1 Injection",
+    82
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Linezo 600mg Tablet",
+    "Atlantis Formulations Pvt Ltd",
+    "strip of 4 tablets",
+    200
+   ],
+   "b": [
+    "Linezo 600mg Tablet",
+    "Scott Edil Pharmacia Ltd",
+    "strip of 4 tablets",
+    128.7
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Cefpod 200mg Tablet",
+    "Zenobio Life Science",
+    "strip of 10 tablets",
+    150
+   ],
+   "b": [
+    "Cefpod 200mg Tablet",
+    "Sanko Biotech",
+    "strip of 10 tablets",
+    216
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Acipro 500mg Tablet",
+    "Anoco Pharmaceuticals India Pvt Ltd",
+    "strip of 10 tablets",
+    67
+   ],
+   "b": [
+    "Acipro 500mg Tablet",
+    "Acichem Laboratories",
+    "strip of 10 tablets",
+    40
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Nipod 200mg Tablet",
+    "Nimbles Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    199
+   ],
+   "b": [
+    "Nipod 200mg Tablet",
+    "John Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    109.9
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ofex 200mg Tablet",
+    "Antiseptic Pharmaceuticals",
+    "strip of 10 tablets",
+    60
+   ],
+   "b": [
+    "Ofex 200mg Tablet",
+    "Kentreck Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    50.18
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Benzo 400mg Tablet",
+    "Amzor Healthcare",
+    "strip of 1 Tablet",
+    7.15
+   ],
+   "b": [
+    "Benzo 400mg Tablet",
+    "BMW Pharmaco India Pvt. Ltd.",
+    "strip of 1 Tablet",
+    14.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "NS 0.9% Infusion",
+    "Claris Lifesciences Ltd",
+    "bottle of 500 ml Infusion",
+    32.45
+   ],
+   "b": [
+    "NS 0.9% Infusion",
+    "Fresenius Kabi India Pvt Ltd",
+    "bottle of 500 ml Infusion",
+    70.19
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rest D 30mg/20mg Capsule SR",
+    "Miracle Life Sciences",
+    "strip of 10 capsule sr",
+    80
+   ],
+   "b": [
+    "Rest D 30mg/20mg Capsule SR",
+    "Associated Biopharma",
+    "strip of 10 capsule sr",
+    84
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Levotine 5mg Tablet",
+    "Tuttsan Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    29
+   ],
+   "b": [
+    "Levotine 5mg Tablet",
+    "Molekule India Pvt Ltd",
+    "strip of 10 tablets",
+    29.52
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Alcoxib 90mg Tablet",
+    "Alkem Laboratories Ltd",
+    "strip of 10 tablets",
+    120
+   ],
+   "b": [
+    "Alcoxib 90mg Tablet",
+    "Trireme Life Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    80
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Zythro 500 Tablet",
+    "Aelida Healthcare",
+    "strip of 3 tablets",
+    67.1
+   ],
+   "b": [
+    "Zythro 500 Tablet",
+    "Medsyn Lab Biotech",
+    "strip of 3 tablets",
+    71
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Acipro 250mg Tablet",
+    "Acichem Laboratories",
+    "strip of 10 tablets",
+    25
+   ],
+   "b": [
+    "Acipro 250mg Tablet",
+    "Bhavishya Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    35
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Funcan 150mg Tablet",
+    "Positive Medicare Pvt Ltd",
+    "strip of 1 Tablet",
+    11.55
+   ],
+   "b": [
+    "Funcan 150mg Tablet",
+    "Santiago Lifesciences Pvt Ltd",
+    "strip of 1 Tablet",
+    30
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Febu 40mg Tablet",
+    "Lezaa Biotech",
+    "strip of 10 tablets",
+    90
+   ],
+   "b": [
+    "Febu 40mg Tablet",
+    "Bioris Pharmaceuticals",
+    "strip of 10 tablets",
+    108
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Obiotic 200mg Tablet",
+    "BRD MediLabs",
+    "strip of 10 tablets",
+    48
+   ],
+   "b": [
+    "Obiotic 200mg Tablet",
+    "Jaywin Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    14
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Azirox 500mg Tablet",
+    "Jeen Healthcare",
+    "strip of 3 tablets",
+    64
+   ],
+   "b": [
+    "Azirox 500mg Tablet",
+    "Micro Labs Ltd",
+    "strip of 3 tablets",
+    59.28
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Bampril 5mg Tablet",
+    "Supermax Laboratories",
+    "strip of 10 tablets",
+    66.5
+   ],
+   "b": [
+    "Bampril 5mg Tablet",
+    "Biotech Ltd",
+    "strip of 10 tablets",
+    89.4
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Munset 4mg Tablet MD",
+    "Altruist Pharmacia Pvt Ltd",
+    "strip of 10 tablet md",
+    39.9
+   ],
+   "b": [
+    "Munset 4mg Tablet MD",
+    "Jabs Biotech Pvt Ltd",
+    "strip of 10 tablet md",
+    50
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Levotech 500mg Tablet",
+    "Protech Biosystems",
+    "strip of 10 tablets",
+    70.57
+   ],
+   "b": [
+    "Levotech 500mg Tablet",
+    "NG Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    84.5
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Aziron 500mg Tablet",
+    "Shrion Pharmaceuticals",
+    "strip of 3 tablets",
+    64.5
+   ],
+   "b": [
+    "Aziron 500mg Tablet",
+    "Avron Pharma Pvt Ltd",
+    "strip of 3 tablets",
+    64.95
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Flazo 6mg Tablet",
+    "Regalia Pharmaceuticals (I) Pvt Ltd",
+    "strip of 10 tablets",
+    79
+   ],
+   "b": [
+    "Flazo 6mg Tablet",
+    "Protech Telelinks",
+    "strip of 10 tablets",
+    121
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "HH Sone Cream",
+    "Hegde and Hegde Pharmaceutical LLP",
+    "tube of 10 gm Cream",
+    180
+   ],
+   "b": [
+    "HHSONE Cream",
+    "Hegde and Hegde Pharmaceutical LLP",
+    "tube of 10 gm Cream",
+    174
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Rabiprez 20mg Tablet",
+    "Systacare Remedies",
+    "strip of 10 tablets",
+    65
+   ],
+   "b": [
+    "Rabiprez 20mg Tablet",
+    "Astronia Life Sciences",
+    "strip of 10 tablets",
+    53
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Eticalm 0.5mg Tablet",
+    "Athens Labs Ltd",
+    "strip of 10 tablets",
+    36
+   ],
+   "b": [
+    "Eticalm 0.5mg Tablet",
+    "Surge Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    58
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Kephazon S Forte 1000 mg/500 mg Injection",
+    "United Biotech Pvt Ltd",
+    "vial of 1 Injection",
+    620
+   ],
+   "b": [
+    "Kephazons Forte 1000mg/500mg Injection",
+    "United Biotech Pvt Ltd",
+    "vial of 1 Injection",
+    565
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Etonor 90mg Tablet",
+    "Uninor Biotech",
+    "strip of 10 tablets",
+    100
+   ],
+   "b": [
+    "Etonor 90mg Tablet",
+    "Norden Lifesciences",
+    "strip of 10 tablets",
+    101
+   ]
+  },
+  {
+   "kind": "candidate",
+   "a": [
+    "Ciprosyn 500mg Tablet",
+    "Synchem Lab",
+    "strip of 10 tablets",
+    57
+   ],
+   "b": [
+    "Ciprosyn 500mg Tablet",
+    "Wockhardt Ltd",
+    "strip of 10 tablets",
+    18.37
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Zopap-D 50mg/10mg Tablet",
+    "Zodak Healthcare",
+    "strip of 10 tablets",
+    54
+   ],
+   "b": [
+    "Dicloflam SP 50mg/10mg Tablet",
+    "Global Medisciences Ltd",
+    "strip of 10 tablets",
+    44
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Plasmox 500mg Capsule",
+    "Plasmid Healthcare Pvt Ltd",
+    "strip of 10 capsules",
+    65.8
+   ],
+   "b": [
+    "Theomox 500mg Capsule",
+    "Theogen Pvt Ltd",
+    "strip of 10 capsules",
+    59.85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Hifecon T 100mg/4mg Tablet",
+    "Briscon Remedies",
+    "strip of 10 tablets",
+    166
+   ],
+   "b": [
+    "Coxinac T 100mg/4mg Tablet",
+    "Sovicare Pharmaceuticals",
+    "strip of 10 tablets",
+    165
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Etospar 90mg Tablet",
+    "Spark Bless Pharma",
+    "strip of 10 tablets",
+    95
+   ],
+   "b": [
+    "Brutaflam 90mg Tablet",
+    "Mankind Pharma Ltd",
+    "strip of 10 tablets",
+    120
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Theofresh 100mg Capsule",
+    "Alisier Drugs Pvt Ltd",
+    "strip of 10 capsules",
+    80
+   ],
+   "b": [
+    "E Fin 100mg Capsule",
+    "Novogen Captab",
+    "strip of 10 capsules",
+    90
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lavizone SB 500mg/500mg Injection",
+    "Lavish Biotech",
+    "vial of 1 Injection",
+    244
+   ],
+   "b": [
+    "Cezopic S 500mg/500mg Injection",
+    "Alpic Biotech Ltd",
+    "vial of 1 Injection",
+    195
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Maxopen 1000mg Injection",
+    "Samarth Life Sciences Pvt Ltd",
+    "vial of 1 Injection",
+    2491.07
+   ],
+   "b": [
+    "Merobit 1000mg Injection",
+    "Betlif Pharmaceutical Pvt Ltd",
+    "vial of 1 Injection",
+    3899
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Prolix 40mg Tablet",
+    "Elixir Life Care Pvt Ltd",
+    "strip of 10 tablets",
+    27
+   ],
+   "b": [
+    "Propal 40mg Tablet",
+    "Maneesh Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    22.15
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Merobax 125mg Injection",
+    "Aristo Pharmaceuticals Pvt Ltd",
+    "vial of 1 Injection",
+    270
+   ],
+   "b": [
+    "Nexinem 125mg Injection",
+    "Novo Medi Sciences Pvt Ltd",
+    "vial of 10 ml Injection",
+    340
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Goldfin CV 200mg/125mg Tablet",
+    "Mac Organics",
+    "strip of 10 tablets",
+    300
+   ],
+   "b": [
+    "Disocef CV 200mg/125mg Tablet",
+    "Biopolis Life Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    299
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Trichogain-M Topical Hair Solution",
+    "Dermacure Pharmaceuticals Pvt Ltd",
+    "bottle of 60 ml Solution",
+    889
+   ],
+   "b": [
+    "Morr 5% Solution",
+    "Intas Pharmaceuticals Ltd",
+    "bottle of 60 ml Solution",
+    725
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Clinsol 300mg Capsule",
+    "Leeford Healthcare Ltd",
+    "strip of 10 capsules",
+    248.3
+   ],
+   "b": [
+    "Xenaclin 300mg Capsule",
+    "Xena Coronus Health Care Pvt Ltd",
+    "strip of 10 capsules",
+    230
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Clavzen 500mg/125mg Tablet",
+    "Elder Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    169.47
+   ],
+   "b": [
+    "Viraclav 500mg/125mg Tablet",
+    "Virtue Remedies",
+    "strip of 10 tablets",
+    182.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Citly 5mg Tablet",
+    "Drug For Life India Pvt Ltd",
+    "strip of 10 tablets",
+    29
+   ],
+   "b": [
+    "Letzit 5mg Tablet",
+    "Gen-Biotec Pvt Ltd",
+    "strip of 10 tablets",
+    26
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Clono 0.5mg Tablet MD",
+    "Krypton Pharmaceuticals",
+    "strip of 10 tablet md",
+    38
+   ],
+   "b": [
+    "Clotas-MD 0.5 Tablet",
+    "Tas Med India Pvt Ltd",
+    "strip of 15 tablet md",
+    55.44
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Olmeth 0.125mg Tablet",
+    "Biochemix Health Care Pvt. Ltd.",
+    "strip of 10 tablets",
+    54
+   ],
+   "b": [
+    "Gotrin 0.125mg Tablet",
+    "Rekvina Laboratories Ltd",
+    "strip of 10 tablets",
+    49.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Orclave 1000mg/200mg Injection",
+    "Alwin Wilcare Pharmaceuticals",
+    "vial of 1 Injection",
+    144
+   ],
+   "b": [
+    "Magclav 1000mg/200mg Injection",
+    "Magnus Biotech Pvt Ltd",
+    "vial of 1 Injection",
+    115
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cefaxil O 200mg/200mg Tablet",
+    "Reantis Pharmaceuticals Pvt. Ltd.",
+    "strip of 10 tablets",
+    150
+   ],
+   "b": [
+    "Fixab O 200mg/200mg Tablet",
+    "Arovea Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    210
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Omega D 10mg/20mg Capsule",
+    "Vibrant Healthcare Pvt Ltd",
+    "strip of 10 capsules",
+    45
+   ],
+   "b": [
+    "Molozol D 10mg/20mg Capsule",
+    "Fawn Incorporation",
+    "strip of 10 capsules",
+    53
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Chekfall 5% Solution",
+    "Mankind Pharma Ltd",
+    "bottle of 60 ml Solution",
+    779
+   ],
+   "b": [
+    "Nixdil Forte Solution",
+    "Biochemix Health Care Pvt. Ltd.",
+    "bottle of 60 ml Solution",
+    384
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cilory 10 Tablet",
+    "Med Manor Organics Pvt Ltd",
+    "strip of 10 tablets",
+    63.5
+   ],
+   "b": [
+    "D Pine 10mg Tablet",
+    "Sarcoma Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    77
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Montevus L 5mg/10mg Tablet",
+    "Novus Life Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    95
+   ],
+   "b": [
+    "Levotrax M 5mg/10mg Tablet",
+    "Vytrax Healthcare",
+    "strip of 10 tablets",
+    120
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "RD Care 30mg/20mg Capsule SR",
+    "Spectracare Laboratories Pvt Ltd",
+    "strip of 10 capsule sr",
+    80
+   ],
+   "b": [
+    "Rabzen D 30mg/20mg Capsule SR",
+    "Indizen Pharmaceutical",
+    "strip of 10 capsule sr",
+    90
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Dothee 50 Tablet",
+    "Tweet India Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    118
+   ],
+   "b": [
+    "Dothitab 50mg Tablet",
+    "Psycormedies",
+    "strip of 10 tablets",
+    25.71
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Kofcet 10mg Tablet DT",
+    "Hinglaj Laboratories",
+    "strip of 10 tablet dt",
+    22
+   ],
+   "b": [
+    "Etric 10mg Tablet DT",
+    "Sanify Healthcare Pvt Ltd",
+    "strip of 10 tablet dt",
+    24.9
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Sizopride 50 Tablet",
+    "Crescent Therapeutics Ltd",
+    "strip of 10 tablets",
+    82.46
+   ],
+   "b": [
+    "Vinpride 50 Tablet",
+    "Holy Evolution Pharma",
+    "strip of 10 tablets",
+    78
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Colocaz 1% Cream",
+    "Urochem Biotech",
+    "tube of 30 gm Cream",
+    92
+   ],
+   "b": [
+    "Canstat Cream",
+    "Ochoa Laboratories Ltd",
+    "tube of 15 gm Cream",
+    28.72
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Omiraj 20mg Capsule",
+    "Zenstar Life Sciences",
+    "strip of 10 capsules",
+    35
+   ],
+   "b": [
+    "Omerex 20mg Capsule",
+    "Marion Biotech",
+    "strip of 10 capsules",
+    37
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Metofix-XL 500 Tablet",
+    "Alembic Pharmaceuticals Ltd",
+    "strip of 10 Tablet pr",
+    17.09
+   ],
+   "b": [
+    "Metbay 500 Tablet PR",
+    "Bayer Zydus Pharma Pvt Ltd",
+    "strip of 10 Tablet pr",
+    19.8
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Medolix N 75mg/10mg Tablet",
+    "Medhexa Pharma",
+    "strip of 10 tablets",
+    140
+   ],
+   "b": [
+    "NU Priga NT 75mg/10mg Tablet",
+    "Kiama Lifesciences",
+    "strip of 10 tablets",
+    155
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Glycinorm OD 30mg Tablet MR",
+    "Ipca Laboratories Ltd",
+    "strip of 10 tablet mr",
+    89.5
+   ],
+   "b": [
+    "Mclazide 30mg Tablet MR",
+    "Mitoch Pharma Pvt Ltd",
+    "strip of 10 tablet mr",
+    50
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Trovas 10mg Tablet",
+    "Biocin Healthcare",
+    "strip of 10 tablets",
+    49.5
+   ],
+   "b": [
+    "Zylovas 10mg Tablet",
+    "Zylig Lifesciences",
+    "strip of 10 tablets",
+    95
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Vindec Plus 50mg/325mg Tablet",
+    "Vinca Lifesciences",
+    "strip of 10 tablets",
+    18
+   ],
+   "b": [
+    "Atdol P 50mg/325mg Tablet",
+    "Atsun Life Sciences",
+    "strip of 10 tablets",
+    59
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Manvit 2gm Injection",
+    "Mancure Drugs Pvt Ltd",
+    "vial of 1 Injection",
+    850
+   ],
+   "b": [
+    "Azactum 2gm Injection",
+    "BMS India Pvt Ltd",
+    "vial of 1 Injection",
+    1430
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Vinpride 100 Tablet",
+    "Holy Evolution Pharma",
+    "strip of 10 tablets",
+    123
+   ],
+   "b": [
+    "Amimind 100 Tablet",
+    "MSN Laboratories",
+    "strip of 10 tablets",
+    115.02
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Tripcard 10mg Tablet",
+    "Pharma Planet India",
+    "strip of 10 tablets",
+    25
+   ],
+   "b": [
+    "Triptric 10mg Tablet",
+    "Cubit Healthcare",
+    "strip of 10 tablets",
+    28.65
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Encyclo Plus 50mg/325mg Tablet",
+    "Encyclo Healthcare",
+    "strip of 10 tablets",
+    22
+   ],
+   "b": [
+    "EV Heal Plus 50mg/325mg Tablet",
+    "Everwell Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    128
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Ondepic 4mg Tablet DT",
+    "Astopic Lifescience",
+    "strip of 10 tablet dt",
+    45
+   ],
+   "b": [
+    "Genvom 4mg Tablet DT",
+    "Newgen Biotech Pvt. Ltd.",
+    "strip of 10 tablet dt",
+    30
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Olmisim 20mg Tablet",
+    "Orsim Pharma",
+    "strip of 10 tablets",
+    72
+   ],
+   "b": [
+    "Olmivib 20 Tablet",
+    "Vibcare Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Senita Plus 100mg/325mg Tablet",
+    "Afive Pharma",
+    "strip of 10 tablets",
+    32
+   ],
+   "b": [
+    "Granim 100mg/325mg Tablet",
+    "Ventus Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    27
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Krinac-SR 200 Tablet",
+    "Krishgir Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablet sr",
+    80
+   ],
+   "b": [
+    "Jainace 200mg Tablet SR",
+    "Himalaya Meditek Pvt Ltd",
+    "strip of 10 tablet sr",
+    50
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lebicef 200mg Tablet",
+    "Lee Benz Life Science",
+    "strip of 10 tablets",
+    116.66
+   ],
+   "b": [
+    "Safexime 200mg Tablet",
+    "Biosafe Formulations",
+    "strip of 10 tablets",
+    125
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cefscope S 1000 mg/500 mg Injection",
+    "Punjab Formulations Ltd",
+    "vial of 1 Injection",
+    120.18
+   ],
+   "b": [
+    "Euftriop SM 1000mg/500mg Injection",
+    "Eugenics Medicare Pvt Ltd",
+    "vial of 1 Injection",
+    160
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Candid Gold Cream",
+    "Glenmark Pharmaceuticals Ltd",
+    "tube of 50 gm Cream",
+    163.52
+   ],
+   "b": [
+    "Czson Cream",
+    "Unison Pharmaceuticals Pvt Ltd",
+    "tube of 20 gm Cream",
+    38.77
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Vernex 8mg Tablet",
+    "Gurnex Biotech",
+    "strip of 10 tablets",
+    35
+   ],
+   "b": [
+    "Vertigee 8 Tablet",
+    "Grecian Pvt Ltd",
+    "strip of 10 tablets",
+    65
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Iqbavir 250mg Injection",
+    "Suncure Lifescience Pvt Ltd",
+    "vial of 1 Injection",
+    248
+   ],
+   "b": [
+    "Allvir 250mg Injection",
+    "Uniword Pharma",
+    "vial of 1 Injection",
+    357
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Nixitral 200 Capsule",
+    "Canixa Life Sciences Pvt",
+    "strip of 10 capsules",
+    270
+   ],
+   "b": [
+    "Etra 200mg Capsule",
+    "Endurance Healthcare Ltd",
+    "strip of 10 capsules",
+    267
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Syfun 150mg Tablet",
+    "Satven And Mer",
+    "strip of 1 Tablet",
+    24
+   ],
+   "b": [
+    "Flucus 150mg Tablet",
+    "Medisync Pharma",
+    "strip of 1 Tablet",
+    11.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Evidine 0.2% Mouth Wash",
+    "I.I.F.A Health Care",
+    "bottle of 100 ml Mouth Wash",
+    52
+   ],
+   "b": [
+    "Dent O Fresh 0.2% Mouth Wash",
+    "Catholicon Pharmaceuticals Pvt Ltd",
+    "bottle of 100 ml Mouth Wash",
+    98
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Todnip 50mg Tablet",
+    "Neuracle Lifesciences Pvt Ltd",
+    "strip of 10 tablets",
+    55
+   ],
+   "b": [
+    "Depthin 50 Tablet",
+    "Consern Pharma Limited",
+    "strip of 10 tablets",
+    67
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Gemion 1000mg Injection",
+    "Medion Biotech Pvt Ltd",
+    "vial of 1 Injection",
+    5900
+   ],
+   "b": [
+    "Chemobine 1gm Injection",
+    "Cytogen Pharmaceuticals India Pvt Ltd",
+    "vial of 1 Injection",
+    5100
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Dotcor 6mg Tablet",
+    "Abiba Pharmacia Pvt Ltd",
+    "strip of 10 tablets",
+    85
+   ],
+   "b": [
+    "Kyzacort 6mg Tablet",
+    "Kyna Pharmaceuticals",
+    "strip of 10 tablets",
+    95
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "ITR Eye Drops",
+    "Opticarma India SMC Pvt Ltd",
+    "bottle of 10 ml Ophthalmic Solution",
+    135
+   ],
+   "b": [
+    "Cmph Eye Drop",
+    "Torrent Pharmaceuticals Ltd",
+    "packet of 10 ml Eye Drop",
+    52.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Farozone 200mg Tablet",
+    "Innovative Pharmaceuticals",
+    "strip of 6 tablets",
+    299
+   ],
+   "b": [
+    "Ferotab 200mg Tablet",
+    "Supermax Laboratories",
+    "strip of 6 tablets",
+    788.33
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cedroxil 250mg Tablet",
+    "Synmedic Laboratories",
+    "strip of 10 tablets",
+    50
+   ],
+   "b": [
+    "Kefloxin 250mg Tablet",
+    "Sun Pharmaceutical Industries Ltd",
+    "strip of 10 tablets",
+    22
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cifzone 1000mg Injection",
+    "Medizone",
+    "vial of 1 Injection",
+    50.35
+   ],
+   "b": [
+    "Opicef 1000mg Injection",
+    "Ani Healthcare Pvt Ltd",
+    "vial of 1 Injection",
+    50.34
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Meberox Plus 135mg/5mg Tablet",
+    "Werke Healthcare",
+    "strip of 10 tablets",
+    160
+   ],
+   "b": [
+    "Mycolon C 135mg/5mg Tablet",
+    "Waterley Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    132
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Prestakind 200mcg Tablet",
+    "Mankind Pharma Ltd",
+    "strip of 4 tablets",
+    67.82
+   ],
+   "b": [
+    "Miso 200mcg Tablet",
+    "BestoChem Formulations India Ltd",
+    "strip of 4 tablets",
+    67.8
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Elata Tablet",
+    "Alembic Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    1422.4
+   ],
+   "b": [
+    "Yuliprist Tablet",
+    "Jagsonpal Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    1299
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Annzy 250mg Tablet",
+    "Accurate Pharmaceuticals",
+    "strip of 10 tablets",
+    30
+   ],
+   "b": [
+    "Cyprine 250mg Tablet",
+    "Hema Laboratories",
+    "strip of 10 tablets",
+    14.4
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Oxdiflox 200mg Tablet",
+    "Diya Health Care Pvt Ltd",
+    "strip of 10 tablets",
+    54
+   ],
+   "b": [
+    "Oqueen 200mg Tablet",
+    "Zenacts Pharma",
+    "strip of 10 tablets",
+    58.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lactoclaav 250mg/50mg Injection",
+    "Cachet Pharmaceuticals Pvt Ltd",
+    "vial of 5 ml Injection",
+    73.67
+   ],
+   "b": [
+    "Etoclav 250mg/50mg Injection",
+    "Solitaire Pharmacia Pvt Ltd",
+    "vial of 1 Powder for Injection",
+    69.9
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Fexofenadine Tablets IP 180 mg",
+    "",
+    "10's",
+    35.06
+   ],
+   "b": [
+    "Zyrfex 180mg Tablet",
+    "Mancare Labs Pvt Ltd",
+    "strip of 10 tablets",
+    144
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Prestiller NT 75mg/10mg Tablet",
+    "Cenesys Care India Pvt Ltd",
+    "strip of 10 tablets",
+    180
+   ],
+   "b": [
+    "Capreg NT 75mg/10mg Tablet",
+    "Sycap Pharma",
+    "strip of 10 tablets",
+    180
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Bicox Kid 100mg/50mg Tablet",
+    "Overseas Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    12.59
+   ],
+   "b": [
+    "Coxwin Kid 100 mg/50 mg Tablet",
+    "Marc Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    13.13
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Pramodep 50mg Tablet",
+    "Arinna Lifescience Pvt Ltd",
+    "strip of 10 tablets",
+    87.35
+   ],
+   "b": [
+    "Opipramol Dihydrochloride Tablets (50 Mg)",
+    "",
+    "10's",
+    0
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cefitaz 1.125gm Injection",
+    "Dote Health Care",
+    "vial of 1 Injection",
+    449
+   ],
+   "b": [
+    "Godpime TZ 1000mg/125mg Injection",
+    "Godrams Lifeline",
+    "vial of 1 Injection",
+    350
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Radicef O 200mg Tablet",
+    "Radico Remedies",
+    "strip of 10 tablets",
+    199
+   ],
+   "b": [
+    "Ogipod 200 Tablet",
+    "Logimed Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    191
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Platonorm 40mg Tablet",
+    "Numac Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    56
+   ],
+   "b": [
+    "Paro 40mg Tablet",
+    "Medsol India Overseas Pvt Ltd",
+    "strip of 10 tablets",
+    74.88
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Pregcit Pro 200SR Tablet",
+    "Siskan Pharma",
+    "strip of 10 tablet sr",
+    330
+   ],
+   "b": [
+    "Gestopure SR 200 Tablet",
+    "Dakshinamurti Pharma Pvt. Ltd.",
+    "strip of 10 tablet sr",
+    299.9
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Leafy 500mg Tablet",
+    "Healthkind Labs Pvt Ltd",
+    "strip of 5 tablets",
+    36.6
+   ],
+   "b": [
+    "Levowal 500mg Tablet",
+    "Novus Life Sciences Pvt Ltd",
+    "strip of 5 tablets",
+    40.99
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Depinase 5mg Tablet",
+    "Osho Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    25
+   ],
+   "b": [
+    "Halopace 5mg Tablet",
+    "Psychotropics India Ltd",
+    "strip of 10 tablets",
+    21
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Roflutab 500mcg Tablet",
+    "Cadila Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    125
+   ],
+   "b": [
+    "Rofshield 500mcg Tablet",
+    "Torrent Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    125
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Rocenib 5mg Tablet",
+    "Rockmed Pharma Pvt. Ltd.",
+    "strip of 10 tablets",
+    325
+   ],
+   "b": [
+    "Jakseas 5mg Tablet",
+    "Overseas Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    400
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Bolanz 10mg Tablet",
+    "Bondane Pharma",
+    "strip of 10 tablets",
+    58.8
+   ],
+   "b": [
+    "Olanzy 10mg Tablet",
+    "Oddiant Formulations",
+    "strip of 10 tablets",
+    60
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Gababert M 300mg/500mcg Tablet",
+    "Hilbert Healthcare",
+    "strip of 10 tablets",
+    120
+   ],
+   "b": [
+    "Neuroyax G 300mg/500mcg Tablet",
+    "Yaxon BioCare Pvt Ltd",
+    "strip of 10 tablets",
+    140
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Vanacin CP 1gm Injection",
+    "Chandra Bhagat Pharma Pvt Ltd",
+    "vial of 20 ml Injection",
+    337.5
+   ],
+   "b": [
+    "Somcomycin 1000mg Injection",
+    "Somkee India Private Limited",
+    "vial of 1 Injection",
+    498
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Neobid 200mg Tablet",
+    "Brussels Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    45
+   ],
+   "b": [
+    "Oflo Ram 200mg Tablet",
+    "Om Hare Ram Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    49
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Dapatab M 5mg/500mg Tablet",
+    "Orris Pharmaceuticals",
+    "strip of 10 tablets",
+    69.7
+   ],
+   "b": [
+    "Dapabite M 5mg/500mg Tablet",
+    "Corona Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    85.85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Xenorab DSR 30 mg/20 mg Tablet SR",
+    "Orchid Chemicals & Pharmaceuticals Ltd",
+    "strip of 10 tablet sr",
+    56.5
+   ],
+   "b": [
+    "Rabetus DSR 30mg/20mg Tablet",
+    "Tuttsan Pharma Pvt Ltd",
+    "strip of 10 tablet sr",
+    61
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Orlex 125mg Tablet DT",
+    "Trio Remedies Pvt Ltd",
+    "strip of 10 tablet dt",
+    292
+   ],
+   "b": [
+    "Jexin 125mg Tablet DT",
+    "Jpee Drugs",
+    "strip of 10 tablet dt",
+    39
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Siffy SB 200mg/150mg Tablet",
+    "I.I.F.A Health Care",
+    "strip of 10 tablets",
+    365
+   ],
+   "b": [
+    "Fenium SL 200mg/150mg Tablet",
+    "Femgrace Formulations",
+    "strip of 10 tablets",
+    345
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Enset 2mg Injection",
+    "Endurance Healthcare Ltd",
+    "vial of 4 ml Injection",
+    24
+   ],
+   "b": [
+    "Soltron 2mg Injection",
+    "Bio Health Pharma Pvt. Ltd.",
+    "vial of 1 Injection",
+    44
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Anfoe 10000IU Injection",
+    "La Renon Healthcare Pvt Ltd",
+    "prefilled syringe of 1 Injection",
+    2445
+   ],
+   "b": [
+    "Epofaith 10000IU Injection",
+    "Ipca Laboratories Ltd",
+    "prefilled syringe of 1 Injection",
+    3000
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Trikotame 2mg Tablet",
+    "Triko Pharmaceuticals",
+    "strip of 10 tablets",
+    13
+   ],
+   "b": [
+    "Try Tablet",
+    "Mediez Pharma",
+    "strip of 10 tablets",
+    18
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Anzip 5mg Tablet MD",
+    "Alde Medi Impex Ltd",
+    "strip of 10 tablet md",
+    36
+   ],
+   "b": [
+    "Oltop 5 Tablet MD",
+    "Masson Healthcare Pvt Ltd",
+    "strip of 10 tablet md",
+    39.9
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Anxigo 0.125mg Tablet",
+    "Nectar Remedies Ltd",
+    "strip of 10 tablets",
+    10
+   ],
+   "b": [
+    "Alprax MT 0.125mg Tablet",
+    "Torrent Pharmaceuticals Ltd",
+    "strip of 15 tablets",
+    15
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lusaf 1% Cream",
+    "SAF Fermion Ltd",
+    "tube of 10 gm Cream",
+    143
+   ],
+   "b": [
+    "Lulimerc 1% Cream",
+    "Sentosa Geigy (India) Labs Limited",
+    "tube of 10 gm Cream",
+    146
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Letin 5mg Tablet",
+    "Insight Labz",
+    "strip of 10 tablets",
+    34.5
+   ],
+   "b": [
+    "Ibialert 5mg Tablet",
+    "Indiabulls pharmaceutical ltd",
+    "strip of 10 tablets",
+    10
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Rosplus 10mg Tablet",
+    "Genwell Health Solutions",
+    "strip of 10 tablets",
+    158
+   ],
+   "b": [
+    "Rosuvas 10 Tablet",
+    "Sun Pharmaceutical Industries Ltd",
+    "strip of 15 tablets",
+    292
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Ominate 4 MD Tablet",
+    "Shatayushi Healthcare Pvt Ltd",
+    "strip of 10 tablet md",
+    44
+   ],
+   "b": [
+    "Beon-MD 4 Tablet",
+    "Dynamed Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablet md",
+    48.5
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Spasmod 80mg/250mg Tablet",
+    "Medmom Pharmaceuticals LLP",
+    "strip of 10 tablets",
+    95
+   ],
+   "b": [
+    "Dromak 80mg/250mg Tablet",
+    "Elivia Life Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    68
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cefrub 50mg Dry Syrup",
+    "Chemo Biological",
+    "bottle of 30 ml Dry Syrup",
+    68
+   ],
+   "b": [
+    "Ceficod DS 50 mg Dry Syrup",
+    "Farlex Pharmaceuticals Pvt Ltd",
+    "bottle of 30 ml Dry Syrup",
+    43.7
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Rabdaily D 30mg/20mg Capsule SR",
+    "Walnut Lifesciences",
+    "strip of 15 capsule sr",
+    157.5
+   ],
+   "b": [
+    "Ventocid D 30mg/20mg Capsule SR",
+    "Mikail Pharma Private Limited",
+    "strip of 10 capsule sr",
+    79
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Kem 750mg Injection",
+    "Forgo Pharmaceuticals Pvt Ltd",
+    "vial of 1 Powder for Injection",
+    110
+   ],
+   "b": [
+    "Ducef 750mg Injection",
+    "Medishri Healthcare",
+    "vial of 1 Injection",
+    130
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Faropam 200mg Tablet",
+    "ANT Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    650
+   ],
+   "b": [
+    "Feroceff 200 Tablet",
+    "Algen Healthcare Limited",
+    "strip of 6 tablets",
+    480
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lulitrex 1% Lotion",
+    "Starzac Formulations",
+    "bottle of 15 ml Lotion",
+    199
+   ],
+   "b": [
+    "Funganox-L 1% Lotion",
+    "Bioaltus Pharmaceuticals Pvt Ltd",
+    "bottle of 15 ml Lotion",
+    225
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Agycin 500mg Tablet",
+    "Bliss Gvs Pharma Limited",
+    "strip of 3 tablets",
+    56.4
+   ],
+   "b": [
+    "E Top 500mg Tablet",
+    "Evans Pharma",
+    "strip of 10 tablets",
+    215
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lamin 500mcg Tablet",
+    "Oyster Labs Ltd",
+    "strip of 10 tablets",
+    39
+   ],
+   "b": [
+    "Vecomin 500mcg Tablet",
+    "Medirose drug & pharma",
+    "strip of 10 tablets",
+    55
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Jemik Injection",
+    "Jemster Healthcare Private Limited",
+    "vial of 1 Injection",
+    75
+   ],
+   "b": [
+    "Maika 500mg Injection",
+    "Trio Remedies Pvt Ltd",
+    "vial of 1 Injection",
+    60
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Numibact Ointment",
+    "Nusmith Pharma Pvt. Ltd",
+    "tube of 5 gm Ointment",
+    129
+   ],
+   "b": [
+    "Mupirich Ointment",
+    "Pharma Drugs & Chemicals",
+    "tube of 5 gm Ointment",
+    85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Kefitra 200 Capsule",
+    "Kenvish Healthcare",
+    "strip of 4 capsules",
+    139
+   ],
+   "b": [
+    "Itcvzole 200mg Soft Gelatin Capsule",
+    "Maxinovel-Biotech",
+    "strip of 4 soft gelatin capsules",
+    130
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Oriterb 250mg Tablet",
+    "Oriel Healthcare Pvt Ltd",
+    "strip of 7 tablets",
+    120
+   ],
+   "b": [
+    "Tinacure 250mg Tablet",
+    "AS Lifesciences",
+    "strip of 10 tablets",
+    170
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Finlite Cream",
+    "La Med India",
+    "tube of 15 gm Cream",
+    89
+   ],
+   "b": [
+    "Catfin 1% Cream",
+    "Catholicon Pharmaceuticals Pvt Ltd",
+    "tube of 15 gm Cream",
+    120
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Serta 100 Tablet",
+    "Torrent Pharmaceuticals Ltd",
+    "strip of 15 tablets",
+    312.4
+   ],
+   "b": [
+    "Zoline 100 Tablet",
+    "Consern Pharma Limited",
+    "strip of 10 tablets",
+    115
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Prado 200mg Tablet",
+    "Elcure Pharmaceuticals",
+    "strip of 6 tablets",
+    198
+   ],
+   "b": [
+    "Nipp 200mg Tablet",
+    "Aamorb Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    199.62
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Sporal 100mg Capsule",
+    "Depsons Healthcare",
+    "strip of 4 capsules",
+    56
+   ],
+   "b": [
+    "Intracan 100mg Capsule",
+    "Cutis Dermacare",
+    "strip of 4 capsules",
+    112
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Healthcin 250mg Injection",
+    "Healthserch Pharma LLP",
+    "vial of 1 Injection",
+    39
+   ],
+   "b": [
+    "Mikaset 250mg Injection",
+    "Talent Healthcare",
+    "vial of 2 ml Injection",
+    35.06
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "OM 20mg Capsule",
+    "Pharma Drugs & Chemicals",
+    "strip of 10 capsules",
+    25.8
+   ],
+   "b": [
+    "Omizil 20mg Capsule",
+    "Zorion Drugs & Herbs Pvt. Ltd.",
+    "strip of 10 capsules",
+    34
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Ofcro 200mg Tablet",
+    "Cronus Biotech Ltd",
+    "strip of 10 tablets",
+    59.95
+   ],
+   "b": [
+    "Zatroflox 200mg Tablet",
+    "Zatropha Pharma",
+    "strip of 10 tablets",
+    56.8
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Softzole D 30mg/20mg Capsule SR",
+    "Waylone Healthcare Pvt Ltd",
+    "strip of 10 capsule sr",
+    99.9
+   ],
+   "b": [
+    "Rega D 30mg/20mg Capsule SR",
+    "Vibsun Pharmaceutical",
+    "strip of 10 capsule sr",
+    110
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Belmoz 0.1% Cream",
+    "Bellissa Pharmaceuticals",
+    "tube of 10 gm Cream",
+    142
+   ],
+   "b": [
+    "Furamo Cream",
+    "Dermajoint India",
+    "tube of 15 gm Cream",
+    235
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Filin 0.25mg Tablet MD",
+    "Emcure Pharmaceuticals Ltd",
+    "strip of 10 tablet md",
+    12.18
+   ],
+   "b": [
+    "Revozip 0.25mg Tablet MD",
+    "Dycine Pharmaceuticals Ltd",
+    "strip of 10 tablet md",
+    12
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lycalm 0.5mg Tablet",
+    "Nostrum Pharmaceuticals",
+    "strip of 10 tablets",
+    18
+   ],
+   "b": [
+    "Ocalm 0.5mg Tablet",
+    "Innovative Pharmaceuticals",
+    "strip of 10 tablets",
+    23.31
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Ceficon 200mg Tablet",
+    "Skymax Laboratories Pvt Ltd",
+    "strip of 10 tablets",
+    56.25
+   ],
+   "b": [
+    "Shifix 200mg Tablet",
+    "Shine Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    90.75
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Phosphout 800mg Tablet",
+    "Hospimax Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    399
+   ],
+   "b": [
+    "Elamer 800mg Tablet",
+    "Astonea Labs Private Limited",
+    "strip of 10 tablets",
+    423
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Elaz D 30mg/40mg Tablet",
+    "Desmark Formulations Pvt Ltd",
+    "strip of 10 tablets",
+    55
+   ],
+   "b": [
+    "Unipan D 30mg/40mg Tablet",
+    "Kontest Chemicals Ltd",
+    "strip of 10 tablets",
+    59.25
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cefazcin 200mg Tablet",
+    "Ashwa Healthcare",
+    "strip of 10 tablets",
+    125
+   ],
+   "b": [
+    "Alfaxime 200mg Tablet",
+    "Altak Pharmaceuticals Pvt Ltd",
+    "strip of 10 tablets",
+    145
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Leezet-ML Kid 2.5mg/4mg Tablet",
+    "Floreat Medica Pvt Ltd",
+    "strip of 10 tablets",
+    39
+   ],
+   "b": [
+    "Latur M Kid 2.5mg/4mg Tablet",
+    "Remandish Pharma Pvt Ltd",
+    "strip of 10 tablets",
+    65
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Memantal 10mg Tablet",
+    "East West Pharma",
+    "strip of 10 tablets",
+    140
+   ],
+   "b": [
+    "Nemdaa 10 Tablet",
+    "Intas Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    187
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Itrasten 200 Capsule",
+    "Stensa Life Sciences",
+    "strip of 4 capsules",
+    148
+   ],
+   "b": [
+    "Itzol 200 Capsule",
+    "Skiptuit Healthcare",
+    "strip of 4 capsules",
+    120
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Amalgard L 75mg/20mg Capsule SR",
+    "Biofield Pharma",
+    "strip of 10 capsule sr",
+    175
+   ],
+   "b": [
+    "Rabeboon L 75mg/20mg Capsule SR",
+    "Mediboon Pharma Private Limited",
+    "strip of 10 capsule sr",
+    185
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Eventin HP 75I.U Injection",
+    "Maneesh Pharmaceuticals Ltd",
+    "vial of 1 Injection",
+    387.5
+   ],
+   "b": [
+    "Ftrop 75IU Injection",
+    "Shreya Life Sciences Pvt Ltd",
+    "vial of 1 ml Injection",
+    800
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Foflu 150mg Tablet",
+    "Forgo Pharmaceuticals Pvt Ltd",
+    "strip of 1 Tablet",
+    19
+   ],
+   "b": [
+    "Flubow 150mg Tablet",
+    "Dokcare Life Sciences",
+    "strip of 1 Tablet",
+    12
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Nugesic Kid 50mg Tablet",
+    "Unimarck Healthcare Ltd",
+    "strip of 10 tablets",
+    19.23
+   ],
+   "b": [
+    "Denim Juicy Kid 50mg Tablet",
+    "Maneesh Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    34.86
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Vistatel H 40mg/12.5mg Tablet",
+    "Kanvista Drugs Pvt Ltd",
+    "strip of 10 tablets",
+    56
+   ],
+   "b": [
+    "Telcure H 40mg/12.5mg Tablet",
+    "HBC Lifesciences Pvt Ltd",
+    "strip of 15 tablets",
+    121.53
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Depeo M 80mg Injection",
+    "Syska Healthcare",
+    "vial of 1 Injection",
+    113
+   ],
+   "b": [
+    "Sepred 80mg Injection",
+    "Sepik Life Sciences",
+    "vial of 1 Injection",
+    134
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Meroful 1000mg Injection",
+    "Bountiful Lifesciences Pvt Ltd",
+    "vial of 1 Injection",
+    2390
+   ],
+   "b": [
+    "Merosig 1000mg Injection",
+    "Signova Pharma Pvt Ltd",
+    "vial of 1 Injection",
+    809.52
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Levox 5mg Tablet",
+    "Manum Healthcare Pvt Ltd",
+    "strip of 10 tablets",
+    24
+   ],
+   "b": [
+    "Hestizin 5mg Tablet",
+    "Totem Biotech Pvt Ltd",
+    "strip of 10 tablets",
+    28
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Snexime 200 Tablet DT",
+    "Skylla Pharmaceuticals",
+    "strip of 10 tablet dt",
+    89
+   ],
+   "b": [
+    "Vibazime 200 DT Tablet",
+    "Pfizer Ltd",
+    "strip of 10 tablet dt",
+    89.04
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Zaxter 500mg Injection",
+    "Alkem Laboratories Ltd",
+    "vial of 1 Injection",
+    1265
+   ],
+   "b": [
+    "Penem 500mg Injection",
+    "Sanjivani Parenteral Ltd",
+    "vial of 1 Injection",
+    750
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Hald VT 200mg Tablet",
+    "Intas Pharmaceuticals Ltd",
+    "strip of 10 tablet vt",
+    329
+   ],
+   "b": [
+    "Luteum 200mg Tablet",
+    "Unicure Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    290
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Celnidip 5mg Tablet",
+    "Beloorbayir Biotech Limited",
+    "strip of 10 tablets",
+    33
+   ],
+   "b": [
+    "Lnbloc 5 Tablet",
+    "Eris Lifesciences Ltd",
+    "strip of 15 tablets",
+    96.62
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Biodec 25mg Injection",
+    "Biosmith Laboratories",
+    "vial of 1 ml Injection",
+    53
+   ],
+   "b": [
+    "Nanros 25mg Injection",
+    "Crossford Healthcare",
+    "vial of 1 Injection",
+    85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Febulix 40mg Tablet",
+    "Elixir Life Care Pvt Ltd",
+    "strip of 10 tablets",
+    135
+   ],
+   "b": [
+    "Feblast 40mg Tablet",
+    "Blubell Pharma",
+    "strip of 10 tablets",
+    85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Quetimax 200mg Tablet",
+    "Invision Medi Sciences Pvt Ltd",
+    "strip of 10 tablets",
+    90
+   ],
+   "b": [
+    "Quitin 200mg Tablet",
+    "Lifecare Neuro Products Ltd",
+    "strip of 10 tablets",
+    127
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Eurosar 50mg Tablet",
+    "Euro Biogenics",
+    "strip of 10 tablets",
+    52
+   ],
+   "b": [
+    "Lpcare 50mg Tablet",
+    "LifeCare Formulation Pvt Ltd",
+    "strip of 10 tablets",
+    63
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Coxmet 90mg Tablet",
+    "Protech Telelinks",
+    "strip of 10 tablets",
+    113
+   ],
+   "b": [
+    "Etb 90mg Tablet",
+    "Accilex Nutricorp",
+    "strip of 10 tablets",
+    85
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Pirolin 20mg Tablet",
+    "Life Line Pharma",
+    "strip of 10 tablets",
+    99.9
+   ],
+   "b": [
+    "Atprox 20mg Tablet",
+    "Atsun Life Sciences",
+    "strip of 10 tablets",
+    210
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Cemox 250mg Capsule",
+    "Sunrise Remedies Pvt Ltd",
+    "strip of 10 capsules",
+    35.7
+   ],
+   "b": [
+    "Vrimox 250mg Capsule",
+    "Vrinda Life",
+    "strip of 10 capsules",
+    29.7
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Gatmol 650mg Tablet",
+    "Gatlen Biotech",
+    "strip of 10 tablets",
+    15
+   ],
+   "b": [
+    "Glamol 650mg Tablet",
+    "Gladcare Formulations Pvt Ltd",
+    "strip of 10 tablets",
+    34
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Silonac P 100mg/325mg Tablet",
+    "Asgard Labs Private Limited",
+    "strip of 10 tablets",
+    50
+   ],
+   "b": [
+    "Anofin P 100mg/325mg Tablet",
+    "Anista Healthcare",
+    "strip of 10 tablets",
+    65
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Uroxim 250mg Tablet",
+    "Yodley Life Sciences Private Limited",
+    "strip of 10 tablets",
+    280
+   ],
+   "b": [
+    "Cefumon 250mg Tablet",
+    "Simon Healthcare",
+    "strip of 4 tablets",
+    128
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Sertase A 0.5mg/50mg Tablet",
+    "Godase Healthcare",
+    "strip of 10 tablets",
+    65
+   ],
+   "b": [
+    "Trika Forte 0.5 mg/50 mg Tablet",
+    "Torrent Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    84
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Acecolix P 100mg/325mg Tablet",
+    "Elixir Life Care Pvt Ltd",
+    "strip of 15 tablets",
+    90
+   ],
+   "b": [
+    "Bextrin P 100mg/325mg Tablet",
+    "Pharmanova Specialties Pvt Ltd",
+    "strip of 10 tablets",
+    94
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Rozigo 150mg Tablet",
+    "Green Cross Remedies",
+    "strip of 10 tablets",
+    59.7
+   ],
+   "b": [
+    "Roxy 150 Tablet",
+    "Ind Swift Laboratories Ltd",
+    "strip of 10 tablets",
+    152.7
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Idilan 10mg Tablet",
+    "Ikon Remedies Pvt Ltd",
+    "strip of 10 tablets",
+    21.5
+   ],
+   "b": [
+    "Divos 10 Tablet",
+    "Mediva Lifecare",
+    "strip of 10 tablets",
+    18
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Xone SB 500 mg/250 mg Injection",
+    "Alkem Laboratories Ltd",
+    "vial of 1 ml Injection",
+    90.5
+   ],
+   "b": [
+    "Ranceft-S 750 Injection",
+    "Watran Pharmaceuticals Pvt. Ltd.",
+    "vial of 1 Injection",
+    78
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Delxone SB 500mg/250mg Injection",
+    "Dr. Edwin Lab",
+    "vial of 1 Injection",
+    90
+   ],
+   "b": [
+    "Desicef S 500mg/250mg Injection",
+    "Elkos Healthcare Pvt Ltd",
+    "vial of 1 Injection",
+    76
+   ]
+  },
+  {
+   "kind": "random",
+   "a": [
+    "Lanopin 15mg Tablet",
+    "Molekule India Pvt Ltd",
+    "strip of 10 tablets",
+    80.75
+   ],
+   "b": [
+    "Oltha 15mg Tablet",
+    "Shine Pharmaceuticals Ltd",
+    "strip of 10 tablets",
+    122.1
+   ]
+  }
+ ]
+}

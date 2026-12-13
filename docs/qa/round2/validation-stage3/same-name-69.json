@@ -1,0 +1,1130 @@
+{
+ "note": "every exact name in 2+ groups whose first ingredient differs; each needs adjudication",
+ "cases": {
+  "biopride 1mg tablet": [
+   {
+    "name": "Biopride 1mg Tablet",
+    "maker": "Lividus Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "glimepiride=1 mg | tablet | immediate",
+    "id": "br-1quzc0n"
+   },
+   {
+    "name": "Biopride 1mg Tablet",
+    "maker": "Biomax Biotechnics Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cinitapride=1 mg | tablet | immediate",
+    "id": "br-1pgs6xa"
+   }
+  ],
+  "oxin 200mg tablet": [
+   {
+    "name": "Oxin 200mg Tablet",
+    "maker": "Synokem Pharmaceuticals Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "nimesulide=200 mg | tablet | immediate",
+    "id": "br-qa7g9e"
+   },
+   {
+    "name": "Oxin 200mg Tablet",
+    "maker": "Skiptuit Healthcare",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-1rt3jby"
+   },
+   {
+    "name": "Oxin 200mg Tablet",
+    "maker": "Oyster Labs Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-guds8y"
+   }
+  ],
+  "rin 150mg tablet": [
+   {
+    "name": "Rin 150mg Tablet",
+    "maker": "Apple Biotech",
+    "pack": "strip of 10 tablets",
+    "group": "ranitidine=150 mg | tablet | immediate",
+    "id": "br-7g4ztl"
+   },
+   {
+    "name": "Rin 150mg Tablet",
+    "maker": "Regent Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "roxithromycin=150 mg | tablet | immediate",
+    "id": "br-1l2mdoy"
+   }
+  ],
+  "gracef 250mg injection": [
+   {
+    "name": "Gracef 250mg Injection",
+    "maker": "Grace Drugs & Pharmaceuticals",
+    "pack": "vial of 1 Injection",
+    "group": "ceftazidime=250 mg | injection | immediate",
+    "id": "br-a6rklb"
+   },
+   {
+    "name": "Gracef 250mg Injection",
+    "maker": "GRAF Laboratories Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=250 mg | injection | immediate",
+    "id": "br-phasox"
+   }
+  ],
+  "cefta 250mg injection": [
+   {
+    "name": "Cefta 250mg Injection",
+    "maker": "P R G Pharma Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "ceftazidime=250 mg | injection | immediate",
+    "id": "br-x60a5n"
+   },
+   {
+    "name": "Cefta 250mg Injection",
+    "maker": "Beulah Biomedics Ltd",
+    "pack": "vial of 1 Powder for Injection",
+    "group": "cefuroxime=250 mg | injection | immediate",
+    "id": "br-ezv9w7"
+   }
+  ],
+  "vocita 5mg tablet": [
+   {
+    "name": "Vocita 5mg Tablet",
+    "maker": "Shine Pharmaceuticals Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "citalopram=5 mg | tablet | immediate",
+    "id": "br-169rvo4"
+   },
+   {
+    "name": "Vocita 5mg Tablet",
+    "maker": "Aknil Biotech",
+    "pack": "strip of 10 tablets",
+    "group": "levocetirizine=5 mg | tablet | immediate",
+    "id": "br-1s4ovnk"
+   }
+  ],
+  "edicef 100mg tablet": [
+   {
+    "name": "Edicef 100mg Tablet",
+    "maker": "Scott Edil Pharmacia Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefotaxime=100 mg | tablet | immediate",
+    "id": "br-rh6ms2"
+   },
+   {
+    "name": "Edicef 100mg Tablet",
+    "maker": "Edifice Laboratories",
+    "pack": "strip of 6 tablets",
+    "group": "cefixime=100 mg | tablet | immediate",
+    "id": "br-1d1d5ts"
+   }
+  ],
+  "cefro 250mg tablet": [
+   {
+    "name": "Cefro 250mg Tablet",
+    "maker": "Mefro Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "ciprofloxacin=250 mg | tablet | immediate",
+    "id": "br-nutl07"
+   },
+   {
+    "name": "Cefro 250mg Tablet",
+    "maker": "Symbiosis Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefuroxime=250 mg | tablet | immediate",
+    "id": "br-1fdr3f8"
+   }
+  ],
+  "satin 10mg tablet": [
+   {
+    "name": "Satin 10mg Tablet",
+    "maker": "Hinglaj Laboratories",
+    "pack": "strip of 10 tablets",
+    "group": "atorvastatin=10 mg | tablet | immediate",
+    "id": "br-1r27ley"
+   },
+   {
+    "name": "Satin 10mg Tablet",
+    "maker": "Torrent Pharmaceuticals Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "simvastatin=10 mg | tablet | immediate",
+    "id": "br-1dk67p8"
+   }
+  ],
+  "lla 10mg tablet": [
+   {
+    "name": "Lla 10mg Tablet",
+    "maker": "Colinz Laboratories Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "atorvastatin=10 mg | tablet | immediate",
+    "id": "br-1ywszym"
+   },
+   {
+    "name": "Lla 10mg Tablet",
+    "maker": "Rangsubbs",
+    "pack": "strip of 10 tablets",
+    "group": "rosuvastatin=10 mg | tablet | immediate",
+    "id": "br-1ptjyvv"
+   }
+  ],
+  "miczone t 1000mg/125mg injection": [
+   {
+    "name": "Miczone T 1000mg/125mg Injection",
+    "maker": "Stenkem Molecules Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "cefoperazone=1000 mg; tazobactum=125 mg | injection | immediate",
+    "id": "br-1vy0gei"
+   },
+   {
+    "name": "Miczone T 1000mg/125mg Injection",
+    "maker": "Medifaith Biotech",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=1000 mg; tazobactum=125 mg | injection | immediate",
+    "id": "br-omh387"
+   }
+  ],
+  "lodep 25mg tablet": [
+   {
+    "name": "Lodep 25mg Tablet",
+    "maker": "Excare Laboratories",
+    "pack": "strip of 10 tablets",
+    "group": "clomipramine=25 mg | tablet | immediate",
+    "id": "br-xexucw"
+   },
+   {
+    "name": "Lodep 25mg Tablet",
+    "maker": "PJ Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "imipramine=25 mg | tablet | immediate",
+    "id": "br-1buujxx"
+   }
+  ],
+  "bid 500mg tablet": [
+   {
+    "name": "Bid 500mg Tablet",
+    "maker": "Kopran Ltd",
+    "pack": "strip of 4 tablets",
+    "group": "cefadroxil=500 mg | tablet | immediate",
+    "id": "br-bzf6as"
+   },
+   {
+    "name": "Bid 500mg Tablet",
+    "maker": "Merck Ltd",
+    "pack": "strip of 4 tablets",
+    "group": "cefuroxime=500 mg | tablet | immediate",
+    "id": "br-164ghm1"
+   }
+  ],
+  "livonix 500mg tablet": [
+   {
+    "name": "Livonix 500mg Tablet",
+    "maker": "Texas Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "levofloxacin=500 mg | tablet | immediate",
+    "id": "br-13xup99"
+   },
+   {
+    "name": "Livonix 500mg Tablet",
+    "maker": "Acekinetics Healthcare Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "levo carnitine=500 mg | tablet | immediate",
+    "id": "br-ik97ps"
+   }
+  ],
+  "loxin 500mg tablet": [
+   {
+    "name": "Loxin 500mg Tablet",
+    "maker": "NPS Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "levofloxacin=500 mg | tablet | immediate",
+    "id": "br-15e6d2i"
+   },
+   {
+    "name": "Loxin 500mg Tablet",
+    "maker": "Grampus Labs",
+    "pack": "strip of 10 tablets",
+    "group": "levofloxacin=500 mg | tablet | immediate",
+    "id": "br-1fzyxfo"
+   },
+   {
+    "name": "Loxin 500mg Tablet",
+    "maker": "Park Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "ciprofloxacin=500 mg | tablet | immediate",
+    "id": "br-1lpqshd"
+   }
+  ],
+  "oxil 500mg tablet": [
+   {
+    "name": "Oxil 500mg Tablet",
+    "maker": "Selexia Biotech Private Limited",
+    "pack": "strip of 10 tablets",
+    "group": "levofloxacin=500 mg | tablet | immediate",
+    "id": "br-1uxnxxn"
+   },
+   {
+    "name": "Oxil 500mg Tablet",
+    "maker": "Maxnova Healthcare",
+    "pack": "strip of 10 tablets",
+    "group": "cefuroxime=500 mg | tablet | immediate",
+    "id": "br-1tws520"
+   }
+  ],
+  "zin 500mg tablet": [
+   {
+    "name": "Zin 500mg Tablet",
+    "maker": "Herbotics Research Inc",
+    "pack": "strip of 3 tablets",
+    "group": "azithromycin=500 mg | tablet | immediate",
+    "id": "br-1933slk"
+   },
+   {
+    "name": "Zin 500mg Tablet",
+    "maker": "Radicura Pharma pvt ltd",
+    "pack": "strip of 10 tablets",
+    "group": "pyrazinamide=500 mg | tablet | immediate",
+    "id": "br-1jf99vu"
+   }
+  ],
+  "cucef s 1000mg/500mg injection": [
+   {
+    "name": "Cucef S 1000mg/500mg Injection",
+    "maker": "Cubit Healthcare",
+    "pack": "vial of 1 Injection",
+    "group": "cefoperazone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "id": "br-16suh4j"
+   },
+   {
+    "name": "Cucef S 1000mg/500mg Injection",
+    "maker": "Curex Laboratories Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "id": "br-1t4hjqj"
+   }
+  ],
+  "nexzone s 1000mg/500mg injection": [
+   {
+    "name": "Nexzone S 1000mg/500mg Injection",
+    "maker": "Nexocare Biotech Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "cefoperazone=1000 mg; sulbactam=500 mg | injection | immediate",
+    "id": "br-1eolnzf"
+   },
+   {
+    "name": "Nexzone S 1000mg/500mg Injection",
+    "maker": "Gurnex Biotech",
+    "pack": "vial of 1 Injection",
+    "group": "ceftazidime=1000 mg; sulbactam=500 mg | injection | immediate",
+    "id": "br-1pb5co1"
+   }
+  ],
+  "myzine 10mg tablet": [
+   {
+    "name": "Myzine 10mg Tablet",
+    "maker": "NovaMed Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "hydroxyzine=10 mg | tablet | immediate",
+    "id": "br-17vv56n"
+   },
+   {
+    "name": "Myzine 10mg Tablet",
+    "maker": "Medicraft Group",
+    "pack": "strip of 10 tablets",
+    "group": "flunarizine=10 mg | tablet | immediate",
+    "id": "br-1yjpbyl"
+   }
+  ],
+  "sycef 250mg tablet": [
+   {
+    "name": "Sycef 250mg Tablet",
+    "maker": "savoy Biotech",
+    "pack": "strip of 6 tablets",
+    "group": "cefuroxime=250 mg | tablet | immediate",
+    "id": "br-my8jo8"
+   },
+   {
+    "name": "Sycef 250mg Tablet",
+    "maker": "Sysmed Laboratories Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefadroxil=250 mg | tablet | immediate",
+    "id": "br-s0loot"
+   }
+  ],
+  "naxim 250mg tablet": [
+   {
+    "name": "Naxim 250mg Tablet",
+    "maker": "Indian Drugs & Pharmaceuticals Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefuroxime=250 mg | tablet | immediate",
+    "id": "br-xkz4qa"
+   },
+   {
+    "name": "Naxim 250mg Tablet",
+    "maker": "H & Care Incorp",
+    "pack": "strip of 10 tablets",
+    "group": "tranexamic acid=250 mg | tablet | immediate",
+    "id": "br-133yum2"
+   }
+  ],
+  "d 5% infusion": [
+   {
+    "name": "D 5% Infusion",
+    "maker": "AXA Parenterals Ltd",
+    "pack": "bottle of 500 ml Infusion",
+    "group": "dextrose=5 % w/v | infusion | immediate",
+    "id": "br-1xrygtt"
+   },
+   {
+    "name": "D 5% Infusion",
+    "maker": "Parenteral Drugs India Ltd",
+    "pack": "bottle of 500 ml Infusion",
+    "group": "sodium chloride=5 % | infusion | immediate",
+    "id": "br-13vu5k4"
+   }
+  ],
+  "geether 150mg injection": [
+   {
+    "name": "Geether 150mg Injection",
+    "maker": "Genesis Biotech Inc",
+    "pack": "vial of 2 ml Injection",
+    "group": "alpha beta arteether=75 mg/ml | injection | immediate",
+    "id": "br-17m4q0j"
+   },
+   {
+    "name": "Geether 150mg Injection",
+    "maker": "Gadin Pharmaceuticals Pvt Ltd",
+    "pack": "vial of 2 ml Injection",
+    "group": "arteether=150 mg | injection | immediate",
+    "id": "br-1ixiyo6"
+   }
+  ],
+  "artee 150mg injection": [
+   {
+    "name": "Artee 150mg Injection",
+    "maker": "Nitfit Remedies Pvt Ltd",
+    "pack": "ampoule of 2 ml Injection",
+    "group": "alpha beta arteether=75 mg/ml | injection | immediate",
+    "id": "br-1ggvdf9"
+   },
+   {
+    "name": "Artee 150mg Injection",
+    "maker": "Med Manor Organics Pvt Ltd",
+    "pack": "vial of 2 ml Injection",
+    "group": "arteether=150 mg | injection | immediate",
+    "id": "br-1e1z44r"
+   },
+   {
+    "name": "Artee 150mg Injection",
+    "maker": "Nutramedica Inc.",
+    "pack": "vial of 2 ml Injection",
+    "group": "alpha beta arteether=150 mg | injection | immediate",
+    "id": "br-p4qyzh"
+   }
+  ],
+  "sether 150mg injection": [
+   {
+    "name": "Sether 150mg Injection",
+    "maker": "Hecure Health Care Pvt Ltd",
+    "pack": "vial of 2 ml Injection",
+    "group": "alpha beta arteether=75 mg/ml | injection | immediate",
+    "id": "br-82y60b"
+   },
+   {
+    "name": "Sether 150mg Injection",
+    "maker": "Sevam Healthcare",
+    "pack": "vial of 1 Injection",
+    "group": "arteether=150 mg | injection | immediate",
+    "id": "br-1xzdo85"
+   }
+  ],
+  "hinex 1000mg injection": [
+   {
+    "name": "Hinex 1000mg Injection",
+    "maker": "MRG Pharmaceuticals",
+    "pack": "vial of 1 Injection",
+    "group": "cefoperazone=500 mg; sulbactam=500 mg | injection | immediate",
+    "id": "br-l9deik"
+   },
+   {
+    "name": "Hinex 1000mg Injection",
+    "maker": "Protech Telelinks",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=1000 mg | injection | immediate",
+    "id": "br-19sg33o"
+   }
+  ],
+  "set 5mg tablet": [
+   {
+    "name": "Set 5mg Tablet",
+    "maker": "NPS Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "cetirizine=5 mg | tablet | immediate",
+    "id": "br-5pe8se"
+   },
+   {
+    "name": "Set 5mg Tablet",
+    "maker": "Osvel Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "levocetirizine=5 mg | tablet | immediate",
+    "id": "br-8zgsmt"
+   }
+  ],
+  "sucet 5mg tablet": [
+   {
+    "name": "Sucet 5mg Tablet",
+    "maker": "Sumages Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cetirizine=5 mg | tablet | immediate",
+    "id": "br-j0d49t"
+   },
+   {
+    "name": "Sucet 5mg Tablet",
+    "maker": "Senen Biotech",
+    "pack": "strip of 10 tablets",
+    "group": "levocetirizine=5 mg | tablet | immediate",
+    "id": "br-59w4vo"
+   }
+  ],
+  "locet 5mg tablet": [
+   {
+    "name": "Locet 5mg Tablet",
+    "maker": "Apostle Remedies",
+    "pack": "strip of 10 tablets",
+    "group": "cetirizine=5 mg | tablet | immediate",
+    "id": "br-nnz31e"
+   },
+   {
+    "name": "Locet 5mg Tablet",
+    "maker": "Welbe Life Sciences",
+    "pack": "strip of 10 tablets",
+    "group": "levocetirizine=5 mg | tablet | immediate",
+    "id": "br-1k9ge9i"
+   }
+  ],
+  "zextra 600mg tablet": [
+   {
+    "name": "Zextra 600mg Tablet",
+    "maker": "Dr Reddy's Laboratories Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "tolmetin=600 mg | tablet | immediate",
+    "id": "br-17ybe6r"
+   },
+   {
+    "name": "Zextra 600mg Tablet",
+    "maker": "Dr Reddy's Laboratories Ltd",
+    "pack": "strip of 15 tablets",
+    "group": "amtolmetin guacil=600 mg | tablet | immediate",
+    "id": "br-sxuxf4"
+   }
+  ],
+  "sarin 40mg tablet": [
+   {
+    "name": "Sarin 40mg Tablet",
+    "maker": "Saimed Formulations",
+    "pack": "strip of 10 tablets",
+    "group": "isoxsuprine=40 mg | tablet | immediate",
+    "id": "br-7u95b1"
+   },
+   {
+    "name": "Sarin 40mg Tablet",
+    "maker": "Remandish Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "telmisartan=40 mg | tablet | immediate",
+    "id": "br-fpkthr"
+   }
+  ],
+  "supar 100mg/325mg tablet": [
+   {
+    "name": "Supar 100mg/325mg Tablet",
+    "maker": "Hauz Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "aceclofenac=100 mg; paracetamol=325 mg | tablet | immediate",
+    "id": "br-huw5go"
+   },
+   {
+    "name": "Supar 100mg/325mg Tablet",
+    "maker": "Plus India",
+    "pack": "strip of 10 tablets",
+    "group": "nimesulide=100 mg; paracetamol=325 mg | tablet | immediate",
+    "id": "br-1magdn0"
+   }
+  ],
+  "anxirid 10mg tablet": [
+   {
+    "name": "Anxirid 10mg Tablet",
+    "maker": "Biologic Psychotropics India Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "chlordiazepoxide=10 mg | tablet | immediate",
+    "id": "br-1l1snhx"
+   },
+   {
+    "name": "Anxirid 10mg Tablet",
+    "maker": "Intel Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "alprazolam=10 mg | tablet | immediate",
+    "id": "br-1yyhsie"
+   }
+  ],
+  "cefcon 200mg tablet": [
+   {
+    "name": "Cefcon 200mg Tablet",
+    "maker": "Magma Allianz Laboratories Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-17l74wj"
+   },
+   {
+    "name": "Cefcon 200mg Tablet",
+    "maker": "Catholicon Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-15un0k0"
+   }
+  ],
+  "edicef 200mg tablet": [
+   {
+    "name": "Edicef 200mg Tablet",
+    "maker": "Edifice Laboratories",
+    "pack": "strip of 6 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-1r18eav"
+   },
+   {
+    "name": "Edicef 200mg Tablet",
+    "maker": "Scott Edil Pharmacia Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefotaxime=200 mg | tablet | immediate",
+    "id": "br-72t8x3"
+   }
+  ],
+  "proxim 200mg tablet": [
+   {
+    "name": "Proxim 200mg Tablet",
+    "maker": "Vivid Labs Pvt Ltd",
+    "pack": "strip of 4 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-1s33ciy"
+   },
+   {
+    "name": "Proxim 200mg Tablet",
+    "maker": "Human Antibiotic Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-17qw5cq"
+   }
+  ],
+  "amcef 200mg tablet": [
+   {
+    "name": "Amcef 200mg Tablet",
+    "maker": "Amplec Healthcare Pvt. Ltd.",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-aqo0cb"
+   },
+   {
+    "name": "Amcef 200mg Tablet",
+    "maker": "Ambromide Pharma Private Limited",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-iwtfas"
+   }
+  ],
+  "cefest 200mg tablet": [
+   {
+    "name": "Cefest 200mg Tablet",
+    "maker": "Zest Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-dmng13"
+   },
+   {
+    "name": "Cefest 200mg Tablet",
+    "maker": "Brukem Life Care",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-1tvjafv"
+   }
+  ],
+  "race 200mg tablet": [
+   {
+    "name": "Race 200mg Tablet",
+    "maker": "Keval Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-hej4gh"
+   },
+   {
+    "name": "Race 200mg Tablet",
+    "maker": "Rhombus Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "aceclofenac=200 mg | tablet | immediate",
+    "id": "br-cjp99e"
+   }
+  ],
+  "sucef 200mg tablet": [
+   {
+    "name": "Sucef 200mg Tablet",
+    "maker": "ST Sharda Lifescience Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=200 mg | tablet | immediate",
+    "id": "br-kq66he"
+   },
+   {
+    "name": "Sucef 200mg Tablet",
+    "maker": "LifeCare Formulation Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-16u1ldt"
+   }
+  ],
+  "nit 5mg tablet": [
+   {
+    "name": "Nit 5mg Tablet",
+    "maker": "Trident Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "ranitidine=5 mg | tablet | immediate",
+    "id": "br-elbal9"
+   },
+   {
+    "name": "Nit 5mg Tablet",
+    "maker": "Aan Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "nitrazepam=5 mg | tablet | immediate",
+    "id": "br-1ugmh6b"
+   }
+  ],
+  "isox 40mg tablet sr": [
+   {
+    "name": "Isox 40mg Tablet SR",
+    "maker": "Surge Biotech Pvt Ltd",
+    "pack": "strip of 10 tablet sr",
+    "group": "ritodrine=40 mg | tablet | sustained",
+    "id": "br-1ecofb6"
+   },
+   {
+    "name": "Isox 40mg Tablet SR",
+    "maker": "Beulah Biomedics Ltd",
+    "pack": "strip of 10 tablet sr",
+    "group": "isoxsuprine=40 mg | tablet | sustained",
+    "id": "br-1cdh09y"
+   }
+  ],
+  "unidol 100mg injection": [
+   {
+    "name": "Unidol 100mg Injection",
+    "maker": "Uniword Pharma",
+    "pack": "vial of 2 ml Injection",
+    "group": "tramadol=100 mg | injection | immediate",
+    "id": "br-v6dv2c"
+   },
+   {
+    "name": "Unidol 100mg Injection",
+    "maker": "United Biotech Pvt Ltd",
+    "pack": "vial of 2 ml Injection",
+    "group": "haloperidol decanoate=100 mg | injection | immediate",
+    "id": "br-14e1pf0"
+   }
+  ],
+  "deline 100mg capsule": [
+   {
+    "name": "Deline 100mg Capsule",
+    "maker": "Dr. Edwin Lab",
+    "pack": "strip of 10 capsules",
+    "group": "acebrophylline=100 mg | capsule | immediate",
+    "id": "br-1j6t1t8"
+   },
+   {
+    "name": "Deline 100mg Capsule",
+    "maker": "Alde Medi Impex Ltd",
+    "pack": "strip of 10 capsules",
+    "group": "doxycycline=100 mg | capsule | immediate",
+    "id": "br-1xvg46a"
+   }
+  ],
+  "race 100mg tablet": [
+   {
+    "name": "Race 100mg Tablet",
+    "maker": "Rhombus Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "aceclofenac=100 mg | tablet | immediate",
+    "id": "br-1qlfjmv"
+   },
+   {
+    "name": "Race 100mg Tablet",
+    "maker": "Keval Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=100 mg | tablet | immediate",
+    "id": "br-wuvzec"
+   }
+  ],
+  "amide 25 tablet": [
+   {
+    "name": "Amide 25 Tablet",
+    "maker": "Icon Life Sciences",
+    "pack": "strip of 10 tablets",
+    "group": "amisulpride=25 mg | tablet | immediate",
+    "id": "br-1656eex"
+   },
+   {
+    "name": "Amide 25 Tablet",
+    "maker": "Holy Evolution Pharma",
+    "pack": "strip of 10 tablets",
+    "group": "amitriptyline=25 mg | tablet | immediate",
+    "id": "br-1nfzy6x"
+   }
+  ],
+  "fluto 10mg tablet": [
+   {
+    "name": "Fluto 10mg Tablet",
+    "maker": "Surge Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "fluoxetine=10 mg | tablet | immediate",
+    "id": "br-g9sbsp"
+   },
+   {
+    "name": "Fluto 10mg Tablet",
+    "maker": "Progressive Life Care",
+    "pack": "strip of 10 tablets",
+    "group": "flunarizine=10 mg | tablet | immediate",
+    "id": "br-ilk57r"
+   }
+  ],
+  "cefamed 500mg injection": [
+   {
+    "name": "Cefamed 500mg Injection",
+    "maker": "Meridian Medicare Ltd",
+    "pack": "vial of 5 ml Injection",
+    "group": "cefadroxil=500 mg | injection | immediate",
+    "id": "br-1usu9i3"
+   },
+   {
+    "name": "Cefamed 500mg Injection",
+    "maker": "Medimind Drugs and Chemicals",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=500 mg | injection | immediate",
+    "id": "br-tqiu7r"
+   }
+  ],
+  "sanzole 40mg tablet": [
+   {
+    "name": "Sanzole 40mg Tablet",
+    "maker": "Sanko Biotech",
+    "pack": "strip of 10 tablets",
+    "group": "esomeprazole=40 mg | tablet | delayed",
+    "id": "br-126p414"
+   },
+   {
+    "name": "Sanzole 40mg Tablet",
+    "maker": "Ultratech Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "pantoprazole=40 mg | tablet | delayed",
+    "id": "br-8c7tsa"
+   }
+  ],
+  "nanocin 500mg injection": [
+   {
+    "name": "Nanocin 500mg Injection",
+    "maker": "Trustcare Pharmaceuticals",
+    "pack": "vial of 1 Injection",
+    "group": "vancomycin=500 mg | injection | immediate",
+    "id": "br-1bz5koh"
+   },
+   {
+    "name": "Nanocin 500mg Injection",
+    "maker": "Nanocea Biotec",
+    "pack": "vial of 2 ml Injection",
+    "group": "amikacin=500 mg | injection | immediate",
+    "id": "br-1p15rdx"
+   }
+  ],
+  "nutin 100mg tablet": [
+   {
+    "name": "Nutin 100mg Tablet",
+    "maker": "Emocare",
+    "pack": "strip of 10 tablets",
+    "group": "gabapentin=100 mg | tablet | immediate",
+    "id": "br-mo9amp"
+   },
+   {
+    "name": "Nutin 100mg Tablet",
+    "maker": "Emcure Pharmaceuticals Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "atenolol=100 mg | tablet | immediate",
+    "id": "br-k76edy"
+   }
+  ],
+  "cefro 500mg tablet": [
+   {
+    "name": "Cefro 500mg Tablet",
+    "maker": "Mefro Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "ciprofloxacin=500 mg | tablet | immediate",
+    "id": "br-1498ytf"
+   },
+   {
+    "name": "Cefro 500mg Tablet",
+    "maker": "Symbiosis Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefuroxime=500 mg | tablet | immediate",
+    "id": "br-12mjx9s"
+   }
+  ],
+  "foxa 200mg tablet": [
+   {
+    "name": "Foxa 200mg Tablet",
+    "maker": "Kardic Kare",
+    "pack": "strip of 10 tablets",
+    "group": "fluvoxamine=200 mg | tablet | immediate",
+    "id": "br-rektet"
+   },
+   {
+    "name": "Foxa 200mg Tablet",
+    "maker": "SBS Biosciences",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-s6nvg9"
+   }
+  ],
+  "cefme 100mg tablet": [
+   {
+    "name": "Cefme 100mg Tablet",
+    "maker": "Medleaf Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=100 mg | tablet | immediate",
+    "id": "br-1m18gwf"
+   },
+   {
+    "name": "Cefme 100mg Tablet",
+    "maker": "West-Coast Pharmaceutical Works Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefixime=100 mg | tablet | immediate",
+    "id": "br-1oaxfgw"
+   }
+  ],
+  "sycef 100mg tablet": [
+   {
+    "name": "Sycef 100mg Tablet",
+    "maker": "Sysmed Laboratories Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=100 mg | tablet | immediate",
+    "id": "br-r8mgx5"
+   },
+   {
+    "name": "Sycef 100mg Tablet",
+    "maker": "Psycormedies",
+    "pack": "strip of 5 tablets",
+    "group": "cefixime=100 mg | tablet | immediate",
+    "id": "br-jsc7ei"
+   }
+  ],
+  "oxy 500mg capsule": [
+   {
+    "name": "Oxy 500mg Capsule",
+    "maker": "Pfizer Ltd",
+    "pack": "strip of 4 capsules",
+    "group": "oxytetracycline=500 mg | capsule | immediate",
+    "id": "br-qetuwe"
+   },
+   {
+    "name": "Oxy 500mg Capsule",
+    "maker": "Evans Pharma",
+    "pack": "strip of 10 capsules",
+    "group": "amoxicillin=500 mg | capsule | immediate",
+    "id": "br-uyzar9"
+   }
+  ],
+  "n clomi 100mg tablet": [
+   {
+    "name": "N Clomi 100mg Tablet",
+    "maker": "Suremed Lifecare Pvt Ltd",
+    "pack": "strip of 5 tablets",
+    "group": "enclomiphene=100 mg | tablet | immediate",
+    "id": "br-1jjuh7h"
+   },
+   {
+    "name": "N Clomi 100mg Tablet",
+    "maker": "Suremed Lifecare Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "clomiphene=100 mg | tablet | immediate",
+    "id": "br-o25s3l"
+   }
+  ],
+  "zola 0.25mg tablet": [
+   {
+    "name": "Zola 0.25mg Tablet",
+    "maker": "Hamax Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "alprazolam=0.25 mg | tablet | immediate",
+    "id": "br-53m1ji"
+   },
+   {
+    "name": "Zola 0.25mg Tablet",
+    "maker": "Lemford Biotech Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "etizolam=0.25 mg | tablet | immediate",
+    "id": "br-1yrwrck"
+   }
+  ],
+  "cit 10mg tablet": [
+   {
+    "name": "Cit 10mg Tablet",
+    "maker": "NV Pharmaceuticals",
+    "pack": "strip of 10 tablets",
+    "group": "cetirizine=10 mg | tablet | immediate",
+    "id": "br-k0250d"
+   },
+   {
+    "name": "Cit 10mg Tablet",
+    "maker": "Biomax Laboratories",
+    "pack": "strip of 10 tablets",
+    "group": "escitalopram oxalate=10 mg | tablet | immediate",
+    "id": "br-19j0eqy"
+   }
+  ],
+  "tandox 200mg tablet": [
+   {
+    "name": "Tandox 200mg Tablet",
+    "maker": "Tanzer Lifecare Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "cefpodoxime proxetil=200 mg | tablet | immediate",
+    "id": "br-c76qx1"
+   },
+   {
+    "name": "Tandox 200mg Tablet",
+    "maker": "Tyrant Pharma Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-m60l9b"
+   }
+  ],
+  "flow 200mg tablet": [
+   {
+    "name": "Flow 200mg Tablet",
+    "maker": "Uniphar Biotech Private Limited",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-19yxczk"
+   },
+   {
+    "name": "Flow 200mg Tablet",
+    "maker": "Palsons Derma",
+    "pack": "strip of 10 tablets",
+    "group": "fluconazole=200 mg | tablet | immediate",
+    "id": "br-2em9rf"
+   }
+  ],
+  "emflox 200mg tablet": [
+   {
+    "name": "Emflox 200mg Tablet",
+    "maker": "Captab Biotec",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-1f35ezs"
+   },
+   {
+    "name": "Emflox 200mg Tablet",
+    "maker": "Apex Laboratories Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "norfloxacin=200 mg | tablet | immediate",
+    "id": "br-18cqus8"
+   }
+  ],
+  "floze 200mg tablet": [
+   {
+    "name": "Floze 200mg Tablet",
+    "maker": "Zetek Pharmaceuticals Pvt Ltd",
+    "pack": "strip of 10 tablets",
+    "group": "ofloxacin=200 mg | tablet | immediate",
+    "id": "br-i45cid"
+   },
+   {
+    "name": "Floze 200mg Tablet",
+    "maker": "Biovalence Skin Care",
+    "pack": "strip of 2 tablets",
+    "group": "fluconazole=200 mg | tablet | immediate",
+    "id": "br-muhb0j"
+   }
+  ],
+  "ocef 500mg injection": [
+   {
+    "name": "Ocef 500mg Injection",
+    "maker": "SBS Biosciences",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=500 mg | injection | immediate",
+    "id": "br-3c3o7o"
+   },
+   {
+    "name": "Ocef 500mg Injection",
+    "maker": "Gujarat Terce Laboratories Ltd",
+    "pack": "vial of 1 ml Injection",
+    "group": "cefuroxime=500 mg | injection | immediate",
+    "id": "br-1rhxcsq"
+   }
+  ],
+  "ocef 250mg injection": [
+   {
+    "name": "Ocef 250mg Injection",
+    "maker": "SBS Biosciences",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=250 mg | injection | immediate",
+    "id": "br-76ojok"
+   },
+   {
+    "name": "Ocef 250mg Injection",
+    "maker": "Gujarat Terce Laboratories Ltd",
+    "pack": "vial of 1 ml Injection",
+    "group": "cefuroxime=250 mg | injection | immediate",
+    "id": "br-nvmryy"
+   }
+  ],
+  "gracef 1000mg injection": [
+   {
+    "name": "Gracef 1000mg Injection",
+    "maker": "Grace Drugs & Pharmaceuticals",
+    "pack": "vial of 1 Injection",
+    "group": "ceftazidime=1000 mg | injection | immediate",
+    "id": "br-exiy2r"
+   },
+   {
+    "name": "Gracef 1000mg Injection",
+    "maker": "GRAF Laboratories Pvt Ltd",
+    "pack": "vial of 1 Injection",
+    "group": "ceftriaxone=1000 mg | injection | immediate",
+    "id": "br-1yfaw65"
+   }
+  ],
+  "acrub gel": [
+   {
+    "name": "Acrub Gel",
+    "maker": "MMC Healthcare Ltd",
+    "pack": "tube of 30 gm Gel",
+    "group": "aceclofenac=1.5 % w/w | gel | immediate",
+    "id": "br-lkwqn4"
+   },
+   {
+    "name": "Acrub Gel",
+    "maker": "Psychotropics India Ltd",
+    "pack": "tube of 20 gm Gel",
+    "group": "clindamycin=1 % | gel | immediate",
+    "id": "br-pvxmzw"
+   }
+  ],
+  "ulcure 40mg tablet": [
+   {
+    "name": "Ulcure 40mg Tablet",
+    "maker": "Artel Laboratories",
+    "pack": "strip of 10 tablets",
+    "group": "pantoprazole=40 mg | tablet | delayed",
+    "id": "br-tvb839"
+   },
+   {
+    "name": "Ulcure 40mg Tablet",
+    "maker": "Radicura Pharma pvt ltd",
+    "pack": "strip of 10 tablets",
+    "group": "omeprazole=40 mg | tablet | delayed",
+    "id": "br-ydon3g"
+   }
+  ]
+ }
+}
