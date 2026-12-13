@@ -435,5 +435,6 @@
   "card.cancelled": "Sharing was cancelled.",
   "card.share": "Share",
   "card.equivalent": "Equivalent to put on the card",
-  "card.open": "Save / Share Card for Pharmacist"
+  "card.open": "Save / Share Card for Pharmacist",
+  "search.sharedName": "Different medicines are sold under this name: check the composition on your strip before choosing."
 }

@@ -1,9 +1,10 @@
 // Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
 // keeps them for offline use. Nothing here is personal: the files are the same for everyone.
-import { isNearMiss } from "./searchIntent";
+import { isNearMiss, isSwap } from "./searchIntent";
+import { editDistance } from "./stripText";
 import { shardOf } from "./canonical";
 import type { Form, Release } from "./types";
-import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
+import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -14,7 +15,7 @@ const defaultFetch: FetchJson = async (path) => {
   return res.json();
 };
 
-export type NameHit = { name: string; id: string; shard: string; pack: string; form: Form; release: Release };
+export type NameHit = { name: string; id: string; shard: string; pack: string; form: Form; release: Release; sharedBy?: string };
 
 /** A data source: real files in the app, an in-memory map in the tests. */
 export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/data") {
@@ -80,28 +81,24 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   }
 
   /**
-   * Every name a one-letter slip in the first word could have come from. A slip after the second letter keeps the
-   * two-letter file but may change the third letter, so all its parts are read; a slip IN the second letter ("Mnoz"
-   * for "Minoz") moves the file, so the other files for the same first letter are read, only the part the typed
-   * letters point to. Fetched only when a search found nothing exact; capped, and cached like every other file.
+   * Every name a one-letter slip in the first word could have come from. The letter's typo index lists each brand's
+   * first word and the name file it is in: words one letter away from the typed one (a letter missing, added,
+   * changed or two swapped, anywhere, including the second letter) give the few files to fetch, all at once.
+   * A slip in the FIRST letter is not searched (a known limit).
    */
   async function nearCandidates(query: string): Promise<NameEntry[]> {
-    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (q.length < 4) return [];
-    const m = await manifest().catch(() => null);
-    // the typed two-letter file first, then the files a slip in the second letter points to
-    const prefixes = (m?.namePrefixes ?? [q.slice(0, 2)]).filter((p) => p[0] === q[0]).sort((a, b) => Number(b === q.slice(0, 2)) - Number(a === q.slice(0, 2)));
-    const files: string[] = [];
-    for (const p of prefixes) {
-      const file = await load<NamesFile>(`names/${nameFile(p)}`).catch(() => null);
-      if (!file) continue;
-      if ("n" in file) files.push(p);
-      else if (p === q.slice(0, 2)) files.push(...file.split);
-      else files.push(...file.split.filter((s) => s === p + q[1] || s === p + q[2]));
+    const word = query.toLowerCase().split(/[^a-z0-9]+/).find(Boolean) ?? "";
+    if (word.length < 4) return [];
+    const index = await load<TypoIndexFile>(`names/${nameFile(typoIndexKey(word[0]))}`).catch(() => null);
+    if (!index) return [];
+    const files = new Set<string>();
+    for (const [w, f] of Object.entries(index.w)) {
+      if (w === word || Math.abs(w.length - word.length) > 1) continue;
+      if (editDistance(w, word, 1) > 1 && !isSwap(w, word)) continue;
+      for (const k of Array.isArray(f) ? f : [f]) files.add(k);
+      if (files.size >= 8) break;
     }
-    const parts = await Promise.all(
-      files.slice(0, 60).map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)),
-    );
+    const parts = await Promise.all([...files].map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)));
     return parts.flatMap((f) => (f && "n" in f ? f.n : []));
   }
 
@@ -114,9 +111,9 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     if (q.length < 2) return [];
     const entries = await namesFor(query);
     const hits: NameHit[] = [];
-    for (const [name, id, shardName, pack, form, release] of entries) {
+    for (const [name, id, shardName, pack, form, release, maker] of entries) {
       if (name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(q)) {
-        hits.push({ name, id, shard: shardName, pack, form, release });
+        hits.push({ name, id, shard: shardName, pack, form, release, ...(maker !== undefined ? { sharedBy: maker } : {}) });
         if (hits.length >= limit) break;
       }
     }
@@ -128,8 +125,8 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   async function nearNames(query: string, limit = 10): Promise<NameHit[]> {
     const entries = await nearCandidates(query);
     const hits: NameHit[] = [];
-    for (const [name, id, shardName, pack, form, release] of entries) {
-      if (isNearMiss(name, query)) hits.push({ name, id, shard: shardName, pack, form, release });
+    for (const [name, id, shardName, pack, form, release, maker] of entries) {
+      if (isNearMiss(name, query)) hits.push({ name, id, shard: shardName, pack, form, release, ...(maker !== undefined ? { sharedBy: maker } : {}) });
     }
     // the closest first: names that also contain the other words typed ("Cpon Syrup" -> "Cypon Syrup")
     const rest = query.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean).slice(1);

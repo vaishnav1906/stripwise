@@ -5,7 +5,7 @@
 // Pure (no file access), so the tests can run it on fixtures.
 import { canonicalDescriptor, shardOf } from "../../src/lib/canonical";
 import { isNarrowTherapeuticIndex } from "../../src/lib/flags";
-import { namePrefix, SHARD_VERSION, Src, type Manifest, type NameEntry, type NamesFile, type ShardFile, type ShardItem, type SourceCredit } from "../../src/lib/shardTypes";
+import { namePrefix, SHARD_VERSION, Src, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type ShardFile, type ShardItem, type SourceCredit } from "../../src/lib/shardTypes";
 import type { Quarantined, Sku } from "./types";
 
 const MAX_NAME_FILE = 80 * 1024;
@@ -33,6 +33,15 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
   const leaked = skus.filter((s) => bad.has(s.id));
   if (leaked.length > 0) throw new Error(`${leaked.length} quarantined rows reached the shards, e.g. ${leaked[0].id}`);
 
+  // a brand name used for different medicines (different first ingredient) by different makers
+  const firstByName = new Map<string, Set<string>>();
+  for (const s of skus) {
+    const n = s.name.toLowerCase().trim();
+    const set = firstByName.get(n) ?? new Set<string>();
+    set.add([...s.parsed.components].sort((a, b) => a.salt.localeCompare(b.salt))[0]?.salt ?? "");
+    firstByName.set(n, set);
+  }
+  const sharedName = new Set([...firstByName].filter(([, v]) => v.size > 1).map(([k]) => k));
   const files = new Map<string, ShardFile>();
   const names = new Map<string, NameEntry[]>();
   // exact duplicates (same group, name, pack and price) are listed once
@@ -57,7 +66,9 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
       const p = namePrefix(s.name);
       if (p) {
         const list = names.get(p) ?? [];
-        list.push([s.name, s.id, shardOf(s.canonicalKey), s.unitSize, s.parsed.form, s.parsed.release]);
+        const entry: NameEntry = [s.name, s.id, shardOf(s.canonicalKey), s.unitSize, s.parsed.form, s.parsed.release];
+        if (sharedName.has(s.name.toLowerCase().trim())) entry.push(s.manufacturer ?? "");
+        list.push(entry);
         names.set(p, list);
       }
     }
@@ -91,6 +102,29 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
     }
     nameFiles.set(p, JSON.stringify({ v: SHARD_VERSION, split: [...parts.keys()].sort() } satisfies NamesFile));
     for (const [q, part] of parts) nameFiles.set(q, JSON.stringify({ v: SHARD_VERSION, n: sortNames(part) } satisfies NamesFile));
+  }
+
+  // The typo index: for each first letter, every brand name's first word and the name file it is in. A typo search
+  // ("Relide", "Mnoz") reads this one small file, finds the words one letter away, and fetches only their files.
+  const typo = new Map<string, Map<string, Set<string>>>();
+  for (const [key, text] of nameFiles) {
+    const file = JSON.parse(text) as NamesFile;
+    if (!("n" in file)) continue;
+    for (const e of file.n) {
+      const word = e[0].toLowerCase().split(/[^a-z0-9]+/).find(Boolean) ?? "";
+      if (word.length < 3) continue;
+      const byWord = typo.get(word[0]) ?? new Map<string, Set<string>>();
+      byWord.set(word, (byWord.get(word) ?? new Set()).add(key));
+      typo.set(word[0], byWord);
+    }
+  }
+  for (const [letter, byWord] of typo) {
+    const w: Record<string, string | string[]> = {};
+    for (const word of [...byWord.keys()].sort()) {
+      const files = [...byWord.get(word)!].sort();
+      w[word] = files.length === 1 ? files[0] : files;
+    }
+    nameFiles.set(typoIndexKey(letter), JSON.stringify({ v: SHARD_VERSION, w } satisfies TypoIndexFile));
   }
 
   const count = (src: Sku["source"]) => skus.filter((s) => s.source === src).length;

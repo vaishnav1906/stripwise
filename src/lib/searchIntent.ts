@@ -66,5 +66,12 @@ export function isNearMiss(name: string, query: string): boolean {
   const first = tokens(name)[0] ?? "";
   const q = tokens(query)[0] ?? "";
   if (q.length < 4 || first === q) return false;
-  return Math.abs(first.length - q.length) <= 1 && editDistance(first, q, 1) <= 1;
+  return Math.abs(first.length - q.length) <= 1 && (editDistance(first, q, 1) <= 1 || isSwap(first, q));
+}
+
+/** Two neighbouring letters swapped ("Dlo" for "Dol"): one slip, though plain edit distance counts it as two. */
+export function isSwap(a: string, b: string): boolean {
+  if (a.length !== b.length || a === b) return false;
+  const diff = [...a].map((c, i) => (c !== b[i] ? i : -1)).filter((i) => i >= 0);
+  return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
 }

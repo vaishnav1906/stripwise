@@ -14,12 +14,15 @@ import { useTitle } from "../lib/useTitle";
 
 /** A lookup that hasn't answered in this long is treated as failed (offline, or a very poor connection). */
 const LOOKUP_TIMEOUT_MS = 10_000;
+/** Looking for names one letter away is a help, not the answer: it gets a short time budget. */
+const NEAR_BUDGET_MS = 4_000;
 const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
   Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("timeout")), LOOKUP_TIMEOUT_MS))]);
 
 type BrandAnswer = { q: string; exact: NameHit[]; similar: NameHit[] };
 
 function BrandList({ hits, testid }: { hits: NameHit[]; testid: string }) {
+  const t = useT();
   return (
     <ul className="result-list stagger" data-testid={testid}>
       {hits.map((h, i) => (
@@ -29,6 +32,11 @@ function BrandList({ hits, testid }: { hits: NameHit[]; testid: string }) {
             <p className="small" style={{ margin: 0 }}>
               <FormBadge form={h.form} release={h.release} /> <span className="muted">{h.pack}</span>
             </p>
+            {h.sharedBy !== undefined && (
+              <p className="small warn-text" style={{ margin: "4px 0 0" }} data-testid="shared-name">
+                {h.sharedBy && <strong>{h.sharedBy}. </strong>}{t("search.sharedName")}
+              </p>
+            )}
           </Link>
         </li>
       ))}
@@ -60,12 +68,13 @@ export default function Search() {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
       if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
-      // a one-letter slip ("Relide", "Mnoz"): names one letter away come first
-      const near = await withTimeout(shards.nearNames(pq.text, 10));
+      // a one-letter slip ("Relide", "Mnoz"): names one letter away come first. Not needed when a generic already
+      // answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
+      const near = generics.length > 0 ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
       similar = [...near, ...similar.filter((h) => !near.some((n) => n.id === h.id))];
     }
     return { q, exact, similar };
-  }, [q, pq, attempt]);
+  }, [q, pq, attempt, generics.length]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
   const similar = brands.data?.q === q ? brands.data.similar : [];

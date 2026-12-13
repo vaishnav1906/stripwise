@@ -17,9 +17,16 @@ export type ShardGroup = [string, Form, Release, 0 | 1, ShardItem[], string?];
 export type ShardFile = { v: number; g: Record<string, ShardGroup> };
 
 /** [name, id, shard, pack, form, release] for brand and chain products, filed by the first letters of the name */
-export type NameEntry = [string, string, string, string, Form, Release];
+/** [name, id, shard, pack, form, release, maker?]: the maker is given only when the same name belongs to different
+ *  medicines from different makers ("Rin 150mg": ranitidine, or roxithromycin), so search can warn and tell them apart */
+export type NameEntry = [string, string, string, string, Form, Release, string?];
 /** A name file is either the entries, or (when it would be big) a note that it is split by one more letter */
 export type NamesFile = { v: number; n: NameEntry[] } | { v: number; split: string[] };
+
+/** Per first letter: each brand name's first word -> the name file(s) it is in (see nearNames) */
+export type TypoIndexFile = { v: number; w: Record<string, string | string[]> };
+/** The key of a letter's typo index among the name files: written as names/typo-<letter>.json */
+export const typoIndexKey = (letter: string) => `typo-${letter}`;
 
 export type SourceCredit = { name: string; asOf: string; author?: string; licence?: string; url?: string };
 

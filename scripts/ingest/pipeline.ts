@@ -99,6 +99,7 @@ export function runPipeline(input: PipelineInput): PipelineOutput {
   const quarantined: Quarantined[] = [];
   const sources: IngestionSummary["sources"] = {};
   const seen = new Set<string>();
+  const batchOf = new Map<string, SourceKind | "curated">();
   // the same product under two ids: same medicine, name, pack and price from the same kind of source
   const seenContent = new Set<string>();
   for (const batch of batches) {
@@ -124,9 +125,36 @@ export function runPipeline(input: PipelineInput): PipelineOutput {
       } else bad.push(result.quarantined);
     }
     // a loop, not push(...list): spreading 200,000 items overflows the call stack
-    for (const s of ok) skus.push(s);
+    for (const s of ok) {
+      skus.push(s);
+      batchOf.set(s.id, batch.label);
+    }
     for (const q of bad) quarantined.push(q);
     sources[batch.label] = { sourceName: batch.sourceName, ...statsFor(batch.rows, ok, bad, duplicates) };
+  }
+
+  // One maker selling two different medicines under exactly the same name ("Zextra 600mg": amtolmetin guacil, and
+  // tolmetin) means at least one row's composition is wrong: hold every such row until it is verified. Different
+  // makers using one name is legal (e.g. "Rin 150mg": ranitidine from one, roxithromycin from another) and stays.
+  const firstSalt = (s: Sku) => [...s.parsed.components].sort((a, b) => a.salt.localeCompare(b.salt))[0]?.salt ?? "";
+  const byNameMaker = new Map<string, Set<string>>();
+  for (const s of skus) {
+    const k = `${s.name.toLowerCase().trim()}|${(s.manufacturer ?? "").toLowerCase().replace(/[^a-z]/g, "")}`;
+    byNameMaker.set(k, (byNameMaker.get(k) ?? new Set()).add(firstSalt(s)));
+  }
+  const conflicted = (s: Sku) => (byNameMaker.get(`${s.name.toLowerCase().trim()}|${(s.manufacturer ?? "").toLowerCase().replace(/[^a-z]/g, "")}`)?.size ?? 0) > 1;
+  for (let i = skus.length - 1; i >= 0; i--) {
+    const s = skus[i];
+    if (!conflicted(s)) continue;
+    skus.splice(i, 1);
+    quarantined.push({ source: s.source, sourceName: s.sourceName, rowNumber: 0, id: s.id, name: s.name, composition: s.parsed.components.map((c) => c.salt).join(" + "), unitSize: s.unitSize, reasons: ["NAME_COMPOSITION_CONFLICT"] });
+    const label = batchOf.get(s.id);
+    const st = label ? sources[label] : undefined;
+    if (st) {
+      st.accepted -= 1;
+      st.quarantined += 1;
+      st.byReason.NAME_COMPOSITION_CONFLICT = (st.byReason.NAME_COMPOSITION_CONFLICT ?? 0) + 1;
+    }
   }
 
   const groups = new Map<string, number>();
