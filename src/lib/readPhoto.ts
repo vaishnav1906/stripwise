@@ -112,7 +112,7 @@ export async function readPhoto(
     logger: (m: { status: string; progress: number }) => {
       if (m.status === "recognizing text") onProgress?.({ fraction: Math.min(1, (done + m.progress) / planned), retrying });
     },
-  });
+  }, { debug_file: "/dev/null" } as never); // the engine's own notices ("Estimating resolution as 638") are not errors
   // stopped while the reader was still loading: shut it down once it's up, so nothing keeps running
   starting
     .then((w) => {

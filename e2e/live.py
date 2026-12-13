@@ -177,14 +177,23 @@ with sync_playwright() as p:
         page.on("request", on_request)
         page.set_input_files("[data-testid=photo-input]", "e2e/strip-sample.png")
         page.wait_for_selector("[data-testid=photo-result]", timeout=120000)
+        # Stage 3: the heading "PANTOCID 40" is read, so the brand is offered first (its 40 mg product is listed as "Pantocid Tablet"); "No" leads to the composition form
+        page.wait_for_selector("[data-testid=confirm-brand], #pc", timeout=20000)
+        offered = page.locator("[data-testid=confirm-name]").inner_text() if page.locator("[data-testid=confirm-brand]").count() else ""
+        check(f"[{label}] photo offers the brand printed on the strip", offered.lower().startswith("pantocid"), offered)
+        if offered: page.click("[data-testid=confirm-no]")
         check(f"[{label}] photo reads composition", "40 mg" in page.input_value("#pc"), page.input_value("#pc"))
         check(f"[{label}] photo reads price", page.input_value("#pp") == "120.5")
         check(f"[{label}] photo cleaned up by default", page.get_attribute("[data-testid=ocr-preview]", "data-mode") == "enhanced")
         page.click("[data-testid=mode-original]")
         page.wait_for_selector("[data-testid=ocr-preview][data-mode=original]", timeout=120000)
+        page.wait_for_selector("[data-testid=confirm-brand], #pc", timeout=20000)
+        if page.locator("[data-testid=confirm-brand]").count(): page.click("[data-testid=confirm-no]")
         check(f"[{label}] original crop re-read", "40 mg" in page.input_value("#pc"), page.input_value("#pc"))
         page.click("[data-testid=mode-enhanced]")
         page.wait_for_selector("[data-testid=ocr-preview][data-mode=enhanced]", timeout=120000)
+        page.wait_for_selector("[data-testid=confirm-brand], #pc", timeout=20000)
+        if page.locator("[data-testid=confirm-brand]").count(): page.click("[data-testid=confirm-no]")
         page.click("[data-testid=photo-continue]"); page.wait_for_selector("[data-testid=check-results]")
         check(f"[{label}] photo leads to a match", page.locator("[data-testid=check-match]").count() >= 1)
         # Stop works at once while reading; a photo with no medicine says so instead of showing an empty form
