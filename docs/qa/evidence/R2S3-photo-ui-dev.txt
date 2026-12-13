@@ -44,3 +44,7 @@ with no composition read, 1 half-cut image). The run before the ingredient-name 
 for this image (wrong); fixed and tested. The console messages listed are the OCR engine's own notices ("Image too
 small to scale", "Line cannot be recognized") on blurred images, not app errors.
 D7-02: other-dolo-650.jpg now confirms "Dolo 650 Tablet" from the heading the sparse-text pass reads; no price used.
+
+Re-run after the "another brand's own name" fix (found on the Vercel preview: a drawn "STORVAS CP 10" strip was
+offered "Etorvas CV"): in-data 16/21 correct, 0 wrong, 5 none; brand offered on 0 of the 11 other images; 0 console
+errors (engine notices now silenced).

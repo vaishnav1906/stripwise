@@ -54,7 +54,7 @@ async function findBrands(text: string, composition: string, form: Form, packQty
   const key = group.key;
   const toMatch = (p: Product): BrandMatch => ({ hit: { name: p.name, id: p.id, shard: shardOf(key), pack: p.unitSize, form: group.form, release: group.release }, product: p, group });
   const packFits = (p: Product) => (packQty && p.unitCount === packQty ? 0 : 1);
-  const read = brandsInText(text, group.products, vocab);
+  const read = await readBrands(text, group.products, vocab);
   if (read.length) {
     // the best-read name, then its other packs (the pack read first)
     const best = read[0].name.toLowerCase().split(/[^a-z0-9]+/)[0];
@@ -67,6 +67,17 @@ async function findBrands(text: string, composition: string, form: Form, packQty
   return { kind: "choose", matches: brands.sort((a, b) => packFits(a) - packFits(b)).slice(0, MAX_CHOICES).map(toMatch) };
 }
 
+/** Brands of this composition named in what was read. A one-letter misread only counts when the word read is not
+ *  itself another brand's name ("STORVAS" read on a Storvas CP strip must not become "Etorvas CV"). */
+async function readBrands(text: string, products: Product[], vocab: SaltVocabulary): Promise<Product[]> {
+  const misread = new Set<string>();
+  const first = brandsInText(text, products, vocab, undefined, misread);
+  if (misread.size === 0) return first;
+  const taken = new Set<string>();
+  for (const w of misread) if (await shards.isBrandWord(w).catch(() => true)) taken.add(w);
+  return taken.size ? brandsInText(text, products, vocab, taken) : first;
+}
+
 /** True once what was read gives a composition AND (a brand of it, or a composition only Jan Aushadhi sells) */
 async function brandFound(text: string, vocab: SaltVocabulary): Promise<boolean> {
   const g = guessFromText(text, vocab);
@@ -75,7 +86,7 @@ async function brandFound(text: string, vocab: SaltVocabulary): Promise<boolean>
   const group = await groupFor(g.composition, g.form ?? "tablet");
   if (!group) return true; // nothing more to look for
   if (!group.products.some((p) => p.source !== "pmbi")) return true;
-  return brandsInText(text, group.products, vocab).length > 0;
+  return (await readBrands(text, group.products, vocab)).length > 0;
 }
 
 /** Step 1 after reading: "Is this your medicine?", with the brand, what's in it, the pack and its listed price. */

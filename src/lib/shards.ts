@@ -138,7 +138,15 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   }
 
 
-  return { shard, group, product, searchNames, nearNames, manifest };
+  /** True when some brand's first word is exactly this word (from the letter's typo index) */
+  async function isBrandWord(word: string): Promise<boolean> {
+    const w = word.toLowerCase();
+    if (w.length < 3) return false;
+    const index = await load<TypoIndexFile>(`names/${nameFile(typoIndexKey(w[0]))}`).catch(() => null);
+    return !!index && Object.prototype.hasOwnProperty.call(index.w, w);
+  }
+
+  return { shard, group, product, searchNames, nearNames, manifest, isBrandWord };
 }
 
 export type ShardReader = ReturnType<typeof createShardReader>;

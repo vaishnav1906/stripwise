@@ -415,7 +415,15 @@ function guessFromTextPlain(text: string, form: Form | null): StripGuess {
  * heading or next to garbage is still found. A one-letter misread is allowed in names of 6+ letters. The price plays
  * no part. Best matches first: exact before misread, then the most words of the name read.
  */
-export function brandsInText<P extends { source: string; name: string }>(text: string, products: P[], vocab?: SaltVocabulary): P[] {
+export function brandsInText<P extends { source: string; name: string }>(
+  text: string,
+  products: P[],
+  vocab?: SaltVocabulary,
+  /** words read that are another brand's own name: never taken as a misread ("STORVAS" is Storvas, not Etorvas) */
+  otherBrandWords?: Set<string>,
+  /** filled with the words a one-letter misread match relied on, so the caller can check them */
+  misreadWords?: Set<string>,
+): P[] {
   // a piece of an ingredient's name ("torvas", "ator" from a split "Atorvastatin") is never a brand: it would name
   // another brand of the same medicine ("Torvas", "Ator 4U") from the composition line itself
   const saltWords = [...(vocab?.words ?? [])];
@@ -436,7 +444,12 @@ export function brandsInText<P extends { source: string; name: string }>(text: s
     // a 3-letter name ("PAN 40") needs capitals and its number, so a fragment of a salt name is allowed
     if (first.length === 3 ? all.has(first) : tokens.has(first)) score = first.length === 3 ? (upper.has(first) && words.slice(1).some((x) => /^\d+$/.test(x) && new RegExp(`\\b${x}\\b`).test(text)) ? 3 : 0) : 3;
     else if (first.length >= 6) {
-      for (const tok of tokens) if (Math.abs(tok.length - first.length) <= 1 && editDistance(tok, first, 1) <= 1) { score = 2; break; }
+      for (const tok of tokens) {
+        if (otherBrandWords?.has(tok) || Math.abs(tok.length - first.length) > 1 || editDistance(tok, first, 1) > 1) continue;
+        misreadWords?.add(tok);
+        score = 2;
+        break;
+      }
     }
     if (!score) continue;
     const rest = words.slice(1).filter((x) => /^[a-z]{2,}$/.test(x) && !/^(mg|mcg|tablets?|capsules?|syrup|injection|suspension|cream|gel|drops?|ointment)$/.test(x));

@@ -197,3 +197,14 @@ describe("S3-5: a brand named like its ingredient is never taken from the ingred
     expect(brandsInText("GLYCOMET SR 500 Metformin Hydrochloride Prolonged Release 500 mg", [{ source: "brand", name: "Etformin 500mg Tablet SR" }, { source: "brand", name: "Glycomet SR 500mg Tablet" }], vocab).map((p) => p.name)).toEqual(["Glycomet SR 500mg Tablet"]);
   });
 });
+
+describe("S3-5: a word that is another brand's own name is never taken as a misread (Storvas CP strip, preview test)", () => {
+  it("'STORVAS' is not read as 'Etorvas' when Storvas is a known brand", () => {
+    const vocab = saltVocabulary(["atorvastatin", "clopidogrel"]);
+    const ps = [{ source: "brand", name: "Etorvas CV 10mg/75mg Tablet" }];
+    const misread = new Set<string>();
+    expect(brandsInText("STORVAS CP 10 Atorvastatin 10 mg Clopidogrel 75 mg", ps, vocab, undefined, misread)).toHaveLength(1);
+    expect([...misread]).toEqual(["storvas"]);
+    expect(brandsInText("STORVAS CP 10 Atorvastatin 10 mg Clopidogrel 75 mg", ps, vocab, new Set(["storvas"]))).toEqual([]);
+  });
+});
