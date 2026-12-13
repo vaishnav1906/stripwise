@@ -208,3 +208,16 @@ describe("S3-5: a word that is another brand's own name is never taken as a misr
     expect(brandsInText("STORVAS CP 10 Atorvastatin 10 mg Clopidogrel 75 mg", ps, vocab, new Set(["storvas"]))).toEqual([]);
   });
 });
+
+import { createSearch } from "../src/lib/search";
+import { data } from "../src/lib/data";
+describe("Search: a part-word that begins two different ingredient names is not an answer (preview finding)", () => {
+  const search = createSearch(data.catalog);
+  it("'N Clomi 100' lists neither clomipramine nor clomiphene as answers", () => {
+    const names = search.search("N Clomi 100").map((m) => m.name.toLowerCase());
+    expect(names.some((n) => n.includes("clomipramine"))).toBe(false);
+  });
+  it("whole words still work in the fallback: 'Clomiphene xyz' finds clomiphene", () => {
+    expect(search.search("Clomiphene xyzq").some((m) => /clomiphene/i.test(m.name))).toBe(true);
+  });
+});

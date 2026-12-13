@@ -55,9 +55,12 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
         const nameWords = query.split(" ").filter((w) => w.length >= 4 && !FORM_OR_UNIT.test(w));
         if (nameWords.length === 0) return [];
         const longest = nameWords.sort((a, b) => b.length - a.length)[0];
-        hits = mini
-          .search(query, { combineWith: "OR" })
-          .filter((h) => (h.terms ?? []).some((t) => t.length >= 4 && !FORM_OR_UNIT.test(t) && (longest.startsWith(t) || t.startsWith(longest))));
+        const fits = (t: string) => t.length >= 4 && !FORM_OR_UNIT.test(t) && (longest.startsWith(t) || t.startsWith(longest));
+        hits = mini.search(query, { combineWith: "OR" }).filter((h) => (h.terms ?? []).some(fits));
+        // A part-word that begins two different names is not an answer: "N Clomi 100" must not list clomipramine (an
+        // antidepressant) beside clomiphene. Only whole-word matches of it stay.
+        const expansions = new Set(hits.flatMap((h) => (h.terms ?? []).filter((t) => fits(t) && t !== longest && t.startsWith(longest))));
+        if (expansions.size > 1) hits = hits.filter((h) => (h.terms ?? []).some((t) => t === longest || (t.length >= 4 && longest.startsWith(t))));
       }
       return hits.slice(0, limit).map((h) => byId.get(h.id as string)!).filter(Boolean);
     },
