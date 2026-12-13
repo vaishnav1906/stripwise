@@ -78,3 +78,16 @@ cells are reported as counts only, without percentages.
 Each photo's printed MRP and batch month is an independent, dated price observation for that pack. These are recorded
 as "observed MRP (month)", kept separate from historical catalogue prices and from ceiling prices, and never presented
 as a guaranteed shop price.
+
+## 6. Confirmation (Stage 3 regulatory review, 13 Dec 2026)
+
+- **Workflow:** sections 1–4 above, unchanged. Collection has **not** started; no real photo exists in the repo.
+- **Labelling template:** `labels-template.csv`, **32 fields** (checked), including every field requested: image ID,
+  brand, active ingredients, strength, dosage form, manufacturer, packaging language, image quality, lighting,
+  rotation and independent verification status, plus look-alike, difficulty, MRP and split fields.
+- **Blind split preserved by tooling:** `docs/qa/scripts/real-photo-freeze.py` freezes the set once (SHA-256 of
+  every image and the labels, recorded seed, 30% dev / 70% blind) and refuses to re-split a frozen set, to freeze
+  fewer than 100 verified photos, to include unverified labels, or to include images without camera EXIF (a guard
+  against generated or edited images; a human must check any override).
+- **Synthetic images are never real-world evidence.** The 27 synthetic images and canvas-drawn strips used in
+  Stage 3 stay labelled "development, synthetic" in every report and are never mixed into this set.
