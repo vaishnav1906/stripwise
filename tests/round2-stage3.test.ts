@@ -99,3 +99,44 @@ describe("S3-4: the same product listed twice at different prices", () => {
     expect(c.tier2.every((x) => !x.conflictRange)).toBe(true);
   });
 });
+
+import { brandsInText, saltVocabulary } from "../src/lib/stripText";
+describe("S3-5: the brand is found from any word read, among products with exactly the composition read", () => {
+  const vocab = saltVocabulary(["paracetamol", "atorvastatin", "pantoprazole"]);
+  const ps = [
+    { source: "brand", name: "Dolo 650 Tablet" }, { source: "brand", name: "Calpol 650 Tablet" },
+    { source: "brand", name: "Pacimol 650 Tablet" }, { source: "pmbi", name: "Paracetamol Tablets IP 650 mg" },
+  ];
+  it("a brand in lower case or beside garbage is found; the price is not used", () => {
+    expect(brandsInText("ee 7 dolo-650 paracetamol tablets ip 650 mg mrp rs 33.60", ps, vocab).map((p) => p.name)).toEqual(["Dolo 650 Tablet"]);
+    expect(brandsInText("|| CALPOL ~~ 650 Paracetamol", ps, vocab).map((p) => p.name)).toEqual(["Calpol 650 Tablet"]);
+  });
+  it("a one-letter misread is accepted in names of 6+ letters, not in short names", () => {
+    expect(brandsInText("Pacirnol 650 Paracetamol", ps, vocab).map((p) => p.name)).toEqual([]); // 2 letters off
+    expect(brandsInText("Pacimal 650 Paracetamol", ps, vocab).map((p) => p.name)).toEqual(["Pacimol 650 Tablet"]);
+    expect(brandsInText("Dola 650 Paracetamol", ps, vocab)).toEqual([]);
+  });
+  it("Jan Aushadhi rows and salt words are never treated as brand names", () => {
+    expect(brandsInText("Paracetamol Tablets IP 650 mg", ps, vocab)).toEqual([]);
+  });
+  it("a 3-letter name counts only in capitals with its number read", () => {
+    const pan = [{ source: "brand", name: "Pan 40 Tablet" }];
+    expect(brandsInText("PAN 40 Pantoprazole", pan, vocab)).toHaveLength(1);
+    expect(brandsInText("a pan of 40", pan, vocab)).toHaveLength(0);
+  });
+});
+
+describe("S3-5: a piece of the ingredient name never names a brand (found on the development photos)", () => {
+  const vocab = saltVocabulary(["atorvastatin", "pantoprazole"]);
+  const ps = [{ source: "brand", name: "Storvas 10 Tablet" }, { source: "brand", name: "Torvas 10mg Tablet" }, { source: "brand", name: "Ator 4U 10mg Tablet" }, { source: "brand", name: "Atorfy 10mg Tablet" }];
+  it("'5torvas' / a split 'Ator-vastatin' offer nothing rather than Torvas or Ator 4U", () => {
+    expect(brandsInText("5torvas Ator- vastatin Tablets IP 10 mg", ps, vocab)).toEqual([]);
+    expect(brandsInText("Atorvastatin Calcium eq. to Atorva statin 10 mg", ps, vocab)).toEqual([]);
+  });
+  it("the real name read in full still wins", () => {
+    expect(brandsInText("STORVAS 10 Atorvastatin Tablets IP 10 mg", ps, vocab)[0].name).toBe("Storvas 10 Tablet");
+  });
+  it("two different brands read equally well: neither is offered", () => {
+    expect(brandsInText("Torvas Atorfy 10 mg", [{ source: "brand", name: "Torvas 10mg Tablet" }, { source: "brand", name: "Atorfy 10mg Tablet" }], saltVocabulary(["paracetamol"]))).toEqual([]);
+  });
+});

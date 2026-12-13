@@ -60,7 +60,7 @@ const EXTRA_STEPS_BUDGET_MS = 45_000;
 export type ReadProgress = { fraction: number; retrying: boolean };
 
 /**
- * Reads the photo in steps, stopping as soon as `good(text so far)` says a medicine was found:
+ * Reads the photo in steps, stopping as soon as `good(text so far)` says the medicine (and its brand) was found:
  *   1. the chosen version, upright and a quarter turn (price stickers are often printed sideways);
  *   then, only if needed and within the time budget:
  *   - nothing strip-like read at all: upside down (180 and 270), the way strips are often held; if that also reads
@@ -74,7 +74,7 @@ export async function readPhoto(
   source: Blob,
   opts: { mode: Mode; frame?: Frame; signal?: AbortSignal },
   onProgress?: (p: ReadProgress) => void,
-  good: (text: string) => boolean = () => true,
+  good: (text: string) => boolean | Promise<boolean> = () => true,
 ): Promise<{ text: string; image: Blob }> {
   const started = Date.now();
   const image = await prepareImage(source, opts);
@@ -129,14 +129,14 @@ export async function readPhoto(
   };
   try {
     let text = await run(upright);
-    const plan = good(text) ? [] : looksLikeStrip(text) ? [otherVersion, upsideDown] : [upsideDown];
+    const plan = (await good(text)) ? [] : looksLikeStrip(text) ? [otherVersion, upsideDown] : [upsideDown];
     const stepTime = Date.now() - started;
     for (const step of plan) {
       if (Date.now() - started + stepTime > EXTRA_STEPS_BUDGET_MS) break;
       retrying = true;
       planned += 2;
       text = await run(step);
-      if (good(text)) break;
+      if (await good(text)) break;
       if (step === upsideDown && plan.length === 1 && !looksLikeStrip(text)) break;
     }
     return { text, image };

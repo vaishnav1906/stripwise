@@ -407,11 +407,43 @@ function guessFromTextPlain(text: string, form: Form | null): StripGuess {
   };
 }
 
+
 /**
- * The one brand or chain product with exactly this pack size and printed price, if exactly one exists: used to offer
- * "Is this X?" when a strip's brand name couldn't be read. Two or more candidates, or none, give null.
+ * Brands of ONE composition whose name appears anywhere in what was read (Round 2, Stage 3, F-21). Only products
+ * with exactly the composition read are given, so a match can name the wrong brand of the same medicine at worst,
+ * never a different medicine. Every word read is tried, not only capitalised ones, so a brand printed in a stylised
+ * heading or next to garbage is still found. A one-letter misread is allowed in names of 6+ letters. The price plays
+ * no part. Best matches first: exact before misread, then the most words of the name read.
  */
-export function onlyProductWithPackAndPrice<P extends { source: string; unitCount: number; mrp: number }>(products: P[], packQty: number, price: number): P | null {
-  const same = products.filter((p) => p.source !== "pmbi" && p.unitCount === packQty && Math.abs(p.mrp - price) < 0.005);
-  return same.length === 1 ? same[0] : null;
+export function brandsInText<P extends { source: string; name: string }>(text: string, products: P[], vocab?: SaltVocabulary): P[] {
+  // a piece of an ingredient's name ("torvas", "ator" from a split "Atorvastatin") is never a brand: it would name
+  // another brand of the same medicine ("Torvas", "Ator 4U") from the composition line itself
+  const saltWords = [...(vocab?.words ?? [])];
+  const fragment = (tok: string) => saltWords.some((w) => w.length > tok.length && w.includes(tok));
+  const all = new Set(text.toLowerCase().match(/[a-z][a-z0-9]{2,}/g) ?? []);
+  const tokens = new Set([...all].filter((tok) => !fragment(tok)));
+  const upper = new Set((text.match(/\b[A-Z][A-Z0-9]{2,}\b/g) ?? []).map((w) => w.toLowerCase()));
+  const scored: { p: P; score: number }[] = [];
+  for (const p of products) {
+    if (p.source === "pmbi") continue;
+    const words = p.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const first = words[0] ?? "";
+    if (first.length < 3 || NOT_BRAND.has(first) || vocab?.words.has(first)) continue;
+    let score = 0;
+    // a 3-letter name ("PAN 40") needs capitals and its number, so a fragment of a salt name is allowed
+    if (first.length === 3 ? all.has(first) : tokens.has(first)) score = first.length === 3 ? (upper.has(first) && words.slice(1).some((x) => /^\d+$/.test(x) && new RegExp(`\\b${x}\\b`).test(text)) ? 3 : 0) : 3;
+    else if (first.length >= 6) {
+      for (const tok of tokens) if (Math.abs(tok.length - first.length) <= 1 && editDistance(tok, first, 1) <= 1) { score = 2; break; }
+    }
+    if (!score) continue;
+    const rest = words.slice(1).filter((x) => /^[a-z]{2,}$/.test(x) && !/^(mg|mcg|tablets?|capsules?|syrup|injection|suspension|cream|gel|drops?|ointment)$/.test(x));
+    score += rest.filter((x) => tokens.has(x)).length * 0.5 - rest.filter((x) => !tokens.has(x)).length * 0.25;
+    scored.push({ p, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  // two different brands read equally well: neither is offered
+  const firstWord = (x: { p: P }) => x.p.name.toLowerCase().split(/[^a-z0-9]+/)[0];
+  const rival = scored.find((x) => firstWord(x) !== firstWord(scored[0]));
+  if (rival && rival.score === scored[0].score) return [];
+  return scored.map((x) => x.p);
 }

@@ -1,7 +1,7 @@
 import { Camera, ImageUp, Loader2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { canonicalDescriptor, canonicalKey, shardOf } from "../lib/canonical";
+import { canonicalKey, shardOf } from "../lib/canonical";
 import { FormBadge } from "../components/FormBadge";
 import { ScheduleNote, saltsFromDescriptor } from "../components/ScheduleNote";
 import { data } from "../lib/data";
@@ -13,9 +13,12 @@ import type { Product, ProductGroup } from "../lib/shardTypes";
 import { VIEWFINDER, type Frame, type Mode } from "../lib/ocrPreprocess";
 import { readPhoto } from "../lib/readPhoto";
 import { shards, type NameHit } from "../lib/shards";
-import { catalogVocabulary, guessFromText, onlyProductWithPackAndPrice } from "../lib/stripText";
+import { brandsInText, catalogVocabulary, guessFromText, type SaltVocabulary } from "../lib/stripText";
 import type { Form } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
+import { priceMonth, priceStatus } from "../lib/priceStatus";
+import { monthLabel } from "../lib/sources";
+import { pmbiAsOf } from "../lib/data";
 
 type Source = { blob: Blob; frame?: Frame };
 type State =
@@ -25,63 +28,65 @@ type State =
   | { kind: "done"; preview: string; raw: string };
 
 type BrandMatch = { hit: NameHit; product: Product; group: ProductGroup };
+/** What the photo gave: brands whose name was read ("read"), or, when no name was read, the few brands with exactly
+ *  the composition read for the person to choose from ("choose") */
+type BrandResult = { kind: "read" | "choose"; matches: BrandMatch[] };
 
-/**
- * The brand on the strip, if a word read from it is a brand we know. To avoid naming the wrong medicine from a
- * misread word, the brand's first word must be exactly that word, and its composition must be EXACTLY the one read
- * (so "Storvas 10 CP", atorvastatin + clopidogrel, is never offered for atorvastatin alone). Returns every pack of
- * that brand with that composition, the one matching the pack size read first.
- */
-async function findBrands(words: string[], composition: string, form: Form, packQty: number | null, price: number | null = null): Promise<BrandMatch[]> {
-  const parsed = parseMedicine(composition, form);
-  const wanted = canonicalDescriptor(parsed);
-  if (!wanted) return [];
-  const byWord = await findBrandsByWord(words, wanted, packQty);
-  if (byWord.length) return byWord;
-  // The brand's name wasn't read (a stylised or rotated heading is often missed), but the strip's exact composition,
-  // pack size AND printed price point to exactly one product: offer that one. The person still confirms, and the
-  // composition is the one read, so a mistake here can't change the medicine.
-  const key = canonicalKey(parsed);
-  if (!key || !packQty || !price) return [];
-  const group = await shards.group(key).catch(() => null);
-  if (!group) return [];
-  const p = onlyProductWithPackAndPrice(group.products, packQty, price);
-  if (!p) return [];
-  return [{ hit: { name: p.name, id: p.id, shard: shardOf(key), pack: p.unitSize, form: group.form, release: group.release }, product: p, group }];
+/** Brands with this many products or fewer are offered to choose from when the name wasn't read */
+const MAX_CHOICES = 3;
+
+/** The group of products with exactly the composition read, or null */
+async function groupFor(composition: string, form: Form): Promise<ProductGroup | null> {
+  const key = canonicalKey(parseMedicine(composition, form));
+  if (!key) return null;
+  return shards.group(key).catch(() => null);
 }
 
-async function findBrandsByWord(words: string[], wanted: string, packQty: number | null): Promise<BrandMatch[]> {
-  for (const w of words.slice(0, 8)) {
-    const hits = (await shards.searchNames(w, 60).catch(() => [])).filter((h) => h.name.toLowerCase().split(/[^a-z0-9]+/)[0] === w);
-    const same: BrandMatch[] = [];
-    for (const h of hits.slice(0, 12)) {
-      const found = await shards.product(h.id, h.shard).catch(() => null);
-      if (found?.group.descriptor === wanted) same.push({ hit: h, ...found });
-    }
-    if (same.length) {
-      const packFits = (m: BrandMatch) => (packQty && new RegExp(`\\b${packQty}\\b`).test(m.hit.pack) ? 0 : 1);
-      // "Storvas 10 Tablet" before "Storvas 10 CP Tablet": extra words usually mean a variant or combination, and the
-      // brand data doesn't always list a combination's second ingredient
-      const extraWords = (m: BrandMatch) =>
-        m.hit.name
-          .toLowerCase()
-          .split(/[^a-z0-9.]+/)
-          .slice(1)
-          .filter((x) => x && !/^\d/.test(x) && !/^(mg|mcg|tablets?|capsules?|syrup|injection|suspension|cream|gel|drops?|ointment)$/.test(x)).length;
-      return same.sort((a, b) => packFits(a) - packFits(b) || extraWords(a) - extraWords(b)).slice(0, 4);
-    }
+/**
+ * The brand on the strip. To avoid naming the wrong medicine, only brands with EXACTLY the composition read are
+ * considered (so "Storvas 10 CP", atorvastatin + clopidogrel, is never offered for atorvastatin alone); among those,
+ * any whose name appears anywhere in what was read. The price never decides which medicine it is. With no name read
+ * and only a few brands of that composition, those are offered to choose from; with many, none is guessed.
+ */
+async function findBrands(text: string, composition: string, form: Form, packQty: number | null, vocab: SaltVocabulary): Promise<BrandResult> {
+  const group = await groupFor(composition, form);
+  if (!group || group.review) return { kind: "read", matches: [] };
+  const key = group.key;
+  const toMatch = (p: Product): BrandMatch => ({ hit: { name: p.name, id: p.id, shard: shardOf(key), pack: p.unitSize, form: group.form, release: group.release }, product: p, group });
+  const packFits = (p: Product) => (packQty && p.unitCount === packQty ? 0 : 1);
+  const read = brandsInText(text, group.products, vocab);
+  if (read.length) {
+    // the best-read name, then its other packs (the pack read first)
+    const best = read[0].name.toLowerCase().split(/[^a-z0-9]+/)[0];
+    const same = read.filter((p) => p.name.toLowerCase().split(/[^a-z0-9]+/)[0] === best);
+    return { kind: "read", matches: same.sort((a, b) => packFits(a) - packFits(b)).slice(0, 4).map(toMatch) };
   }
-  return [];
+  const brands = group.products.filter((p) => p.source !== "pmbi");
+  const names = new Set(brands.map((p) => p.name.toLowerCase()));
+  if (brands.length === 0 || names.size > MAX_CHOICES) return { kind: "read", matches: [] };
+  return { kind: "choose", matches: brands.sort((a, b) => packFits(a) - packFits(b)).slice(0, MAX_CHOICES).map(toMatch) };
+}
+
+/** True once what was read gives a composition AND (a brand of it, or a composition only Jan Aushadhi sells) */
+async function brandFound(text: string, vocab: SaltVocabulary): Promise<boolean> {
+  const g = guessFromText(text, vocab);
+  if (!g.composition) return false;
+  if (/jan\s*aushadhi|pmbi|bppi/i.test(text)) return true;
+  const group = await groupFor(g.composition, g.form ?? "tablet");
+  if (!group) return true; // nothing more to look for
+  if (!group.products.some((p) => p.source !== "pmbi")) return true;
+  return brandsInText(text, group.products, vocab).length > 0;
 }
 
 /** Step 1 after reading: "Is this your medicine?", with the brand, what's in it, the pack and its listed price. */
-function ConfirmBrand({ matches, paid, onYes, onNo }: { matches: BrandMatch[]; paid: string; onYes: (m: BrandMatch) => void; onNo: () => void }) {
+function ConfirmBrand({ matches, choose, paid, onYes, onNo }: { matches: BrandMatch[]; choose: boolean; paid: string; onYes: (m: BrandMatch) => void; onNo: () => void }) {
   const t = useT();
   const [pick, setPick] = useState(0);
   const m = matches[pick];
   return (
-    <div className="confirm-med stack" data-testid="confirm-brand" data-id={m.product.id}>
+    <div className="confirm-med stack" data-testid="confirm-brand" data-id={m.product.id} data-kind={choose ? "choose" : "read"}>
       <h2 style={{ margin: 0 }}>{t("photo.confirmTitle")}</h2>
+      {choose && <p className="small warn-text" style={{ margin: 0 }} data-testid="confirm-choose">{t("photo.chooseBrand")}</p>}
       <div className="confirm-card">
         <p className="confirm-name" data-testid="confirm-name">{m.product.name}</p>
         <div className="meta">
@@ -95,13 +100,13 @@ function ConfirmBrand({ matches, paid, onYes, onNo }: { matches: BrandMatch[]; p
         </ul>
         <dl className="confirm-facts small">
           <div><dt>{t("photo.pack")}</dt><dd>{m.hit.pack}</dd></div>
-          {m.product.mrp !== null && <div><dt>{t("photo.listed")}</dt><dd>{rupees(m.product.mrp)}</dd></div>}
+          {m.product.mrp > 0 && <div><dt>{t("photo.listed")}</dt><dd>{rupees(m.product.mrp)} <span className="muted" data-testid="confirm-price-status">· {t(`price.${priceStatus(m.product)}`, { month: monthLabel(priceMonth(m.product, pmbiAsOf()) ?? "") })}</span></dd></div>}
           {paid && <div><dt>{t("photo.onStrip")}</dt><dd data-testid="confirm-paid">{rupees(Number(paid))}</dd></div>}
         </dl>
       </div>
       {matches.length > 1 && (
         <div className="stack" style={{ gap: 6 }}>
-          <p className="small muted" style={{ margin: 0 }}>{t("photo.otherPacks")}</p>
+          <p className="small muted" style={{ margin: 0 }}>{choose ? t("photo.chooseOne") : t("photo.otherPacks")}</p>
           <div className="row" data-testid="confirm-packs">
             {matches.map((x, i) => (
               <button key={x.product.id} type="button" className={`chip-btn${i === pick ? " on" : ""}`} aria-pressed={i === pick} onClick={() => setPick(i)}>
@@ -219,7 +224,7 @@ export default function Photo() {
   const [source, setSource] = useState<Source | null>(null);
   const [mode, setMode] = useState<Mode>("enhanced");
   const [f, setF] = useState({ c: "", form: "tablet" as Form, n: "", p: "" });
-  const [brands, setBrands] = useState<BrandMatch[]>([]);
+  const [brands, setBrands] = useState<BrandResult>({ kind: "read", matches: [] });
   const [editing, setEditing] = useState(false);
   const previewUrl = useRef<string | null>(null);
   // every salt name in the official list: misread words are corrected against these
@@ -242,14 +247,14 @@ export default function Photo() {
         src.blob,
         { mode: m, frame: src.frame, signal: ctrl.signal },
         (p) => setState((s) => (s.kind === "reading" ? { ...s, progress: p.fraction, retrying: p.retrying } : s)),
-        (soFar) => guessFromText(soFar, vocab).composition !== "", // keep trying other turns/versions until a medicine is found
+        (soFar) => brandFound(soFar, vocab), // keep trying other turns/versions until the medicine AND its brand are found
       );
       if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
       previewUrl.current = URL.createObjectURL(image); // show what the reader actually saw
       const g = guessFromText(text, vocab);
       // the form only counts with a composition: in a reading with no medicine it is just a stray word
       setF({ c: g.composition, form: (g.composition && g.form) || "tablet", n: g.packQty ? String(g.packQty) : "", p: g.price ? String(g.price) : "" });
-      setBrands(await findBrands(g.brandWords, g.composition, g.form ?? "tablet", g.packQty, g.price));
+      setBrands(g.composition ? await findBrands(text, g.composition, g.form ?? "tablet", g.packQty, vocab) : { kind: "read", matches: [] });
       setEditing(false);
       setState({ kind: "done", preview: previewUrl.current, raw: text });
     } catch {
@@ -335,10 +340,11 @@ export default function Photo() {
           </div>
           <img src={state.preview} alt="" className="ocr-preview" data-testid="ocr-preview" data-mode={mode} />
           <p className="small muted" style={{ margin: 0 }}>{t("photo.modeHelp")}</p>
-          {brands.length > 0 && !editing ? (
+          {brands.matches.length > 0 && !editing ? (
             <ConfirmBrand
-              key={brands[0].product.id}
-              matches={brands}
+              key={brands.matches[0].product.id}
+              matches={brands.matches}
+              choose={brands.kind === "choose"}
               paid={f.p}
               onYes={(m) => navigate(`/p/${m.hit.shard}/${m.hit.id}`)}
               onNo={() => setEditing(true)}
@@ -347,8 +353,9 @@ export default function Photo() {
           <>
           <h2 style={{ margin: 0 }}>{t("photo.confirmComposition")}</h2>
           {!f.c && (
-            <div className="callout warn" role="status" data-testid="photo-nothing">
+            <div className="callout warn stack" role="status" data-testid="photo-nothing" style={{ gap: 4 }}>
               <span>{t("photo.nothingFound")}</span>
+              <span className="small" data-testid="photo-unclear-tips">{t("photo.unclearTips")}</span>
             </div>
           )}
           {f.c && <div className="callout warn"><span>{t("photo.checkRead")}</span></div>}

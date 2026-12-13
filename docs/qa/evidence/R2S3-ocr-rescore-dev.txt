@@ -1,0 +1,23 @@
+other-augmentin-625-combo.jpg              CORRECT  Augmentin 625 Duo Tablet
+other-dolo-650.jpg                         NONE     (composition read, 505 brands)
+other-omez-20-capsule.jpg                  CORRECT  Omez 20mg Capsule
+other-pan-40-gastro-resistant.jpg          CORRECT  PAN 40 Tablet
+other-telma-40.jpg                         CORRECT  Telma 40 Tablet
+other-thyronorm-50.jpg                     CORRECT  Thyronorm 50mcg Tablet
+storvas-01-original.jpg                    CORRECT  Storvas 10 Tablet
+storvas-02-upside-down.jpg                 CORRECT  Storvas 10 Tablet
+storvas-03-rotated-90.jpg                  NONE     (composition read, 658 brands)
+storvas-04-half-size.jpg                   NONE     (no composition)
+storvas-05-third-size.jpg                  NONE     (no composition)
+storvas-06-heavy-jpeg.jpg                  CORRECT  Storvas 10 Tablet
+storvas-07-slight-blur.jpg                 NONE     (no composition)
+storvas-08-strong-blur.jpg                 NONE     (no composition)
+storvas-09-dim-light.jpg                   CORRECT  Storvas 10 Tablet
+storvas-10-flash-glare.jpg                 CORRECT  Storvas 10 Tablet
+storvas-11-tilted.jpg                      CORRECT  Storvas 10 Tablet
+storvas-12-12mp-on-table.jpg               NONE     (composition read, 658 brands)
+storvas-13-left-half.jpg                   NONE     (composition read, 658 brands)
+storvas-14-as-png.png                      CORRECT  Storvas 10 Tablet
+
+ { n: 20, correct: 12, wrong: 0, none: 8, choose: 0 } 
+before the fix (same images): 9 / 20 confirmed

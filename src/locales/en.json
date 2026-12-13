@@ -442,5 +442,8 @@
   "price.historical": "Historical price ({month}) · not today's shop price",
   "price.unavailable": "No price available",
   "price.conflict": "Listed more than once in the source at different prices ({low} to {high}): check the printed MRP.",
-  "saving.mixedDates": "(compares a {a} price with a {b} price: today's difference may be different)"
+  "saving.mixedDates": "(compares a {a} price with a {b} price: today's difference may be different)",
+  "photo.chooseBrand": "We couldn't read the brand name. These are the only brands we list with exactly this composition: pick yours only if it matches your strip.",
+  "photo.chooseOne": "Brands with this composition:",
+  "photo.unclearTips": "The photo may be unclear. Try again in good light, hold the strip flat, and fill the box with the side that lists the ingredients."
 }
