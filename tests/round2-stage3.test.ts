@@ -190,3 +190,10 @@ describe("Single-drug prohibitions: an eye solution is not a systemic product", 
     expect(banFor(parseMedicine("Gatifloxacin 0.5% w/v", "solution"), loadBanned(), "eye")).toBeNull();
   });
 });
+
+describe("S3-5: a brand named like its ingredient is never taken from the ingredient line (Glycomet SR photo)", () => {
+  it("'Metformin' on the strip does not offer the brand 'Etformin'", () => {
+    const vocab = saltVocabulary(["metformin"]);
+    expect(brandsInText("GLYCOMET SR 500 Metformin Hydrochloride Prolonged Release 500 mg", [{ source: "brand", name: "Etformin 500mg Tablet SR" }, { source: "brand", name: "Glycomet SR 500mg Tablet" }], vocab).map((p) => p.name)).toEqual(["Glycomet SR 500mg Tablet"]);
+  });
+});

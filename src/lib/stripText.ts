@@ -421,7 +421,8 @@ export function brandsInText<P extends { source: string; name: string }>(text: s
   const saltWords = [...(vocab?.words ?? [])];
   const fragment = (tok: string) => saltWords.some((w) => w.length > tok.length && w.includes(tok));
   const all = new Set(text.toLowerCase().match(/[a-z][a-z0-9]{2,}/g) ?? []);
-  const tokens = new Set([...all].filter((tok) => !fragment(tok)));
+  // an ingredient's own name is never evidence of a brand either
+  const tokens = new Set([...all].filter((tok) => !fragment(tok) && !vocab?.words.has(tok)));
   const upper = new Set((text.match(/\b[A-Z][A-Z0-9]{2,}\b/g) ?? []).map((w) => w.toLowerCase()));
   const scored: { p: P; score: number }[] = [];
   for (const p of products) {
@@ -429,6 +430,8 @@ export function brandsInText<P extends { source: string; name: string }>(text: s
     const words = p.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     const first = words[0] ?? "";
     if (first.length < 3 || NOT_BRAND.has(first) || vocab?.words.has(first)) continue;
+    // a brand named like its ingredient ("Etformin" for metformin) can't be told apart from a misread ingredient
+    if (first.length > 3 && (fragment(first) || saltWords.some((w) => Math.abs(w.length - first.length) <= 1 && editDistance(w, first, 1) <= 1))) continue;
     let score = 0;
     // a 3-letter name ("PAN 40") needs capitals and its number, so a fragment of a salt name is allowed
     if (first.length === 3 ? all.has(first) : tokens.has(first)) score = first.length === 3 ? (upper.has(first) && words.slice(1).some((x) => /^\d+$/.test(x) && new RegExp(`\\b${x}\\b`).test(text)) ? 3 : 0) : 3;

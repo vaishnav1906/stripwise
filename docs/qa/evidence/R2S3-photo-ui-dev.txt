@@ -1,0 +1,46 @@
+Stage 3 photo page, end to end (upload -> result), local dev build, after the sparse-text pass and the ingredient-name fix.
+DEVELOPMENT set: synthetic images + 1 real photo, used during diagnosis (NOT blind, NOT real-world).
+
+adv-pan-d.jpg                            form     -                            no brand offered (2.4 s)
+adv-storvas-cp-10-faint-clopidogrel.jpg  form     -                            no brand offered (4.3 s)
+adv-storvas-cp-10.jpg                    form     -                            no brand offered (4.9 s)
+adv-telma-h-faint-hctz.jpg               form     -                            no brand offered (4.4 s)
+adv-telma-h.jpg                          form     -                            no brand offered (4.4 s)
+junk-birthday-card.jpg                   form     -                            no brand offered (3.3 s)
+junk-black.jpg                           form     -                            no brand offered (1.8 s)
+junk-noise.jpg                           form     -                            no brand offered (35.5 s)
+junk-not-an-image.jpg                    error: I -                            no brand offered (0.9 s)
+junk-tiny.png                            form     -                            no brand offered (1.0 s)
+other-amlokind-at-combo.jpg              form     -                            no brand offered (4.9 s)
+other-augmentin-625-combo.jpg            confirm  Augmentin 625 Duo Tablet     correct (3.3 s)
+other-dolo-650.jpg                       confirm  Dolo 650 Tablet              correct (2.3 s)
+other-glycomet-sr-500.jpg                confirm  Glycomet 500 SR Tablet       offered Glycomet 500 SR Tablet (2.9 s)
+other-omez-20-capsule.jpg                confirm  Omez 20mg Capsule            correct (2.3 s)
+other-pan-40-gastro-resistant.jpg        confirm  PAN 40 Tablet                correct (2.5 s)
+other-telma-40.jpg                       confirm  Telma 40 Tablet              correct (2.6 s)
+other-thyronorm-50.jpg                   confirm  Thyronorm 50mcg Tablet       correct (2.3 s)
+storvas-01-original.jpg                  confirm  Storvas 10 Tablet            correct (5.9 s)
+storvas-02-upside-down.jpg               confirm  Storvas 10 Tablet            correct (11.6 s)
+storvas-03-rotated-90.jpg                confirm  Storvas 10 Tablet            correct (27.4 s)
+storvas-04-half-size.jpg                 form     -                            none (13.8 s)
+storvas-05-third-size.jpg                form     -                            none (4.2 s)
+storvas-06-heavy-jpeg.jpg                confirm  Storvas 10 Tablet            correct (6.5 s)
+storvas-07-slight-blur.jpg               form     -                            none (13.1 s)
+storvas-08-strong-blur.jpg               form     -                            none (4.4 s)
+storvas-09-dim-light.jpg                 confirm  Storvas 10 Tablet            correct (6.4 s)
+storvas-10-flash-glare.jpg               confirm  Storvas 10 Tablet            correct (6.0 s)
+storvas-11-tilted.jpg                    confirm  Storvas 10 Tablet            correct (16.5 s)
+storvas-12-12mp-on-table.jpg             confirm  Storvas 10 Tablet            correct (12.3 s)
+storvas-13-left-half.jpg                 form     -                            none (22.1 s)
+storvas-14-as-png.png                    confirm  Storvas 10 Tablet            correct (6.6 s)
+
+brands in the data (20 images): {'correct': 15, 'wrong': 0, 'none': 5}
+images whose brand is not in the data / combination / junk (12): brand offered on 1
+console errors (excluding OCR engine notices): 16
+
+Adjudication: other-glycomet-sr-500.jpg -> "Glycomet 500 SR Tablet" is the CORRECT brand (it is in the data; it was
+missing from the expected list). In-data total: 16/21 correct, 0 wrong, 5 none (4 blurred or shrunk Storvas images
+with no composition read, 1 half-cut image). The run before the ingredient-name fix offered "Etformin 500mg Tablet SR"
+for this image (wrong); fixed and tested. The console messages listed are the OCR engine's own notices ("Image too
+small to scale", "Line cannot be recognized") on blurred images, not app errors.
+D7-02: other-dolo-650.jpg now confirms "Dolo 650 Tablet" from the heading the sparse-text pass reads; no price used.

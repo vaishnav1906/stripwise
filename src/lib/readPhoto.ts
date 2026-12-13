@@ -85,6 +85,10 @@ export async function readPhoto(
     return [alt, await rotated(alt, 1)];
   };
   const upsideDown = async () => [await rotated(image, 2), await rotated(image, 3)];
+  // The reader treats a photo as one block of text by default, which drops a big heading in a different size from the
+  // lines under it: the brand ("Dolo-650" above "Paracetamol Tablets IP 650 mg", Stage 3, D7-02). Read as scattered
+  // text, the heading is kept. Only tried when needed.
+  const sparse = async () => [image];
 
   let planned = 2;
   let done = 0;
@@ -120,21 +124,25 @@ export async function readPhoto(
   opts.signal?.addEventListener("abort", stop);
   const texts: string[] = [];
   const run = async (step: () => Promise<Blob[]>) => {
+    // the sparse-text step reads the same image laid out as scattered text (see `sparse` below)
+    const psm = step === sparse ? "11" : "6";
+    if (psm !== "6") await orStop(worker.setParameters({ tessedit_pageseg_mode: psm as never }));
     for (const img of await step()) {
       if (opts.signal?.aborted) throw new DOMException("stopped", "AbortError");
       texts.push((await orStop(worker.recognize(img))).data.text);
       done++;
     }
+    if (psm !== "6") await orStop(worker.setParameters({ tessedit_pageseg_mode: "6" as never }));
     return texts.join("\n");
   };
   try {
     let text = await run(upright);
-    const plan = (await good(text)) ? [] : looksLikeStrip(text) ? [otherVersion, upsideDown] : [upsideDown];
+    const plan = (await good(text)) ? [] : looksLikeStrip(text) ? [sparse, otherVersion, upsideDown] : [upsideDown];
     const stepTime = Date.now() - started;
     for (const step of plan) {
       if (Date.now() - started + stepTime > EXTRA_STEPS_BUDGET_MS) break;
       retrying = true;
-      planned += 2;
+      planned += step === sparse ? 1 : 2;
       text = await run(step);
       if (await good(text)) break;
       if (step === upsideDown && plan.length === 1 && !looksLikeStrip(text)) break;
