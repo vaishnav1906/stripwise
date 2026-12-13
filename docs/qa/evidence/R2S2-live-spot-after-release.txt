@@ -1,0 +1,14 @@
+P0 banned  PASS  Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [syrup]
+P0 banned  PASS  Haloperidol 5 mg + Trihexyphenidyl 2 mg [tablet]
+P0 banned  PASS  Chlorphenamine Maleate 4 mg/5 ml + Codeine Phosphate 10 mg/5 ml [syrup]
+P0 route   PASS  Denicol ear drop: no eye-drop alternatives
+F-05/F-07  PASS  Lotspre: schedule H, under-review note 0
+F-05/F-07  PASS  Clopitab 75: schedule H, under-review note 0
+F-05/F-07  PASS  Montair 10: schedule H, under-review note 0
+F-05/F-07  PASS  Metolar XR 50: schedule H, under-review note 1
+F-11..13   पैन 40: first answer = (no answer) | did-you-mean=0 | not-listed=1
+F-11..13   ORS: first answer = Oral Rehydration Salts IP 20.5g Sachet (WHO Formula) | did-you-mean=0 | not-listed=0
+F-11..13   sugar ki dawa: first answer = (no answer) | did-you-mean=0 | not-listed=0
+F-11..13   Staace Capsule: first answer = (no answer) | did-you-mean=1 | not-listed=0
+F-14       PASS  Hindi Check page has no English intro
+console errors: []
