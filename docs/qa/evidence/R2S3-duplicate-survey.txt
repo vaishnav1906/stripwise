@@ -1,0 +1,37 @@
+products 174029
+same group + same name + same pack, DIFFERENT prices (conflicting duplicates): 1178; e.g. [('tripnor75mg10mgtablet', [149, 180]), ('doxifa400mg30mgtablet', [60, 62.5]), ('ampiloxc125mg125mginjection', [13.46, 17]), ('megapen125mg125mginjection', [26.8, 32.82]), ('xepamplus05mg10mgtablet', [85, 105])]
+same product name in MORE THAN ONE equivalence group (possible variant or mis-merge): 124
+    tesaminjectioncombipack | ['artesunate=60 mg | injection | immediate', 'artesunate=120 mg | injection | immediate']
+    biopride1mgtablet | ['glimepiride=1 mg | tablet | immediate', 'cinitapride=1 mg | tablet | immediate']
+    zenalb20injection | ['albumin=20 % | injection | immediate', 'albumin=20 % w/v | injection | immediate']
+    calciumfolinateinjection | ['calcium leucovorin=50 mg | injection | immediate', 'calcium leucovorin=15 mg | injection | immediate']
+    oxin200mgtablet | ['nimesulide=200 mg | tablet | immediate', 'ofloxacin=200 mg | tablet | immediate']
+    keshgainesolution | ['minoxidil=2 % w/v | solution | immediate', 'minoxidil=5 % w/v | solution | immediate']
+    folitrax25tablet | ['methotrexate=25 mg | tablet | immediate', 'methotrexate=2.5 mg | tablet | immediate']
+    marssurgextablet | ['sildenafil=50 mg | tablet | immediate', 'sildenafil=100 mg | tablet | immediate']
+
+rows whose name's numbers contradict their group's strength, among names in 2+ groups: 7
+   D5 Infusion | bottle of 500 ml Infusion | group dextrose=5000 mg | infusion | immediate
+   Geether 150mg Injection | vial of 2 ml Injection | group alpha beta arteether=75 mg/ml | injection | immediate
+   Artee 150mg Injection | ampoule of 2 ml Injection | group alpha beta arteether=75 mg/ml | injection | immediate
+   Sether 150mg Injection | vial of 2 ml Injection | group alpha beta arteether=75 mg/ml | injection | immediate
+   E Keftal 150mg Injection | ampoule of 2 ml Injection | group alpha beta arteether=75 mg/ml | injection | immediate
+   Hinex 1000mg Injection | vial of 1 Injection | group cefoperazone=500 mg; sulbactam=500 mg | injection | immediat
+   Tramagesic 100mg Injection | vial of 2 ml Injection | group tramadol=50 mg/ml | injection | immediate
+
+CORRECTED (decimal points kept): exact same name in 2+ equivalence groups: 97
+  of which different first ingredient (different brands sharing a name, or a mis-filed row): 69
+    Tesam Injection Combipack | ['artesunate=120 mg | injection | immediate', 'artesunate=60 mg | injection | immediate']
+    Biopride 1mg Tablet | ['glimepiride=1 mg | tablet | immediate', 'cinitapride=1 mg | tablet | immediate']
+    Calcium Folinate Injection | ['calcium leucovorin=50 mg | injection | immediate', 'calcium leucovorin=15 mg | injection | immediate']
+    Oxin 200mg Tablet | ['ofloxacin=200 mg | tablet | immediate', 'nimesulide=200 mg | tablet | immediate']
+    Keshgaine Solution | ['minoxidil=2 % w/v | solution | immediate', 'minoxidil=5 % w/v | solution | immediate']
+    Rin 150mg Tablet | ['ranitidine=150 mg | tablet | immediate', 'roxithromycin=150 mg | tablet | immediate']
+    Gracef 250mg Injection | ['ceftazidime=250 mg | injection | immediate', 'ceftriaxone=250 mg | injection | immediate']
+    Cefta 250mg Injection | ['cefuroxime=250 mg | injection | immediate', 'ceftazidime=250 mg | injection | immediate']
+    Vocita 5mg Tablet | ['levocetirizine=5 mg | tablet | immediate', 'citalopram=5 mg | tablet | immediate']
+    Ecsis Lotion | ['mometasone=0.1 % w/w | lotion | immediate', 'mometasone=0.1 % w/v | lotion | immediate']
+    Edicef 100mg Tablet | ['cefotaxime=100 mg | tablet | immediate', 'cefixime=100 mg | tablet | immediate']
+    Cefro 250mg Tablet | ['ciprofloxacin=250 mg | tablet | immediate', 'cefuroxime=250 mg | tablet | immediate']
+    Bevacizab Injection | ['bevacizumab=100 mg | injection | immediate', 'bevacizumab=400 mg | injection | immediate']
+    Avangio Injection | ['bevacizumab=100 mg | injection | immediate', 'bevacizumab=400 mg | injection | immediate']

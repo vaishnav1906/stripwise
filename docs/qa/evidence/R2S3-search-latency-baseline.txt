@@ -1,0 +1,6 @@
+common   cold  n=5 p50=0.67s p95(max of 5)=1.05s  data files fetched: median 3, max 56
+common   warm  n=5 p50=0.65s p95(max of 5)=0.95s  data files fetched: median 3, max 56
+invalid  cold  n=5 p50=1.16s p95(max of 5)=7.06s  data files fetched: median 26, max 29
+invalid  warm  n=5 p50=0.89s p95(max of 5)=1.09s  data files fetched: median 26, max 29
+typo     cold  n=5 p50=1.74s p95(max of 5)=7.45s  data files fetched: median 59, max 60
+typo     warm  n=5 p50=0.95s p95(max of 5)=1.40s  data files fetched: median 59, max 60

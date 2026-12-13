@@ -1,0 +1,27 @@
+other-augmentin-625-combo.jpg              OK: confirmed
+other-dolo-650.jpg                         1. text extraction: brand word not in the OCR text at all
+other-omez-20-capsule.jpg                  OK: confirmed
+other-pan-40-gastro-resistant.jpg          OK: confirmed
+other-telma-40.jpg                         OK: confirmed
+other-thyronorm-50.jpg                     OK: confirmed
+storvas-01-original.jpg                    OK: confirmed
+storvas-02-upside-down.jpg                 2. brand-word picking: in text, but not chosen (chosen: wees, britten, oht, ronde)
+storvas-03-rotated-90.jpg                  1. text extraction: brand word not in the OCR text at all
+storvas-04-half-size.jpg                   2. brand-word picking: in text, but not chosen (chosen: ren, lrn, ase, lame)
+storvas-05-third-size.jpg                  1. text extraction: brand word not in the OCR text at all
+storvas-06-heavy-jpeg.jpg                  OK: confirmed
+storvas-07-slight-blur.jpg                 3. composition: none read
+storvas-08-strong-blur.jpg                 1. text extraction: brand word not in the OCR text at all
+storvas-09-dim-light.jpg                   OK: confirmed
+storvas-10-flash-glare.jpg                 2. brand-word picking: in text, but not chosen (chosen: ene, ehnns, cree, bene)
+storvas-11-tilted.jpg                      2. brand-word picking: in text, but not chosen (chosen: pon, medicaid, zooy, shree)
+storvas-12-12mp-on-table.jpg               1. text extraction: brand word not in the OCR text at all
+storvas-13-left-half.jpg                   1. text extraction: brand word not in the OCR text at all
+storvas-14-as-png.png                      OK: confirmed
+
+where confirmation is lost: {
+  OK: 9,
+  '1. text extraction': 6,
+  '2. brand-word picking': 4,
+  '3. composition': 1
+}
