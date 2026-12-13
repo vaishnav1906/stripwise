@@ -119,7 +119,10 @@ describe("3-tier comparison", () => {
     const c = compareGroup(group, "dolo");
     expect(c.tier3.janAushadhi.map((a) => a.product.drugCode)).toEqual([6]);
     expect(c.tier3.chains.map((a) => a.product.chain)).toEqual(["DavaIndia"]);
-    expect(c.bestSavingId).toBe("ja-6"); // ₹3.00 - ₹0.53 = ₹2.47 a tablet, more than Cheapo's ₹1.50
+    // Stage 3: the badge only goes between prices of the same kind; the official generic's bigger saving (₹3.00 - ₹0.53)
+    // is still shown, and is the one the spoken summary names (with the dates caveat)
+    expect(c.bestSavingId).toBe("dava");
+    expect(c.bestAnyId).toBe("ja-6");
   });
   it("filters tier 2 to established manufacturers only when asked", () => {
     expect(compareGroup(group, "dolo", { establishedOnly: true }).tier2.map((a) => a.product.id)).toEqual(["pacimol", "calpol"]);

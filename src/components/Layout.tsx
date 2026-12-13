@@ -1,6 +1,7 @@
 import { ListChecks, MapPin, ScanLine, Search } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { OfflineNote } from "./OfflineNote";
 import { asOfText, data } from "../lib/data";
 import { useMyList } from "../lib/useMyList";
 import { useT } from "../lib/i18n";
@@ -77,6 +78,7 @@ export function Layout() {
       <main id="main" ref={main} tabIndex={-1} className="wrap">
         {/* keyed by path: each page arrives with a soft rise */}
         <div key={pathname} className="page-enter">
+          <OfflineNote />
           <Outlet />
         </div>
       </main>

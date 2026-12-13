@@ -1,5 +1,6 @@
 // "Listen": a short, plain-language spoken summary, using the voices already on the device (Web Speech API).
 // The builders are pure (and tested); speak() only picks a voice and talks. Nothing is sent anywhere.
+import { priceStatus } from "./priceStatus";
 import type { Comparison } from "./compare";
 import type { HouseholdSummary } from "./household";
 import { LANGS, translate, unitName, type Lang } from "./i18n";
@@ -33,11 +34,12 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
     if (c.caution.nti) parts.push(t("caution.nti"));
   } else if (ref) {
     const all = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2];
-    const best = all.find((a) => a.product.id === c.bestSavingId) ?? null;
+    const best = all.find((a) => a.product.id === (c.bestSavingId ?? c.bestAnyId)) ?? null;
     if (best && best.comparable && best.savingPerUnit !== null && best.savingPerUnit > 0 && best.product.unitPrice !== null) {
       const unit = unitName(lang, best.product.unitType);
       parts.push(t("speech.cheaper", { alt: best.product.name, altUnit: spokenRupees(best.product.unitPrice), unitName: unit, saving: spokenRupees(best.savingPerUnit) }));
       if (perDay && perDay > 0) parts.push(t("speech.cheaperMonth", { month: spokenRupees(best.savingPerUnit * perDay * 30) }));
+      if (priceStatus(best.product) !== priceStatus(ref)) parts.push(t("speech.mixedDates"));
     } else {
       parts.push(t("speech.noCheaper"));
     }

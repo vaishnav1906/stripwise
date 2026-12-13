@@ -6,7 +6,7 @@
 import { STORES, type StoreId } from "./pharmacyLinks";
 import type { StoreAggregate } from "./priceReports";
 import type { Product, ProductGroup } from "./shardTypes";
-import type { Release } from "./types";import { conflictingPrices } from "./priceStatus";
+import type { Release } from "./types";import { conflictingPrices, priceStatus } from "./priceStatus";
 
 
 export const ESTABLISHED_MANUFACTURERS = [
@@ -78,6 +78,9 @@ export type Comparison = {
   tier3: { janAushadhi: Alternative[]; chains: Alternative[] };
   /** The cheapest comparable alternative, when a badge is allowed at all */
   bestSavingId: string | null;
+  /** The biggest saving whatever kind of price it uses (for the spoken summary, which then says the prices are from
+   *  different dates when they are); null when careful or none */
+  bestAnyId: string | null;
   /** the category-ban notification awaiting review, when the group is not compared because of it */
   review: string | null;
 };
@@ -184,8 +187,15 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   const careful = nti || modifiedRelease;
 
   let bestSavingId: string | null = null;
+  let bestAnyId: string | null = null;
   if (!careful && ref) {
+    const any = [...tier2, ...janAushadhi, ...chains]
+      .filter((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)
+      .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
+    bestAnyId = any?.product.id ?? null;
     const best = [...tier2, ...janAushadhi, ...chains]
+      // the badge only goes between prices of the same kind (a 2022 listed price is not set against a current official one)
+      .filter((a) => priceStatus(a.product) === priceStatus(ref))
       .filter((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)
       .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
     bestSavingId = best?.product.id ?? null;
@@ -198,6 +208,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     tier2,
     tier3: { janAushadhi, chains },
     bestSavingId,
+    bestAnyId,
     review: group.review ?? null,
   };
 }

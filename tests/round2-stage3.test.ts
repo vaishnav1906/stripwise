@@ -140,3 +140,14 @@ describe("S3-5: a piece of the ingredient name never names a brand (found on the
     expect(brandsInText("Torvas Atorfy 10 mg", [{ source: "brand", name: "Torvas 10mg Tablet" }, { source: "brand", name: "Atorfy 10mg Tablet" }], saltVocabulary(["paracetamol"]))).toEqual([]);
   });
 });
+
+describe("S3-3: the best-saving badge only goes between prices of the same kind", () => {
+  it("a historical brand reference: the badge goes to the best historical brand, not to a current official price", () => {
+    const c = compareGroup(grp([prod("REF", 200), prod("brand-b", 100), prod("ja", 20, { source: "pmbi" })]), "REF");
+    expect(c.bestSavingId).toBe("brand-b");
+    expect(c.tier3.janAushadhi[0].savingPerUnit).toBeGreaterThan(0); // the saving is still shown, with its dates
+  });
+  it("no price of the same kind is cheaper: no badge", () => {
+    expect(compareGroup(grp([prod("REF", 200), prod("ja", 20, { source: "pmbi" })]), "REF").bestSavingId).toBeNull();
+  });
+});
