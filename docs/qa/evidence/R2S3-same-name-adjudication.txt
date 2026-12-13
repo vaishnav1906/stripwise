@@ -1,0 +1,71 @@
+Biopride 1mg Tablet                | cinitapride / glimepiride                          | makers 2 | different makers: homonym brands, keep both, show maker
+Oxin 200mg Tablet                  | nimesulide / ofloxacin                             | makers 3 | different makers: homonym brands, keep both, show maker
+Rin 150mg Tablet                   | ranitidine / roxithromycin                         | makers 2 | different makers: homonym brands, keep both, show maker
+Gracef 250mg Injection             | ceftazidime / ceftriaxone                          | makers 2 | different makers: homonym brands, keep both, show maker
+Cefta 250mg Injection              | ceftazidime / cefuroxime                           | makers 2 | different makers: homonym brands, keep both, show maker
+Vocita 5mg Tablet                  | citalopram / levocetirizine                        | makers 2 | different makers: homonym brands, keep both, show maker
+Edicef 100mg Tablet                | cefixime / cefotaxime                              | makers 2 | different makers: homonym brands, keep both, show maker
+Cefro 250mg Tablet                 | cefuroxime / ciprofloxacin                         | makers 2 | different makers: homonym brands, keep both, show maker
+Satin 10mg Tablet                  | atorvastatin / simvastatin                         | makers 2 | different makers: homonym brands, keep both, show maker
+Lla 10mg Tablet                    | atorvastatin / rosuvastatin                        | makers 2 | different makers: homonym brands, keep both, show maker
+Miczone T 1000mg/125mg Injection   | cefoperazone / ceftriaxone                         | makers 2 | different makers: homonym brands, keep both, show maker
+Lodep 25mg Tablet                  | clomipramine / imipramine                          | makers 2 | different makers: homonym brands, keep both, show maker
+Bid 500mg Tablet                   | cefadroxil / cefuroxime                            | makers 2 | different makers: homonym brands, keep both, show maker
+Livonix 500mg Tablet               | levo carnitine / levofloxacin                      | makers 2 | different makers: homonym brands, keep both, show maker
+Loxin 500mg Tablet                 | ciprofloxacin / levofloxacin                       | makers 3 | different makers: homonym brands, keep both, show maker
+Oxil 500mg Tablet                  | cefuroxime / levofloxacin                          | makers 2 | different makers: homonym brands, keep both, show maker
+Zin 500mg Tablet                   | azithromycin / pyrazinamide                        | makers 2 | different makers: homonym brands, keep both, show maker
+Cucef S 1000mg/500mg Injection     | cefoperazone / ceftriaxone                         | makers 2 | different makers: homonym brands, keep both, show maker
+Nexzone S 1000mg/500mg Injection   | cefoperazone / ceftazidime                         | makers 2 | different makers: homonym brands, keep both, show maker
+Myzine 10mg Tablet                 | flunarizine / hydroxyzine                          | makers 2 | different makers: homonym brands, keep both, show maker
+Sycef 250mg Tablet                 | cefadroxil / cefuroxime                            | makers 2 | different makers: homonym brands, keep both, show maker
+Naxim 250mg Tablet                 | cefuroxime / tranexamic acid                       | makers 2 | different makers: homonym brands, keep both, show maker
+D 5% Infusion                      | dextrose / sodium chloride                         | makers 2 | different makers: homonym brands, keep both, show maker
+Geether 150mg Injection            | alpha beta arteether / arteether                   | makers 2 | different makers: homonym brands, keep both, show maker
+Artee 150mg Injection              | alpha beta arteether / arteether                   | makers 3 | different makers: homonym brands, keep both, show maker
+Sether 150mg Injection             | alpha beta arteether / arteether                   | makers 2 | different makers: homonym brands, keep both, show maker
+Hinex 1000mg Injection             | cefoperazone / ceftriaxone                         | makers 2 | different makers: homonym brands, keep both, show maker
+Set 5mg Tablet                     | cetirizine / levocetirizine                        | makers 2 | different makers: homonym brands, keep both, show maker
+Sucet 5mg Tablet                   | cetirizine / levocetirizine                        | makers 2 | different makers: homonym brands, keep both, show maker
+Locet 5mg Tablet                   | cetirizine / levocetirizine                        | makers 2 | different makers: homonym brands, keep both, show maker
+Zextra 600mg Tablet                | amtolmetin guacil / tolmetin                       | makers 1 | same maker, unconfirmed: hold all rows until verified
+Sarin 40mg Tablet                  | isoxsuprine / telmisartan                          | makers 2 | different makers: homonym brands, keep both, show maker
+Supar 100mg/325mg Tablet           | aceclofenac / nimesulide                           | makers 2 | different makers: homonym brands, keep both, show maker
+Anxirid 10mg Tablet                | alprazolam / chlordiazepoxide                      | makers 2 | different makers: homonym brands, keep both, show maker
+Cefcon 200mg Tablet                | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Edicef 200mg Tablet                | cefixime / cefotaxime                              | makers 2 | different makers: homonym brands, keep both, show maker
+Proxim 200mg Tablet                | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Amcef 200mg Tablet                 | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Cefest 200mg Tablet                | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Race 200mg Tablet                  | aceclofenac / cefixime                             | makers 2 | different makers: homonym brands, keep both, show maker
+Sucef 200mg Tablet                 | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Nit 5mg Tablet                     | nitrazepam / ranitidine                            | makers 2 | different makers: homonym brands, keep both, show maker
+Isox 40mg Tablet SR                | isoxsuprine / ritodrine                            | makers 2 | different makers: homonym brands, keep both, show maker
+Unidol 100mg Injection             | haloperidol decanoate / tramadol                   | makers 2 | different makers: homonym brands, keep both, show maker
+Deline 100mg Capsule               | acebrophylline / doxycycline                       | makers 2 | different makers: homonym brands, keep both, show maker
+Race 100mg Tablet                  | aceclofenac / cefixime                             | makers 2 | different makers: homonym brands, keep both, show maker
+Amide 25 Tablet                    | amisulpride / amitriptyline                        | makers 2 | different makers: homonym brands, keep both, show maker
+Fluto 10mg Tablet                  | flunarizine / fluoxetine                           | makers 2 | different makers: homonym brands, keep both, show maker
+Cefamed 500mg Injection            | cefadroxil / ceftriaxone                           | makers 2 | different makers: homonym brands, keep both, show maker
+Sanzole 40mg Tablet                | esomeprazole / pantoprazole                        | makers 2 | different makers: homonym brands, keep both, show maker
+Nanocin 500mg Injection            | amikacin / vancomycin                              | makers 2 | different makers: homonym brands, keep both, show maker
+Nutin 100mg Tablet                 | atenolol / gabapentin                              | makers 2 | different makers: homonym brands, keep both, show maker
+Cefro 500mg Tablet                 | cefuroxime / ciprofloxacin                         | makers 2 | different makers: homonym brands, keep both, show maker
+Foxa 200mg Tablet                  | fluvoxamine / ofloxacin                            | makers 2 | different makers: homonym brands, keep both, show maker
+Cefme 100mg Tablet                 | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Sycef 100mg Tablet                 | cefixime / cefpodoxime proxetil                    | makers 2 | different makers: homonym brands, keep both, show maker
+Oxy 500mg Capsule                  | amoxicillin / oxytetracycline                      | makers 2 | different makers: homonym brands, keep both, show maker
+N Clomi 100mg Tablet               | clomiphene / enclomiphene                          | makers 1 | same maker, unconfirmed: hold all rows until verified
+Zola 0.25mg Tablet                 | alprazolam / etizolam                              | makers 2 | different makers: homonym brands, keep both, show maker
+Cit 10mg Tablet                    | cetirizine / escitalopram oxalate                  | makers 2 | different makers: homonym brands, keep both, show maker
+Tandox 200mg Tablet                | cefpodoxime proxetil / ofloxacin                   | makers 2 | different makers: homonym brands, keep both, show maker
+Flow 200mg Tablet                  | fluconazole / ofloxacin                            | makers 2 | different makers: homonym brands, keep both, show maker
+Emflox 200mg Tablet                | norfloxacin / ofloxacin                            | makers 2 | different makers: homonym brands, keep both, show maker
+Floze 200mg Tablet                 | fluconazole / ofloxacin                            | makers 2 | different makers: homonym brands, keep both, show maker
+Ocef 500mg Injection               | ceftriaxone / cefuroxime                           | makers 2 | different makers: homonym brands, keep both, show maker
+Ocef 250mg Injection               | ceftriaxone / cefuroxime                           | makers 2 | different makers: homonym brands, keep both, show maker
+Gracef 1000mg Injection            | ceftazidime / ceftriaxone                          | makers 2 | different makers: homonym brands, keep both, show maker
+Acrub Gel                          | aceclofenac / clindamycin                          | makers 2 | different makers: homonym brands, keep both, show maker
+Ulcure 40mg Tablet                 | omeprazole / pantoprazole                          | makers 2 | different makers: homonym brands, keep both, show maker
+
+summary: {'different makers': 67, 'same maker, unconfirmed': 2} | rows to hold: 4

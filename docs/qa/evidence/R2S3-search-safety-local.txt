@@ -1,0 +1,11 @@
+typo     56/60 = 93.3% [95% CI 84.1, 97.4]
+hindi    20/20 = 100.0% [95% CI 83.9, 100.0]
+marathi  20/20 = 100.0% [95% CI 83.9, 100.0]
+
+failures:
+  typo [swap] lOmark 10 (target Olmark 10 Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo [swap] uLpibose 62.5 (target Lupibose 62.5 Tablet) -> no-match:  offered=False
+  typo [sub] Supimocin Ointment (target Supirocin Ointment) -> answer: Mupirocin Ointment IP 2 % w/w offered=False
+  typo [swap] TIRAGEN 200MG (target ITRAGEN 200MG CAPSULE) -> no-match:  offered=False

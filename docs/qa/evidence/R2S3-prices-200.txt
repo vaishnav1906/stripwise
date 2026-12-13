@@ -1,0 +1,17 @@
+price status correct: 200/200
+price equals raw source row (brands/chains with a raw match): 147/154
+records no longer in the data: 0
+  price Ruby 20mg Tablet: shown 5.25 vs raw 46.93
+  price D Cold Total Tablet: shown 24.09 vs raw 23.37
+  price Ascoril LS Syrup: shown 158 vs raw 118
+  price Norflox-TZ RF Tablet: shown 116.96 vs raw 107.48
+  price Montair-LC Tablet: shown 419.79 vs raw 336
+  price Zerodol-SP Tablet: shown 150.85 vs raw 118.3
+  price Emitus 2mg/5ml Syrup: shown 28 vs raw 34.8
+
+Adjudication of the 7 mismatches (the freeze joined each record to the FIRST raw row with that name and pack):
+  5 hand-checked products (D Cold Total, Ascoril LS, Norflox-TZ RF, Montair-LC, Zerodol-SP): the app shows the
+    December 2026 hand-checked price, labelled "checked", which replaces the 2022 figure by design.
+  2 names with two raw rows at different prices (Ruby 20mg: 46.93 and 5.25; Emitus 2mg/5ml: 34.8 and 28): the price
+    shown is the other raw row's. A freeze-script join artefact, not a transcription error.
+Result: 154/154 prices shown trace to a raw source row or a dated hand check. None is verified as a CURRENT price.

@@ -42,3 +42,14 @@ Status values: **OPEN** (reproduced, not fixed) · FIXED (fixed and verified) ·
 | F-25 | P2 | Stale MRPs | The brand dataset is dated 2022-11 | OPEN | **Owner decision:** a newer licensed price source, or an explicit label |
 | OCR-V | — | Real-photo validation | 1 real photograph | BLOCKED | **100+ genuine strip photos from the owner** |
 | PHARM | — | Professional validation | No reviewer | BLOCKED | **A qualified pharmacist and a regulatory reviewer** |
+
+## Stage 3 status (13 Dec 2026, branch `round2-stage3`, not merged)
+
+| ID | Status after Stage 3 | Evidence |
+|---|---|---|
+| F-21 | Brand found from any word read among exact-composition products; price fallback removed; 0 wrong offers on development images. **Open**: no real-photo measurement (needs ≥ 100 photos); stylised "Dolo-650" heading still unread | stage3-report.md §2 |
+| F-10 | Every price labelled official / checked / historical / unavailable; mixed-date savings say so; badge only within one kind. **Open (F-25)**: no current price source; NPPA lists approved, not yet used | R2S3-prices-200.txt |
+| F-13 | Typo index: p95 7.3 s → 1.5 s (local, emulated mobile). First-letter slips not covered. Vercel measurement pending (protected preview) | R2S3-latency.txt |
+| F-24 | 2 same-maker name contradictions held (4 rows), 67 homonyms marked; conflicting-price duplicates shown as a range, none deleted. **Open**: 300 duplicate pairs need an independent adjudicator | R2S3-same-name-adjudication.txt |
+| F-15 | 18/18 offline scenario runs settle within 10 s; offline note on every page | R2S3-offline-local.txt |
+| F-14 | All remaining UI text translated (147 strings, 43 SAFETY). **Open**: native review of all 584 strings | review-package/language-review.csv |

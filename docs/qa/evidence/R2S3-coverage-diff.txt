@@ -1,0 +1,4 @@
+baseline 2e9399c: 174029 products; now 174025; left 4; joined 0
+       4  NAME_COMPOSITION_CONFLICT
+          e.g. Zextra 600mg Tablet {tolmetin=600 mg | tablet | immediate} | Zextra 600mg Tablet {amtolmetin guacil=600 mg | tablet | immediate} | N Clomi 100mg Tablet {enclomiphene=100 mg | tablet | immediate} | N Clomi 100mg Tablet {clomiphene=100 mg | tablet | immediate}
+joined e.g.: []

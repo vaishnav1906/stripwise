@@ -1,0 +1,13 @@
+Stage 3 search latency, frozen perf-queries (30 common / 30 typo / 20 invalid), each query in a fresh browser,
+service worker blocked, emulated mobile link (150 ms RTT, 1.6 Mbps), local production builds. NOT measured on Vercel
+(the preview is behind deployment protection). Same machine, same method, run one after the other.
+
+BEFORE: production code 2e9399c, data 540e8fec
+common   n=30 p50=1.07s p95=7.37s max=7.48s data files p50=3 max=71
+typo     n=30 p50=6.07s p95=7.29s max=7.35s data files p50=48 max=68
+invalid  n=20 p50=3.76s p95=6.55s max=6.59s data files p50=18 max=62
+
+AFTER: round2-stage3, data 58981673
+common   n=30 p50=1.05s p95=1.26s max=1.52s data files p50=3 max=5
+typo     n=30 p50=1.28s p95=1.48s max=1.58s data files p50=4 max=9
+invalid  n=20 p50=0.84s p95=1.16s max=1.46s data files p50=2 max=7

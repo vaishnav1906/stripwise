@@ -1,6 +1,6 @@
 # StripWise accuracy scorecard (permanent; updated at every stage)
 
-**Current as of 13 Dec 2026, production `2e9399c`, data `540e8fec`.** Each feature is measured separately. **There
+**Updated 13 Dec 2026 for branch `round2-stage3` (data `58981673`), NOT yet in production** (production: `2e9399c`, data `540e8fec`; its figures are the Stage 2 ones in R2S2 evidence). Each feature is measured separately. **There
 is no overall accuracy figure**, and none will be reported until the method for one is agreed and every included
 feature has enough evidence. A result on a limited test set is not a real-world accuracy figure.
 
@@ -20,16 +20,23 @@ StripWise's own pipeline.
 | Prescription status | external use | 10 | 8 | 2 | 0 | 2 | 0 | 80% | yes | R2S2-b3-blind.txt | the 2 await pharmacist review (F-18) |
 | Release type | label-stated release, products compared | 182 | 181 | 0 | 1 disputed | | | 99.5% [97.0, 99.9] | labels (partly independent) | R2S2-validate.txt | 112 held back (coverage) |
 | Banned combinations | detection (valid frozen cases) | 172 | 172 | 0 | 4 invalid | 0 | 0 | 100% [97.8, 100] | official text; **not fully blind** | R2S2-validate-p0.txt | 70/70 controls (no false ban) |
-| Price accuracy | vs independent current sources | 0 | | | | | | **not measured: no independent current source yet** | | | brand MRPs from 2022; Stage 3 |
+| Price accuracy | vs independent current sources | 0 | | | | | | **not measured: no independent current source yet** | | | NPPA lists approved, not yet used |
+| Price status | each price labelled official / checked / historical / unavailable | 200 | 200 | 0 | 0 | | | 100% [98.1, 100] | yes (rule vs source) | R2S3-prices-200.txt | |
+| Price transcription | price shown = source row or dated hand check | 154 | 154 | 0 | 0 | | | 100% [97.6, 100] | yes (raw rows) | R2S3-prices-200.txt | transcription only, not currency |
 | Savings | calculation | 500 + 20,649 | all | 0 | | | | 100% arithmetic (500 calculator inputs) | arithmetic | B6, R2S2 tests | correctness of the prices themselves not verified |
 | English search | relevant result (exact names) | 308 | 308 | 0 | 0 | | | 100% [98.8, 100] | yes | B4-search.json (Round 1) | |
-| Hindi search | no unrelated medicine; right medicine or explicit no-match | 30 | 30 | 0 | 0 | 0 | | 100% [88.6, 100] | **no** (developer-written) | R2S2-search.txt | part of the 60 Indic queries |
-| Marathi search | same | 10 | 10 | 0 | 0 | 0 | | 100% (small n) | **no** | R2S2-search.txt | |
-| Typo search | target in the data, offered | 35 | 35 | 0 | 0 | 0 | 0 | 100% [90.1, 100] | yes; **not blind** (third run) | R2S3-search-latency-baseline / R2S2 | 15 targets not in the data: no unrelated answer |
-| OCR brand | brand confirmed when in the data | 20 | 9 | 0 | 11 unconfirmed | 0 | 11 | 45% [25.8, 65.8] | synthetic images + 1 real photo | R2S2-photo-scored.txt | **no real-world measurement** |
+| Hindi search | no unrelated medicine; right medicine or explicit no-match | 30 + 20 | 50 | 0 | 0 | 0 | | 100% [92.9, 100] | **no** (developer-written) | R2S2-search, R2S3-search-safety-local | 20 new frozen queries, expected answers recorded before the run |
+| Marathi search | same | 10 + 20 | 30 | 0 | 0 | 0 | | 100% [88.6, 100] | **no** | R2S2-search, R2S3-search-safety-local | |
+| Typo search | target in the data, offered (Stage 2 set) | 35 | 35 | 0 | 0 | 0 | 0 | 100% [90.1, 100] | yes; **not blind** | R2S3-regress-search150.txt | 15 targets not in the data: 0 unrelated answers |
+| Typo search | one-letter typos of held-out brands (new frozen set) | 60 | 56 | 4 | 0 | 0 | 4 | 93.3% [84.1, 97.4] | yes; **blind** (first run) | R2S3-search-safety-local.txt | 3 first-letter slips (not covered); 1 right ingredient, not the brand |
+| OCR brand | brand found when in the data (development images) | 20 | 12 | 0 | 8 none | 0 | 8 | 60% [38.7, 78.1] | synthetic + 1 real; **not blind** (these images found the faults) | R2S3-ocr-rescore-dev.txt | was 9/20; **no real-world measurement** |
+| OCR brand | real photos, independently labelled | 0 | | | | | | **not measured: no photo set** | | | needs ≥ 100 photos |
 | OCR composition | exact composition | 27 | 23 | 4 | | | | 85.2% [67.5, 94.1] | synthetic | R2S2-photo-scored.txt | not real-world |
 | OCR strength | exact strength | | | | | | | **not separately measured** | | | Stage 3 |
-| OCR false identification | wrong brand confirmed | 27 | 27 | 0 | | 0 | | 0% wrong [0, 12.5] | synthetic | R2S2-photo-scored.txt | |
-| Offline search | completes with a message | 1 scenario | 1 | | | | | **9 scenarios not yet measured** | | | Stage 3 |
-| Search performance | cold p50 / p95 | 5 per type | | | | | | common 0.67 / 1.05 s; typo 1.74 / **7.45 s**; invalid 1.16 / **7.06 s** | production | R2S3-search-latency-baseline.txt | p95 here = maximum of 5 runs |
+| OCR false identification | wrong brand offered | 25 | 25 | 0 | | 0 | | 0% wrong [0, 13.3] | synthetic; not blind | R2S3-ocr-rescore-dev.txt | price no longer used to identify |
+| Offline | 9 scenarios × desktop, mobile end in a result or clear message ≤ 10 s | 18 | 18 | 0 | | | | 100% [82.4, 100] | local production build | R2S3-offline-local.txt | first offline visit = browser's own page |
+| Search performance | cold p95, emulated mobile link, frozen 30/30/20 | 80 | | | | | | before: common 7.37 / typo 7.29 / invalid 6.55 s; **after: 1.26 / 1.48 / 1.16 s** | local builds, same method | R2S3-latency.txt | not measured on Vercel (preview protected) |
+| Search performance | cold p50 / p95 on production (Stage 2 code) | 5 per type | | | | | | common 0.67 / 1.05 s; typo 1.74 / 7.45 s; invalid 1.16 / 7.06 s | production | R2S3-search-latency-baseline.txt | baseline |
 | Search performance | warm p50 / p95 | 5 per type | | | | | | common 0.65 / 0.95 s; typo 0.95 / 1.40 s; invalid 0.89 / 1.09 s | production | same | |
+
+| Same-name conflicts | 69 names in 2+ composition groups adjudicated | 69 | 67 homonyms (different makers, kept, marked) | 2 same-maker contradictions (held) | | | | all 69 resolved by rule | maker field | R2S3-same-name-adjudication.txt | no label check yet for the 2 held |
