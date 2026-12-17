@@ -7,6 +7,16 @@ import { findMatches } from "../lib/match";
 import { perUnitText, rupees, rupeesShort, savings } from "../lib/money";
 import { describeComposition, findForm, parseMedicine } from "../lib/normalise";
 import { SavingsSummary } from "./SavingsSummary";
+import { BannedWarning, useBanned } from "./BannedWarning";
+import type { Parsed } from "../lib/types";
+
+/** A composition that is banned, or under review for a ban, is never compared: the notice is shown instead of the
+ *  official generic and the saving. Nothing is shown until the rules have loaded. */
+function BanGate({ parsed, children }: { parsed: Parsed; children: ReactNode }) {
+  const ban = useBanned(parsed);
+  if (ban === undefined) return null;
+  return ban ? <div style={{ marginTop: 12 }}><BannedWarning ban={ban} /></div> : <>{children}</>;
+}
 
 /** Puts elements into a translated sentence at its {name} placeholders. */
 function fill(text: string, parts: Record<string, ReactNode>): ReactNode {
@@ -50,7 +60,7 @@ export function LiveResults({ matches, source, at }: { matches: LookupMatch[]; s
               {m.composition && (<><dt>{t("med.composition")}</dt><dd>{m.composition}{parsed && <span className="muted"> {t("live.weRead", { composition: describeComposition(parsed) })}</span>}</dd></>)}
             </dl>
             {parsed ? (
-              official ? (
+              <BanGate parsed={parsed}>{official ? (
                 <div style={{ marginTop: 12 }}>
                   <p className="small" style={{ marginBottom: 6 }}>
                     <strong>{t("live.officialSame")}</strong>{" "}
@@ -65,7 +75,7 @@ export function LiveResults({ matches, source, at }: { matches: LookupMatch[]; s
                     ? t("live.notExact")
                     : t("live.noGeneric")}
                 </p>
-              )
+              )}</BanGate>
             ) : (
               <p className="small muted" style={{ marginTop: 12 }}>{t("live.unreadable")}</p>
             )}

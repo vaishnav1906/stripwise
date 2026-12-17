@@ -1,0 +1,84 @@
+{
+  "about": "Release B: products held back (not searchable, not compared, not deleted) until their pack label or a qualified reviewer settles the question. Matched by exact product name and manufacturer. Releasing any of them needs a documented decision.",
+  "decided_by": "nobody yet",
+  "items": [
+    {
+      "name": "Gatilox DF Infusion",
+      "manufacturer": "Sun Pharmaceutical Industries Ltd",
+      "listed_composition": "gatifloxacin 0.3 % w/v",
+      "question": "U5: 0.3 % w/v is an eye-drop strength; infusion or eye drops? Eye drops are outside G.S.R. 218(E)"
+    },
+    {
+      "name": "Gatisafe Infusion",
+      "manufacturer": "Shreya Life Sciences Pvt Ltd",
+      "listed_composition": "gatifloxacin 0.3 % w/v",
+      "question": "U5: as Gatilox DF"
+    },
+    {
+      "name": "Nam Safe 200 mg/100 mg Tablet",
+      "manufacturer": "Lincoln Pharmaceuticals Ltd",
+      "listed_composition": "nimesulide 200 mg + racemethionine 100 mg",
+      "question": "U4: nimesulide 200 mg or 100 mg (strengths may be swapped)? 100 mg is outside S.O. 6091(E)"
+    },
+    {
+      "name": "Nano 500 mg/250 mg Tablet",
+      "manufacturer": "Kivi Labs Ltd",
+      "listed_composition": "nimesulide 500 mg + paracetamol 250 mg",
+      "question": "U4: nimesulide 500 mg is implausible; strengths may be swapped or the listing wrong"
+    },
+    {
+      "name": "Biogat Oral Drops",
+      "manufacturer": "Biomedica International",
+      "listed_composition": "gatifloxacin 0.3 % w/v",
+      "question": "U5 / R25: gatifloxacin 0.3 % w/v labelled oral: eye drops or oral (systemic) drops?"
+    },
+    {
+      "name": "Denim Juicy 200mg Tablet DT",
+      "manufacturer": "Maneesh Pharmaceuticals Ltd",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R27: is a dispersible tablet an 'immediate release dosage form' under S.O. 6091(E)?"
+    },
+    {
+      "name": "Ladex 200mg Tablet DT",
+      "manufacturer": "Allenge India",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R27"
+    },
+    {
+      "name": "Niq 200mg Tablet DT",
+      "manufacturer": "Que Pharma Pvt Ltd",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R27"
+    },
+    {
+      "name": "Osonim 200mg Tablet DT",
+      "manufacturer": "Osper Formulations Pvt Ltd",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R27"
+    },
+    {
+      "name": "Nemis 200mg Tablet MD",
+      "manufacturer": "Cronus Biotech Ltd",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R28: is a mouth-dissolving tablet an 'immediate release dosage form'?"
+    },
+    {
+      "name": "Tylen 200mg Tablet MD",
+      "manufacturer": "Totem Biotech Pvt Ltd",
+      "listed_composition": "nimesulide 200 mg",
+      "question": "U2 / R28"
+    },
+    {
+      "name": "Zextra 600mg Tablet",
+      "manufacturer": "Dr Reddy's Laboratories Ltd",
+      "listed_composition": "tolmetin 600 mg / amtolmetin guacil 600 mg (two rows)",
+      "question": "same maker, same name, two different compositions: which is on the label? (held-rows-verification.md)"
+    },
+    {
+      "name": "N Clomi 100mg Tablet",
+      "manufacturer": "Suremed Lifecare Pvt Ltd",
+      "listed_composition": "clomiphene 100 mg / enclomiphene 100 mg (two rows)",
+      "question": "same maker, same name, two different compositions: which is on the label? (held-rows-verification.md)"
+    }
+  ]
+}

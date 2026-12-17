@@ -9,6 +9,16 @@ import { banFor, loadBanned, type BannedRule } from "./banned";
 
 /** Fixed-dose combinations prohibited in India: never let into any comparison (loaded once) */
 let BANNED: BannedRule[] | null = null;
+import { readFileSync } from "node:fs";
+
+/** Release B: products held until a pack label or a qualified reviewer settles their identity or scope
+ *  (data/curated/held-pending-verification.json), matched by exact name and manufacturer */
+let HELD: Set<string> | null = null;
+const heldKey = (name: string, maker?: string) => `${name.trim().toLowerCase()}|${(maker ?? "").trim().toLowerCase()}`;
+export function heldPendingVerification(path = "data/curated/held-pending-verification.json"): Set<string> {
+  const file = JSON.parse(readFileSync(path, "utf8")) as { items: { name: string; manufacturer: string }[] };
+  return new Set(file.items.map((i) => heldKey(i.name, i.manufacturer)));
+}
 import type { Quarantined, QuarantineReason, Sku, SourceRow } from "./types";
 
 const SOLVENT_WORD = /\b(?:solvent|diluent)\b/i;
@@ -74,6 +84,8 @@ export function gateRow(row: SourceRow): GateResult {
   if (SOLVENT_WORD.test(row.name) && !SOLVENT_KIT.test(row.name)) {
     reasons.push("SOLVENT_ONLY");
   }
+  HELD ??= heldPendingVerification();
+  if (HELD.has(heldKey(row.name, row.manufacturer))) reasons.push("HELD_PENDING_VERIFICATION");
   BANNED ??= loadBanned();
   const ban = banFor(parsed, BANNED);
   if (ban?.kind === "banned") reasons.push(ban.rule.salts.length === 1 ? "BANNED_SINGLE" : "BANNED_FDC");

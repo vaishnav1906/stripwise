@@ -1,43 +1,383 @@
 {
-  "about": "How each single-drug prohibition in banned-fdcs.json 'singles' is applied to products (Round 2, Stage 3, found while investigating D2-03). Each rule names its official entry ('entry' must be contained in that entry's text) so a rule can't drift from the notification. 'banned' = the wording leaves no room for judgement; 'review' = it may apply, a qualified reviewer must decide, and meanwhile no alternatives or savings are shown. Forms are dosage-form families (see formFamily). 'above_mg' = only strengths above this. Entries NOT applied, and why, are listed under 'not_applied'.",
+  "about": "How each single-drug prohibition in banned-fdcs.json 'singles' is applied to products (Round 2, Stage 3, found while investigating D2-03). Each rule names its official entry ('entry' must be contained in that entry's text) so a rule can't drift from the notification. 'banned' = the wording leaves no room for judgement; 'review' = it may apply, a qualified reviewer must decide, and meanwhile no alternatives or savings are shown. Forms are dosage-form families (see formFamily). 'above_mg' = only strengths above this. Entries NOT applied, and why, are listed under 'not_applied'. Stage 3 split release: each rule carries 'group' (A = clear, directly applicable official wording; B = needs clarification of form, strength, route or product identity; C = needs qualified legal interpretation) and 'evidence' (gazette = gazette text read; consolidated-list = CDSCO's list of 22.11.2021 only). Only group A rules are 'banned'; B and C are 'review' (listed but never compared). Products whose identity or scope is uncertain are held separately in held-pending-verification.json.",
   "rules": [
-    { "entry": "Amidopyrine", "salts": ["amidopyrine", "aminophenazone"], "kind": "banned", "forms": null },
-    { "entry": "Phenacetin", "salts": ["phenacetin"], "kind": "banned", "forms": null },
-    { "entry": "Nialamide", "salts": ["nialamide"], "kind": "banned", "forms": null },
-    { "entry": "Practolol", "salts": ["practolol"], "kind": "banned", "forms": null },
-    { "entry": "Methapyrilene", "salts": ["methapyrilene"], "kind": "banned", "forms": null },
-    { "entry": "Methaqualone", "salts": ["methaqualone"], "kind": "banned", "forms": null },
-    { "entry": "Chloral Hydrate as a drug", "salts": ["chloral hydrate"], "kind": "banned", "forms": null },
-    { "entry": "Fenfluramine", "salts": ["fenfluramine"], "kind": "banned", "forms": null },
-    { "entry": "Dexfenfluramine", "salts": ["dexfenfluramine"], "kind": "banned", "forms": null },
-    { "entry": "Astemizole", "salts": ["astemizole"], "kind": "banned", "forms": null },
-    { "entry": "Terfinadine", "salts": ["terfenadine", "terfinadine"], "kind": "banned", "forms": null },
-    { "entry": "Phenformin", "salts": ["phenformin"], "kind": "banned", "forms": null },
-    { "entry": "Rofecoxib and its formulations", "salts": ["rofecoxib"], "kind": "banned", "forms": null },
-    { "entry": "Valdecoxib and its formulations", "salts": ["valdecoxib"], "kind": "banned", "forms": null },
-    { "entry": "Rimonabant", "salts": ["rimonabant"], "kind": "banned", "forms": null },
-    { "entry": "Rosiglitazone", "salts": ["rosiglitazone"], "kind": "banned", "forms": null },
-    { "entry": "Cisapride and its formulations", "salts": ["cisapride"], "kind": "banned", "forms": null },
-    { "entry": "Sibutramine and its formulations", "salts": ["sibutramine"], "kind": "banned", "forms": null },
-    { "entry": "Tegaserod and its formulations", "salts": ["tegaserod"], "kind": "banned", "forms": null },
-    { "entry": "Tetracycline Liquid Oral", "salts": ["tetracycline"], "kind": "banned", "forms": ["oral-liquid"] },
-    { "entry": "Oxytetracycline Liquid Oral", "salts": ["oxytetracycline"], "kind": "banned", "forms": ["oral-liquid"] },
-    { "entry": "Demeclocycline Liquid Oral", "salts": ["demeclocycline"], "kind": "banned", "forms": ["oral-liquid"] },
-    { "entry": "Penicillin skin/eye Ointment", "salts": ["penicillin", "benzylpenicillin"], "kind": "banned", "forms": ["ointment", "cream", "drops-eye"] },
-    { "entry": "Gatifloxacin formulation for systemic use", "salts": ["gatifloxacin"], "kind": "banned", "forms": ["tablet", "capsule", "parenteral"] },
-    { "entry": "Gatifloxacin formulation for systemic use", "salts": ["gatifloxacin"], "kind": "review", "forms": ["oral-liquid"], "why": "drops listed with an oral route are probably eye drops (not covered); a reviewer must check the label" },
-    { "entry": "Nimesulide above 100 mg in immediate release", "salts": ["nimesulide"], "kind": "banned", "forms": ["tablet", "capsule", "oral-liquid", "granules", "powder", "sachet"], "release": "immediate", "above_mg": 100 },
-    { "entry": "Nimesulide above 100 mg in immediate release", "salts": ["nimesulide"], "kind": "review", "forms": ["tablet", "capsule"], "release": "dispersible", "above_mg": 100, "why": "whether a dispersible tablet is an 'immediate release dosage form' under S.O. 6091(E) needs a reviewer" },
-    { "entry": "Nimesulide above 100 mg in immediate release", "salts": ["nimesulide"], "kind": "review", "forms": ["tablet", "capsule"], "release": "dissolving", "above_mg": 100, "why": "whether a mouth-dissolving tablet is an 'immediate release dosage form' under S.O. 6091(E) needs a reviewer" },
-    { "entry": "Human Placental Extract", "salts": ["human placental extract", "placenta extract", "placental extract"], "kind": "review", "forms": null, "why": "banned except two uses (topical wound healing; injection for pelvic inflammatory disease); a reviewer must check each product against the exceptions" }
+    {
+      "entry": "Amidopyrine",
+      "salts": [
+        "amidopyrine",
+        "aminophenazone"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Phenacetin",
+      "salts": [
+        "phenacetin"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Nialamide",
+      "salts": [
+        "nialamide"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Practolol",
+      "salts": [
+        "practolol"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Methapyrilene",
+      "salts": [
+        "methapyrilene"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Methaqualone",
+      "salts": [
+        "methaqualone"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Chloral Hydrate as a drug",
+      "salts": [
+        "chloral hydrate"
+      ],
+      "kind": "review",
+      "forms": null,
+      "group": "B",
+      "evidence": "consolidated-list",
+      "why": "the entry reads 'Chloral Hydrate as a drug'; what 'as a drug' covers is not defined in the list read (Group B)"
+    },
+    {
+      "entry": "Fenfluramine",
+      "salts": [
+        "fenfluramine"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Dexfenfluramine",
+      "salts": [
+        "dexfenfluramine"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Astemizole",
+      "salts": [
+        "astemizole"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Terfinadine",
+      "salts": [
+        "terfenadine",
+        "terfinadine"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Phenformin",
+      "salts": [
+        "phenformin"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Rofecoxib and its formulations",
+      "salts": [
+        "rofecoxib"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Valdecoxib and its formulations",
+      "salts": [
+        "valdecoxib"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Rimonabant",
+      "salts": [
+        "rimonabant"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Rosiglitazone",
+      "salts": [
+        "rosiglitazone"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Cisapride and its formulations",
+      "salts": [
+        "cisapride"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Sibutramine and its formulations",
+      "salts": [
+        "sibutramine"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Tegaserod and its formulations",
+      "salts": [
+        "tegaserod"
+      ],
+      "kind": "banned",
+      "forms": null,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Tetracycline Liquid Oral",
+      "salts": [
+        "tetracycline"
+      ],
+      "kind": "banned",
+      "forms": [
+        "oral-liquid"
+      ],
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Oxytetracycline Liquid Oral",
+      "salts": [
+        "oxytetracycline"
+      ],
+      "kind": "banned",
+      "forms": [
+        "oral-liquid"
+      ],
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Demeclocycline Liquid Oral",
+      "salts": [
+        "demeclocycline"
+      ],
+      "kind": "banned",
+      "forms": [
+        "oral-liquid"
+      ],
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Penicillin skin/eye Ointment",
+      "salts": [
+        "penicillin",
+        "benzylpenicillin"
+      ],
+      "kind": "banned",
+      "forms": [
+        "ointment"
+      ],
+      "group": "A",
+      "evidence": "consolidated-list"
+    },
+    {
+      "entry": "Gatifloxacin formulation for systemic use",
+      "salts": [
+        "gatifloxacin"
+      ],
+      "kind": "banned",
+      "forms": [
+        "tablet",
+        "capsule",
+        "parenteral"
+      ],
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Gatifloxacin formulation for systemic use",
+      "salts": [
+        "gatifloxacin"
+      ],
+      "kind": "review",
+      "forms": [
+        "oral-liquid"
+      ],
+      "why": "drops listed with an oral route are probably eye drops (not covered); a reviewer must check the label",
+      "group": "B",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Nimesulide above 100 mg in immediate release",
+      "salts": [
+        "nimesulide"
+      ],
+      "kind": "banned",
+      "forms": [
+        "tablet",
+        "capsule",
+        "oral-liquid",
+        "granules",
+        "powder",
+        "sachet"
+      ],
+      "release": "immediate",
+      "above_mg": 100,
+      "group": "A",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Nimesulide above 100 mg in immediate release",
+      "salts": [
+        "nimesulide"
+      ],
+      "kind": "review",
+      "forms": [
+        "tablet",
+        "capsule"
+      ],
+      "release": "dispersible",
+      "above_mg": 100,
+      "why": "whether a dispersible tablet is an 'immediate release dosage form' under S.O. 6091(E) needs a reviewer",
+      "group": "C",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Nimesulide above 100 mg in immediate release",
+      "salts": [
+        "nimesulide"
+      ],
+      "kind": "review",
+      "forms": [
+        "tablet",
+        "capsule"
+      ],
+      "release": "dissolving",
+      "above_mg": 100,
+      "why": "whether a mouth-dissolving tablet is an 'immediate release dosage form' under S.O. 6091(E) needs a reviewer",
+      "group": "C",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Human Placental Extract",
+      "salts": [
+        "human placental extract",
+        "placenta extract",
+        "placental extract"
+      ],
+      "kind": "review",
+      "forms": null,
+      "why": "banned except two uses (topical wound healing; injection for pelvic inflammatory disease); a reviewer must check each product against the exceptions",
+      "group": "C",
+      "evidence": "gazette"
+    },
+    {
+      "entry": "Penicillin skin/eye Ointment",
+      "salts": [
+        "penicillin",
+        "benzylpenicillin"
+      ],
+      "kind": "review",
+      "forms": [
+        "cream",
+        "drops-eye"
+      ],
+      "why": "the entry names ointments only; whether skin creams or eye drops are covered needs a reviewer (Group B)",
+      "group": "B",
+      "evidence": "consolidated-list"
+    }
   ],
   "not_applied": [
-    { "entry": "Nimesulide formulations for human use in children below 12years of age", "why": "an age restriction, not a product ban: it can't be decided per product. Sent to the pharmacist review." },
-    { "entry": "Mepacrine Hydrochloride", "why": "prohibited only for female sterilisation or contraception; mepacrine has other uses." },
-    { "entry": "Letrozole for induction of ovulation", "why": "prohibited only for that use; letrozole is approved for breast cancer." },
-    { "entry": "Chloroform exceeding 0.5%", "why": "excipient content is not in the data." },
-    { "entry": "Dovers Powder", "why": "a preparation (opium + ipecacuanha), not listed in the data." },
-    { "entry": "Phenypropanol amine", "why": "marked stayed." },
-    { "entry": "Dextropropoxyphene / Pioglitazone / Analgin", "why": "prohibitions revoked with conditions." }
+    {
+      "entry": "Nimesulide formulations for human use in children below 12years of age",
+      "why": "an age restriction, not a product ban: it can't be decided per product. Sent to the pharmacist review."
+    },
+    {
+      "entry": "Mepacrine Hydrochloride",
+      "why": "prohibited only for female sterilisation or contraception; mepacrine has other uses."
+    },
+    {
+      "entry": "Letrozole for induction of ovulation",
+      "why": "prohibited only for that use; letrozole is approved for breast cancer."
+    },
+    {
+      "entry": "Chloroform exceeding 0.5%",
+      "why": "excipient content is not in the data."
+    },
+    {
+      "entry": "Dovers Powder",
+      "why": "a preparation (opium + ipecacuanha), not listed in the data."
+    },
+    {
+      "entry": "Phenypropanol amine",
+      "why": "marked stayed."
+    },
+    {
+      "entry": "Dextropropoxyphene / Pioglitazone / Analgin",
+      "why": "prohibitions revoked with conditions."
+    }
   ]
 }
