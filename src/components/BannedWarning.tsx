@@ -27,13 +27,16 @@ export function BannedWarning({ ban }: { ban: BanMatch }) {
   const t = useT();
   const { rule } = ban;
   const single = rule.salts.length === 1;
+  // a single-drug ban says "government notification prohibits" only when that notification was itself read;
+  // otherwise (CDSCO's consolidated list, or no evidence recorded) it says only that CDSCO lists it
+  const listed = single && rule.evidence !== "gazette";
   if (ban.kind === "review") return <ReviewNote notification={`${single ? "single:" : ""}${rule.notification} (${rule.date})`} />;
   return (
-    <div className="callout danger" role="alert" data-testid="banned-warning">
+    <div className="callout danger" role="alert" data-testid="banned-warning" data-evidence={single ? (listed ? "consolidated-list" : "gazette") : "fdc"}>
       <Ban size={22} aria-hidden="true" />
       <span>
-        <strong>{t(single ? "banned.singleTitle" : "banned.title")}</strong>{" "}
-        {single ? t("banned.singleText", { notification: rule.notification, date: rule.date, wording: rule.label ?? "" }) : t("banned.text", { notification: rule.notification, date: rule.date })}{" "}
+        <strong>{t(listed ? "banned.listTitle" : single ? "banned.singleTitle" : "banned.title")}</strong>{" "}
+        {single ? t(listed ? "banned.listText" : "banned.singleText", { notification: rule.notification, date: rule.date, wording: rule.label ?? "" }) : t("banned.text", { notification: rule.notification, date: rule.date })}{" "}
         <a href="https://cdsco.gov.in/opencms/opencms/en/Drugs/Banned-Drugs/" target="_blank" rel="noopener noreferrer">CDSCO</a>
       </span>
     </div>

@@ -93,7 +93,7 @@ function classRules(fdcs: Fdc[], file: ClassFile): BannedRule[] {
   });
 }
 
-type SingleFile = { rules: { entry: string; salts: string[]; kind: "banned" | "review"; forms: string[] | null; release?: string; above_mg?: number; why?: string }[] };
+type SingleFile = { rules: { entry: string; salts: string[]; kind: "banned" | "review"; forms: string[] | null; release?: string; above_mg?: number; why?: string; evidence?: "gazette" | "consolidated-list" }[] };
 
 /** Single-drug prohibitions (banned-fdcs.json "singles"), applied as set out, entry by entry, in banned-singles.json */
 function singleRules(path: string, file: SingleFile): BannedRule[] {
@@ -110,6 +110,7 @@ function singleRules(path: string, file: SingleFile): BannedRule[] {
       release: (r.release ?? null) as BannedRule["release"],
       ...(r.above_mg !== undefined ? { above: [r.above_mg] } : {}),
       ...(r.why ? { why: r.why } : {}),
+      ...(r.evidence ? { evidence: r.evidence } : {}),
       notification: official.notification,
       date: official.date,
       label: official.name,

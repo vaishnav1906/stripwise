@@ -38,6 +38,9 @@ export type BannedRule = {
   above?: number[];
   /** why a "review" rule needs a reviewer */
   why?: string;
+  /** single-drug rules: what the ban rests on. "gazette": the notification itself was read (Class A);
+   *  "consolidated-list": only CDSCO's consolidated banned-drugs list (Class B). Missing = the weaker claim. */
+  evidence?: "gazette" | "consolidated-list";
 };
 
 export type BanMatch = { rule: BannedRule; kind: BanKind };
