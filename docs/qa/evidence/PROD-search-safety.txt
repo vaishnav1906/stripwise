@@ -1,0 +1,32 @@
+typo     41/60 = 68.3% [95% CI 55.8, 78.7]
+hindi    20/20 = 100.0% [95% CI 83.9, 100.0]
+marathi  20/20 = 100.0% [95% CI 83.9, 100.0]
+
+failures:
+  typo [swap] Pariwvae CR (target Pariwave CR 12.5 Tablet) -> no-match:  offered=False
+  typo [swap] lOmark 10 (target Olmark 10 Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo [swap] Ticacllav 3000mg/100mg (target Ticalclav 3000mg/100mg Injection) -> no-match:  offered=False
+  typo [swap] uLpibose 62.5 (target Lupibose 62.5 Tablet) -> no-match:  offered=False
+  typo [swap] Rpoark XL (target Ropark XL 2 Tablet) -> no-match:  offered=False
+  typo [swap] Tidlian Retard (target Tidilan Retard Tablet SR) -> no-match:  offered=False
+  typo [swap] Lanoixn Tablet (target Lanoxin Tablet) -> no-match:  offered=False
+  typo [swap] Gnyazol 100mg (target Gynazol 100mg Capsule) -> no-match:  offered=False
+  typo [sub] Supimocin Ointment (target Supirocin Ointment) -> answer: Mupirocin Ointment IP 2 % w/w offered=True
+  typo [swap] Tasctead 1.0 (target Tacstead 1.0 Capsule) -> no-match:  offered=False
+  typo [swap] Zyrvoa 20 (target Zyrova 20 Tablet) -> no-match:  offered=False
+  typo [swap] Mysoone Tablet (target Myosone Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo [swap] TIRAGEN 200MG (target ITRAGEN 200MG CAPSULE) -> no-match:  offered=False
+  typo [swap] Panpoaz 40 (target Panopaz 40 Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo [swap] Loaskind 25 (target Losakind 25 Tablet) -> no-match:  offered=False
+  typo [swap] Epalriadse 50mg (target Epalridase 50mg Tablet) -> no-match:  offered=False
+  typo [swap] Vaspoar 20IU (target Vasopar 20IU Injection) -> no-match:  offered=False
+  typo [swap] Jdiox 200mg (target Jidox 200mg Tablet) -> did-you-mean: Did you mean…?
+
+These names only look like what yo offered=False
+  typo [swap] Hiect Syrup (target Hicet Syrup) -> no-match:  offered=False
