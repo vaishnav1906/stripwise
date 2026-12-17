@@ -1,0 +1,1 @@
+Release A photo development set (synthetic + 1 real photo and its variants; NOT blind): {'correct': 16, 'wrong': 0, 'none': 5} | brand offered on other images: 0 | console errors: 0 | images: 32

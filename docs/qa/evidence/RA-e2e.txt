@@ -1,0 +1,490 @@
+PASS [desktop] / loads 
+PASS [desktop] / has h1 
+PASS [desktop] /search?q=paracetamol loads 
+PASS [desktop] /search?q=paracetamol has h1 
+PASS [desktop] /check loads 
+PASS [desktop] /check has h1 
+PASS [desktop] /list loads 
+PASS [desktop] /list has h1 
+PASS [desktop] /list/print loads 
+PASS [desktop] /list/print has h1 
+PASS [desktop] /coverage loads 
+PASS [desktop] /coverage has h1 
+PASS [desktop] /strip loads 
+PASS [desktop] /strip has h1 
+PASS [desktop] /about loads 
+PASS [desktop] /about has h1 
+PASS [desktop] /lookup?q=Pan%2040 loads 
+PASS [desktop] /lookup?q=Pan%2040 has h1 
+PASS [desktop] /stores loads 
+PASS [desktop] /stores has h1 
+PASS [desktop] /search?q=Dolo%20650 loads 
+PASS [desktop] /search?q=Dolo%20650 has h1 
+PASS [desktop] /search?q=Telma%2040 loads 
+PASS [desktop] /search?q=Telma%2040 has h1 
+PASS [desktop] /search?q=Pan%2040 loads 
+PASS [desktop] /search?q=Pan%2040 has h1 
+PASS [desktop] /search?q=Thyronorm%2050 loads 
+PASS [desktop] /search?q=Thyronorm%2050 has h1 
+PASS [desktop] /search?q=metformin loads 
+PASS [desktop] /search?q=metformin has h1 
+PASS [desktop] /photo loads 
+PASS [desktop] /photo has h1 
+PASS [desktop] /conditions loads 
+PASS [desktop] /conditions has h1 
+PASS [desktop] /privacy loads 
+PASS [desktop] /privacy has h1 
+PASS [desktop] /p/8g/br-14xbgnv loads 
+PASS [desktop] /p/8g/br-14xbgnv has h1 
+PASS [desktop] /m/ja-1664 loads 
+PASS [desktop] /m/ja-1664 has h1 
+PASS [desktop] /m/ja-23 loads 
+PASS [desktop] /m/ja-23 has h1 
+PASS [desktop] /m/ja-511 loads 
+PASS [desktop] /m/ja-511 has h1 
+PASS [desktop] /m/ja-1755 loads 
+PASS [desktop] /m/ja-1755 has h1 
+PASS [desktop] /m/ja-2043 loads 
+PASS [desktop] /m/ja-2043 has h1 
+PASS [desktop] /m/ja-2060 loads 
+PASS [desktop] /m/ja-2060 has h1 
+PASS [desktop] /m/ja-184 loads 
+PASS [desktop] /m/ja-184 has h1 
+PASS [desktop] /m/ja-1743 loads 
+PASS [desktop] /m/ja-1743 has h1 
+PASS [desktop] /m/ja-1745 loads 
+PASS [desktop] /m/ja-1745 has h1 
+PASS [desktop] /m/ja-1749 loads 
+PASS [desktop] /m/ja-1749 has h1 
+PASS [desktop] /m/ja-1 loads 
+PASS [desktop] /m/ja-1 has h1 
+PASS [desktop] /m/ja-19 loads 
+PASS [desktop] /m/ja-19 has h1 
+PASS [desktop] /m/ja-1617 loads 
+PASS [desktop] /m/ja-1617 has h1 
+PASS [desktop] /m/ja-1744 loads 
+PASS [desktop] /m/ja-1744 has h1 
+PASS [desktop] /m/ja-1752 loads 
+PASS [desktop] /m/ja-1752 has h1 
+PASS [desktop] /m/ja-2177 loads 
+PASS [desktop] /m/ja-2177 has h1 
+PASS [desktop] /m/ja-2400 loads 
+PASS [desktop] /m/ja-2400 has h1 
+PASS [desktop] /m/ja-14 loads 
+PASS [desktop] /m/ja-14 has h1 
+PASS [desktop] /m/ja-510 loads 
+PASS [desktop] /m/ja-510 has h1 
+PASS [desktop] /m/ja-610 loads 
+PASS [desktop] /m/ja-610 has h1 
+PASS [desktop] /m/ja-650 loads 
+PASS [desktop] /m/ja-650 has h1 
+PASS [desktop] /m/ja-1543 loads 
+PASS [desktop] /m/ja-1543 has h1 
+PASS [desktop] /m/ja-1742 loads 
+PASS [desktop] /m/ja-1742 has h1 
+PASS [desktop] /m/ja-1751 loads 
+PASS [desktop] /m/ja-1751 has h1 
+PASS [desktop] /m/ja-2128 loads 
+PASS [desktop] /m/ja-2128 has h1 
+PASS [desktop] /m/ja-6 loads 
+PASS [desktop] /m/ja-6 has h1 
+PASS [desktop] /m/ja-21 loads 
+PASS [desktop] /m/ja-21 has h1 
+PASS [desktop] /m/ja-512 loads 
+PASS [desktop] /m/ja-512 has h1 
+PASS [desktop] /m/ja-528 loads 
+PASS [desktop] /m/ja-528 has h1 
+PASS [desktop] /m/ja-637 loads 
+PASS [desktop] /m/ja-637 has h1 
+PASS [desktop] /m/ja-645 loads 
+PASS [desktop] /m/ja-645 has h1 
+PASS [desktop] /m/ja-712 loads 
+PASS [desktop] /m/ja-712 has h1 
+PASS [desktop] /m/ja-1493 loads 
+PASS [desktop] /m/ja-1493 has h1 
+PASS [desktop] /m/ja-1495 loads 
+PASS [desktop] /m/ja-1495 has h1 
+PASS [desktop] /m/ja-1725 loads 
+PASS [desktop] /m/ja-1725 has h1 
+PASS [desktop] /m/ja-1747 loads 
+PASS [desktop] /m/ja-1747 has h1 
+PASS [desktop] /m/ja-1753 loads 
+PASS [desktop] /m/ja-1753 has h1 
+PASS [desktop] /m/ja-22 loads 
+PASS [desktop] /m/ja-22 has h1 
+PASS [desktop] /m/ja-613 loads 
+PASS [desktop] /m/ja-613 has h1 
+PASS [desktop] /m/ja-643 loads 
+PASS [desktop] /m/ja-643 has h1 
+PASS [desktop] /privacy#location loads 
+PASS [desktop] /privacy#location has h1 
+PASS [desktop] /p/vd/br-4oid1e loads 
+PASS [desktop] /p/vd/br-4oid1e has h1 
+PASS [desktop] redirect /how-it-works 
+PASS [desktop] redirect /compare 
+PASS [desktop] redirect /my-medicines 
+PASS [desktop] redirect /data 
+PASS [desktop] /medicine/:id -> /m/:id 
+PASS [desktop] unknown medicine 404 page 
+PASS [desktop] unknown route 404 page 
+PASS [desktop] detail shows price 
+PASS [desktop] flags for gastro-resistant 
+PASS [desktop] calculator shows the price difference 
+PASS [desktop] list persists after reload 
+PASS [desktop] list monthly total 
+PASS [desktop] print sheet 
+PASS [desktop] strip exact match 
+PASS [desktop] wrong strength is NOT matched 
+PASS [desktop] no strength warns 
+PASS [desktop] copy puts prompt on clipboard 
+PASS [desktop] google chip safe 
+PASS [desktop] google chip safe 
+PASS [desktop] google chip safe 
+PASS [desktop] live box hidden while live lookup is off 
+PASS [desktop] other ways to check still shown 
+PASS [desktop] home example 'Dolo 650' has results 
+PASS [desktop] home example 'Telma 40' has results 
+PASS [desktop] home example 'Pan 40' has results 
+PASS [desktop] home example 'Thyronorm 50' has results 
+PASS [desktop] home example 'metformin' has results 
+PASS [desktop] search again from the Search tab finds Dolo 650 
+PASS [desktop] 'Amlokind AT' shows similar names 
+PASS [desktop] 'kabz' finds constipation, not 'not in our list' 
+PASS [desktop] condition page: not-a-diagnosis note and see-a-doctor advice 
+PASS [desktop] condition ingredient leads to prices 
+PASS [desktop] home explains the three kinds of medicine 
+PASS [desktop] Combiflam is found, with alternatives 
+PASS [desktop] hand-checked price says so 
+PASS [desktop] privacy notice page 
+PASS [desktop] notice before location links to privacy 
+PASS [desktop] footer: not affiliated line and privacy link 
+PASS [desktop] diabetes: no medicines listed 
+PASS [desktop] fever: no medicines listed 
+PASS [desktop] blood-pressure: no medicines listed 
+PASS [desktop] Combiflam shows its schedule (H: prescription only) 
+PASS [desktop] prescription-only medicine: no online-seller links 
+PASS [desktop] banned combination: warning, no alternatives 
+PASS [desktop] antifungal cream: external-use exemption shown 
+PASS [desktop] photo offers the brand printed on the strip 
+PASS [desktop] photo reads composition 
+PASS [desktop] photo reads price 
+PASS [desktop] photo cleaned up by default 
+PASS [desktop] original crop re-read 
+PASS [desktop] photo leads to a match 
+PASS [desktop] Stop stops reading 
+PASS [desktop] a photo with no medicine says so 
+PASS [desktop] no alternatives: says so 
+PASS [desktop] no alternatives: nearby pharmacy link 
+PASS [desktop] alternatives exist: no 'none' block 
+PASS [desktop] camera viewfinder with tip 
+PASS [desktop] camera allowed by the site's permissions policy 
+PASS [desktop] camera shot read on the device 
+PASS [desktop] photo never uploaded 
+PASS [desktop] brand autocomplete with pack size 
+PASS [desktop] brand page opens on /p/ 
+PASS [desktop] tier 1 shows listed MRP with date 
+PASS [desktop] five store deep-links 
+PASS [desktop] store links open safely 
+PASS [desktop] no invented store prices 
+PASS [desktop] tier 2 cheapest per unit first 
+PASS [desktop] best-saving badge shown once 
+PASS [desktop] tier 3 Jan Aushadhi with drug code 
+PASS [desktop] established-pharma filter narrows tier 2 
+PASS [desktop] report refuses a price far above MRP 
+PASS [desktop] reported price shown on the card 
+PASS [desktop] pharmacist card is 1080x1350 
+PASS [desktop] card download is a PNG 
+PASS [desktop] NTI caution banner 
+PASS [desktop] NTI has no best-saving badge 
+PASS [desktop] NTI equivalents still listed 
+PASS [desktop] mcg shown as printed 
+PASS [desktop] strip check lists brands with the composition 
+PASS [desktop] brand saved to My medicines 
+PASS [desktop] household monthly saving 
+PASS [desktop] yearly figure shown 
+PASS [desktop] combined list card 
+PASS [desktop] print sheet includes the brand 
+PASS [desktop] Kaggle dataset credited with licence 
+PASS [desktop] listen reads the NTI caution 
+PASS [desktop] listen speaks no saving for NTI 
+PASS [desktop] listen in English voice 
+PASS [desktop] listen button shows Stop 
+PASS [desktop] stop cancels the voice 
+PASS [desktop] leaving the page stops the voice 
+PASS [desktop] tier 1 and 2 offer nearby pharmacies 
+PASS [desktop] Kendra finder carries the drug code 
+PASS [desktop] bad PIN explained 
+PASS [desktop] PIN 411001 lists official Kendras 
+PASS [desktop] real PMBJK store codes 
+PASS [desktop] the exact PIN comes first, with an address 
+PASS [desktop] Kendra operator shown 
+PASS [desktop] Kendra directions link 
+PASS [desktop] no 'directory not loaded' note now 
+PASS [desktop] map links around the PIN 
+PASS [desktop] GPS points to the PIN lookup for official Kendras 
+PASS [desktop] GPS stores nearest first 
+PASS [desktop] stores classified 
+PASS [desktop] distances shown 
+PASS [desktop] Jan Aushadhi filter 
+PASS [desktop] 24-hour filter and badge 
+PASS [desktop] one-tap call 
+PASS [desktop] OpenStreetMap credited 
+PASS [desktop] Hindi navigation 
+PASS [desktop] language remembered after reload 
+PASS [desktop] Hindi placeholder keeps names in English 
+PASS [desktop] Hindi caution banner 
+PASS [desktop] brand name stays in English 
+PASS [desktop] Hindi voice readout 
+PASS [desktop] Marathi caution banner 
+PASS [desktop] Marathi falls back to a Hindi voice, said on screen 
+PASS [desktop] Marathi strip guide 
+PASS [desktop] Marathi household summary 
+PASS [desktop] back to English 
+PASS [desktop] strip flips 
+PASS [desktop] no console errors 
+PASS [mobile] / loads 
+PASS [mobile] / has h1 
+PASS [mobile] /search?q=paracetamol loads 
+PASS [mobile] /search?q=paracetamol has h1 
+PASS [mobile] /check loads 
+PASS [mobile] /check has h1 
+PASS [mobile] /list loads 
+PASS [mobile] /list has h1 
+PASS [mobile] /list/print loads 
+PASS [mobile] /list/print has h1 
+PASS [mobile] /coverage loads 
+PASS [mobile] /coverage has h1 
+PASS [mobile] /strip loads 
+PASS [mobile] /strip has h1 
+PASS [mobile] /about loads 
+PASS [mobile] /about has h1 
+PASS [mobile] /lookup?q=Pan%2040 loads 
+PASS [mobile] /lookup?q=Pan%2040 has h1 
+PASS [mobile] /stores loads 
+PASS [mobile] /stores has h1 
+PASS [mobile] /search?q=Dolo%20650 loads 
+PASS [mobile] /search?q=Dolo%20650 has h1 
+PASS [mobile] /search?q=Telma%2040 loads 
+PASS [mobile] /search?q=Telma%2040 has h1 
+PASS [mobile] /search?q=Pan%2040 loads 
+PASS [mobile] /search?q=Pan%2040 has h1 
+PASS [mobile] /search?q=Thyronorm%2050 loads 
+PASS [mobile] /search?q=Thyronorm%2050 has h1 
+PASS [mobile] /search?q=metformin loads 
+PASS [mobile] /search?q=metformin has h1 
+PASS [mobile] /photo loads 
+PASS [mobile] /photo has h1 
+PASS [mobile] /conditions loads 
+PASS [mobile] /conditions has h1 
+PASS [mobile] /privacy loads 
+PASS [mobile] /privacy has h1 
+PASS [mobile] /p/8g/br-14xbgnv loads 
+PASS [mobile] /p/8g/br-14xbgnv has h1 
+PASS [mobile] /m/ja-1664 loads 
+PASS [mobile] /m/ja-1664 has h1 
+PASS [mobile] /m/ja-23 loads 
+PASS [mobile] /m/ja-23 has h1 
+PASS [mobile] /m/ja-511 loads 
+PASS [mobile] /m/ja-511 has h1 
+PASS [mobile] /m/ja-1755 loads 
+PASS [mobile] /m/ja-1755 has h1 
+PASS [mobile] /m/ja-2043 loads 
+PASS [mobile] /m/ja-2043 has h1 
+PASS [mobile] /m/ja-2060 loads 
+PASS [mobile] /m/ja-2060 has h1 
+PASS [mobile] /m/ja-184 loads 
+PASS [mobile] /m/ja-184 has h1 
+PASS [mobile] /m/ja-1743 loads 
+PASS [mobile] /m/ja-1743 has h1 
+PASS [mobile] /m/ja-1745 loads 
+PASS [mobile] /m/ja-1745 has h1 
+PASS [mobile] /m/ja-1749 loads 
+PASS [mobile] /m/ja-1749 has h1 
+PASS [mobile] /m/ja-1 loads 
+PASS [mobile] /m/ja-1 has h1 
+PASS [mobile] /m/ja-19 loads 
+PASS [mobile] /m/ja-19 has h1 
+PASS [mobile] /m/ja-1617 loads 
+PASS [mobile] /m/ja-1617 has h1 
+PASS [mobile] /m/ja-1744 loads 
+PASS [mobile] /m/ja-1744 has h1 
+PASS [mobile] /m/ja-1752 loads 
+PASS [mobile] /m/ja-1752 has h1 
+PASS [mobile] /m/ja-2177 loads 
+PASS [mobile] /m/ja-2177 has h1 
+PASS [mobile] /m/ja-2400 loads 
+PASS [mobile] /m/ja-2400 has h1 
+PASS [mobile] /m/ja-14 loads 
+PASS [mobile] /m/ja-14 has h1 
+PASS [mobile] /m/ja-510 loads 
+PASS [mobile] /m/ja-510 has h1 
+PASS [mobile] /m/ja-610 loads 
+PASS [mobile] /m/ja-610 has h1 
+PASS [mobile] /m/ja-650 loads 
+PASS [mobile] /m/ja-650 has h1 
+PASS [mobile] /m/ja-1543 loads 
+PASS [mobile] /m/ja-1543 has h1 
+PASS [mobile] /m/ja-1742 loads 
+PASS [mobile] /m/ja-1742 has h1 
+PASS [mobile] /m/ja-1751 loads 
+PASS [mobile] /m/ja-1751 has h1 
+PASS [mobile] /m/ja-2128 loads 
+PASS [mobile] /m/ja-2128 has h1 
+PASS [mobile] /m/ja-6 loads 
+PASS [mobile] /m/ja-6 has h1 
+PASS [mobile] /m/ja-21 loads 
+PASS [mobile] /m/ja-21 has h1 
+PASS [mobile] /m/ja-512 loads 
+PASS [mobile] /m/ja-512 has h1 
+PASS [mobile] /m/ja-528 loads 
+PASS [mobile] /m/ja-528 has h1 
+PASS [mobile] /m/ja-637 loads 
+PASS [mobile] /m/ja-637 has h1 
+PASS [mobile] /m/ja-645 loads 
+PASS [mobile] /m/ja-645 has h1 
+PASS [mobile] /m/ja-712 loads 
+PASS [mobile] /m/ja-712 has h1 
+PASS [mobile] /m/ja-1493 loads 
+PASS [mobile] /m/ja-1493 has h1 
+PASS [mobile] /m/ja-1495 loads 
+PASS [mobile] /m/ja-1495 has h1 
+PASS [mobile] /m/ja-1725 loads 
+PASS [mobile] /m/ja-1725 has h1 
+PASS [mobile] /m/ja-1747 loads 
+PASS [mobile] /m/ja-1747 has h1 
+PASS [mobile] /m/ja-1753 loads 
+PASS [mobile] /m/ja-1753 has h1 
+PASS [mobile] /m/ja-22 loads 
+PASS [mobile] /m/ja-22 has h1 
+PASS [mobile] /m/ja-613 loads 
+PASS [mobile] /m/ja-613 has h1 
+PASS [mobile] /m/ja-643 loads 
+PASS [mobile] /m/ja-643 has h1 
+PASS [mobile] /privacy#location loads 
+PASS [mobile] /privacy#location has h1 
+PASS [mobile] /p/vd/br-4oid1e loads 
+PASS [mobile] /p/vd/br-4oid1e has h1 
+PASS [mobile] redirect /how-it-works 
+PASS [mobile] redirect /compare 
+PASS [mobile] redirect /my-medicines 
+PASS [mobile] redirect /data 
+PASS [mobile] /medicine/:id -> /m/:id 
+PASS [mobile] unknown medicine 404 page 
+PASS [mobile] unknown route 404 page 
+PASS [mobile] detail shows price 
+PASS [mobile] flags for gastro-resistant 
+PASS [mobile] calculator shows the price difference 
+PASS [mobile] list persists after reload 
+PASS [mobile] list monthly total 
+PASS [mobile] print sheet 
+PASS [mobile] strip exact match 
+PASS [mobile] wrong strength is NOT matched 
+PASS [mobile] no strength warns 
+PASS [mobile] copy puts prompt on clipboard 
+PASS [mobile] google chip safe 
+PASS [mobile] google chip safe 
+PASS [mobile] google chip safe 
+PASS [mobile] live box hidden while live lookup is off 
+PASS [mobile] other ways to check still shown 
+PASS [mobile] home example 'Dolo 650' has results 
+PASS [mobile] home example 'Telma 40' has results 
+PASS [mobile] home example 'Pan 40' has results 
+PASS [mobile] home example 'Thyronorm 50' has results 
+PASS [mobile] home example 'metformin' has results 
+PASS [mobile] search again from the Search tab finds Dolo 650 
+PASS [mobile] 'Amlokind AT' shows similar names 
+PASS [mobile] 'kabz' finds constipation, not 'not in our list' 
+PASS [mobile] condition page: not-a-diagnosis note and see-a-doctor advice 
+PASS [mobile] condition ingredient leads to prices 
+PASS [mobile] home explains the three kinds of medicine 
+PASS [mobile] Combiflam is found, with alternatives 
+PASS [mobile] hand-checked price says so 
+PASS [mobile] privacy notice page 
+PASS [mobile] notice before location links to privacy 
+PASS [mobile] footer: not affiliated line and privacy link 
+PASS [mobile] diabetes: no medicines listed 
+PASS [mobile] fever: no medicines listed 
+PASS [mobile] blood-pressure: no medicines listed 
+PASS [mobile] Combiflam shows its schedule (H: prescription only) 
+PASS [mobile] prescription-only medicine: no online-seller links 
+PASS [mobile] banned combination: warning, no alternatives 
+PASS [mobile] antifungal cream: external-use exemption shown 
+PASS [mobile] photo offers the brand printed on the strip 
+PASS [mobile] photo reads composition 
+PASS [mobile] photo reads price 
+PASS [mobile] photo cleaned up by default 
+PASS [mobile] original crop re-read 
+PASS [mobile] photo leads to a match 
+PASS [mobile] Stop stops reading 
+PASS [mobile] a photo with no medicine says so 
+PASS [mobile] no alternatives: says so 
+PASS [mobile] no alternatives: nearby pharmacy link 
+PASS [mobile] alternatives exist: no 'none' block 
+PASS [mobile] camera viewfinder with tip 
+PASS [mobile] camera allowed by the site's permissions policy 
+PASS [mobile] camera shot read on the device 
+PASS [mobile] photo never uploaded 
+PASS [mobile] brand autocomplete with pack size 
+PASS [mobile] brand page opens on /p/ 
+PASS [mobile] tier 1 shows listed MRP with date 
+PASS [mobile] five store deep-links 
+PASS [mobile] store links open safely 
+PASS [mobile] no invented store prices 
+PASS [mobile] tier 2 cheapest per unit first 
+PASS [mobile] best-saving badge shown once 
+PASS [mobile] tier 3 Jan Aushadhi with drug code 
+PASS [mobile] established-pharma filter narrows tier 2 
+PASS [mobile] report refuses a price far above MRP 
+PASS [mobile] reported price shown on the card 
+PASS [mobile] pharmacist card is 1080x1350 
+PASS [mobile] card download is a PNG 
+PASS [mobile] NTI caution banner 
+PASS [mobile] NTI has no best-saving badge 
+PASS [mobile] NTI equivalents still listed 
+PASS [mobile] mcg shown as printed 
+PASS [mobile] strip check lists brands with the composition 
+PASS [mobile] brand saved to My medicines 
+PASS [mobile] household monthly saving 
+PASS [mobile] yearly figure shown 
+PASS [mobile] combined list card 
+PASS [mobile] print sheet includes the brand 
+PASS [mobile] Kaggle dataset credited with licence 
+PASS [mobile] listen reads the NTI caution 
+PASS [mobile] listen speaks no saving for NTI 
+PASS [mobile] listen in English voice 
+PASS [mobile] listen button shows Stop 
+PASS [mobile] stop cancels the voice 
+PASS [mobile] leaving the page stops the voice 
+PASS [mobile] tier 1 and 2 offer nearby pharmacies 
+PASS [mobile] Kendra finder carries the drug code 
+PASS [mobile] bad PIN explained 
+PASS [mobile] PIN 411001 lists official Kendras 
+PASS [mobile] real PMBJK store codes 
+PASS [mobile] the exact PIN comes first, with an address 
+PASS [mobile] Kendra operator shown 
+PASS [mobile] Kendra directions link 
+PASS [mobile] no 'directory not loaded' note now 
+PASS [mobile] map links around the PIN 
+PASS [mobile] GPS points to the PIN lookup for official Kendras 
+PASS [mobile] GPS stores nearest first 
+PASS [mobile] stores classified 
+PASS [mobile] distances shown 
+PASS [mobile] Jan Aushadhi filter 
+PASS [mobile] 24-hour filter and badge 
+PASS [mobile] one-tap call 
+PASS [mobile] OpenStreetMap credited 
+PASS [mobile] Hindi navigation 
+PASS [mobile] language remembered after reload 
+PASS [mobile] Hindi placeholder keeps names in English 
+PASS [mobile] Hindi caution banner 
+PASS [mobile] brand name stays in English 
+PASS [mobile] Hindi voice readout 
+PASS [mobile] Marathi caution banner 
+PASS [mobile] Marathi falls back to a Hindi voice, said on screen 
+PASS [mobile] Marathi strip guide 
+PASS [mobile] Marathi household summary 
+PASS [mobile] back to English 
+PASS [mobile] strip flips 
+PASS [mobile] no console errors 
+
+488 passed, 0 failed

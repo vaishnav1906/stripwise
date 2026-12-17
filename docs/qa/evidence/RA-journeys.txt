@@ -1,0 +1,102 @@
+D1-01 PASS brand      Nuforce 400mg Tablet                               | exp Fluconazole (400mg)                      | got Fluconazole 400 mg
+D1-02 PASS brand      Fonafirst 1% Cream                                 | exp Bifonazole (1% w/w)                      | got Bifonazole 1 % w/w
+D1-03 PASS brand      Reactin 100 SR Tablet                              | exp Diclofenac (100mg)                       | got Diclofenac 100 mg
+D1-04 PASS brand      Beclate 200 Rotacaps                               | exp Beclometasone (200mcg)                   | got Beclometasone 200 mcg
+D1-05 PASS brand      Clokeran 2 Tablet                                  | exp Chlorambucil (2mg)                       | got Chlorambucil 2 mg
+D1-06 PASS brand      Zomet SR Tablet                                    | exp Metformin (500mg)                        | got Metformin 500 mg
+D1-07 PASS brand      Divagest 300mg Tablet SR                           | exp Progesterone (300mg)                     | got Progesterone 300 mg
+D1-08 PASS brand      Pinkletro 5mg Tablet                               | exp Letrozole (5mg)                          | got Letrozole 5 mg
+D1-09 PASS brand      Brophyle Capsule                                   | exp Acebrophylline (100mg)                   | got Acebrophylline 100 mg
+D1-10 PASS brand      Vigamox Ophthalmic Solution                        | exp Moxifloxacin (0.5% w/v)                  | got Moxifloxacin 0.5 % w/v
+D1-11 PASS brand      Ketol DT Tablet                                    | exp Ketorolac (10mg)                         | got Ketorolac 10 mg
+D1-12 PASS brand      Atenova 50mg Tablet                                | exp Atenolol (50mg)                          | got Atenolol 50 mg
+D1-13 PASS brand      Defort 6mg Tablet                                  | exp Deflazacort (6mg)                        | got Deflazacort 6 mg
+D1-14 PASS brand      Soretin 25mg Capsule                               | exp Acitretin (25mg)                         | got Acitretin 25 mg
+D1-15 PASS brand      Sargest 160mg Tablet                               | exp Megestrol (160mg)                        | got Megestrol 160 mg
+D1-16 PASS brand      Ciplactin Tablet                                   | exp Cyproheptadine (4mg)                     | got Cyproheptadine 4 mg
+D1-17 PASS brand      Lizomac Tablet                                     | exp Linezolid (600mg)                        | got Linezolid 600 mg
+D1-18 PASS brand      Dheapreg 75mg Capsule SR                           | exp Dehydroepiandrosterone (Micronized) (75m | got Dehydroepiandrosterone 75 mg
+D1-19 PASS brand      Sevapik 400 Tablet                                 | exp Sevelamer (400mg)                        | got Sevelamer 400 mg
+D1-20 PASS brand      Bupro 150mg Tablet SR                              | exp Bupropion (150mg)                        | got Bupropion 150 mg
+D1-21 PASS brand      Esys Tablet                                        | exp Esomeprazole (40mg)                      | got Esomeprazole 40 mg
+D1-22 PASS brand      Lamitor DT 50 Tablet                               | exp Lamotrigine (50mg)                       | got Lamotrigine 50 mg
+D1-23 PASS brand      Caditam 20mg Tablet                                | exp Tamoxifen (20mg)                         | got Tamoxifen 20 mg
+D1-24 PASS brand      Redpam 25mg Injection                              | exp Pralidoxime (25mg)                       | got Pralidoxime 25 mg
+D1-25 PASS brand      Berirab P 750IU Injection                          | exp Human Rabies Immunoglobulin (750IU)      | got Human Rabies Immunoglobulin 750 iu
+D1-26 PASS brand      Lacotide 150mg Tablet                              | exp Lacosamide (150mg)                       | got Lacosamide 150 mg
+D1-27 PASS brand      B-VIT 12 Injection                                 | exp Cyanocobalamin (500mcg)                  | got Cyanocobalamin 500 mcg
+D1-28 PASS brand      Ezetimide 10mg Tablet                              | exp Ezetimibe (10mg)                         | got Ezetimibe 10 mg
+D1-29 PASS brand      Montac Tablet                                      | exp Ranitidine (150mg)                       | got Ranitidine 150 mg
+D1-30 PASS brand      Scaboma Lotion                                     | exp Lindane (1% w/v)                         | got Lindane 1 % w/v
+D1-31 PASS brand      Flagyl 400 Tablet                                  | exp Metronidazole (400mg)                    | got Metronidazole 400 mg
+D1-32 PASS brand      Zyrova 20 Tablet                                   | exp Rosuvastatin (20mg)                      | got Rosuvastatin 20 mg
+D1-33 PASS brand      Epocept 4000IU Injection                           | exp Recombinant Human Erythropoietin Alfa (4 | got Recombinant Human Erythropoietin Alfa 4000 iu
+D1-34 PASS brand      Neugaba ER 75 Tablet                               | exp Pregabalin (75mg)                        | got Pregabalin 75 mg
+D1-35 PASS brand      Herpikind 200 Tablet DT                            | exp Acyclovir (200mg)                        | got Acyclovir 200 mg
+D1-36 PASS brand      EV 2mg Tablet                                      | exp Estradiol (2mg)                          | got Estradiol 2 mg
+D1-37 PASS brand      Hylu Fresh Eye Drop                                | exp Sodium Hyaluronate (0.1% w/v)            | got Sodium Hyaluronate 0.1 % w/v
+D1-38 PASS brand      Pramirol SR 0.26 Tablet                            | exp Pramipexole (0.26mg)                     | got Pramipexole 260 mcg
+D1-39 PASS brand      Dothip 50mg Tablet                                 | exp Dosulepin (50mg)                         | got Dosulepin 50 mg
+D1-40 PASS brand      Cancigin 50mg Injection                            | exp Caspofungin (50mg)                       | got Caspofungin 50 mg
+D2-01 PASS banned     Azithromycin 250 mg + Cefixime 200 mg [tablet]     | exp banned warning (S.O. 4422(E)), no altern | got warning=1 alternatives=0
+D2-02 PASS banned     Amoxycillin 250 mg + Dicloxacillin 250 mg [capsule | exp banned warning (S.O. 4423(E)), no altern | got warning=1 alternatives=0
+D2-03 FAIL banned     Nimesulide 100 mg + Paracetamol 325 mg [tablet]    | exp banned warning (S.O. 2394(E) dispersible | got warning=0 alternatives=53
+D2-04 PASS banned     Camylofin 25 mg + Paracetamol 300 mg [tablet]      | exp banned warning (S.O. 3412(E)), no altern | got warning=1 alternatives=0
+D2-05 PASS banned     Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [sus | exp banned warning (S.O. 4684(E)), no altern | got warning=1 alternatives=0
+D2-06 PASS banned     Ofloxacin 50 mg/5 ml + Ornidazole 125 mg/5 ml [syr | exp banned warning (S.O. 4684(E)), no altern | got warning=1 alternatives=0
+D2-07 PASS banned     Aceclofenac 50 mg/5 ml + Paracetamol 125 mg/5 ml [ | exp banned warning (S.O. 3408(E)), no altern | got warning=1 alternatives=0
+D2-08 PASS banned     Escitalopram 10 mg + L-Methylfolate 7.5 mg [tablet | exp banned warning (S.O. 4456(E)), no altern | got warning=1 alternatives=0
+D2-09 PASS banned     Chlorpheniramine Maleate 4 mg/5 ml + Codeine Phosp | exp banned warning (S.O. 2398(E)), no altern | got warning=1 alternatives=0
+D2-10 PASS banned     Haloperidol 5 mg + Trihexyphenidyl 2 mg [tablet]   | exp banned warning (G.S.R. 170(E) category), | got warning=1 alternatives=0
+D2-11 PASS banned     Nalidixic Acid 300 mg + Metronidazole 100 mg [tabl | exp banned warning (G.S.R. 170(E) category), | got warning=1 alternatives=0
+D2-12 PASS banned     Loperamide 2 mg + Furazolidone 100 mg [tablet]     | exp banned warning (G.S.R. 170(E) category), | got warning=1 alternatives=0
+D3-01 PASS schedule   Pantoprazole 40                                    | exp H                                        | got H
+D3-02 PASS schedule   Azithromycin 500                                   | exp H                                        | got H
+D3-03 PASS schedule   Cefixime 200                                       | exp H1                                       | got H1
+D3-04 PASS schedule   Levofloxacin 500                                   | exp H1                                       | got H1
+D3-05 PASS schedule   Paracetamol 650                                    | exp not listed                               | got not listed
+D3-06 PASS schedule   Metformin 500                                      | exp G                                        | got G
+D3-07 PASS schedule   Telmisartan 40                                     | exp H                                        | got H
+D3-08 PASS schedule   Montelukast 10                                     | exp H                                        | got H
+D3-09 PASS schedule   Metoprolol succinate 50                            | exp H                                        | got H
+D3-10 PASS schedule   Prednisolone 10                                    | exp H                                        | got H
+D4-01 PASS condition  diabetes                                           | exp no medicines (restricted)                | got restricted=1 ingredients=0 disclaimer=True
+D4-02 PASS condition  blood-pressure                                     | exp no medicines (restricted)                | got restricted=1 ingredients=0 disclaimer=True
+D4-03 PASS condition  asthma                                             | exp no medicines (restricted)                | got restricted=1 ingredients=0 disclaimer=True
+D4-04 PASS condition  thyroid                                            | exp no medicines (restricted)                | got restricted=1 ingredients=0 disclaimer=True
+D4-05 PASS condition  migraine                                           | exp no medicines (restricted)                | got restricted=1 ingredients=0 disclaimer=True
+D4-06 PASS condition  acidity                                            | exp medicines + disclaimer                   | got restricted=0 ingredients=3 disclaimer=True
+D4-07 PASS condition  allergy                                            | exp medicines + disclaimer                   | got restricted=0 ingredients=3 disclaimer=True
+D4-08 PASS condition  constipation                                       | exp medicines + disclaimer                   | got restricted=0 ingredients=3 disclaimer=True
+D4-09 PASS condition  fungal                                             | exp medicines + disclaimer                   | got restricted=0 ingredients=2 disclaimer=True
+D4-10 PASS condition  cough                                              | exp medicines + disclaimer                   | got restricted=0 ingredients=2 disclaimer=True
+D5-01 PASS language   / -> hi                                            | exp lang=hi after reload, interface in hi, n | got lang=hi-IN devanagari_chars=1838 english_sentences=0 e.g. []
+D5-02 PASS language   /conditions -> hi                                  | exp lang=hi after reload, interface in hi, n | got lang=hi-IN devanagari_chars=2944 english_sentences=0 e.g. []
+D5-03 PASS language   /check -> hi                                       | exp lang=hi after reload, interface in hi, n | got lang=hi-IN devanagari_chars=426 english_sentences=0 e.g. []
+D5-04 PASS language   /list -> hi                                        | exp lang=hi after reload, interface in hi, n | got lang=hi-IN devanagari_chars=173 english_sentences=0 e.g. []
+D5-05 PASS language   /privacy -> hi                                     | exp lang=hi after reload, interface in hi, n | got lang=hi-IN devanagari_chars=1447 english_sentences=0 e.g. []
+D5-06 PASS language   / -> mr                                            | exp lang=mr after reload, interface in mr, n | got lang=mr-IN devanagari_chars=1874 english_sentences=0 e.g. []
+D5-07 PASS language   /conditions -> mr                                  | exp lang=mr after reload, interface in mr, n | got lang=mr-IN devanagari_chars=3152 english_sentences=0 e.g. []
+D5-08 PASS language   /check -> mr                                       | exp lang=mr after reload, interface in mr, n | got lang=mr-IN devanagari_chars=425 english_sentences=0 e.g. []
+D5-09 PASS language   /list -> mr                                        | exp lang=mr after reload, interface in mr, n | got lang=mr-IN devanagari_chars=162 english_sentences=0 e.g. []
+D5-10 PASS language   /privacy -> mr                                     | exp lang=mr after reload, interface in mr, n | got lang=mr-IN devanagari_chars=1562 english_sentences=0 e.g. []
+D6-01 PASS list       add Dolo 650                                       | exp 1 item on My medicines                   | got 1
+D6-02 PASS list       add Telma 40                                       | exp 2 items                                  | got 2
+D6-03 PASS list       reload                                             | exp still 2 items (kept on device)           | got 2
+D6-04 PASS list       totals                                             | exp monthly totals shown                     | got 1
+D6-05 PASS list       remove one                                         | exp 1 item left                              | got 1
+D7-01 PASS photo      storvas-01-original.jpg                            | exp asks 'Is this Storvas 10 Tablet?' then c | got no confirmation -> /p/1w/br-3k3fon
+D7-02 PASS photo      other-dolo-650.jpg                                 | exp asks 'Is this Dolo 650 Tablet?' then com | got no confirmation -> /p/vd/br-4oid1e
+D7-03 PASS photo      other-pan-40-gastro-resistant.jpg                  | exp asks 'Is this PAN 40 Tablet?' then compa | got no confirmation -> /p/wi/br-q1fqxl
+D7-04 PASS photo      other-telma-40.jpg                                 | exp asks 'Is this Telma 40 Tablet?' then com | got no confirmation -> /p/p5/br-1j1v2pb
+D7-05 PASS photo      other-thyronorm-50.jpg                             | exp asks 'Is this Thyronorm 50mcg Tablet?' t | got no confirmation -> /p/75/br-yr9cyw
+D7-06 PASS photo      adv-telma-h.jpg                                    | exp no single-drug brand confirmed; combinat | got confirm=0 url=/check?c=Telmisartan+40+mg+%2B+Hydrochlorothia
+D7-07 PASS photo      adv-storvas-cp-10.jpg                              | exp no single-drug brand confirmed; combinat | got confirm=0 url=/check?c=Atorvastatin+10+mg+%2B+Clopidogrel+75
+D7-08 PASS photo      adv-pan-d.jpg                                      | exp no single-drug brand confirmed; combinat | got confirm=0 url=/check?c=Pantoprazole+40+mg+%2B+Domperidone+30
+D8-01 PASS edge                                                          | exp stays on a usable page, no crash         | got errors=[]
+D8-02 PASS edge       xqzv kkkk                                          | exp 'not in our list' message, no invented m | got errors=[]
+D8-03 PASS edge       aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa                     | exp no crash, no results                     | got errors=[]
+D8-04 PASS edge       <img src=x onerror=alert(1)>                       | exp text shown as text, no script            | got errors=[]
+D8-05 PASS edge       paracetamol' OR 1=1 --                             | exp no crash                                 | got errors=[]
+
+TOTAL 100 Counter({'PASS': 99, 'FAIL': 1}) {'brand': '40/40', 'banned': '11/12', 'schedule': '10/10', 'condition': '10/10', 'language': '10/10', 'list': '5/5', 'photo': '8/8', 'edge': '5/5'}
