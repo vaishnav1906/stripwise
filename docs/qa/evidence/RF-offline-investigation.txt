@@ -1,0 +1,64 @@
+Offline scenario 4 investigation, 22 Dec 2026. Build: dist of 2993163 (bundle index-CJVVS2ZH.js), served by vite preview on :4173; production build 2e9399c on :4174.
+
+== Window 10:27-10:48 (the audit runs; files RF-offline*.txt, PROD-offline-rerun*.txt) ==
+RF-offline: 17/18 scenario runs passed | FAIL [mobile] 4 network back: STUCK ;FAIL [mobile] 4 network back: stuck ;
+RF-offline-rerun1: 17/18 scenario runs passed | FAIL [mobile] 8 repeated searches offline: 4/5 settled ;
+RF-offline-rerun2: 17/18 scenario runs passed | FAIL [desktop] 8 repeated searches offline: 4/5 settled ;
+RF-offline-rerun3: 18/18 scenario runs passed | 
+RF-offline-rerun4: 17/18 scenario runs passed | FAIL [mobile] 4 network back: message: We couldn't load the medicine list: you may be offline. Sear ;
+RF-offline-rerun5: 18/18 scenario runs passed | 
+RF-offline-rerun6: 16/18 scenario runs passed | FAIL [mobile] 4 network back: STUCK ;FAIL [mobile] 4 network back: stuck ;FAIL [mobile] 9 switching online/offline: one stuck ;
+PROD-offline-rerun1: 16/18 scenario runs passed | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+PROD-offline-rerun2: 15/18 scenario runs passed | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 8 repeated searches offline: 4/5 settled ;
+PROD-offline-rerun3: 16/18 scenario runs passed | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+
+== Isolated scenario 2-5-8-4 replay, mobile, Release A (diag_offline.py) ==
+8/8 PASS (metformin 500: 40 results, 0.1 s each)
+
+== Instrumented full suite, Release A (offline-diag.py; logs every request/console line on a failure) ==
+run 1: 18/18 scenario runs passed
+run 2: 18/18 scenario runs passed
+run 3: 18/18 scenario runs passed
+run 4: 18/18 scenario runs passed
+run 5: 18/18 scenario runs passed
+run 6: 18/18 scenario runs passed
+run 7: 18/18 scenario runs passed
+run 8: 18/18 scenario runs passed
+run 9: 18/18 scenario runs passed
+run 10: 18/18 scenario runs passed
+run 11: 18/18 scenario runs passed
+run 12: 18/18 scenario runs passed
+run 13: 18/18 scenario runs passed
+run 14: 18/18 scenario runs passed
+run 15: 18/18 scenario runs passed
+run 16: 18/18 scenario runs passed
+run 17: 18/18 scenario runs passed
+
+== Unmodified e2e/offline.py, Release A ==
+run 1: 18/18 scenario runs passed
+run 2: 18/18 scenario runs passed
+run 3: 18/18 scenario runs passed
+run 4: 18/18 scenario runs passed
+run 5: 18/18 scenario runs passed
+run 6: 18/18 scenario runs passed
+
+== Under CPU load (16 busy processes on 16 cores) ==
+RA load 1: 18/18 scenario runs passed | 
+PROD load 1: 16/18 scenario runs passed | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” (0.2s) no offline note;FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” (0.2s) no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+RA load 2: 18/18 scenario runs passed | 
+PROD load 2:  | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+RA load 3: 18/18 scenario runs passed | 
+PROD load 3:  | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;FAIL [mobile] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+RA load 4: 18/18 scenario runs passed | 
+PROD load 4:  | FAIL [desktop] 2 saved data offline: result: 41 results for “paracetamol” no offline note;
+PROD load 2-4 crashed in scenario 3: Playwright 'Route.abort: Route is already handled!' (harness race: the route handler calls ctx.set_offline itself)
+
+== With the local API server running (as during the window) ==
+run 1: 18/18 scenario runs passed
+run 2: 18/18 scenario runs passed
+run 3: 18/18 scenario runs passed
+run 4: 18/18 scenario runs passed
+run 5: 18/18 scenario runs passed
+
+== Reconnect probe: fetch an uncached data file the instant the network returns (reconnect-probe.py) ==
+Release A 60/60 ok; production 60/60 ok

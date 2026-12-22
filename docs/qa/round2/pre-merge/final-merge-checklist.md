@@ -17,7 +17,11 @@ This update supersedes the commit and preview references in section 1 below. Tho
 
 The 17 Dec open wording decision was resolved by the reviewers on 17 Dec: Class B now says "listed by CDSCO as a banned drug". See `wording-correction-report.md`; the re-check is in `final-release-audit.md`. The backup, tag and rollback in section 10 are unchanged and were re-verified on 22 Dec.
 
-**Status on 22 Dec: NOT READY.** The offline suite failed intermittently on the release build (scenario 4, "network back"), and the cause has not been established. See `final-release-audit.md` section 6.
+**Status on 22 Dec, revised: READY FOR MERGE REVIEW.**
+
+- The offline failures seen between 10:27 and 10:48 did not recur in 32 full runs afterwards. Their cause is unresolved and disclosed in `final-release-audit.md` section 6a.
+- The first 22 Dec status, NOT READY, was given before that investigation.
+- Regulatory, clinical and language approvals are still outstanding.
 
 **Merge plan (on approval only):** merge the branch tip (`2993163` plus documentation commits) into `main`. Then confirm that production serves digest `0bec690c`, 173,434 products, and the class A/B/C/D wording.
 

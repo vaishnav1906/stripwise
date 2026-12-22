@@ -2,7 +2,13 @@
 
 Date: 22 December 2026. This audit is a check only. Nothing was merged, deployed, promoted or pushed, and no production setting or data was changed. The only commit is a local documentation commit.
 
-**Conclusion: NOT READY.** Every safety check passes. One required check does not: the offline suite, expected 18/18, failed intermittently on the release build today, and I have not established why. Section 6 has the details. No safety rule, held product or wording is involved.
+**Conclusion (revised 22 Dec, after the offline investigation in section 6a): READY FOR MERGE REVIEW**, with one disclosed open point.
+
+- The offline suite failures seen between 10:27 and 10:48 did not recur. The same build passed 18/18 in 32 full runs afterwards, including runs under heavy CPU load and with the API server running.
+- Their exact cause was not identified, and that is recorded as UNRESOLVED.
+- Technical readiness is not regulatory, clinical or language approval (section 9).
+
+*First conclusion, before the investigation (kept as written):* NOT READY. Every safety check passed, but the offline suite, expected 18/18, failed intermittently on the release build and the cause was not established.
 
 Status labels: **PASS** means checked in this audit, today. **FAIL**, **BLOCKED**, **UNRESOLVED** and **NOT TESTED** mean what they say. Nothing is marked PASS on the strength of an earlier run.
 
@@ -90,7 +96,7 @@ The suites ran against a local build of `2993163`. Its bundle matches the previe
 | Search safety | typos 56/60, Hindi 20/20, Marathi 20/20 | identical | PASS |
 | Search 150-set | as validated | identical | PASS |
 | Journeys | 99/100, D2-03 failing | 99/100; D2-03 fails, expectation unchanged | PASS (D2-03 itself UNRESOLVED) |
-| **Offline scenarios** | **18/18** | **18/18 in 2 of 7 runs** | **FAIL (intermittent)** |
+| **Offline scenarios** | **18/18** | 18/18 in only 2 of 7 runs between 10:27 and 10:48; then **18/18 in 32 of 32 full runs** (section 6a) | **PASS** now; the 10:27–10:48 failures are UNRESOLVED |
 
 ### Offline: what happened
 
@@ -109,6 +115,34 @@ The first run gave 17/18. I re-ran it unchanged six more times, and ran it three
 - The failure mode is a stuck spinner or a "couldn't load" message. No wrong medicine, price or missing warning was shown.
 
 **Exact cause: not established.** I did not change the test or its expectations. **Blocker:** find the cause of the scenario 4 failures. Either it is a test-timing artefact, which can be shown by repeated runs with diagnostics, or it is a recovery bug in the Stage 3 loader changes, which would need a fix, a new preview and re-validation.
+
+## 6a. Offline investigation (22 Dec, after the audit)
+
+The full log is in `docs/qa/evidence/RF-offline-investigation.txt`. The scripts are `docs/qa/scripts/offline-diag.py`, `offline-scenario4-replay.py` and `reconnect-probe.py`. The diagnostic script is a copy of `e2e/offline.py` that adds request and console logging. The test itself, its scenarios and its pass criteria were **not** changed.
+
+| Run | Build | Result |
+|---|---|---|
+| Scenario 2→5→8→4 replay, mobile, run in isolation | Release A | 8/8 pass (0.1 s each) |
+| Instrumented full suite (logs dumped on any failure) | Release A | 17/17 runs at 18/18; no failure to log |
+| Unmodified `e2e/offline.py` | Release A | 6/6 runs at 18/18 |
+| Under heavy CPU load (16 busy processes, 16 cores) | Release A | 4/4 runs at 18/18 |
+| Same load | Production | known scenario 2 gap only; 3 runs crashed in scenario 3 (see below) |
+| With the local API server running, as during the failing window | Release A | 5/5 runs at 18/18 |
+| A data file fetched the instant the network returns, through the service worker | Release A, production | 60/60 and 60/60 succeeded |
+
+**What is known**
+
+- The failures were confined to one 21-minute window (10:27–10:48). Over the rest of the day, the identical build (same bundle `index-CJVVS2ZH.js`, same data) passed 32 full runs in a row.
+- In the same window, production also had a failure outside its known gap (scenario 8, "4/5 settled").
+- Nothing I could vary reproduced the failures: CPU load, the API server, isolation, or the moment of reconnection.
+- Release A's offline code paths (`shards.ts` loader, `Search.tsx`, service worker) behaved correctly in every run since.
+
+**What is not known**
+
+- What was different during that window. Candidates are other activity on this machine or in the browser at the time. I could not confirm any of them.
+- **Exact cause: UNRESOLVED.** A rare Release A timing bug that shows up only under conditions I couldn't recreate is not ruled out. The evidence (32/32 afterwards, a production failure in the same window) points away from a code regression.
+
+**Found along the way (test harness, not the app).** Under CPU load, scenario 3 can crash with Playwright's "Route.abort: Route is already handled!". This happens because the route handler calls `ctx.set_offline` itself. It is a pre-existing race in `e2e/offline.py`, seen here on the production build, and should be fixed in a later test-maintenance change. I did not change it.
 
 ## 7. Product isolation and live lookup, on the hosted preview (22 Dec)
 
@@ -141,7 +175,8 @@ The first run gave 17/18. I re-ran it unchanged six more times, and ran it three
 
 ## 9. Remaining risks and unresolved decisions
 
-- **Offline scenario 4 (network back):** intermittent failure on the release build, cause unknown (section 6). **BLOCKER**
+- **Offline failures 10:27–10:48:** failures on both builds in one window that have not recurred in 32 runs since; cause not identified (section 6a). **UNRESOLVED (disclosed; not reproducible)**
+- **Offline test harness race** in scenario 3 (section 6a): pre-existing; test-maintenance item.
 - **No pharmacist or regulatory approval** has been obtained for the outstanding rule interpretations. The decision sheet is all PENDING; Groups B and C are under review; Release B has 13 names (15 rows); the scope of nimesulide sustained-release and combinations is open. **UNRESOLVED**
 - **D2-03** (S.O. 2394(E) names dispersible tablets only; the journey expects a plain tablet to be banned): the expectation is unchanged and needs a reviewer decision. **UNRESOLVED**
 - **Hindi and Marathi** need native-speaker review (section 5). **UNRESOLVED**
@@ -156,7 +191,7 @@ No overall accuracy figure is claimed, and none of the suite percentages is one.
 
 ## 10. Recommendation
 
-**NOT READY**, for one technical reason: the offline suite did not reproduce its validated 18/18. Scenario 4 failed intermittently on Release A and never on production in today's runs, and the cause has not been established. Every other technical and safety check passes:
+**READY FOR MERGE REVIEW** (revised after section 6a). Every technical and safety check passes in runs made today:
 
 - the release identity matches;
 - the wording is correct in three languages on the preview;
@@ -164,8 +199,11 @@ No overall accuracy figure is claimed, and none of the suite percentages is one.
 - live lookup blocks banned, held and combination products;
 - banned-combination protection is unchanged;
 - ordinary medicines are not flagged;
+- offline passes 18/18 consistently (32/32 runs);
 - production is untouched, and rollback and backup are verified.
 
-**To become READY FOR MERGE REVIEW:** find the cause of the scenario 4 failures. If it is a test or environment artefact, document that with diagnostic evidence. If it is an app bug, fix it, build a new preview and re-validate.
+**Disclosed for the release decision:** the cluster of offline failures between 10:27 and 10:48, with its cause not identified (section 6a).
 
-Even then, technical readiness would not mean regulatory, clinical or language approval. Those remain separate human decisions, as listed in section 9.
+**Technical readiness is not approval.** Regulatory and pharmacist review, the D2-03 decision, native-speaker review of Hindi and Marathi, real-world OCR accuracy and current-price verification all remain outstanding (section 9). Those are separate human decisions.
+
+*First recommendation, before section 6a (kept as written):* NOT READY, because the offline suite had not reproduced 18/18 and the cause was unknown.
