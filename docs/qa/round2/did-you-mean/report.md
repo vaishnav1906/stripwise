@@ -82,3 +82,24 @@ The development set, below, showed where the old version failed:
 - Typos inside generic (ingredient) names are handled by the existing generic search and are unchanged.
 - Hindi and Marathi spellings of brand names are not covered.
 - The suggestions were not tested with real users.
+
+## Released (22 December 2026)
+
+Merged and deployed on the user's approval ("Merge and deploy").
+
+| Item | Value |
+|---|---|
+| Merge | `did-you-mean-improvements` fast-forwarded into `main`, `7bbb130` → **`a485de2`** |
+| Before pushing | unit tests 405/405; data guard passed, digest `0bec690c` |
+| Production deployment | **`dpl_5y5nS7k5QJJ9mmVZS7kTexHXYm11`**, READY, alias `stripwise-info.vercel.app` |
+| Bundle | `index-CmULva_l.js`, the same as the preview `dpl_7pM4dxqNWjPa83AofEkRvorf9sHd` and the local build that was tested |
+| Data | manifest `0bec690c`, 173,434 products, 2,787 name files; `banned.json` and sampled index files byte-identical to the build |
+
+**On the live site:**
+- frozen search safety: typos 59/60, Hindi 20/20, Marathi 20/20;
+- browser suite 488/488; live-lookup safety 4/4; offline 18/18;
+- search page: "alpol 650" and "kcalpol 650" put Calpol 650mg first, "ontair lc" puts Montair-LC first, "azythrol 500" offers Azithral, and "paracetamol" answers directly with no suggestions.
+
+Evidence: `docs/qa/evidence/LIVE-DYM-*.txt`.
+
+**Rollback:** promote the previous production deployment `dpl_4mfotDQpQUHYCzUZKMjdBsyzWPr2` (`7bbb130`, Release A). It has the same product data and no tail index.
