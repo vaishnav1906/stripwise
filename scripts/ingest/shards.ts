@@ -5,7 +5,8 @@
 // Pure (no file access), so the tests can run it on fixtures.
 import { canonicalDescriptor, shardOf } from "../../src/lib/canonical";
 import { isNarrowTherapeuticIndex } from "../../src/lib/flags";
-import { namePrefix, SHARD_VERSION, Src, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type ShardFile, type ShardItem, type SourceCredit } from "../../src/lib/shardTypes";
+import { FIRST_LETTER_MIN } from "../../src/lib/searchIntent";
+import { namePrefix, SHARD_VERSION, Src, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type TailIndexFile, tailIndexKey, type ShardFile, type ShardItem, type SourceCredit } from "../../src/lib/shardTypes";
 import type { Quarantined, Sku } from "./types";
 
 const MAX_NAME_FILE = 80 * 1024;
@@ -125,6 +126,30 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
       w[word] = files.length === 1 ? files[0] : files;
     }
     nameFiles.set(typoIndexKey(letter), JSON.stringify({ v: SHARD_VERSION, w } satisfies TypoIndexFile));
+  }
+
+  // The tail index: the same words without their first letter, filed by the tail's first two letters. A slip in the
+  // first letter ("Kolmark", "olmark", "xOlmark", "lOmark") looks up a tail or two here instead of reading every
+  // letter's typo index. Words of 4+ letters (a 5-letter typed word may be missing its first letter).
+  const tails = new Map<string, Map<string, Record<string, string | string[]>>>();
+  for (const [letter, byWord] of typo) {
+    for (const [word, set] of byWord) {
+      if (word.length < FIRST_LETTER_MIN - 1) continue;
+      const tail = word.slice(1);
+      const key = tailIndexKey(tail);
+      const byTail = tails.get(key) ?? new Map<string, Record<string, string | string[]>>();
+      const files = [...set].sort();
+      byTail.set(tail, { ...(byTail.get(tail) ?? {}), [letter]: files.length === 1 ? files[0] : files });
+      tails.set(key, byTail);
+    }
+  }
+  for (const [key, byTail] of tails) {
+    const w: Record<string, Record<string, string | string[]>> = {};
+    for (const tail of [...byTail.keys()].sort()) {
+      const entry = byTail.get(tail)!;
+      w[tail] = Object.fromEntries(Object.keys(entry).sort().map((k) => [k, entry[k]]));
+    }
+    nameFiles.set(key, JSON.stringify({ v: SHARD_VERSION, w } satisfies TailIndexFile));
   }
 
   const count = (src: Sku["source"]) => skus.filter((s) => s.source === src).length;

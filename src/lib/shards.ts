@@ -1,10 +1,9 @@
 // Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
 // keeps them for offline use. Nothing here is personal: the files are the same for everyone.
-import { isNearMiss, isSwap } from "./searchIntent";
-import { editDistance } from "./stripText";
+import { FIRST_LETTER_MIN, LONG_WORD, nearDistance, slipDistance } from "./searchIntent";
 import { shardOf } from "./canonical";
 import type { Form, Release } from "./types";
-import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
+import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type TailIndexFile, tailIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -81,22 +80,60 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   }
 
   /**
-   * Every name a one-letter slip in the first word could have come from. The letter's typo index lists each brand's
-   * first word and the name file it is in: words one letter away from the typed one (a letter missing, added,
-   * changed or two swapped, anywhere, including the second letter) give the few files to fetch, all at once.
-   * A slip in the FIRST letter is not searched (a known limit).
+   * Every name a slip in the first word could have come from, read from a few small index files and then only the
+   * name files those words are in:
+   *  - one letter missing, added, changed or two swapped after the first letter: the typed letter's typo index;
+   *  - in words of 8+ letters, two such slips (used only when one-slip words are few);
+   *  - in words of 5+ letters, a slip in the FIRST letter (wrong, missing, extra, or the first two swapped), from the
+   *    tail index (the word without its first letter), a few small files.
    */
   async function nearCandidates(query: string): Promise<NameEntry[]> {
     const word = query.toLowerCase().split(/[^a-z0-9]+/).find(Boolean) ?? "";
     if (word.length < 4) return [];
-    const index = await load<TypoIndexFile>(`names/${nameFile(typoIndexKey(word[0]))}`).catch(() => null);
-    if (!index) return [];
+    const own = <T,>(o: Record<string, T> | undefined, k: string): T | undefined => (o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+    // each kind of slip gets its own budget of name files, so one cannot crowd out another
     const files = new Set<string>();
-    for (const [w, f] of Object.entries(index.w)) {
-      if (w === word || Math.abs(w.length - word.length) > 1) continue;
-      if (editDistance(w, word, 1) > 1 && !isSwap(w, word)) continue;
-      for (const k of Array.isArray(f) ? f : [f]) files.add(k);
-      if (files.size >= 8) break;
+    let budget = 0;
+    const add = (f: string | string[] | undefined) => {
+      for (const k of f === undefined ? [] : Array.isArray(f) ? f : [f]) if (!files.has(k) && budget > 0) { files.add(k); budget--; }
+    };
+    const firstLetter = word.length >= FIRST_LETTER_MIN;
+    // the tails a slip in the first letter leaves: the word as typed if its first letter is missing ("olmark"), the
+    // rest after a wrong first letter ("Kolmark" -> "olmark"), after an extra one ("xOlmark" -> "lmark", first "o"),
+    // and with the first two swapped ("lOmark" -> "lmark", first "o")
+    const tailLookups: [string, string | null, string | null][] = firstLetter
+      ? [
+          [word, null, null], // any first letter
+          [word.slice(1), null, word[0]], // any first letter but the one typed
+          [word.slice(2), word[1], null],
+          [word[0] + word.slice(2), word[1], null],
+        ]
+      : [];
+    const tailFiles = [...new Set(tailLookups.map(([t]) => tailIndexKey(t)))];
+    const [index, ...tailIndexes] = await Promise.all([
+      load<TypoIndexFile>(`names/${nameFile(typoIndexKey(word[0]))}`).catch(() => null),
+      ...tailFiles.map((k) => load<TailIndexFile>(`names/${nameFile(k)}`).catch(() => null)),
+    ]);
+    const tailIndex = new Map(tailFiles.map((k, i) => [k, tailIndexes[i]]));
+    if (index) {
+      budget = 14;
+      const long = word.length >= LONG_WORD;
+      let one = 0;
+      const two: (string | string[])[] = [];
+      for (const [w, f] of Object.entries(index.w)) {
+        if (w === word || Math.abs(w.length - word.length) > (long ? 2 : 1)) continue;
+        const d = slipDistance(w, word);
+        if (d === 1) {
+          if (one++ < 12) add(f);
+        } else if (d === 2 && long) two.push(f);
+      }
+      budget = 4;
+      if (one < 3) for (const f of two.slice(0, 6)) add(f);
+    }
+    budget = 6;
+    for (const [tail, only, not] of tailLookups) {
+      const byLetter = own(tailIndex.get(tailIndexKey(tail))?.w, tail) ?? {};
+      for (const [letter, f] of Object.entries(byLetter)) if ((only === null || letter === only) && letter !== not) add(f);
     }
     const parts = await Promise.all([...files].map((f) => load<NamesFile>(`names/${nameFile(f)}`).catch(() => null)));
     return parts.flatMap((f) => (f && "n" in f ? f.n : []));
@@ -125,8 +162,18 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   async function nearNames(query: string, limit = 10): Promise<NameHit[]> {
     const entries = await nearCandidates(query);
     const hits: NameHit[] = [];
+    const dist = new Map<NameHit, number>();
+    const seen = new Set<string>();
     for (const [name, id, shardName, pack, form, release, maker] of entries) {
-      if (isNearMiss(name, query)) hits.push({ name, id, shard: shardName, pack, form, release, ...(maker !== undefined ? { sharedBy: maker } : {}) });
+      const d = nearDistance(name, query);
+      if (d === null || seen.has(id)) continue;
+      seen.add(id);
+      const hit: NameHit = { name, id, shard: shardName, pack, form, release, ...(maker !== undefined ? { sharedBy: maker } : {}) };
+      hits.push(hit);
+      // one slip before two; among equals, a slip in the first letter after one later in the word (people rarely
+      // miss the first letter), unless the name also has the other words typed (see the ranking below)
+      const typed = query.toLowerCase().split(/[^a-z0-9]+/).find(Boolean) ?? "";
+      dist.set(hit, d * 2 + (name.toLowerCase()[0] === typed[0] ? 0 : 1));
     }
     // the closest first: names that also contain the other words typed ("Cpon Syrup" -> "Cypon Syrup")
     const rest = query.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean).slice(1);
@@ -134,7 +181,18 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
       const words = h.name.toLowerCase().split(/[^a-z0-9.]+/);
       return rest.filter((w) => words.some((x) => x === w || (w.length >= 3 && x.startsWith(w)))).length;
     };
-    return hits.map((h, i) => ({ h, s: score(h), i })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.h);
+    // number of slips first, then how many of the other words typed the name has ("alpol 650": "Calpol 650mg" before
+    // "Albol 400mg"), then a first-letter slip after the others
+    const ranked = hits
+      .map((h, i) => ({ h, d: dist.get(h)!, s: score(h), i }))
+      .sort((a, b) => (a.d >> 1) - (b.d >> 1) || b.s - a.s || (a.d & 1) - (b.d & 1) || a.i - b.i);
+    // one product per name first, then the rest: ten products of one lookalike must not hide the name that was meant
+    const word = (h: NameHit) => h.name.toLowerCase().split(/[^a-z0-9]+/).find(Boolean) ?? "";
+    const firstOfWord = new Set<string>();
+    const lead: NameHit[] = [];
+    const tail: NameHit[] = [];
+    for (const { h } of ranked) (firstOfWord.has(word(h)) ? tail : (firstOfWord.add(word(h)), lead)).push(h);
+    return [...lead, ...tail].slice(0, limit);
   }
 
 

@@ -56,7 +56,10 @@ describe("S3-2: typo search reads one small index and only the files it needs", 
   it("finds one-letter slips, including in the second letter and swapped letters", async () => {
     const { r, fetched } = make();
     expect((await r.nearNames("relide")).map((h) => h.name)).toEqual(["Relidep 10mg Tablet"]);
-    expect(fetched.length).toBeLessThanOrEqual(3); // the 'r' index + the file holding "relidep"
+    // the 'r' index + the file holding "relidep"; since the first-letter slips (22 Dec 2026), also up to four small
+    // tail-index files for a word of 5+ letters
+    expect(fetched.filter((p) => !p.includes("/tail-")).length).toBeLessThanOrEqual(3);
+    expect(fetched.filter((p) => p.includes("/tail-")).length).toBeLessThanOrEqual(4);
     expect((await make().r.nearNames("mnoz 50")).map((h) => h.name)).toEqual(["Minoz 50 Tablet"]);
     expect((await make().r.nearNames("dzoep")).map((h) => h.name)).toEqual(["Dozep 75mg Tablet"]);
   });

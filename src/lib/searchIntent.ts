@@ -69,6 +69,33 @@ export function isNearMiss(name: string, query: string): boolean {
   return Math.abs(first.length - q.length) <= 1 && (editDistance(first, q, 1) <= 1 || isSwap(first, q));
 }
 
+/** A first word of at least this many letters may have two slips in it ("Azithrol" typed "Azitrhal") */
+export const LONG_WORD = 8;
+/** A slip in the FIRST letter ("Kolo" for "Dolo") is looked for only in words this long: shorter ones have too many lookalikes */
+export const FIRST_LETTER_MIN = 5;
+
+/** How many slips apart two words are: 1 for one letter missing, added, changed or two neighbours swapped; 2 for two
+ *  such slips; 3 for more. */
+export function slipDistance(a: string, b: string): number {
+  if (a === b) return 0;
+  if (editDistance(a, b, 1) <= 1 || isSwap(a, b)) return 1;
+  return editDistance(a, b, 2) <= 2 ? 2 : 3;
+}
+
+/**
+ * For "Did you mean…?" only: how near a brand name is to what was typed, by their first words. 1 = one slip (anywhere,
+ * the first letter included); 2 = two slips, allowed only when both words are long; null = not near (or the same word).
+ */
+export function nearDistance(name: string, query: string): 1 | 2 | null {
+  const first = tokens(name)[0] ?? "";
+  const q = tokens(query)[0] ?? "";
+  if (q.length < 4 || first === q) return null;
+  const d = slipDistance(first, q);
+  if (d === 1) return 1;
+  if (d === 2 && q.length >= LONG_WORD && first.length >= LONG_WORD - 1) return 2;
+  return null;
+}
+
 /** Two neighbouring letters swapped ("Dlo" for "Dol"): one slip, though plain edit distance counts it as two. */
 export function isSwap(a: string, b: string): boolean {
   if (a.length !== b.length || a === b) return false;

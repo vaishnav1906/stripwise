@@ -55,6 +55,12 @@ export default function Search() {
   // ingredient, or a name. A query never matches medicines by strength alone.
   const pq = useMemo(() => productQuery(q), [q]);
   const generics = useMemo(() => (q.length >= 2 && pq.kind !== "none" ? data.search.search(pq.text) : []), [q, pq]);
+  // a generic named by the very word typed ("paracetamol") answers the search; one found only by a loose match
+  // ("supimocin" -> mupirocin) does not, so brand names one slip away are still offered
+  const genericNamed = useMemo(() => {
+    const typed = pq.kind === "name" ? (pq.text.split(/\s+/)[0] ?? "").toLowerCase() : "";
+    return typed !== "" && generics.some((g) => g.name.toLowerCase().split(/[^a-z0-9]+/).includes(typed));
+  }, [pq, generics]);
   // "kabz", "acidity", "bp": a condition, not a medicine name
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
@@ -68,13 +74,13 @@ export default function Search() {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
       if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
-      // a one-letter slip ("Relide", "Mnoz"): names one letter away come first. Not needed when a generic already
-      // answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
-      const near = generics.length > 0 ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
+      // a slip ("Relide", "Mnoz", "lOmark"): names a slip away come first. Not needed when a generic named by the word
+      // typed already answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
+      const near = genericNamed ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
       similar = [...near, ...similar.filter((h) => !near.some((n) => n.id === h.id))];
     }
     return { q, exact, similar };
-  }, [q, pq, attempt, generics.length]);
+  }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
   const similar = brands.data?.q === q ? brands.data.similar : [];

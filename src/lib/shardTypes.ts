@@ -27,6 +27,12 @@ export type NamesFile = { v: number; n: NameEntry[] } | { v: number; split: stri
 export type TypoIndexFile = { v: number; w: Record<string, string | string[]> };
 /** The key of a letter's typo index among the name files: written as names/typo-<letter>.json */
 export const typoIndexKey = (letter: string) => `typo-${letter}`;
+/** Each brand name's first word WITHOUT its first letter (its "tail") -> { first letter -> name file(s) }. It finds a
+ *  slip in the FIRST letter ("Kolmark", "olmark", "xOlmark", "lOmark" for "Olmark"), which the typo index, filed by
+ *  first letter, cannot. */
+export type TailIndexFile = { v: number; w: Record<string, Record<string, string | string[]>> };
+/** The tail index is split by the tail's first two letters: names/tail-<two letters>.json */
+export const tailIndexKey = (tail: string) => `tail-${tail.slice(0, 2)}`;
 
 export type SourceCredit = { name: string; asOf: string; author?: string; licence?: string; url?: string };
 
