@@ -1,8 +1,31 @@
 # Release A: final merge checklist
 
-Date: 17 December 2026. Prepared after the reviewers' decisions on the pre-merge validation report. Nothing was merged, deployed, promoted, rolled back or pushed while preparing it.
+Date: 17 December 2026, updated 22 December 2026. Prepared after the reviewers' decisions on the pre-merge validation report. Nothing was merged, deployed, promoted, rolled back or pushed to `main` while preparing it.
 
-**Conclusion: READY FOR EXPLICIT MERGE APPROVAL**, subject to the one open wording decision in section 5 (the app's ban text does not separate gazette-read rules from CDSCO-list-only rules). That item does not weaken or remove any hold. If the reviewers want the app wording changed before release, the conclusion becomes NOT READY until the change is rebuilt and validated on a new preview.
+## Current release candidate (updated 22 Dec 2026)
+
+This update supersedes the commit and preview references in section 1 below. Those references are kept as the 17 Dec record.
+
+| Item | Value |
+|---|---|
+| Branch | `round2-stage3-release-a` |
+| Application commit | **`2993163`**: the class A/B wording correction, on top of `1fbe39a` |
+| Protected preview | **`dpl_6mBGUDfVwCizWqUZagN3bDANGveL`** (`stripwise-i1eh6bzn7-vaishnav19naik-9484s-projects.vercel.app`), built from `2993163`, bundle `index-CJVVS2ZH.js` |
+| Data digest | `0bec690c` (unchanged) |
+| Products | 173,434 (unchanged) |
+| Remote branch tip | `2993163`. Later local commits are documentation only and not pushed. |
+
+The 17 Dec open wording decision was resolved by the reviewers on 17 Dec: Class B now says "listed by CDSCO as a banned drug". See `wording-correction-report.md`; the re-check is in `final-release-audit.md`. The backup, tag and rollback in section 10 are unchanged and were re-verified on 22 Dec.
+
+**Status on 22 Dec: NOT READY.** The offline suite failed intermittently on the release build (scenario 4, "network back"), and the cause has not been established. See `final-release-audit.md` section 6.
+
+**Merge plan (on approval only):** merge the branch tip (`2993163` plus documentation commits) into `main`. Then confirm that production serves digest `0bec690c`, 173,434 products, and the class A/B/C/D wording.
+
+---
+
+*Record of 17 Dec 2026 (kept as written):*
+
+**Conclusion (17 Dec): READY FOR EXPLICIT MERGE APPROVAL**, subject to the one open wording decision in section 5 (the app's ban text does not separate gazette-read rules from CDSCO-list-only rules). That item does not weaken or remove any hold. If the reviewers want the app wording changed before release, the conclusion becomes NOT READY until the change is rebuilt and validated on a new preview.
 
 ## Reviewer decisions recorded (17 Dec 2026)
 
@@ -15,7 +38,7 @@ Date: 17 December 2026. Prepared after the reviewers' decisions on the pre-merge
 7. The preview built from `ed76586` is accepted because its application code and data are identical to `1fbe39a`.
 8. No production merge or deployment is authorised yet.
 
-## 1. Branch and commit to merge
+## 1. Branch and commit to merge (as of 17 Dec; superseded by the table at the top)
 
 | Item | Value |
 |---|---|
