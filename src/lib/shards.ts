@@ -204,7 +204,10 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
     return !!index && Object.prototype.hasOwnProperty.call(index.w, w);
   }
 
-  return { shard, group, product, searchNames, nearNames, manifest, isBrandWord };
+  /** Official generic id -> how many brands have exactly its composition (absent: none, or not compared) */
+  const genericBrands = () => load<{ v: number; c: Record<string, number> }>("generic-brands.json").then((f) => f?.c ?? {});
+
+  return { shard, group, product, searchNames, nearNames, manifest, isBrandWord, genericBrands };
 }
 
 export type ShardReader = ReturnType<typeof createShardReader>;

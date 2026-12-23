@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { data } from "../lib/data";
+import { isWholeWordMatch, sortBrands } from "../lib/searchIntent";
 import { shards, type NameHit } from "../lib/shards";
 import type { Form, Release } from "../lib/types";
 import { FormBadge } from "./FormBadge";
@@ -18,7 +19,11 @@ async function suggest(q: string): Promise<Suggestion[]> {
   }));
   let brands: NameHit[] = [];
   try {
-    brands = await shards.searchNames(text, 8);
+    // names whose words are what was typed ("Dolo 650" for "dolo") before names that only start the same way
+    // ("Dolocam"), each in brand order
+    const all = await shards.searchNames(text, 40);
+    const whole = all.filter((h) => isWholeWordMatch(h.name, text));
+    brands = [...sortBrands(whole), ...sortBrands(all.filter((h) => !whole.includes(h)))].slice(0, 8);
   } catch {
     brands = []; // offline and not saved yet: generics still work
   }

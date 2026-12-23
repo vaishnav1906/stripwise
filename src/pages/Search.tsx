@@ -7,7 +7,7 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { isWholeWordMatch, productQuery } from "../lib/searchIntent";
+import { isWholeWordMatch, productQuery, sortBrands } from "../lib/searchIntent";
 import { shards, type NameHit } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useTitle } from "../lib/useTitle";
@@ -19,7 +19,11 @@ const NEAR_BUDGET_MS = 4_000;
 const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
   Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("timeout")), LOOKUP_TIMEOUT_MS))]);
 
-type BrandAnswer = { q: string; exact: NameHit[]; similar: NameHit[] };
+/** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
+ *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
+type BrandAnswer = { q: string; exact: NameHit[]; near: NameHit[]; starts: NameHit[] };
+/** Names that only start with the word typed: the first ten, then "Show all" */
+const STARTS_SHOWN = 10;
 
 function BrandList({ hits, testid }: { hits: NameHit[]; testid: string }) {
   const t = useT();
@@ -65,25 +69,35 @@ export default function Search() {
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
-    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], similar: [] };
+    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [] };
     const hits = await withTimeout(shards.searchNames(pq.text, 40));
     // only names where every word typed is a whole word of the name are answers; the rest start the same way
-    const exact = hits.filter((h) => isWholeWordMatch(h.name, pq.text));
+    const exact = sortBrands(hits.filter((h) => isWholeWordMatch(h.name, pq.text)));
     let similar = hits.filter((h) => !isWholeWordMatch(h.name, pq.text));
+    let near: NameHit[] = [];
     if (exact.length === 0) {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
       if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
       // a slip ("Relide", "Mnoz", "lOmark"): names a slip away come first. Not needed when a generic named by the word
       // typed already answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
-      const near = genericNamed ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
-      similar = [...near, ...similar.filter((h) => !near.some((n) => n.id === h.id))];
+      near = genericNamed ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
+      similar = similar.filter((h) => !near.some((n) => n.id === h.id));
     }
-    return { q, exact, similar };
+    return { q, exact, near, starts: sortBrands(similar) };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
-  const similar = brands.data?.q === q ? brands.data.similar : [];
+  const near = brands.data?.q === q ? brands.data.near : [];
+  const starts = brands.data?.q === q ? brands.data.starts : [];
+  const similar = [...near, ...starts];
+  const [startsAllFor, setStartsAllFor] = useState<string | null>(null);
+  const startsShown = startsAllFor === q ? starts : starts.slice(0, STARTS_SHOWN);
+  const startWord = (pq.kind === "name" ? pq.text : q).split(/\s+/)[0] ?? "";
+  // a generic found only through a small typo says what it was taken to mean ("paracetmol" -> "paracetamol")
+  const corrected = useMemo(() => (generics.length > 0 && pq.kind !== "none" ? data.search.correction(pq.text) : null), [generics, pq]);
+  // how many brands share each generic's composition, shown on its card
+  const brandCounts = useAsync(() => shards.genericBrands().catch(() => ({}) as Record<string, number>), []);
 
   // nothing at all for THIS query, and the brand search didn't fail: that is when the "not in our list yet" help is needed
   const nothing = q.length >= 2 && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
@@ -149,20 +163,34 @@ export default function Search() {
           {generics.length > 0 && (
             <section data-testid="generic-results">
               <h2>{t("search.generics")}</h2>
+              {corrected && <p className="small" data-testid="search-corrected">{t("search.showingFor", { q: corrected })}</p>}
               <ul className="result-list stagger">
-                {generics.map((m, i) => (
-                  <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
-                    <MedicineCard m={m} />
-                  </li>
-                ))}
+                {generics.map((m, i) => {
+                  const n = brandCounts.data?.[m.id];
+                  return (
+                    <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
+                      <MedicineCard m={m} note={n ? t("search.brandCount", { n }) : undefined} />
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}
-          {similar.length > 0 && (
+          {near.length > 0 && (
             <section data-testid="close-results">
               <h2>{t("search.didYouMean")}</h2>
               <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
-              <BrandList hits={similar} testid="similar-list" />
+              <BrandList hits={near} testid="similar-list" />
+            </section>
+          )}
+          {starts.length > 0 && (
+            <section data-testid="starts-results">
+              <h2>{t("search.startsWith", { q: startWord, n: starts.length })}</h2>
+              <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
+              <BrandList hits={startsShown} testid="starts-list" />
+              {startsShown.length < starts.length && (
+                <button className="linklike small" type="button" onClick={() => setStartsAllFor(q)} data-testid="starts-show-all">{t("tiers.showAll", { count: starts.length })}</button>
+              )}
             </section>
           )}
         </>

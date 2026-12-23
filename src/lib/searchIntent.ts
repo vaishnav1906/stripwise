@@ -102,3 +102,24 @@ export function isSwap(a: string, b: string): boolean {
   const diff = [...a].map((c, i) => (c !== b[i] ? i : -1)).filter((i) => i >= 0);
   return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
 }
+
+/** Tablets and capsules first, then other medicines by mouth, then the rest, injections last */
+const BRAND_FORM_ORDER: Record<string, number> = {
+  tablet: 0, capsule: 0,
+  syrup: 1, suspension: 1, solution: 1, granules: 1, sachet: 1, powder: 1, liquid: 1, emulsion: 1, lozenge: 1,
+  injection: 3, infusion: 3,
+};
+/**
+ * The order brand names are listed in: by form (as above), then by the first number in the name ("Dolo 500", "Dolo
+ * 650", "Dolo 1000mg"), then as found. Alphabetical order put "Dolo 1000mg Infusion" first and Dolo 650 last.
+ */
+export function sortBrands<T extends { name: string; form: string }>(hits: T[]): T[] {
+  const num = (n: string) => {
+    const m = n.match(/\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : Infinity;
+  };
+  return hits
+    .map((h, i) => ({ h, i }))
+    .sort((a, b) => (BRAND_FORM_ORDER[a.h.form] ?? 2) - (BRAND_FORM_ORDER[b.h.form] ?? 2) || num(a.h.name) - num(b.h.name) || a.i - b.i)
+    .map((x) => x.h);
+}

@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import path from "node:path";
 import { parseCsv } from "./csv";
 import { runPipeline, type PipelineInput } from "./ingest/pipeline";
-import { buildShards, CURATED_SOURCE } from "./ingest/shards";
+import { buildShards, CURATED_SOURCE, genericBrandCounts } from "./ingest/shards";
 import { loadBanned } from "./ingest/banned";
 import { buildKendraShards } from "./ingest/kendraShards";
 import { nameFile } from "../src/lib/shardTypes";
@@ -158,6 +158,8 @@ function main() {
   }
   for (const [name, text] of shardBuild.shards) writeFileSync(`public/data/shards/${name}.json`, text);
   for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${nameFile(name)}`, text);
+  // how many brands share each official generic's composition (search shows it on the generic's card)
+  writeFileSync("public/data/generic-brands.json", JSON.stringify({ v: 1, c: genericBrandCounts(shardBuild.shards) }));
   // the Kendra directory (only when the official list was supplied: no store is ever made up)
   rmSync("public/data/kendras", { recursive: true, force: true });
   const kendraFiles = buildKendraShards(out.kendras);

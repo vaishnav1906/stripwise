@@ -172,3 +172,22 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
   };
   return { shards, names: nameFiles, manifest };
 }
+
+/**
+ * For each official Jan Aushadhi generic, how many brands have exactly its composition (same group), so a search for
+ * an ingredient can say "511 brands with exactly this composition" without loading every group. Groups under review
+ * are not compared, so they count nothing.
+ */
+export function genericBrandCounts(shards: Map<string, string>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const text of shards.values()) {
+    const file = JSON.parse(text) as ShardFile;
+    for (const group of Object.values(file.g)) {
+      if (group[5]) continue;
+      const items = group[4];
+      const brands = items.filter((it) => it[0].startsWith("br-")).length;
+      for (const it of items) if (it[0].startsWith("ja-") && brands > 0) out[it[0]] = brands;
+    }
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
