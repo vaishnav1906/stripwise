@@ -96,3 +96,18 @@ All local runs used the final build (`index-em1PQRtR.js`) served under the new s
 One existing unit test was changed on purpose: `tests/money.test.ts` expected "₹0.6 per tablet", the inconsistent format M6 asks to fix. It now expects "₹0.60 per tablet", with four more cases. No frozen suite definition or expected result was changed.
 
 Evidence: `docs/qa/evidence/R3B3-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_63LRq7wbSzLDHRn9QGk1mokHU8Jv` (commit `4084260`), checked with `vercel curl`:
+
+| Address | Status |
+|---|---|
+| `/`, `/search`, `/about`, `/m/ja-1`, `/list/print`, `/conditions/acidity`, `/p/ab/cd` | 200 |
+| `/bogus`, `/wp-admin`, `/search/extra` | **404**, the app's not-found page, marked `noindex` |
+| `/about/` | 308 to `/about` |
+| `/how-it-works` | 308 (old address, unchanged) |
+| `/robots.txt`, `/sitemap.xml` (2,495 pages), `/sw.js`, `/data/manifest.json` | 200 |
+
+- The Content-Security-Policy header is sent, and so are HSTS and the other security headers.
+- The preview serves the bundle tested locally (`index-em1PQRtR.js`), and its service worker carries the same build hash (`3ddb54c85dbb`).
