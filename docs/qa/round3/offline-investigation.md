@@ -55,6 +55,39 @@ After the fix, scenario 4 did not fail in **31 full offline runs**: 9 plain runs
 - **One full run crashed after 30 s:** the search box couldn't be filled during scenario 4 on mobile. It did not happen again in 32 later runs, so the page state at that moment is unknown.
 - Both need a test-maintenance fix, separately.
 
-## Regression
+## Regression (local build of `172a6b5`)
 
-See the evidence files `docs/qa/evidence/FR-*.txt`. Results are summarised in the release step.
+All results are identical to production `ca26587`:
+- P0 banned variations; Stage 2 (prescription status, release type, eye/ear/nose rule);
+- search safety (typos 59/60, Hindi 20/20, Marathi 20/20);
+- the search 150-set;
+- browser suite 488/488;
+- live-lookup safety 4/4;
+- journeys 99/100 (D2-03, unchanged).
+
+Evidence: `docs/qa/evidence/FR-*.txt`.
+
+## Released (23 December 2026)
+
+Merged and deployed on the user's approval ("Merge and deploy").
+
+| Item | Value |
+|---|---|
+| Merge | `fix-search-race` fast-forwarded into `main`, `ca26587` → **`172a6b5`** (this also brings the batch 1 release record that was waiting locally) |
+| Before pushing | unit tests 416/416; data guard passed, digest `0bec690c` |
+| Production deployment | **`dpl_BZBdzvrFhEf2eDJARysNWxNMVjkD`**, READY, alias `stripwise-info.vercel.app` |
+| Bundle | `index-CaA1h_61.js`, the same as the preview `dpl_5grwWuDQ5M9hgwDuutkQEjeSGFuv` and the local build that was tested |
+
+**On the live site:**
+
+| Check | Before the fix (`ca26587`) | After |
+|---|---|---|
+| Search race test (`e2e/search-race.py`) | not yet written (the previous build fails 0/16 locally) | **16/16** |
+| Offline suite | 18/18 in **1 of 5** runs | 18/18 in **5 of 5** runs |
+| Browser suite | 488/488 | 488/488 |
+| Live-lookup safety | 4/4 | 4/4 |
+| Search safety | 59/60, 20/20, 20/20 | 59/60, 20/20, 20/20 |
+
+Evidence: `docs/qa/evidence/LIVE-FR-*.txt`.
+
+**Rollback:** promote `dpl_knVWmzLehGcSBCAppU9WDp1rpe3F` (`ca26587`).
