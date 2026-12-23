@@ -63,3 +63,25 @@ They were written by the developer and added to `review-package/language-review-
 The browser suite first caught a regression in my strength matching ("pantoprazole gastro resistant 40" found nothing). I fixed it before the final run above.
 
 Evidence: `docs/qa/evidence/R3B1-*.txt`.
+
+## Released (23 December 2026)
+
+Merged and deployed on the user's approval ("Merge and deploy").
+
+| Item | Value |
+|---|---|
+| Merge | `batch1-trust-privacy` fast-forwarded into `main`, `a485de2` → **`ca26587`** (this also brings the two documentation commits that were waiting locally) |
+| Before pushing | unit tests 416/416; data guard passed, digest `0bec690c` |
+| Production deployment | **`dpl_knVWmzLehGcSBCAppU9WDp1rpe3F`**, READY, alias `stripwise-info.vercel.app` |
+| Bundle | `index-DzrHxBnP.js`, the same as the preview `dpl_GWvEcvcrycDb5oSdj72kJrRUwgW8` and the local build that was tested |
+| Data | manifest `0bec690c`, 173,434 products; Kendra files byte-identical to the build, 7 fields per row (no operator names) |
+
+**On the live site:**
+- browser suite 488/488;
+- live-lookup safety 4/4;
+- search safety: typos 59/60, Hindi 20/20, Marathi 20/20;
+- **offline: 18/18 in 1 of 5 runs.** Failures moved between scenarios 3, 4, 8 and 9.
+
+**Offline is not a batch 1 regression.** In local runs side by side, the previous production build (`a485de2`) passed 18/18 in 1 of 5 runs, and batch 1 in 2 of 5. Scenario 4 ("network back") failed 4 times on the previous build and once on batch 1. This is the intermittent offline problem first seen on 22 Dec (`final-release-audit.md`, section 6a), present in production before this release. Its cause is still not found, and it reproduces often today. Evidence: `docs/qa/evidence/R3B1-offline-ab.txt` and `LIVE-R3B1-offline*.txt`.
+
+**Rollback:** promote `dpl_5y5nS7k5QJJ9mmVZS7kTexHXYm11` (`a485de2`).

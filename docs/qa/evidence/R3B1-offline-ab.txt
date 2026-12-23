@@ -1,0 +1,13 @@
+Offline A/B, 23 Dec 2026, local builds served side by side, alternating runs of the unmodified e2e/offline.py
+prev = a485de2 (production before batch 1, bundle index-CmULva_l.js); batch1 = ca26587 (bundle index-DzrHxBnP.js)
+
+prev 1: 18/18 scenario runs passed | 
+batch1 1: 18/18 scenario runs passed | 
+prev 2: 17/18 scenario runs passed | FAIL [mobile] 9 switching online/offline: one stuck ;
+batch1 2: 18/18 scenario runs passed | 
+prev 3: 16/18 scenario runs passed | FAIL [desktop] 4 network back: STUCK ;FAIL [desktop] 4 network back: stuck ;FAIL [mobile] 4 network back: STUCK ;FAIL [mobile] 4 network back: stuck ;
+batch1 3: 17/18 scenario runs passed | FAIL [mobile] 4 network back: STUCK ;FAIL [mobile] 4 network back: stuck ;
+prev 4: 17/18 scenario runs passed | FAIL [desktop] 4 network back: STUCK ;FAIL [desktop] 4 network back: stuck ;
+batch1 4: 17/18 scenario runs passed | FAIL [mobile] 9 switching online/offline: one stuck ;
+prev 5: 16/18 scenario runs passed | FAIL [desktop] 4 network back: STUCK ;FAIL [desktop] 4 network back: stuck ;FAIL [mobile] 8 repeated searches offline: 4/5 settled ;
+batch1 5: 17/18 scenario runs passed | FAIL [desktop] 8 repeated searches offline: 4/5 settled ;
