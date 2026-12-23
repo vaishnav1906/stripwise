@@ -51,3 +51,22 @@ The three new strings in Hindi and Marathi (`search.startsWith`, `search.showing
 **A regression caught on the way.** The first full run dropped the 150-search abbreviation line from 40/40 to 39/40: "vit b12" led with an iron syrup. The cause was the old B12 mapping (cyanocobalamin only) together with the new tablets-first order. I fixed it by searching both forms of B12 (above), not by changing the test, and the final run is back to 40/40.
 
 Evidence: `docs/qa/evidence/R3B2-*.txt`.
+
+## Released (23 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `172a6b5` to `53b47bf`; data guard (digest `0bec690c`, 173,434 products) and 425 unit tests passed again before the push.
+- Production deployment `dpl_Dw5RSqWW4wNb7ySjVjYRgxjviu3s`, READY, now serving stripwise-info.vercel.app. It serves bundle `index-BtoKu4YE.js` (the build tested on the preview), and `generic-brands.json` is byte-identical to the repository copy.
+- Live checks against https://stripwise-info.vercel.app:
+
+| Suite | Live |
+|---|---|
+| Browser suite | 488/488 |
+| Live-lookup safety | 4/4 |
+| Search race | 16/16 |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+| Offline | 18/18 in 5 of 5 runs |
+
+- Spot checks on the live site: "dolo" shows "Other names that start with “dolo” (32)"; "paracetmol" shows "Showing medicines for “paracetamol”."; "pantoprazole" lists no lansoprazole.
+- Rollback targets: `dpl_BZBdzvrFhEf2eDJARysNWxNMVjkD` (`172a6b5`), then `dpl_knVWmzLehGcSBCAppU9WDp1rpe3F` (`ca26587`).
+
+Evidence: `docs/qa/evidence/LIVE-R3B2-*.txt`.
