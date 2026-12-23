@@ -1,0 +1,14 @@
+GLYCOMET same: 52 non-SR among same: []
+GLYCOMET other: 33 ['Metformin Hydrochloride Prolonged release Tablets IP 500 mg PR', 'Zinimet 500mg Tablet XL XL', 'Ventomet 500mg Tablet XL XL', 'Metvomin 500mg Tablet XR XR', 'K-Met 500mg Tablet PR PR', 'Fordia 500mg Tablet XR XR']
+caution: Only your doctor can change a prescription. Ask your doctor before switching brands of this medicine. This medicine has a special release type (such as SR, EC, DT or MD). Only products with the same r
+other note: These carry a different release label from SR. Release types can differ in how the medicine is released and how often it is taken, so they are not listed as the
+savings in other section: 0
+DOLO best-deal: 79% |  | less per tablet |  | Information only, not medical advice. Ask your pharmacist or doctor before switching. |  | Anglopar 650 Tablet has exactly the same composition and costs ₹0.48 per tablet. Every option is listed below, cheapest first. Cheaper prices further down carry a warning (they may be data errors), so they aren't used for this figure. |  | Prices compared: Dolo 650 Tablet, Historical, unverified price (Nov 2022) · not today's shop price; Anglopar 650 Tablet, Historical, unverified price (Nov 2022) · not today's shop price. What a shop charges today may differ.
+badge: ['Cheapest without a price warning'] advice notes on page: 2
+LIST unusual: ["This product's listed price is unusually low, or listed twice at different prices, in our data: confirm it at the pharmacy."]
+LIST options: ['Keep current (₹0.33/tablet)', 'Cheaper brand (none cheaper found)', 'Jan Aushadhi / generic chain (none cheaper found)']
+CHECK same-official: []
+CHECK other-release: ["Metformin Hydrochloride Prolonged release Tablets IP 500 mg PR ₹10.79 for 10's"]
+CHECK tiers other: 33
+CHECK paracetamol advice: 1
+PRIVACY: What is handled on your device |  | Searches, comparisons and photos of strips are handled in your browser. A photo is read on your device and is never uploaded or saved. |  | What you search for and a PIN code you type are put in the page's address (for example ?q=dolo or ?pin=400001), so you can go back or share the page. Moving around inside the app sends nothing, but when an address like that is opened, reloaded or shared, it reaches our host (Vercel) like any web address, and may appear in its short-lived technical logs. |  | Saved only in this browser: My medicines, your language, any prices you report, and nearby-pharmacy results for 15 minutes. Clearing your browser data removes them

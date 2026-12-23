@@ -91,3 +91,28 @@ Evidence: `docs/qa/evidence/B4A-*.txt`.
 ## Protected preview
 
 Deployment `dpl_54pJ6ccXU7n71Q9kiL666Urnboc2` (commit `8e77eef`). The Vercel CLI confirms it serves the bundle tested locally (`index-Ddxm68zD.js`).
+
+## Released (23 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `652260c` to `05e042b`; data guard (digest `0bec690c`, 173,434 products) and 458 unit tests passed again before the push.
+- Production deployment `dpl_5Degv7ukHRrMyEZPy3YxRVvMzCnN`, READY, now serving stripwise-info.vercel.app, with bundle `index-Ddxm68zD.js` (the build tested locally and on the preview).
+- The Batch 4A checks repeated on the live site gave the same results as locally:
+  - Glycomet 500 SR: 52 SR products listed as the same, 33 other labels apart with no saving.
+  - Dolo 650: advice line and "Cheapest without a price warning".
+  - My list: warning on a saved Alice 650.
+  - Check, "metformin 500 mg sr": the official PR generic in its own card.
+  - The new privacy paragraph.
+
+| Suite (live) | Result |
+|---|---|
+| Browser suite | 488/488 |
+| Security-policy sweep | 21/21, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- Rollback targets: `dpl_F3NX2KYpMMayWFwTupxGBdJbjUAZ` (`652260c`, Batch 3 with its release record), then `dpl_DatqpoNByVHJEz5YXDA7Bq6w8emc` (`5851473`).
+
+Evidence: `docs/qa/evidence/LIVE-B4A-*.txt`.
