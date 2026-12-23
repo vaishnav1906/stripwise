@@ -1,6 +1,7 @@
 import MiniSearch from "minisearch";
 import { editDistance } from "./stripText";
 import type { Form, Medicine, Release } from "./types";
+import { isOptionalSaltWord } from "./normalise";
 
 /** Everyday words people type that the official list spells differently. */
 const QUERY_SYNONYMS: [RegExp, string][] = [
@@ -87,7 +88,16 @@ export type SearchIndex = {
   /** When the results came only through a small typo ("paracetmol"), the query as the results spell it
    *  ("paracetamol"); otherwise null */
   correction: (q: string) => string | null;
+  /** The official list has no product with only the ingredient(s) typed: every result is a combination that contains
+   *  them ("diclofenac potassium 50"). The page says so instead of showing combinations silently. */
+  combinationsOnly: (q: string) => boolean;
 };
+
+/** "syrup" also means a suspension or any other medicine taken by mouth as a liquid: people say syrup for all of them */
+const ORAL_LIQUID_WORD = /^(syrups?|suspensions?|liquids?)$/;
+const ORAL_LIQUID = new Set<Form>(["syrup", "suspension", "solution", "liquid", "emulsion", "drops"]);
+const takenByMouthAsLiquid = (m: Medicine) =>
+  ORAL_LIQUID.has(m.parsed.form) && (m.parsed.route === undefined || m.parsed.route === "oral") && !/\b(eye|ear|nasal|nose|ophthalmic|otic|topical|mouthwash|gargle)\b/i.test(m.name);
 
 /** Release abbreviations typed with a name ("metformin 500 sr"): the official names spell them out in many ways
  *  ("prolonged release", "extended-release"), so they select the release type instead of matching words */
@@ -123,17 +133,28 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
   const B12 = /\b(?:vit(?:amin)?\.?\s*)?b\s*12\b/i;
 
   function searchOne(q: string, limit: number): Medicine[] {
+    return searchDetailed(q, limit).found;
+  }
+
+  function searchDetailed(q: string, limit: number): { found: Medicine[]; ingredientWords: string[] } {
       const all = normaliseQuery(q);
       // release abbreviations select the release type; they are not words to match
       const wantRelease = all.split(" ").map((w) => RELEASE_WORDS[w]).find(Boolean) ?? null;
-      const query = all.split(" ").filter((w) => !RELEASE_WORDS[w]).join(" ");
-      if (query.length < 2) return [];
+      const typed = all.split(" ").filter((w) => !RELEASE_WORDS[w]);
+      // a salt word that doesn't change the medicine is optional: "amlodipine besilate 5" also finds Amlodipine Tablets
+      // IP 5mg, whose name leaves the salt out (products that name it still come first)
+      const saltWords = typed.filter((w, i) => i > 0 && isOptionalSaltWord(typed[i - 1], w));
+      // "syrup" asks for a medicine taken by mouth as a liquid: suspensions and oral drops too
+      const liquidWords = typed.filter((w) => ORAL_LIQUID_WORD.test(w));
+      const wantLiquid = liquidWords.length > 0 && typed.some((w) => w.length >= 3 && !ORAL_LIQUID_WORD.test(w) && !FORM_OR_UNIT.test(w) && !/^\d/.test(w));
+      const query = typed.filter((w) => !saltWords.includes(w) && !(wantLiquid && liquidWords.includes(w))).join(" ");
+      if (query.length < 2) return { found: [], ingredientWords: [] };
       let hits = mini.search(query, { combineWith: "AND" });
       if (hits.length === 0) {
         // be forgiving: any word, but only keep results that match the longest NAME word typed. A form or unit word
         // ("capsule", "syrup", "mg") or a single letter must never decide the answer: "Staace Capsule" is not any capsule.
         const nameWords = query.split(" ").filter((w) => w.length >= 4 && !FORM_OR_UNIT.test(w));
-        if (nameWords.length === 0) return [];
+        if (nameWords.length === 0) return { found: [], ingredientWords: [] };
         const longest = nameWords.sort((a, b) => b.length - a.length)[0];
         const fits = (t: string) => t.length >= 4 && !FORM_OR_UNIT.test(t) && (longest.startsWith(t) || t.startsWith(longest));
         hits = mini.search(query, { combineWith: "OR" }).filter((h) => (h.terms ?? []).some(fits));
@@ -144,6 +165,7 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
       }
       let found = hits.map((h) => byId.get(h.id as string)!).filter(Boolean);
       if (wantRelease) found = found.filter((m) => m.parsed.release === wantRelease);
+      if (wantLiquid) found = found.filter(takenByMouthAsLiquid);
       const bindings = strengthBindings(query);
       if (bindings.length > 0) {
         // each typed strength must belong to the ingredient it was typed after; and an ingredient named exactly beats
@@ -162,7 +184,7 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
         found = found.filter((m) => m.parsed.components.some((c) => namesSaltExactly(w, c.salt)) || namesSaltExactly(w, m.name));
       }
       const asked = Math.max(bindings.length, new Set(ingredientWords).size);
-      const formTyped = words.some((w) => FORM_WORD.test(w));
+      const formTyped = wantLiquid || words.some((w) => FORM_WORD.test(w));
       if (asked > 0 || !formTyped) {
         const extra = (m: Medicine) => (asked > 0 ? Math.max(0, m.parsed.components.length - asked) : 0);
         const fr = (m: Medicine) => (formTyped ? 0 : formRank(m));
@@ -170,9 +192,12 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
         // under another name ("... Vitamin B12 7.5mcg")
         const named = new Set(ingredientWords);
         const stated = (m: Medicine) => (named.size === 0 || [...named].every((w) => namesSaltExactly(w, m.name)) ? 0 : 1);
-        found = found.map((m, i) => ({ m, i })).sort((a, b) => stated(a.m) - stated(b.m) || extra(a.m) - extra(b.m) || fr(a.m) - fr(b.m) || a.i - b.i).map((x) => x.m);
+        // the salt or liquid word typed, when a name says it ("Amlodipine Besilate ...", "... Syrup"), ranks it first
+        const typedWords = [...saltWords, ...(wantLiquid ? liquidWords : [])];
+        const says = (m: Medicine) => (typedWords.length === 0 || typedWords.every((w) => normaliseQuery(m.name).split(" ").some((t) => t.startsWith(w.replace(/s$/, "")))) ? 0 : 1);
+        found = found.map((m, i) => ({ m, i })).sort((a, b) => stated(a.m) - stated(b.m) || extra(a.m) - extra(b.m) || says(a.m) - says(b.m) || fr(a.m) - fr(b.m) || a.i - b.i).map((x) => x.m);
       }
-      return found.slice(0, limit);
+      return { found: found.slice(0, limit), ingredientWords };
   }
 
   return {
@@ -183,6 +208,14 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
       return [...searchOne(q.replace(B12, "methylcobalamin"), limit), ...searchOne(q.replace(B12, "cyanocobalamin"), limit)]
         .filter((m) => (seen.has(m.id) ? false : (seen.add(m.id), true)))
         .slice(0, limit);
+    },
+    combinationsOnly(q) {
+      if (B12.test(q)) return false;
+      const { found, ingredientWords } = searchDetailed(q, 40);
+      if (ingredientWords.length === 0 || found.length === 0) return false;
+      // every result has an ingredient besides the one(s) typed ("diclofenac potassium" is one ingredient, two words)
+      const named = (m: Medicine) => m.parsed.components.filter((c) => ingredientWords.some((w) => namesSaltExactly(w, c.salt))).length;
+      return found.every((m) => m.parsed.components.length > named(m));
     },
     correction(q) {
       const words = normaliseQuery(q).split(" ");

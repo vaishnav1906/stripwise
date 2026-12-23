@@ -26,7 +26,10 @@ export function productQuery(raw: string): ProductQuery {
   const lower = raw.toLowerCase().trim();
   // only Latin letters and digits can match a medicine name: Devanagari is matched through conditions instead
   const latin = lower.replace(/[^a-z0-9%./ ]+/g, " ").replace(/\s+/g, " ").trim();
-  const words = latin.split(" ").filter((w) => w && !FILLER.has(w));
+  let words = latin.split(" ").filter((w) => w && !FILLER.has(w));
+  // a strength typed before the name ("650 dolo", "500mg paracetamol"): names put it after, so move it there
+  const lead = words.findIndex((w) => !/^\d+(?:\.\d+)?(?:mg|mcg|ml|gm?|iu)?$/.test(w) && !/^(?:mg|mcg|ml|gm?|iu)$/.test(w));
+  if (lead > 0 && /^\d/.test(words[0]) && /^[a-z]{3,}/.test(words[lead])) words = [...words.slice(lead), ...words.slice(0, lead)];
   const text = words.join(" ");
   // a strength or a dosage form alone ("10 mg", "500 tablet") names no medicine
   if (!words.some((w) => /[a-z]{2,}/.test(w) && !UNIT_OR_FORM.test(w))) return { kind: "none", reason: "no-letters" };
@@ -122,4 +125,91 @@ export function sortBrands<T extends { name: string; form: string }>(hits: T[]):
     .map((h, i) => ({ h, i }))
     .sort((a, b) => (BRAND_FORM_ORDER[a.h.form] ?? 2) - (BRAND_FORM_ORDER[b.h.form] ?? 2) || num(a.h.name) - num(b.h.name) || a.i - b.i)
     .map((x) => x.h);
+}
+
+/** A form word typed with a brand name ("calpol syrup"): people say "syrup" for suspensions and drops too */
+const FORM_WORDS: [RegExp, string[]][] = [
+  [/^(?:syrups?|suspensions?|liquids?)$/, ["syrup", "suspension", "solution", "liquid", "emulsion", "drops"]],
+  [/^(?:tablets?|tabs?)$/, ["tablet"]],
+  [/^(?:capsules?|caps?)$/, ["capsule"]],
+  [/^(?:injections?|inj|vials?|infusions?)$/, ["injection", "infusion"]],
+  [/^drops?$/, ["drops"]],
+  [/^(?:creams?|ointments?|gels?)$/, ["cream", "ointment", "gel"]],
+];
+
+/** "calpol syrup" -> the name to look up ("calpol") and the forms asked for; null when no form word was typed, or
+ *  nothing but the form word would be left */
+export function splitFormWord(text: string): { name: string; forms: string[] } | null {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const forms: string[] = [];
+  const rest = words.filter((w) => {
+    const hit = FORM_WORDS.find(([re]) => re.test(w));
+    if (hit) forms.push(...hit[1]);
+    return !hit;
+  });
+  if (forms.length === 0 || !rest.some((w) => /^[a-z]{3,}/.test(w))) return null;
+  return { name: rest.join(" "), forms };
+}
+
+/**
+ * The brand names for a query: `exact` answers it, `rest` only starts the same way.
+ * The full text is always tried first: a form word is often part of the name, and not always at its end ("Divagest
+ * 300mg Tablet SR"). Only when no name has every word typed is the form word read as a request ("calpol syrup"): then
+ * the brand's products in that form are the answer, and its other forms are `rest`, never counted as a match.
+ */
+export async function findBrands<T extends { id: string; name: string; form: string }>(
+  text: string,
+  searchNames: (q: string, limit?: number) => Promise<T[]>,
+  limit = 40,
+): Promise<{ exact: T[]; rest: T[] }> {
+  const hits = await searchNames(text, limit);
+  const whole = hits.filter((h) => isWholeWordMatch(h.name, text));
+  const others = hits.filter((h) => !whole.includes(h));
+  const split = whole.length === 0 ? splitFormWord(text) : null;
+  if (!split) return { exact: sortBrands(whole), rest: sortBrands(others) };
+  const named = (await searchNames(split.name, limit)).filter((h) => isWholeWordMatch(h.name, split.name));
+  const asked = named.filter((h) => split.forms.includes(h.form));
+  const seen = new Set(named.map((h) => h.id));
+  return { exact: sortBrands(asked), rest: [...sortBrands(named.filter((h) => !asked.includes(h))), ...sortBrands(others.filter((h) => !seen.has(h.id)))] };
+}
+
+export type WithPacks<T> = T & { otherPacks: string[] };
+/** How long search may wait to find out which entries are only another pack; after that they are shown separately */
+const MERGE_BUDGET_MS = 1500;
+
+/**
+ * One product listed for several packs ("Dolo 500 Tablet": strips of 10 and of 15) is shown once, naming the others.
+ * A shared NAME proves nothing: "Bevacizab Injection" is both 100 mg and 400 mg, and over a thousand names are used by
+ * more than one maker. So entries merge only when the data says the composition and the maker are the same too; when
+ * that can't be read (offline, slow), they all stay.
+ */
+export async function mergePacks<T extends { id: string; shard: string; name: string; pack: string }>(
+  hits: T[],
+  product: (id: string, shard: string) => Promise<{ product: { manufacturer: string }; group: { key: string } } | null>,
+): Promise<WithPacks<T>[]> {
+  const nameKey = (h: T) => h.name.toLowerCase().replace(/\s+/g, " ").trim();
+  const count = new Map<string, number>();
+  for (const h of hits) count.set(nameKey(h), (count.get(nameKey(h)) ?? 0) + 1);
+  const identity = new Map<string, string>();
+  const look = Promise.all(
+    hits.filter((h) => count.get(nameKey(h))! > 1).map(async (h) => {
+      const found = await product(h.id, h.shard).catch(() => null);
+      if (found) identity.set(h.id, `${nameKey(h)}|${found.group.key}|${found.product.manufacturer}`);
+    }),
+  );
+  if (count.size < hits.length) await Promise.race([look, new Promise((r) => setTimeout(r, MERGE_BUDGET_MS))]);
+  const out: WithPacks<T>[] = [];
+  const first = new Map<string, WithPacks<T>>();
+  for (const h of hits) {
+    const same = identity.get(h.id);
+    const kept = same === undefined ? undefined : first.get(same);
+    if (kept) {
+      if (h.pack !== kept.pack && !kept.otherPacks.includes(h.pack)) kept.otherPacks.push(h.pack);
+      continue;
+    }
+    const entry = { ...h, otherPacks: [] as string[] };
+    if (same !== undefined) first.set(same, entry);
+    out.push(entry);
+  }
+  return out;
 }

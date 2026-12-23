@@ -618,5 +618,9 @@
   "tiers.labelNone": "no label",
   "check.otherRelease": "Official generic with a different release type",
   "product.cheaperFlagged": "Cheaper prices further down carry a warning (they may be data errors), so they aren't used for this figure.",
-  "list.unusualPrice": "This product's listed price is unusually low, or listed twice at different prices, in our data: confirm it at the pharmacy."
+  "list.unusualPrice": "This product's listed price is unusually low, or listed twice at different prices, in our data: confirm it at the pharmacy.",
+  "search.alsoPacks": "also {packs}",
+  "search.combinationsOnly": "No official generic has only “{q}”: the ones below combine it with other ingredients.",
+  "search.cheapestBrands": "Cheapest brands with exactly this composition:",
+  "search.allBrands": "see all {n} brands"
 }

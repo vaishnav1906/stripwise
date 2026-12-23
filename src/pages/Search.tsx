@@ -7,7 +7,8 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { isWholeWordMatch, productQuery, sortBrands } from "../lib/searchIntent";
+import { findBrands, mergePacks, productQuery, sortBrands, type WithPacks } from "../lib/searchIntent";
+import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
 import { shards, type NameHit } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useTitle } from "../lib/useTitle";
@@ -21,11 +22,12 @@ const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
 
 /** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
  *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
-type BrandAnswer = { q: string; exact: NameHit[]; near: NameHit[]; starts: NameHit[] };
+type BrandHit = WithPacks<NameHit>;
+type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[] };
 /** Names that only start with the word typed: the first ten, then "Show all" */
 const STARTS_SHOWN = 10;
 
-function BrandList({ hits, testid }: { hits: NameHit[]; testid: string }) {
+function BrandList({ hits, testid }: { hits: BrandHit[]; testid: string }) {
   const t = useT();
   return (
     <ul className="result-list stagger" data-testid={testid}>
@@ -35,7 +37,9 @@ function BrandList({ hits, testid }: { hits: NameHit[]; testid: string }) {
             <h3>{h.name}</h3>
             <p className="small" style={{ margin: 0 }}>
               <FormBadge form={h.form} release={h.release} /> <span className="muted">{h.pack}</span>
+              {h.otherPacks.length > 0 && <span className="muted" data-testid="other-packs"> · {t("search.alsoPacks", { packs: h.otherPacks.join(", ") })}</span>}
             </p>
+            <BrandComposition id={h.id} shard={h.shard} />
             {h.sharedBy !== undefined && (
               <p className="small warn-text" style={{ margin: "4px 0 0" }} data-testid="shared-name">
                 {h.sharedBy && <strong>{h.sharedBy}. </strong>}{t("search.sharedName")}
@@ -70,21 +74,24 @@ export default function Search() {
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
     if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [] };
-    const hits = await withTimeout(shards.searchNames(pq.text, 40));
-    // only names where every word typed is a whole word of the name are answers; the rest start the same way
-    const exact = sortBrands(hits.filter((h) => isWholeWordMatch(h.name, pq.text)));
-    let similar = hits.filter((h) => !isWholeWordMatch(h.name, pq.text));
+    // only names where every word typed is a whole word of the name are answers; the rest start the same way. A form typed
+    // with a brand ("calpol syrup") selects the brand's products in that form (see findBrands)
+    const found = await withTimeout(findBrands(pq.text, shards.searchNames));
+    const exact = found.exact;
+    let similar = found.rest;
     let near: NameHit[] = [];
     if (exact.length === 0) {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
-      if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = await withTimeout(shards.searchNames(first, 40));
+      if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = sortBrands(await withTimeout(shards.searchNames(first, 40)));
       // a slip ("Relide", "Mnoz", "lOmark"): names a slip away come first. Not needed when a generic named by the word
       // typed already answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
       near = genericNamed ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
       similar = similar.filter((h) => !near.some((n) => n.id === h.id));
     }
-    return { q, exact, near, starts: sortBrands(similar) };
+    // merged before anything is counted, so "8 results" and "(32)" are the cards shown
+    const [e, n, s] = await Promise.all([exact, near, similar].map((list) => mergePacks(list, shards.product)));
+    return { q, exact: e, near: n, starts: s };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
@@ -98,6 +105,8 @@ export default function Search() {
   const corrected = useMemo(() => (generics.length > 0 && pq.kind !== "none" ? data.search.correction(pq.text) : null), [generics, pq]);
   // how many brands share each generic's composition, shown on its card
   const brandCounts = useAsync(() => shards.genericBrands().catch(() => ({}) as Record<string, number>), []);
+  // the official list has only combinations that contain what was typed ("diclofenac potassium 50"): say so
+  const combinationsOnly = useMemo(() => generics.length > 0 && pq.kind !== "none" && data.search.combinationsOnly(pq.text), [generics, pq]);
 
   // nothing at all for THIS query, and the brand search didn't fail: that is when the "not in our list yet" help is needed
   const nothing = q.length >= 2 && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
@@ -164,12 +173,14 @@ export default function Search() {
             <section data-testid="generic-results">
               <h2>{t("search.generics")}</h2>
               {corrected && <p className="small" data-testid="search-corrected">{t("search.showingFor", { q: corrected })}</p>}
+              {combinationsOnly && <p className="callout small" data-testid="combinations-only">{t("search.combinationsOnly", { q: corrected ?? q })}</p>}
               <ul className="result-list stagger">
                 {generics.map((m, i) => {
                   const n = brandCounts.data?.[m.id];
                   return (
                     <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
                       <MedicineCard m={m} note={n ? t("search.brandCount", { n }) : undefined} />
+                      {n ? <GenericBrandPeek m={m} count={n} /> : null}
                     </li>
                   );
                 })}

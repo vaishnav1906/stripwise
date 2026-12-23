@@ -546,3 +546,8 @@ h2 svg { vertical-align: -3px; }
 /* "not medical advice", right under every savings figure (QA batch 4A) */
 .advice-note { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 0; color: var(--muted); }
 .advice-note svg { flex: none; margin-top: 3px; }
+
+/* search results: brands under a generic, composition on brand cards (QA batch 4B) */
+.brand-peek { margin: 0 2px; line-height: 1.5; min-height: 1px; }
+.brand-peek:not(:empty) { padding-bottom: 14px; }
+.card.med .composition { color: var(--text); }

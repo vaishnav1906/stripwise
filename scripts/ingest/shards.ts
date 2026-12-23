@@ -3,6 +3,7 @@
 //   public/data/names/<ab>.json    brand and chain names, by their first two letters, for search-as-you-type
 //   public/data/manifest.json      counts, sources and licence, and a digest the build guard checks
 // Pure (no file access), so the tests can run it on fixtures.
+import { releaseLabel } from "../../src/lib/releaseLabel";
 import { canonicalDescriptor, shardOf } from "../../src/lib/canonical";
 import { isNarrowTherapeuticIndex } from "../../src/lib/flags";
 import { FIRST_LETTER_MIN } from "../../src/lib/searchIntent";
@@ -176,7 +177,8 @@ export function buildShards(skus: Sku[], quarantined: Quarantined[], credits: { 
 /**
  * For each official Jan Aushadhi generic, how many brands have exactly its composition (same group), so a search for
  * an ingredient can say "511 brands with exactly this composition" without loading every group. Groups under review
- * are not compared, so they count nothing.
+ * are not compared, so they count nothing. For modified release only brands with the generic's own release label count,
+ * as on the comparison page (SR is not listed as the same as XL: batch 4A, src/lib/releaseLabel.ts).
  */
 export function genericBrandCounts(shards: Map<string, string>): Record<string, number> {
   const out: Record<string, number> = {};
@@ -185,8 +187,12 @@ export function genericBrandCounts(shards: Map<string, string>): Record<string, 
     for (const group of Object.values(file.g)) {
       if (group[5]) continue;
       const items = group[4];
-      const brands = items.filter((it) => it[0].startsWith("br-")).length;
-      for (const it of items) if (it[0].startsWith("ja-") && brands > 0) out[it[0]] = brands;
+      const brands = items.filter((it) => it[0].startsWith("br-"));
+      for (const it of items) {
+        if (!it[0].startsWith("ja-")) continue;
+        const n = group[2] === "sustained" ? brands.filter((b) => releaseLabel(b[2]) === releaseLabel(it[2])).length : brands.length;
+        if (n > 0) out[it[0]] = n;
+      }
     }
   }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));

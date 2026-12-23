@@ -87,6 +87,14 @@ const SALT_INSENSITIVE = new Set([
 ]);
 const SALT_WORDS = /\b(sodium|potassium|calcium|magnesium|besylate|besilate|maleate|sesquihydrate)\b/g;
 
+/** A salt word typed after an ingredient that doesn't change the medicine ("amlodipine besilate" is amlodipine,
+ *  "metformin hydrochloride" is metformin): search may treat it as optional. "diclofenac potassium" is not. */
+export function isOptionalSaltWord(ingredient: string, word: string): boolean {
+  const w = word.toLowerCase();
+  if (/^(hydrochloride|hcl|dihydrochloride|monohydrate|dihydrate|trihydrate|hemihydrate|anhydrous)$/.test(w)) return true;
+  return SALT_INSENSITIVE.has(ingredient.toLowerCase()) && /^(sodium|potassium|calcium|magnesium|besylate|besilate|maleate|sesquihydrate)$/.test(w);
+}
+
 export function canonicalSalt(raw: string): string {
   let s = raw.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9+ ]+/g, " ").replace(/\s+/g, " ").trim();
   s = s.replace(ALWAYS_DROPPED, " ").replace(/\s+/g, " ").trim();
