@@ -75,7 +75,7 @@ All local runs used the final build (`index-em1PQRtR.js`) served under the new s
 
 | Suite | Production (`53b47bf`) | Batch 3 |
 |---|---|---|
-| Unit tests | 425 | **442**: 17 new in `tests/qa-round3-batch3.test.ts` |
+| Unit tests | 425 | **444**: 19 new in `tests/qa-round3-batch3.test.ts` |
 | P0 banned variations; Stage 2 | as validated | identical |
 | Search safety (typos 59/60, Hindi 20/20, Marathi 20/20) | as validated | identical |
 | Search 150-set | 60/60, 40/40, 44/50, 162/250, 158/162 | identical |
@@ -88,6 +88,8 @@ All local runs used the final build (`index-em1PQRtR.js`) served under the new s
 | **New:** pages offline (`e2e/offline-pages.py`) | n/a | 22/22 |
 
 **Mixed-build runs, re-run.** I rebuilt once while the first runs were still going. The 150-search run crashed on a page load during that rebuild ("ERR_HTTP_RESPONSE_CODE_FAILURE"). Every browser suite was then re-run on the final build; the numbers above are from those runs.
+
+**First preview rejected.** The first push failed before deploying: Vercel's route syntax doesn't accept an optional trailing slash (`/m/:id/?`). The patterns were changed to plain ones, addresses ending in `/` are now redirected to the address without it (`trailingSlash: false`), and a unit test now checks every pattern with the same parser Vercel uses (path-to-regexp 6). Nothing else changed, so the local results above still apply.
 
 **What only the deployed preview can show.** Vercel's routing (real 404 status, robots.txt, sitemap, the policy header) doesn't run locally. It was checked on the protected preview with the Vercel CLI (below).
 

@@ -1,21 +1,30 @@
 // QA round 3, batch 3: hardening and polish. Security policy, real 404s, robots and sitemap, the service worker's
 // limits, price formatting, and the new wording in all three languages.
 import { readFileSync } from "node:fs";
+import { pathToRegexp } from "path-to-regexp";
 import { describe, expect, it } from "vitest";
 import { CONDITIONS } from "../src/lib/conditions";
 import { DICTS } from "../src/lib/i18n";
 import { perUnitText } from "../src/lib/money";
 
-type Vercel = { rewrites: { source: string; destination: string }[]; headers: { source: string; headers: { key: string; value: string }[] }[] };
+type Route = { source: string; destination?: string };
+type Vercel = { trailingSlash?: boolean; rewrites: Route[]; redirects: Route[]; headers: (Route & { headers: { key: string; value: string }[] })[] };
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as Vercel;
 
-/** Vercel's rewrite sources as regular expressions: ":name" is one path segment, "(...)" stays as written. */
-const sourceRegex = (source: string) => new RegExp(`^${source.replace(/:\w+/g, "[^/]+")}$`);
-const isAppPage = (path: string) => vercel.rewrites.some((r) => sourceRegex(r.source).test(path));
+/** Vercel reads route sources with path-to-regexp 6 (the version installed with the Vercel tooling). */
+const isAppPage = (path: string) => vercel.rewrites.some((r) => pathToRegexp(r.source).test(path));
 
 describe("real 404s (M11)", () => {
+  it("every route pattern is one Vercel accepts (a trailing \"/?\" made the first preview fail)", () => {
+    for (const r of [...vercel.rewrites, ...vercel.redirects, ...vercel.headers]) expect(() => pathToRegexp(r.source), r.source).not.toThrow();
+  });
+
+  it("addresses ending in / are redirected to the address without it, so they reach the same page", () => {
+    expect(vercel.trailingSlash).toBe(false);
+  });
+
   it("every page of the app is served the app", () => {
-    for (const p of ["/", "/search", "/check", "/check/", "/photo", "/list", "/list/print", "/coverage", "/strip", "/stores", "/conditions", "/conditions/acidity", "/about", "/privacy", "/lookup", "/m/ja-1", "/p/ab/cd"]) {
+    for (const p of ["/", "/search", "/check", "/photo", "/list", "/list/print", "/coverage", "/strip", "/stores", "/conditions", "/conditions/acidity", "/about", "/privacy", "/lookup", "/m/ja-1", "/p/ab/cd"]) {
       expect(isAppPage(p), p).toBe(true);
     }
   });

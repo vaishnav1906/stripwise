@@ -2,6 +2,7 @@
   "regions": [
     "bom1"
   ],
+  "trailingSlash": false,
   "functions": {
     "api/lookup.ts": {
       "maxDuration": 60,
@@ -41,23 +42,23 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(search|lookup|check|photo|list|coverage|strip|stores|conditions|about|privacy)/?",
+      "source": "/:page(search|lookup|check|photo|list|coverage|strip|stores|conditions|about|privacy)",
       "destination": "/index.html"
     },
     {
-      "source": "/list/print/?",
+      "source": "/list/print",
       "destination": "/index.html"
     },
     {
-      "source": "/m/:id/?",
+      "source": "/m/:id",
       "destination": "/index.html"
     },
     {
-      "source": "/p/:shard/:id/?",
+      "source": "/p/:shard/:id",
       "destination": "/index.html"
     },
     {
-      "source": "/conditions/:id/?",
+      "source": "/conditions/:id",
       "destination": "/index.html"
     }
   ],
