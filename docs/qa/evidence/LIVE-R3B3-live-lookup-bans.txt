@@ -1,0 +1,5 @@
+PASS Rofica 25 Tablet: expected banned, got banned
+PASS Ladex 200mg Tablet DT: expected review, got review
+PASS Nise Plus Tablet: expected banned, got banned
+PASS Calpol 650 Tablet: expected compared, got compared
+4/4 passed

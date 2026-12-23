@@ -93,7 +93,7 @@ All local runs used the final build (`index-em1PQRtR.js`) served under the new s
 
 **What only the deployed preview can show.** Vercel's routing (real 404 status, robots.txt, sitemap, the policy header) doesn't run locally. It was checked on the protected preview with the Vercel CLI (below).
 
-One existing unit test was changed on purpose: `tests/money.test.ts` expected "₹0.6 per tablet", the inconsistent format M6 asks to fix. It now expects "₹0.60 per tablet", with four more cases. No frozen suite definition or expected result was changed.
+One existing unit test was changed on purpose: `tests/money.test.ts` expected "₹0.6 per tablet", the inconsistent format M6 asks to fix. It now expects "₹0.60 per tablet", with four more cases. No frozen suite definition or expected result was changed before release; one browser-suite check was narrowed after release (see "Released").
 
 Evidence: `docs/qa/evidence/R3B3-*.txt`.
 
@@ -111,3 +111,25 @@ Deployment `dpl_63LRq7wbSzLDHRn9QGk1mokHU8Jv` (commit `4084260`), checked with `
 
 - The Content-Security-Policy header is sent, and so are HSTS and the other security headers.
 - The preview serves the bundle tested locally (`index-em1PQRtR.js`), and its service worker carries the same build hash (`3ddb54c85dbb`).
+
+## Released (23 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `97832b5` to `5851473`; data guard (digest `0bec690c`, 173,434 products) and 444 unit tests passed again before the push.
+- Production deployment `dpl_DatqpoNByVHJEz5YXDA7Bq6w8emc`, READY, now serving stripwise-info.vercel.app. It serves bundle `index-em1PQRtR.js` and service-worker build `3ddb54c85dbb`, the build tested locally and on the preview.
+- **Routing on the live site:** `/`, `/search`, `/about`, `/m/ja-1`, `/conditions/acidity`, `/robots.txt`, `/sitemap.xml` (2,495 pages) answer 200; `/bogus` answers **404**; `/about/` redirects (308). `/wp-admin` answers **403** in production (404 on the preview), most likely Vercel's firewall stopping a common attack address before it reaches the site. Either way, the app isn't served there. The Content-Security-Policy header is sent.
+
+**Browser-suite check narrowed (documented change).** The first live run of `e2e/live.py` gave 486/488: "no console errors" failed on desktop and mobile. The suite deliberately opens the unknown address `/zzz` to check the not-found page. That address now answers with a real 404 status, the M11 fix, and Chrome logs every 404 page load as a console error. A separate check confirmed this was the only error: loading `/`, `/m/does-not-exist`, `/search?q=Dolo 650`, `/zzz` and `/about` produced exactly one, the 404 for `/zzz` itself. The check now ignores only a 404 whose source is `/zzz`; every other console error still fails it. It passed locally because the local preview server answers 200 for every address.
+
+| Suite (live) | Result |
+|---|---|
+| Browser suite | 488/488 (after the change above) |
+| Security-policy sweep | 21/21, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 5 of 5 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- Rollback targets: `dpl_f2VpEqmzD5n68xxWeTGZb6J6X1kG` (`97832b5`, Batch 2 with its release record), then `dpl_Dw5RSqWW4wNb7ySjVjYRgxjviu3s` (`53b47bf`).
+
+Evidence: `docs/qa/evidence/LIVE-R3B3-*.txt`.

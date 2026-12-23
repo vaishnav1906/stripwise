@@ -38,7 +38,10 @@ with sync_playwright() as p:
         ctx.route("https://overpass-api.de/**", lambda route: route.fulfill(status=200, content_type="application/json", body=OVERPASS_FIXTURE))
         page = ctx.new_page()
         errors = []
-        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        # QA round 3, batch 3: an unknown address now answers with a real 404 status (M11), and Chrome logs that status
+        # as a console error. Only that one expected 404, for the deliberately unknown /zzz below, is not counted.
+        expected_404 = lambda m: "status of 404" in m.text and (m.location.get("url") or "").rstrip("/").endswith("/zzz")
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" and not expected_404(m) else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
         seen, queue = set(), ["/", "/search?q=paracetamol", "/check", "/list", "/list/print", "/coverage", "/strip", "/about", "/lookup?q=Pan%2040"]
         # crawl every internal link
