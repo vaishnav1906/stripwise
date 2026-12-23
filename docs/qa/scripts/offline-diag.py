@@ -59,7 +59,17 @@ def search(page, q):
     if page.locator("#q").count() == 0:
         page.goto(BASE + "/")
         page.wait_for_selector("#q", timeout=5000)
-    page.fill("#q", q)
+    try:
+        page.fill("#q", q, timeout=8000)
+    except Exception:
+        st = page.evaluate("""() => { const i = document.getElementById('q'); const r = i && i.getBoundingClientRect();
+          return {url: location.href, value: i && i.value, disabled: i && i.disabled, readOnly: i && i.readOnly,
+            rect: r && [r.x, r.y, r.width, r.height], display: i && getComputedStyle(i).display, vis: i && getComputedStyle(i).visibility,
+            ancestorsHidden: (() => { let e = i, out = []; while (e) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || e.inert || e.hasAttribute('aria-hidden')) out.push(e.tagName + '.' + e.className + (e.inert ? '[inert]' : '')); e = e.parentElement; } return out; })(),
+            dialogs: [...document.querySelectorAll('dialog[open], [role=dialog]')].map(d => d.outerHTML.slice(0, 120)),
+            main: (document.querySelector('main')||document.body).innerText.slice(0,200)} }""")
+        print("  DIAGFILL", q, st)
+        raise
     page.keyboard.press("Enter")
     return settle(page, q=q)
 
@@ -147,6 +157,7 @@ with sync_playwright() as p:
         ctx.set_offline(False)
         record(label, "9 switching online/offline", "all settled" if ok else "one stuck", worst, ok)
         if not ok:
+            print("  DIAG9 state", page.evaluate("() => ({url: location.href, main: (document.querySelector('main')||document.body).innerText.slice(0,300)})"))
             for line in LOG: print("  DIAG9", line)
 
         # 6. corrupted saved data: a saved data file is replaced with garbage, then offline

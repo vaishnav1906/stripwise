@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeartPulse, WifiOff } from "lucide-react";
 import { MedicineCard } from "../components/MedicineCard";
@@ -86,9 +86,17 @@ export default function Search() {
   const similar = brands.data?.q === q ? brands.data.similar : [];
 
   // nothing at all for THIS query, and the brand search didn't fail: that is when the "not in our list yet" help is needed
-  if (q.length >= 2 && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0) {
-    return <Navigate to={`/lookup?q=${encodeURIComponent(q)}`} replace />;
-  }
+  const nothing = q.length >= 2 && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!nothing) return;
+    // Only while the address still shows THIS search, and the person isn't already typing another one: a slow answer
+    // (a typo search finishing when the network comes back) must never replace or wipe a newer search (offline
+    // scenario 4, 23 Dec 2026).
+    const live = new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
+    const box = (document.getElementById("q") as HTMLInputElement | null)?.value.trim() ?? q;
+    if (window.location.pathname === "/search" && live === q && box === q) navigate(`/lookup?q=${encodeURIComponent(q)}`, { replace: true });
+  }, [nothing, q, navigate]);
 
   return (
     <div className="stack">
@@ -124,7 +132,7 @@ export default function Search() {
             </div>
           ) : (
             <p role="status" aria-live="polite" data-testid="result-count">
-              {!current
+              {!current || nothing
                 ? t("search.searching")
                 : exact.length + generics.length === 0 && similar.length > 0
                   ? t("search.noExact", { q })

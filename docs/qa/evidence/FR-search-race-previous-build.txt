@@ -1,0 +1,17 @@
+FAIL [desktop try 1 (+0 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 2 (+5 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 3 (+10 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 4 (+20 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 5 (+30 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 6 (+50 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 7 (+80 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [desktop try 8 (+120 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 1 (+0 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 2 (+5 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 3 (+10 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 4 (+20 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 5 (+30 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 6 (+50 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 7 (+80 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+FAIL [mobile try 8 (+120 ms)] new search kept after a slow old answer: /lookup?q=zzzqx
+0/16 passed

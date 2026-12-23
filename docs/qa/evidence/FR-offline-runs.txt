@@ -1,0 +1,67 @@
+Offline investigation runs, 23 Dec 2026
+
+== Capture of the scenario 4 failure (instrumented suite, build ca26587)
+FAIL [mobile] 4 network back: STUCK in 10.1s 
+  DIAG state {'online': True, 'ctrl': True, 'url': 'http://localhost:4173/lookup?q=zzzq', 'main': "“zzzq” isn't in our list yet\n\nWe couldn't find it among the official Jan Aushadhi generics or t
+  DIAG    0.00 MARK before online: url /search?q=zzzq has#q=1
+  DIAG    0.01 REQ  /favicon.svg nav=False
+  DIAG    0.01 REQ  /data/names/typo-z.json nav=False
+  DIAG    0.01 REQ  /favicon.svg nav=False
+  DIAG    0.01 RESP 200 /favicon.svg sw=False
+  DIAG    0.01 RESP 200 /favicon.svg sw=False
+  DIAG    0.01 RESP 200 /data/names/typo-z.json sw=True
+  DIAG    0.02 NAV  /search?q=metformin%20500
+  DIAG    0.02 NAV  /lookup?q=zzzq
+  DIAG    0.03 REQ  /favicon.svg nav=False
+  DIAG    0.03 REQ  /api/lookup?status=1 nav=False
+  DIAG    0.03 RESP 200 /favicon.svg sw=False
+  DIAG    0.03 RESP 502 /api/lookup?status=1 sw=False
+  DIAG    0.03 CONS error: Failed to load resource: the server responded with a status of 502 (Bad Gateway)
+FAIL [mobile] 4 network back: stuck (10.1s) 
+
+== Capture of a scenario 9 failure (after the fix)
+FAIL [mobile] 9 switching online/offline: one stuck in 10.1s 
+  DIAG9    0.01 NAV  /search?q=cetirizine
+  DIAG9    0.02 NAV  /search?q=amlodipine%205
+  DIAG9    0.03 REQ  /favicon.svg nav=False
+  DIAG9    0.03 REQ  /data/names/am.json nav=False
+  DIAG9    0.03 REQ  /favicon.svg nav=False
+  DIAG9    0.03 FAIL /favicon.svg net::ERR_INTERNET_DISCONNECTED
+  DIAG9    0.03 CONS error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+  DIAG9    0.04 FAIL /favicon.svg net::ERR_INTERNET_DISCONNECTED
+  DIAG9    0.04 CONS error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+  DIAG9    0.04 FAIL /data/names/am.json net::ERR_FAILED
+  DIAG9    0.04 CONS error: Failed to load resource: net::ERR_FAILED
+  DIAG9    0.04 CONS error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+  DIAG9    0.06 NAV  /search?q=ondansetron
+  DIAG9    0.08 REQ  /favicon.svg nav=False
+  DIAG9    0.08 REQ  /data/names/on.json nav=False
+  DIAG9    0.09 RESP 200 /favicon.svg sw=False
+  DIAG9    0.09 RESP 200 /data/names/on.json sw=True
+FAIL [mobile] 9 switching online/offline: one stuck (10.1s) 
+
+== Unmodified e2e/offline.py, 10 runs on the fix
+run 1: 18/18 scenario runs passed | 
+run 2: 18/18 scenario runs passed | 
+run 3: 18/18 scenario runs passed | 
+run 4: 17/18 scenario runs passed | FAIL [mobile] 8 repeated searches offline: 4/5 settled ;
+run 5: 18/18 scenario runs passed | 
+run 6: 17/18 scenario runs passed | FAIL [desktop] 9 switching online/offline: one stuck ;
+run 7: 18/18 scenario runs passed | 
+run 8: 16/18 scenario runs passed | FAIL [desktop] 9 switching online/offline: one stuck ;FAIL [mobile] 9 switching online/offline: one stuck ;
+run 9: 18/18 scenario runs passed | 
+run 10:  |  CRASHED: Page.fill timeout on #q (scenario 4, mobile)
+
+== Instrumented suite, 12 runs on the fix
+run 1: 18/18 scenario runs passed
+run 2: 18/18 scenario runs passed
+run 3: 18/18 scenario runs passed
+run 4: 18/18 scenario runs passed
+run 5: 18/18 scenario runs passed
+run 6: 18/18 scenario runs passed
+run 7: 18/18 scenario runs passed
+run 8: 18/18 scenario runs passed
+run 9: 18/18 scenario runs passed
+run 10: 18/18 scenario runs passed
+run 11: 18/18 scenario runs passed
+run 12: 18/18 scenario runs passed
