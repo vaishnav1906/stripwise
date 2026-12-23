@@ -46,8 +46,10 @@ export type Alternative = {
   savingPerUnit: number | null;
   savingPercent: number | null;
   savingPerMonth: number | null;
-  /** Priced under a tenth of the median unit price of the group's products (3+ priced in the same unit): shown, but
-   *  never given the "best saving" badge, and flagged so the person confirms the price first */
+  /** A brand priced under a quarter of the median unit price of the group's brands (3+ priced in the same unit): shown, but
+   *  never given the "best saving" badge or the headline, and flagged so the person confirms the price first.
+   *  (Under a tenth until 23 Dec 2026; raised after "Alice 650mg" at Rs 0.33 against a median of Rs 1.90 drove an
+   *  86% headline for Dolo 650.) */
   unusuallyCheap?: boolean;
   /** The same name and pack is listed more than once in the source at different prices: [lowest, highest]. Shown as
    *  a range; never wins the badge, since which figure is right is not known */
@@ -98,6 +100,8 @@ export type CompareOptions = {
 };
 
 const CACHE_TTL_DAYS = 7;
+/** A price under this share of its group's median is treated as a possible data error (see Alternative.unusuallyCheap) */
+export const UNUSUALLY_CHEAP = 0.25;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function alternative(p: Product, ref: Product | null, perDay?: number): Alternative {
@@ -168,18 +172,20 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   const janAushadhi = others.filter((p) => p.source === "pmbi").sort(byUnitPrice).map(alt);
   const chains = others.filter((p) => p.source === "chain").sort(byUnitPrice).map(alt);
 
-  // a price far below the rest of the group is often a data error: it is shown, but can't win the badge
+  // a BRAND price far below the other brands' prices is often a data error: it is shown, but can't win the badge.
+  // Official Jan Aushadhi and generic-chain prices are meant to be far lower, so they are never flagged and are not
+  // part of the median.
   const medianByUnit = new Map<string, number>();
   for (const unit of new Set(group.products.map((p) => p.unitType))) {
-    const prices = group.products.filter((p) => p.unitType === unit && p.unitPrice !== null && p.unitPrice > 0).map((p) => p.unitPrice!).sort((a, b) => a - b);
+    const prices = group.products.filter((p) => p.source === "brand" && p.unitType === unit && p.unitPrice !== null && p.unitPrice > 0).map((p) => p.unitPrice!).sort((a, b) => a - b);
     if (prices.length >= 3) medianByUnit.set(unit, prices.length % 2 ? prices[(prices.length - 1) / 2] : (prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2);
   }
   const conflicts = conflictingPrices(group.products);
   for (const a of [...tier2, ...janAushadhi, ...chains]) {
     const range = conflicts.get(a.product.id);
     if (range) a.conflictRange = range;
-    const m = medianByUnit.get(a.product.unitType);
-    if (m !== undefined && a.product.unitPrice !== null && a.product.unitPrice < 0.1 * m) a.unusuallyCheap = true;
+    const m = a.product.source === "brand" ? medianByUnit.get(a.product.unitType) : undefined;
+    if (m !== undefined && a.product.unitPrice !== null && a.product.unitPrice < UNUSUALLY_CHEAP * m) a.unusuallyCheap = true;
   }
 
   const nti = group.nti;

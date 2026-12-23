@@ -27,7 +27,6 @@ function StoreCard({ s, i = 0 }: { s: NearbyStore; i?: number }) {
       <div className="row between">
         <div>
           <h3 style={{ margin: 0 }}>{s.source === "pmbjk" ? t("store.filter.janaushadhi") + " Kendra" : s.name}</h3>
-          {s.operator && <p className="operator" data-testid="operator">{s.operator}</p>}
         </div>
         <div className="row" style={{ gap: 6 }}>
           <span className={`chip kind-${s.kind}`}>{t(`store.filter.${s.kind}`)}</span>
@@ -100,10 +99,12 @@ export default function Stores() {
     void load({ kind: "pin", pin });
   };
 
-  // a PIN in the address (shared link, back button) is looked up straight away
+  // a PIN in the address (shared link, back button) is looked up straight away; a malformed one says so
   useEffect(() => {
-    const pin = validPin(params.get("pin") ?? "");
-    if (pin && phase.kind === "idle" && !phase.error) void load({ kind: "pin", pin });
+    const raw = params.get("pin");
+    const pin = validPin(raw ?? "");
+    if (raw !== null && raw.trim() !== "" && !pin) setPhase({ kind: "idle", error: t("store.pinInvalid") });
+    else if (pin && phase.kind === "idle" && !phase.error) void load({ kind: "pin", pin });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -163,6 +164,9 @@ export default function Stores() {
             <p className="small" data-testid="gps-kendra-hint">{t("store.gpsKendraHint")}</p>
           )}
           {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })} · {t("store.pinNoOsm")}</p>}
+          {phase.where.kind === "pin" && directoryLoaded && (
+            <p className="small" data-testid="kendra-count">{t("store.kendraCount", { n: phase.kendras.filter((k) => k.pincode === (phase.where.kind === "pin" ? phase.where.pin : "")).length, near: phase.kendras.filter((k) => k.pincode !== (phase.where.kind === "pin" ? phase.where.pin : "")).length, pin: phase.where.pin, prefix: phase.where.pin.slice(0, 3) })}{shown.length > 60 ? ` ${t("store.first60")}` : ""}</p>
+          )}
           {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}
           {shown.length === 0 ? (
             <p className="muted" data-testid="no-stores">{t("store.none")}</p>

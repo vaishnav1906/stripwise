@@ -323,7 +323,6 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 /* stores */
 .store-card { display: grid; gap: 4px; }
 .store-card h3 { font-family: var(--sans); font-size: 1.02rem; font-weight: 600; margin: 0; letter-spacing: 0; }
-.store-card .operator { color: var(--muted); font-size: 0.92rem; margin: 0; }
 .filter-pill { cursor: pointer; font: inherit; font-size: 0.85rem; background: var(--surface); }
 .filter-pill[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 .kind-janaushadhi { background: var(--brand-soft); color: var(--brand); border-color: transparent; font-weight: 600; }

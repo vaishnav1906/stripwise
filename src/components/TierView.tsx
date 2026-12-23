@@ -34,14 +34,18 @@ export function sourceLabel(p: Product): string {
   return LISTED_MRP_LABEL;
 }
 
+/** "Historical, unverified price (Nov 2022) · not today's shop price", in the reader's language */
+export function priceStatusText(t: (key: string, vars?: Record<string, string | number>) => string, p: Product): string {
+  return t(`price.${priceStatus(p)}`, { month: monthLabel(priceMonth(p, pmbiAsOf()) ?? "") });
+}
+
 /** What kind of price this is: official and current, hand-checked, historical (not today's), or none */
 function PriceStatusChip({ p }: { p: Product }) {
   const t = useT();
   const st = priceStatus(p);
-  const month = monthLabel(priceMonth(p, pmbiAsOf()) ?? "");
   return (
     <span className={`small price-status ps-${st}`} data-testid="price-status" data-status={st}>
-      {t(`price.${st}`, { month })}
+      {priceStatusText(t, p)}
     </span>
   );
 }
@@ -134,15 +138,21 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
   );
 }
 
+/** Brands listed before "Show all" */
+const SHOWN = 50;
+
 export function TierView({ group, referenceId, perDay }: { group: ProductGroup; referenceId: string | null; perDay?: number }) {
   const t = useT();
   const [establishedOnly, setEstablishedOnly] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [reporting, setReporting] = useState<Product | null>(null);
   const reports = useReports();
   const shard = shardOf(group.key);
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   const community = ref ? aggregate(reports, ref.id) : [];
   const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community });
+  // how many brands there are before the "established makers" filter, so the filter says what it left out
+  const allBrands = group.review ? 0 : group.products.filter((p) => p.source === "brand" && p.id !== ref?.id).length;
   // prescription-only medicines (Schedule H, H1, X, injections) are never linked to online sellers: only the printed MRP
   // and nearby pharmacies are shown for them
   const sched = scheduleFor(saltsFromDescriptor(group.descriptor), group.form);
@@ -244,9 +254,17 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
         {c.tier2.length === 0 ? (
           <p className="muted small">{establishedOnly ? t("tiers.none2est") : t("tiers.none2")}</p>
         ) : (
-          <ul className="result-list stagger">{c.tier2.slice(0, 50).map(card)}</ul>
+          <ul className="result-list stagger">{(showAll ? c.tier2 : c.tier2.slice(0, SHOWN)).map(card)}</ul>
         )}
-        {c.tier2.length > 50 && <p className="small muted">{t("tiers.showing", { count: c.tier2.length })}</p>}
+        {establishedOnly && (
+          <p className="small muted" data-testid="established-count">{t("tiers.establishedCount", { n: c.tier2.length, total: allBrands })}</p>
+        )}
+        {c.tier2.length > SHOWN && !showAll && (
+          <p className="small muted" data-testid="showing-cheapest">
+            {t("tiers.showing", { count: c.tier2.length })}{" "}
+            <button className="linklike" type="button" onClick={() => setShowAll(true)} data-testid="show-all">{t("tiers.showAll", { count: c.tier2.length })}</button>
+          </p>
+        )}
         {c.tier2.length > 0 && (
           <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy-t2">
             <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}

@@ -1,8 +1,7 @@
 import { Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { CountUp } from "../components/CountUp";
 import { FormBadge } from "../components/FormBadge";
-import { TierView, sourceLabel } from "../components/TierView";
+import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
 import { rupees, rupeesShort } from "../lib/money";
@@ -79,10 +78,14 @@ export default function ProductPage() {
 
       {best && best.savingPercent !== null && best.product.unitPrice !== null && (
         <section className="best-deal" data-testid="best-deal">
-          <CountUp className="figure" value={best.savingPercent} suffix="%" duration={1000} />
+          {/* a saving is a claim: shown as it is, never animated from 0 */}
+          <span className="figure" data-testid="saving-percent">{best.savingPercent}%</span>
           <p><strong>{t("product.less", { unit })}</strong></p>
           <p className="small">
             {t("product.bestWith", { name: best.product.name, price: rupeesShort(best.product.unitPrice), unit })} {t("product.allBelow")}
+          </p>
+          <p className="small muted" data-testid="price-basis">
+            {t("product.priceBasis", { refName: product.name, refStatus: priceStatusText(t, product), bestName: best.product.name, bestStatus: priceStatusText(t, best.product) })}
           </p>
         </section>
       )}

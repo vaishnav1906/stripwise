@@ -86,8 +86,6 @@ export type Kendra = {
   district?: string;
   state: string;
   pincode: string;
-  /** Who runs the Kendra, as published by PMBI (a person or an institution) */
-  operator?: string;
   phone?: string;
   lat?: number;
   lng?: number;

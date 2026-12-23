@@ -1,0 +1,20 @@
+PASS [desktop] 1 first visit offline: browser offline page (Page.goto: net::ERR_INTERNET_DISCONNECTE) in 0.0s expected: nothing saved yet
+PASS [desktop] 2 saved data offline: result: 41 results for “paracetamol” in 0.2s 
+PASS [desktop] 5 empty results offline: message: “xqzv kkkk” isn't in our list yet in 0.1s 
+PASS [desktop] 8 repeated searches offline: 5/5 settled in 0.1s 
+PASS [desktop] 4 network back: result: 40 results for “metformin 500” in 0.1s 
+PASS [desktop] 3 network drops mid-search: message: We couldn't load the medicine list: you may be offline. Sear in 0.1s 
+PASS [desktop] 9 switching online/offline: all settled in 0.1s 
+PASS [desktop] 6 corrupted saved data: message: We couldn't load the medicine list: you may be offline. Sear in 0.2s 14 saved files corrupted
+PASS [desktop] 7 slow 3G first search: result: 1 results for “Dolo 650” in 7.5s 
+PASS [mobile] 1 first visit offline: browser offline page (Page.goto: net::ERR_INTERNET_DISCONNECTE) in 0.0s expected: nothing saved yet
+PASS [mobile] 2 saved data offline: result: 41 results for “paracetamol” in 0.2s 
+PASS [mobile] 5 empty results offline: message: “xqzv kkkk” isn't in our list yet in 0.1s 
+PASS [mobile] 8 repeated searches offline: 5/5 settled in 0.1s 
+PASS [mobile] 4 network back: result: 40 results for “metformin 500” in 0.1s 
+PASS [mobile] 3 network drops mid-search: message: We couldn't load the medicine list: you may be offline. Sear in 0.1s 
+PASS [mobile] 9 switching online/offline: all settled in 0.1s 
+PASS [mobile] 6 corrupted saved data: message: We couldn't load the medicine list: you may be offline. Sear in 0.2s 13 saved files corrupted
+PASS [mobile] 7 slow 3G first search: result: 1 results for “Dolo 650” in 7.5s 
+
+18/18 scenario runs passed
