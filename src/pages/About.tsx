@@ -102,7 +102,8 @@ export default function About() {
           {fill(t("about.wrong.text"), {
             issue: external(`${REPO}/issues/new`, t("about.wrong.openIssue")),
             repo: external(REPO, "github.com/vaishnav1906/stripwise"),
-          })}
+          })}{" "}
+          <span className="small muted" data-testid="github-note">{t("common.githubNote")}</span>
         </p>
       </section>
     </div>

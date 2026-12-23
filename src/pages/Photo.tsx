@@ -303,7 +303,8 @@ export default function Photo() {
       <h1>{t("photo.title")}</h1>
       <p className="muted">{t("photo.lead")}</p>
 
-      <input ref={input} type="file" accept="image/*" className="sr-only" id="photo" data-testid="photo-input" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
+      {/* both file inputs are opened by the buttons below, so neither is a stop of its own when tabbing */}
+      <input ref={input} type="file" accept="image/*" className="sr-only" id="photo" data-testid="photo-input" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} tabIndex={-1} aria-hidden="true" />
       <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="sr-only" data-testid="photo-camera-input" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} tabIndex={-1} aria-hidden="true" />
 
       {state.kind === "camera" ? (
@@ -315,7 +316,7 @@ export default function Photo() {
       ) : (
         state.kind !== "reading" && (
           <>
-            <p className="small muted">{t("photo.tip")}</p>
+            <p className="small muted" data-testid="photo-tip-before">{t("photo.tipBefore")}</p>
             <div className="row">
               <button className="btn" type="button" onClick={() => (phone ? cameraInput.current?.click() : setState({ kind: "camera" }))} data-testid="photo-camera">
                 <Camera size={18} aria-hidden="true" /> {t("photo.camera")}

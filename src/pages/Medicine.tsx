@@ -140,8 +140,8 @@ export default function MedicinePage() {
         {t("med.wrong")}{" "}
         <a href={issue} target="_blank" rel="noopener noreferrer">
           {t("med.tellUs")}
-        </a>
-        . {t("med.howMatch")} <Link to="/about#matching">{t("med.howMatchLink")}</Link>.
+        </a>{" "}
+        <span data-testid="github-note">{t("common.githubNote")}</span>. {t("med.howMatch")} <Link to="/about#matching">{t("med.howMatchLink")}</Link>.
       </p>
     </div>
   );

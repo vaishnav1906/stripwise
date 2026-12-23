@@ -69,9 +69,9 @@
 
 /* ---------------------------------------------------------------- base */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; font-feature-settings: "ss01", "cv11"; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0 0 0.45em; letter-spacing: -0.015em; text-wrap: balance; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; font-feature-settings: "ss01", "cv11"; overflow-wrap: break-word; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0 0 0.45em; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: anywhere; }
 h1 { font-size: clamp(2.1rem, 5.4vw, 3.3rem); letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
 h3 { font-size: 1.15rem; }
@@ -104,7 +104,7 @@ main { padding-block: 36px 88px; outline: none; min-height: 60vh; }
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
 
 /* header */
-.site-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); }
+.site-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); }
 .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; flex: none; }
 .logo b { font-weight: 600; color: var(--brand); }
@@ -159,7 +159,7 @@ main { padding-block: 36px 88px; outline: none; min-height: 60vh; }
 .stat .big { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 500; letter-spacing: -0.025em; color: var(--text); font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; }
 .household .big { color: var(--brand); }
 
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: transparent; border: 1px solid var(--border); font-size: 0.82rem; text-decoration: none; color: var(--muted); font-weight: 500; line-height: 1.5; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: transparent; border: 1px solid var(--border); font-size: 0.82rem; text-decoration: none; color: var(--muted); font-weight: 500; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; }
 a.chip:hover { border-color: var(--text); color: var(--text); }
 .chip.brand { background: var(--brand-soft); border-color: transparent; color: var(--brand); font-weight: 600; }
 .ok-chip { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 700; }
@@ -340,7 +340,7 @@ th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color
 .table-scroll { overflow-x: auto; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 details > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
-pre.prompt { white-space: pre-wrap; background: var(--surface-2); border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; }
+pre.prompt { white-space: pre-wrap; background: var(--surface-2); border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; overflow-wrap: anywhere; }
 
 /* live lookup bits */
 .progress { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }

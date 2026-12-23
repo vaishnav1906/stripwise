@@ -39,6 +39,7 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
   const navigate = useNavigate();
   const listId = useId();
   const seq = useRef(0);
+  const box = useRef<HTMLInputElement>(null);
   const t = useT();
 
   useEffect(() => {
@@ -64,6 +65,7 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
     if (open && active >= 0 && items[active]) return go(items[active].to);
     const text = q.trim();
     if (text) go(`/search?q=${encodeURIComponent(text)}`);
+    else box.current?.focus(); // nothing typed: back to the box, rather than nowhere
   };
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -85,6 +87,7 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
         {t("search.label")}
       </label>
       <input
+        ref={box}
         id="q"
         type="search"
         value={q}

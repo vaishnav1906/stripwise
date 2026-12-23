@@ -150,7 +150,7 @@ export default function Search() {
                 ? t("search.searching")
                 : exact.length + generics.length === 0 && similar.length > 0
                   ? t("search.noExact", { q })
-                  : t("search.count", { n: exact.length + generics.length, q })}
+                  : t(exact.length + generics.length === 1 ? "search.countOne" : "search.count", { n: exact.length + generics.length, q })}
             </p>
           )}
           {exact.length > 0 && (

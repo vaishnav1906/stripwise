@@ -32,7 +32,12 @@ describe("formatting", () => {
     expect(rupees(1234567.8)).toBe("₹12,34,567.80");
     expect(rupeesShort(6)).toBe("₹6");
     expect(rupeesShort(6.6)).toBe("₹6.60");
-    expect(perUnitText(0.6, "tablet")).toBe("₹0.6 per tablet");
+    // QA round 3 (M6): one format everywhere, no ₹0.908 / ₹1.7 / ₹37.5
+    expect(perUnitText(0.6, "tablet")).toBe("₹0.60 per tablet");
+    expect(perUnitText(0.908, "tablet")).toBe("₹0.91 per tablet");
+    expect(perUnitText(1.7, "ml")).toBe("₹1.70 per ml");
+    expect(perUnitText(37.5, "vial")).toBe("₹37.50 per vial");
+    expect(perUnitText(0.0454, "ml")).toBe("₹0.045 per ml");
     expect(perUnitText(null, "tablet")).toBe("—");
   });
 });

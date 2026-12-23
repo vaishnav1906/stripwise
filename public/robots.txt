@@ -1,0 +1,6 @@
+# StripWise: every page may be read. The live lookup is not a page.
+User-agent: *
+Disallow: /api/
+Allow: /
+
+Sitemap: https://stripwise-info.vercel.app/sitemap.xml

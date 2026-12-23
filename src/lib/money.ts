@@ -17,11 +17,13 @@ export function rupeesShort(n: number): string {
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
+const inr3 = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+/** ₹0.91 per tablet, ₹1.70 per ml, ₹37.50 per vial: always two decimals, three only below ₹0.10 (₹0.045 per ml). */
 export function perUnitText(perUnit: number | null, unit: PackUnit): string {
   if (perUnit === null) return "—";
-  const digits = perUnit < 1 ? 3 : 2;
-  const value = Math.round(perUnit * 10 ** digits) / 10 ** digits;
-  return `₹${value} per ${unit}`;
+  const text = perUnit > 0 && perUnit < 0.1 ? inr3.format(Math.round(perUnit * 1000) / 1000) : inr.format(round2(perUnit));
+  return `₹${text} per ${unit}`;
 }
 
 export type Savings =

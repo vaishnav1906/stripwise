@@ -3,6 +3,8 @@
   "name": "StripWise",
   "short_name": "StripWise",
   "description": "Compare your medicine strip's price with the official Jan Aushadhi generic that has the same composition.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",

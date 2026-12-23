@@ -99,6 +99,11 @@ export default function Check() {
   const price = toNum(params.get("p"));
   const qty = toNum(params.get("n"));
   const perDay = toNum(params.get("d"));
+  // numbers in a shared link that aren't numbers (or are 0 or less) are left out, and the page says so
+  const badParams = (["p", "n", "d"] as const).filter((k) => {
+    const v = params.get(k);
+    return v !== null && v.trim() !== "" && !(toNum(v) > 0);
+  });
 
   const [form, setForm] = useState({
     c,
@@ -132,6 +137,20 @@ export default function Check() {
   // drops with no route can't be matched to anything: say why instead of showing nothing
   const routeNeeded = parsed?.form === "drops" && !parsed.route;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
+  // a misspelled ingredient ("paracetmol 650"): offer the spelling our list uses
+  const corrected = parsed && matches && matches.exact.length === 0 ? data.search.correction(c) : null;
+  // a strength typed without its unit ("paracetamol 650"): offer it with mg, never assume it
+  const bareNumber = noStrength ? (c.match(/(?:^|\s)(\d+(?:\.\d+)?)(?=\s*(?:$|\+|,|\s))/)?.[1] ?? null) : null;
+  const addUnit = (text: string) =>
+    bareNumber ? text.replace(new RegExp(`(^|\\s)${bareNumber.replace(".", "\\.")}(?=\\s*(?:$|\\+|,|\\s))`), `$1${bareNumber} mg`) : text;
+  const withUnit = bareNumber ? addUnit(c) : null;
+  // both at once ("paracetmol 650"): one suggestion with the spelling and the unit
+  const suggestion = corrected ? addUnit(corrected) : null;
+  const checkLink = (text: string) => {
+    const next = new URLSearchParams(params);
+    next.set("c", text);
+    return `/check?${next.toString()}`;
+  };
   const qtyLabel = t(`check.qty.${FORMS.find((x) => x.value === form.f)?.qty ?? "tablet"}`);
   const havePack = Number.isFinite(qty) ? `${qty} per pack` : undefined;
 
@@ -173,6 +192,12 @@ export default function Check() {
         </div>
       </form>
 
+      {badParams.length > 0 && (
+        <div className="callout warn" role="alert" data-testid="check-bad-params">
+          <span>{t("check.badParams", { fields: badParams.map((k) => `${t(`check.param.${k}`)} (“${params.get(k)}”)`).join(", ") })}</span>
+        </div>
+      )}
+
       {parsed && matches && (
         <section aria-live="polite" className="stack" data-testid="check-results">
           <p>
@@ -187,9 +212,28 @@ export default function Check() {
               <span>{t("check.routeNeeded")}</span>
             </div>
           )}
+          {suggestion && (
+            <p className="callout" data-testid="check-did-you-mean">
+              <span>{t("check.didYouMean")} <Link to={checkLink(suggestion!)} onClick={() => setForm({ ...form, c: suggestion! })}>{suggestion}</Link>?</span>
+            </p>
+          )}
           {noStrength && (
-            <div className="callout warn" role="alert">
-              <span>{t("check.noStrength")}</span>
+            <div className="callout warn" role="alert" data-testid="check-no-strength">
+              <span>
+                {bareNumber && withUnit ? (
+                  <>
+                    {t("check.noUnit", { num: bareNumber })}
+                    {!suggestion && (
+                      <>
+                        {" "}
+                        <Link to={checkLink(withUnit)} onClick={() => setForm({ ...form, c: withUnit })} data-testid="check-add-unit">{t("check.useUnit", { text: withUnit })}</Link>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  t("check.noStrength")
+                )}
+              </span>
             </div>
           )}
 

@@ -2,7 +2,7 @@
 // data is touched, the third parties involved, how long anything is kept, the choices people have, and where to
 // complain. English, Hindi and Marathi. Keep this in step with the code: it is checked by tests/privacy.test.ts.
 import { Link } from "react-router-dom";
-import { useLang } from "../lib/i18n";
+import { useLang, useT } from "../lib/i18n";
 import type { Lang } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 
@@ -102,6 +102,7 @@ const SECTIONS: { id: string; title: L; body: L[] }[] = [
 
 export default function Privacy() {
   const lang = useLang();
+  const t = useT();
   useTitle(TITLE[lang]);
   return (
     <div className="stack" data-testid="privacy-page">
@@ -117,6 +118,7 @@ export default function Privacy() {
         <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer" data-testid="privacy-contact">
           {lang === "hi" ? "सवाल या शिकायत भेजें" : lang === "mr" ? "प्रश्न किंवा तक्रार पाठवा" : "Send a question or complaint"}
         </a>{" "}
+        <span className="small muted" data-testid="github-note">{t("common.githubNote")}</span>{" "}
         · <Link to="/about#accessibility">{lang === "hi" ? "सुलभता" : lang === "mr" ? "सुलभता" : "Accessibility"}</Link>
       </p>
     </div>

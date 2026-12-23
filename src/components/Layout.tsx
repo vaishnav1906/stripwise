@@ -1,5 +1,5 @@
 import { ListChecks, MapPin, ScanLine, Search } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { OfflineNote } from "./OfflineNote";
 import { asOfText, data } from "../lib/data";
@@ -32,6 +32,13 @@ export function Layout() {
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
   const t = useT();
+
+  // each page names its own address for search engines and link previews (index.html carries the home page's)
+  useEffect(() => {
+    const url = `https://stripwise-info.vercel.app${pathname}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }, [pathname]);
 
   // a new page: start at the top and move focus to the content, so keyboard and screen-reader users aren't stranded
   useEffect(() => {
@@ -79,7 +86,9 @@ export function Layout() {
         {/* keyed by path: each page arrives with a soft rise */}
         <div key={pathname} className="page-enter">
           <OfflineNote />
-          <Outlet />
+          <Suspense fallback={<p className="muted" role="status" data-testid="page-loading">{t("common.loading")}</p>}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       <footer className="site-footer">
@@ -112,11 +121,11 @@ export function Layout() {
             <Link to="/coverage">{t("nav.coverage")}</Link>
             <Link to="/about">{t("nav.about")}</Link>
             <Link to="/privacy" data-testid="footer-privacy">{t("nav.privacy")}</Link>
-            <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">
-              Report a problem
+            <a href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer" title={t("common.githubNote")} data-testid="footer-report">
+              {t("footer.report")}
             </a>
             <a href={REPO} target="_blank" rel="noopener noreferrer">
-              Open source
+              {t("footer.openSource")}
             </a>
           </div>
         </div>

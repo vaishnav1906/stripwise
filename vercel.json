@@ -1,5 +1,7 @@
 {
-  "regions": ["bom1"],
+  "regions": [
+    "bom1"
+  ],
   "functions": {
     "api/lookup.ts": {
       "maxDuration": 60,
@@ -7,27 +9,119 @@
     }
   },
   "redirects": [
-    { "source": "/how-it-works", "destination": "/about", "permanent": true },
-    { "source": "/medicine/:id", "destination": "/m/:id", "permanent": true },
-    { "source": "/compare", "destination": "/check", "permanent": true },
-    { "source": "/my-medicines", "destination": "/list", "permanent": true },
-    { "source": "/data", "destination": "/about#data", "permanent": true }
+    {
+      "source": "/how-it-works",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/medicine/:id",
+      "destination": "/m/:id",
+      "permanent": true
+    },
+    {
+      "source": "/compare",
+      "destination": "/check",
+      "permanent": true
+    },
+    {
+      "source": "/my-medicines",
+      "destination": "/list",
+      "permanent": true
+    },
+    {
+      "source": "/data",
+      "destination": "/about#data",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/((?!api/|assets/|icons/|data/|ocr/|sw\\.js|manifest\\.webmanifest|favicon).*)", "destination": "/index.html" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(search|lookup|check|photo|list|coverage|strip|stores|conditions|about|privacy)/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/list/print/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/m/:id/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/p/:shard/:id/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/conditions/:id/?",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), geolocation=(self), microphone=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://overpass-api.de; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; font-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
       ]
     },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

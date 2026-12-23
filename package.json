@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "data": "tsx scripts/build-data.ts",
-    "prebuild": "tsx scripts/copy-ocr.ts && tsx scripts/guard-data.ts",
+    "prebuild": "tsx scripts/copy-ocr.ts && tsx scripts/guard-data.ts && tsx scripts/build-sitemap.ts",
     "build": "tsc -b && tsc -p tsconfig.api.json && vite build",
     "preview": "vite preview",
     "lint": "oxlint",
