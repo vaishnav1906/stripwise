@@ -6,7 +6,9 @@
 import { STORES, type StoreId } from "./pharmacyLinks";
 import type { StoreAggregate } from "./priceReports";
 import type { Product, ProductGroup } from "./shardTypes";
-import type { Release } from "./types";import { conflictingPrices, priceStatus } from "./priceStatus";
+import type { Release } from "./types";
+import { conflictingPrices, priceStatus } from "./priceStatus";
+import { releaseLabel, type ReleaseLabel } from "./releaseLabel";
 
 
 export const ESTABLISHED_MANUFACTURERS = [
@@ -54,6 +56,8 @@ export type Alternative = {
   /** The same name and pack is listed more than once in the source at different prices: [lowest, highest]. Shown as
    *  a range; never wins the badge, since which figure is right is not known */
   conflictRange?: [number, number];
+  /** Modified release only: the product's own release label, set when it differs from the reference's (see otherRelease) */
+  otherLabel?: ReleaseLabel | "none";
 };
 
 export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
@@ -85,6 +89,11 @@ export type Comparison = {
   bestAnyId: string | null;
   /** the category-ban notification awaiting review, when the group is not compared because of it */
   review: string | null;
+  /** Modified release only: the label the comparison is made for (the reference's, or the one typed), null if none */
+  releaseLabel: ReleaseLabel | null;
+  /** Modified release only: the same ingredients and strength with a different release label (SR vs XL). Not called the
+   *  same medicine, never given a saving: listed apart, with "ask your pharmacist". */
+  otherRelease: Alternative[];
 };
 
 export type CompareOptions = {
@@ -97,6 +106,8 @@ export type CompareOptions = {
   cached?: CachedPrice[];
   community?: StoreAggregate[];
   now?: Date;
+  /** Modified release without a reference product: the release label typed (Check page), e.g. "SR" */
+  releaseLabel?: ReleaseLabel | null;
 };
 
 const CACHE_TTL_DAYS = 7;
@@ -162,8 +173,18 @@ export function storeRows(product: Product, opts: Pick<CompareOptions, "cached" 
 export function compareGroup(group: ProductGroup, referenceId: string | null, opts: CompareOptions = {}): Comparison {
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   // a composition that may fall under a category ban (awaiting a qualified reviewer) is never compared
-  const others = group.review ? [] : group.products.filter((p) => p.id !== ref?.id);
+  const all = group.review ? [] : group.products.filter((p) => p.id !== ref?.id);
   const alt = (p: Product) => alternative(p, ref, opts.perDay);
+
+  // modified release: only the same release label is "the same"; SR vs XL, ER, PR... is listed apart (see releaseLabel.ts)
+  const label = group.release === "sustained" ? (ref ? releaseLabel(ref.name) : (opts.releaseLabel ?? null)) : null;
+  const splitByLabel = group.release === "sustained" && (ref !== null || label !== null);
+  const sameLabel = (p: Product) => !splitByLabel || releaseLabel(p.name) === label;
+  const others = all.filter(sameLabel);
+  const otherRelease = all
+    .filter((p) => !sameLabel(p))
+    .sort(byUnitPrice)
+    .map((p): Alternative => ({ product: p, comparable: false, savingPerUnit: null, savingPercent: null, savingPerMonth: null, otherLabel: releaseLabel(p.name) ?? "none" }));
 
   const tier2 = others
     .filter((p) => p.source === "brand" && (!opts.establishedOnly || isEstablished(p.manufacturer)))
@@ -216,5 +237,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     bestSavingId,
     bestAnyId,
     review: group.review ?? null,
+    releaseLabel: label,
+    otherRelease,
   };
 }

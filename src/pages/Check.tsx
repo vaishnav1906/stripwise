@@ -17,6 +17,7 @@ import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
 import { BannedWarning, useBanned } from "../components/BannedWarning";
 import { canonicalKey } from "../lib/canonical";
+import { releaseLabel } from "../lib/releaseLabel";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 
@@ -137,6 +138,11 @@ export default function Check() {
   // drops with no route can't be matched to anything: say why instead of showing nothing
   const routeNeeded = parsed?.form === "drops" && !parsed.route;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
+  // modified release: an official generic is "the same" only with the same release label as typed (SR with SR)
+  const typedLabel = parsed?.release === "sustained" ? releaseLabel(c) : null;
+  const splitLabel = parsed?.release === "sustained";
+  const exact = matches ? matches.exact.filter((m) => !splitLabel || releaseLabel(m.name) === typedLabel) : [];
+  const exactOtherRelease = matches && splitLabel ? matches.exact.filter((m) => releaseLabel(m.name) !== typedLabel) : [];
   // a misspelled ingredient ("paracetmol 650"): offer the spelling our list uses
   const corrected = parsed && matches && matches.exact.length === 0 ? data.search.correction(c) : null;
   // a strength typed without its unit ("paracetamol 650"): offer it with mg, never assume it
@@ -237,10 +243,10 @@ export default function Check() {
             </div>
           )}
 
-          {matches.exact.length > 0 ? (
+          {exact.length > 0 ? (
             <>
               <h2>{t("check.officialSame")}</h2>
-              {matches.exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} />)}
+              {exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} />)}
             </>
           ) : (
             !noStrength && (
@@ -257,10 +263,28 @@ export default function Check() {
             )
           )}
 
+          {exactOtherRelease.length > 0 && (
+            <section className="card stack" data-testid="check-other-release">
+              <h2 style={{ margin: 0 }}>{t("check.otherRelease")}</h2>
+              <p className="callout warn small" role="note" style={{ margin: 0 }}>
+                <span>{typedLabel ? t("tiers.otherReleaseNote", { label: typedLabel }) : t("tiers.otherReleaseNoteNoLabel")}</span>
+              </p>
+              <ul className="stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                {exactOtherRelease.slice(0, 5).map((m) => (
+                  <li key={m.id}>
+                    <Link to={`/m/${m.id}`}>{m.name}</Link>{" "}
+                    <span className="chip" data-testid="release-label">{releaseLabel(m.name) ?? t("tiers.labelNone")}</span>{" "}
+                    <span className="small muted">{priceText(m)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
               <h2>{t("check.everyProduct")}</h2>
-              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) ? perDay : undefined} />
+              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) ? perDay : undefined} releaseLabel={typedLabel} />
             </section>
           )}
 
@@ -268,7 +292,7 @@ export default function Check() {
           <SimilarList items={matches.similar} />
 
           <AskAI
-            prompt={buildPrompt({ have: `${describeComposition(parsed)} ${parsed.form}`, havePack, havePrice: Number.isFinite(price) ? price : undefined, medicine: matches.exact[0] ?? matches.probable[0], asOf: asOfText() })}
+            prompt={buildPrompt({ have: `${describeComposition(parsed)} ${parsed.form}`, havePack, havePrice: Number.isFinite(price) ? price : undefined, medicine: exact[0] ?? matches.probable[0], asOf: asOfText() })}
             searches={[`${describeComposition(parsed)} price`, `${parsed.components.map((x) => x.salt).join(" ")} Jan Aushadhi`]}
           />
           </>

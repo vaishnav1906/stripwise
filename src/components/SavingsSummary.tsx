@@ -1,5 +1,6 @@
 import { unitName, useT } from "../lib/i18n";
 import { rupees, rupeesShort, type Savings } from "../lib/money";
+import { AdviceNote } from "./AdviceNote";
 
 /** Says what the comparison means in plain words: per tablet, then per month and year when a daily dose is known. */
 export function SavingsSummary({ s, unit, officialPerUnit }: { s: Savings; unit: string; officialPerUnit: number }) {
@@ -27,6 +28,7 @@ export function SavingsSummary({ s, unit, officialPerUnit }: { s: Savings; unit:
         )}{" "}
         {t("sum.footer")}
       </p>
+      <AdviceNote />
     </div>
   );
 }

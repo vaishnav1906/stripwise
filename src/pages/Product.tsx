@@ -2,6 +2,7 @@ import { Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
+import { AdviceNote } from "../components/AdviceNote";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
 import { rupees, rupeesShort } from "../lib/money";
@@ -48,6 +49,11 @@ export default function ProductPage() {
   // the headline saving: only when no caution applies (the engine returns no "best" for NTI / modified release)
   const c = compareGroup(group, product.id);
   const best = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2].find((a) => a.product.id === c.bestSavingId) ?? null;
+  // a cheaper price further down that carries a warning (possible data error) is why the headline isn't the first card
+  const cheaperFlagged = Boolean(
+    best?.product.unitPrice != null &&
+      [...c.tier2, ...c.tier3.janAushadhi, ...c.tier3.chains].some((a) => (a.unusuallyCheap || a.conflictRange) && a.product.unitPrice !== null && a.product.unitPrice < best.product.unitPrice!),
+  );
 
   return (
     <div className="stack" data-testid="product-page">
@@ -81,8 +87,10 @@ export default function ProductPage() {
           {/* a saving is a claim: shown as it is, never animated from 0 */}
           <span className="figure" data-testid="saving-percent">{best.savingPercent}%</span>
           <p><strong>{t("product.less", { unit })}</strong></p>
+          <AdviceNote />
           <p className="small">
             {t("product.bestWith", { name: best.product.name, price: rupeesShort(best.product.unitPrice), unit })} {t("product.allBelow")}
+            {cheaperFlagged && <> {t("product.cheaperFlagged")}</>}
           </p>
           <p className="small muted" data-testid="price-basis">
             {t("product.priceBasis", { refName: product.name, refStatus: priceStatusText(t, product), bestName: best.product.name, bestStatus: priceStatusText(t, best.product) })}

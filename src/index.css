@@ -542,3 +542,7 @@ h2 svg { vertical-align: -3px; }
 .price-status.ps-official, .price-status.ps-checked { color: var(--ok, #1a7f37); }
 .price-status.ps-historical { color: var(--warn, #9a6700); }
 .price-status.ps-unavailable { color: var(--muted, #666); }
+
+/* "not medical advice", right under every savings figure (QA batch 4A) */
+.advice-note { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 0; color: var(--muted); }
+.advice-note svg { flex: none; margin-top: 3px; }

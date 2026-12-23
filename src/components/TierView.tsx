@@ -6,6 +6,7 @@ import { AlertTriangle, BadgeCheck, ExternalLink, MapPin, MessageSquarePlus, Sto
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { compareGroup, type Alternative, type Comparison } from "../lib/compare";
+import type { ReleaseLabel } from "../lib/releaseLabel";
 import { asOfText } from "../lib/data";
 import { rupees, rupeesShort } from "../lib/money";
 import { aggregate } from "../lib/priceReports";
@@ -16,6 +17,7 @@ import { useReports } from "../lib/useReports";
 import { unitName, useT } from "../lib/i18n";
 import { comparisonSpeech } from "../lib/speech";
 import { ListenButton } from "./ListenButton";
+import { AdviceNote } from "./AdviceNote";
 import { FormBadge } from "./FormBadge";
 import { PharmacistCardButton } from "./PharmacistCard";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
@@ -105,6 +107,9 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
       <div className="tier-main">
         <h4>
           {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
+          {a.otherLabel && (
+            <> <span className="chip" data-testid="release-label">{a.otherLabel === "none" ? t("tiers.labelNone") : a.otherLabel}</span></>
+          )}
         </h4>
         <p className="small muted maker">
           {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
@@ -141,7 +146,7 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
 /** Brands listed before "Show all" */
 const SHOWN = 50;
 
-export function TierView({ group, referenceId, perDay }: { group: ProductGroup; referenceId: string | null; perDay?: number }) {
+export function TierView({ group, referenceId, perDay, releaseLabel }: { group: ProductGroup; referenceId: string | null; perDay?: number; releaseLabel?: ReleaseLabel | null }) {
   const t = useT();
   const [establishedOnly, setEstablishedOnly] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -150,7 +155,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
   const shard = shardOf(group.key);
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   const community = ref ? aggregate(reports, ref.id) : [];
-  const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community });
+  const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community, releaseLabel });
   // how many brands there are before the "established makers" filter, so the filter says what it left out
   const allBrands = group.review ? 0 : group.products.filter((p) => p.source === "brand" && p.id !== ref?.id).length;
   // prescription-only medicines (Schedule H, H1, X, injections) are never linked to online sellers: only the printed MRP
@@ -183,6 +188,7 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
       </p>
 
       <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}</p>
+      {anyAlternatives && <AdviceNote />}
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
 
@@ -292,6 +298,23 @@ export function TierView({ group, referenceId, perDay }: { group: ProductGroup; 
           </Link>
         )}
       </section>
+
+      {c.otherRelease.length > 0 && (
+        <section className="card stack" data-testid="other-release">
+          <h2 style={{ margin: 0 }}>{t("tiers.otherRelease")}</h2>
+          <p className="callout warn small" role="note" style={{ margin: 0 }}>
+            <AlertTriangle size={18} aria-hidden="true" />
+            <span>
+              {c.releaseLabel ? t("tiers.otherReleaseNote", { label: c.releaseLabel }) : t("tiers.otherReleaseNoteNoLabel")}
+            </span>
+          </p>
+          <ul className="result-list">
+            {c.otherRelease.map((a, i) => (
+              <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={null} index={i} />
+            ))}
+          </ul>
+        </section>
+      )}
 
       {anyAlternatives && <PharmacistCardButton group={group} comparison={c} prescribed={ref} />}
 

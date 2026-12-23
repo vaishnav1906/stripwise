@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { CardPanel } from "../components/PharmacistCard";
 import { FormBadge } from "../components/FormBadge";
 import { canonicalDescriptor, shardOf } from "../lib/canonical";
-import { compareGroup } from "../lib/compare";
+import { compareGroup, type Alternative } from "../lib/compare";
+import { AdviceNote } from "../components/AdviceNote";
 import { asOfText, data } from "../lib/data";
 import { householdLine, householdSummary, unitsPerMonth, type Choice, type HouseholdLine, type PricePoint } from "../lib/household";
 import { rupees, rupeesShort } from "../lib/money";
@@ -29,6 +30,8 @@ type Resolved = {
   brand: Product | null;
   generic: Product | null;
   careful: boolean;
+  /** the saved product's own listed price carries a warning (unusually low, or listed twice at different prices) */
+  flagged?: boolean;
 };
 
 const num = (s: string): number | undefined => (s.trim() === "" || !Number.isFinite(Number(s)) || Number(s) < 0 ? undefined : Number(s));
@@ -64,16 +67,21 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
       }
       let brand: Product | null = null;
       let generic: Product | null = null;
+      let flagged = false;
       if (group && current) {
         const c = compareGroup(group, current.id);
         // only options that are actually cheaper per unit than what is taken now
-        const cheapest = (list: { product: Product; comparable: boolean; savingPerUnit: number | null }[]) =>
-          list.find((a) => a.comparable && a.savingPerUnit !== null && a.savingPerUnit > 0)?.product ?? null;
+        // never one whose price carries a warning (possible data error), as on the product page's headline
+        const cheapest = (list: Alternative[]) =>
+          list.find((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)?.product ?? null;
         brand = cheapest(c.tier2);
         generic = cheapest([...c.tier3.janAushadhi, ...c.tier3.chains].sort((a, b) => (a.product.unitPrice ?? Infinity) - (b.product.unitPrice ?? Infinity)));
+        // the saved product itself may be one whose listed price looks wrong: say so on its row
+        const asListed = compareGroup(group, null);
+        flagged = [...asListed.tier2, ...asListed.tier3.janAushadhi, ...asListed.tier3.chains].some((a) => a.product.id === current!.id && (a.unusuallyCheap || a.conflictRange));
       }
       const careful = Boolean(group && (group.nti || ["sustained", "delayed", "dispersible", "dissolving"].includes(group.release)));
-      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, careful };
+      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, careful, flagged };
     }),
   );
 }
@@ -111,6 +119,7 @@ function Row({ r }: { r: Resolved }) {
       </div>
       {r.group && <p className="small" style={{ margin: "4px 0" }}><FormBadge form={r.group.form} release={r.group.release} /></p>}
       {r.careful && <p className="small warn-text">{t("caution.short")}</p>}
+      {r.flagged && <p className="small warn-text" data-testid="list-unusual">{t("list.unusualPrice")}</p>}
       <div className="grid two">
         <label className="field">
           {t("list.howOften")}
@@ -224,6 +233,7 @@ export default function MyList() {
             <div className="big" data-testid="household-saving">
               {summary.monthlySaving > 0 ? t("household.save", { amount: rupees(summary.monthlySaving) }) : t("household.perMonth", { amount: rupees(summary.currentMonthly) })}
             </div>
+            {summary.monthlySaving > 0 && <AdviceNote />}
             <p className="small" style={{ margin: "6px 0 0" }}>
               {summary.monthlySaving > 0 && <>{t("household.year", { amount: rupees(summary.yearlySaving) })} </>}
               {t("household.now", { amount: rupees(summary.currentMonthly), count: summary.counted })}{" "}
