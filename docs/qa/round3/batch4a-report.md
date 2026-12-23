@@ -87,3 +87,7 @@ All local runs used the Batch 4A build (`index-Ddxm68zD.js`) under the site's se
 No existing test or expected result was changed.
 
 Evidence: `docs/qa/evidence/B4A-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_54pJ6ccXU7n71Q9kiL666Urnboc2` (commit `8e77eef`). The Vercel CLI confirms it serves the bundle tested locally (`index-Ddxm68zD.js`).
