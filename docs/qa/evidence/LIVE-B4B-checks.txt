@@ -1,0 +1,16 @@
+PASS salt word optional  (['Amlodipine Tablets IP 5mg'])
+PASS three cheapest brands, all different  (['Elpress 5mg Tablet', 'UDP 5 Tablet', 'Amlica 5mg Tablet'])
+PASS link to all brands
+PASS combinations only is said
+PASS no diclofenac sodium
+PASS syrup finds suspensions and drops
+PASS calpol syrup: liquids only  (['Calpol 120mg Suspension Strawberry', 'Calpol 250mg Paediatric Oral Suspension Strawberry', 'Calpol Paediatric Drops Peppermint'])
+PASS strength per 5 ml
+PASS 650 dolo  (['Dolo 650 Tablet'])
+PASS composition and maker
+PASS Dolo 500 once, both packs  (['Dolo 500 Tablet', 'Dolo 650 Tablet', 'Dolo 1000mg Tablet'])
+PASS full name found: Divagest 300mg Tablet SR  (['Divagest 300mg Tablet SR'])
+PASS full name found: Bupro 150mg Tablet SR  (['Bupro 150mg Tablet SR'])
+PASS Bevacizab 100 mg and 400 mg both shown  (Bevacizumab 400 mg · Abbott Bevacizumab 100 mg · Abbott)
+
+14/14 passed

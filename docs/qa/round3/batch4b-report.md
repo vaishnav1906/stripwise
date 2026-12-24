@@ -90,3 +90,24 @@ Evidence: `docs/qa/evidence/B4B-*.txt`.
 ## Protected preview
 
 Deployment `dpl_6wK9g54t3bX4qo7WHMjUq3zWgQ8D` (commit `f031f09`), checked with the Vercel CLI: it serves the bundle tested locally (`index-BN17zMzB.js`).
+
+## Released (24 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `a71682f` to `0633675`; data guard (digest `0bec690c`, 173,434 products) and 479 unit tests passed again before the push.
+- Production deployment `dpl_3mrpnzQQQjasUNS8xPDkiXbWRWTR`, READY, now serving stripwise-info.vercel.app, with bundle `index-BN17zMzB.js` (the build tested locally and on the preview).
+
+| Suite (live) | Result |
+|---|---|
+| Batch 4B checks, the two early mistakes included | 14/14 |
+| Browser suite | 488/488 |
+| Security-policy sweep | 21/21, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 2 of 3 runs; **17/18** in one (scenario 8, desktop) |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- **The offline failure** was followed up and is a real, small app bug that predates this batch: text typed while the results page is opening was wiped. See `search-box-fix.md`.
+- Rollback targets: `dpl_2QbH7HFYmPfzuBxbBnJYkry9q2Fd` (`a71682f`), then `dpl_5Degv7ukHRrMyEZPy3YxRVvMzCnN` (`05e042b`).
+
+Evidence: `docs/qa/evidence/LIVE-B4B-*.txt`.

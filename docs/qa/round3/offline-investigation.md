@@ -44,6 +44,8 @@ After the fix, scenario 4 did not fail in **31 full offline runs**: 9 plain runs
 
 ## Scenarios 8 and 9: test timing, not the app (best evidence so far)
 
+> **Correction, 24 December 2026:** for scenario 8 this conclusion was wrong. A captured failure shows a small app bug: text typed while a results page was opening was wiped. See `search-box-fix.md`. Scenario 9 has not been re-examined.
+
 - They still fail now and then: 3 of the 10 plain runs after the fix. They also failed on the previous production build (`R3B1-offline-ab.txt`).
 - The one captured failure of scenario 9 shows requests failing with `ERR_INTERNET_DISCONNECTED` **after** the test had switched the network back on. The browser's simulated offline switch reaches the service worker a moment late, and the test searches immediately.
 - In 12 instrumented runs in a row after the fix there was no failure to capture.

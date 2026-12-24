@@ -124,7 +124,7 @@ export default function Search() {
   return (
     <div className="stack">
       <h1>{t("search.title")}</h1>
-      <SearchBox key={q} initial={q} />
+      <SearchBox initial={q} />
       {q.length < 2 ? (
         <p className="muted">{t("search.typeTwo")}</p>
       ) : (

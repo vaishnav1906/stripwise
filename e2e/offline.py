@@ -25,14 +25,18 @@ SETTLED_JS = """(q) => {
 
 
 def settle(page, limit=LIMIT, q=None):
+    # An outcome counts only if it is still there at the next look, 100 ms later: the previous search's offline message is
+    # on screen for a moment after Enter, and used to be taken for this search's answer (24 Dec 2026, search-box-fix.md)
     t0 = time.time()
+    before = None
     while time.time() - t0 < limit:
         try:
             r = page.evaluate(SETTLED_JS, q)
         except Exception:
             r = None
-        if r:
+        if r and r == before:
             return r, time.time() - t0
+        before = r
         page.wait_for_timeout(100)
     return None, time.time() - t0
 
@@ -110,9 +114,13 @@ with sync_playwright() as p:
         record(label, "4 network back", out, s, bool(out) and out.startswith("result"))
 
         # 3. network drops mid-search: data requests hang, then fail
+        dropped = []
         def drop(route):
-            ctx.set_offline(True)
+            # each request fails exactly once, even when several arrive together; the first one takes the network down
             route.abort("internetdisconnected")
+            if not dropped:
+                dropped.append(True)
+                ctx.set_offline(True)
         ctx.route("**/data/**", drop)
         out, s = search(page, "azithromycin 500")
         record(label, "3 network drops mid-search", out, s, bool(out))

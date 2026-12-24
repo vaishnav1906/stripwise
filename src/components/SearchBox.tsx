@@ -43,6 +43,8 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
   const listId = useId();
   const seq = useRef(0);
   const box = useRef<HTMLInputElement>(null);
+  /** the search sent from this box whose page hasn't appeared yet */
+  const sent = useRef<string | null>(null);
   const t = useT();
 
   useEffect(() => {
@@ -58,6 +60,20 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
     return () => window.clearTimeout(t);
   }, [q]);
 
+  // The box stays in place from one search to the next and takes over the page's search when that page appears (a new
+  // search, or Back). Text typed since the search was sent is newer than the page: it is kept, never wiped.
+  const page = useRef(initial);
+  useEffect(() => {
+    if (initial === page.current) return;
+    const typedSince = sent.current === initial && box.current !== null && box.current.value.trim() !== initial;
+    sent.current = null;
+    page.current = initial;
+    if (typedSince) return;
+    setQ(initial);
+    setOpen(false);
+    box.current?.blur(); // the results are up: a phone's keyboard closes
+  }, [initial]);
+
   const go = (to: string) => {
     setOpen(false);
     navigate(to);
@@ -67,8 +83,10 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
     e.preventDefault();
     if (open && active >= 0 && items[active]) return go(items[active].to);
     const text = q.trim();
-    if (text) go(`/search?q=${encodeURIComponent(text)}`);
-    else box.current?.focus(); // nothing typed: back to the box, rather than nowhere
+    if (text) {
+      sent.current = text;
+      go(`/search?q=${encodeURIComponent(text)}`);
+    } else box.current?.focus(); // nothing typed: back to the box, rather than nowhere
   };
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
