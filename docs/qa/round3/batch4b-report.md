@@ -86,3 +86,7 @@ No existing test or expected result was changed.
 **Faster runs.** The suites that don't depend on each other now run at the same time, and the timing-sensitive ones (race, offline) afterwards on a quiet machine. `docs/qa/scripts/r2s2-search-sharded.py` runs the frozen 150-search script unchanged on six slices of its queries at once. It gives the same scores and the same failures as the full run, in 2 minutes instead of 11.
 
 Evidence: `docs/qa/evidence/B4B-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_6wK9g54t3bX4qo7WHMjUq3zWgQ8D` (commit `f031f09`), checked with the Vercel CLI: it serves the bundle tested locally (`index-BN17zMzB.js`).
