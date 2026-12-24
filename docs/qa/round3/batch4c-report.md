@@ -43,3 +43,7 @@ All runs used the final build (`index-CXQ4J5GQ.js`), local, under the site's sec
 No existing test was changed.
 
 Evidence: `docs/qa/evidence/B4C-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_3Ky5HcDXJuk19SrURH8wUrt8KykZ` (commit `207f7b7`), checked with the Vercel CLI: it serves the bundle tested locally and the preview picture.
