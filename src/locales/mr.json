@@ -729,5 +729,6 @@
   "search.alsoPacks": "{packs} सुद्धा",
   "search.combinationsOnly": "कोणत्याही सरकारी जेनेरिकमध्ये फक्त “{q}” नाही: खालील औषधांमध्ये ते इतर घटकांसोबत आहे.",
   "search.cheapestBrands": "नेमक्या याच घटकांचे सर्वात स्वस्त ब्रँड:",
-  "search.allBrands": "सर्व {n} ब्रँड पहा"
+  "search.allBrands": "सर्व {n} ब्रँड पहा",
+  "about.live.off": "सध्या उपलब्ध नाही. सुरू असताना ते असे काम करते:"
 }

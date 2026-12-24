@@ -1,3 +1,5 @@
+import { liveLookupEnabled } from "../lib/lookupClient";
+import { useAsync } from "../lib/useAsync";
 import { Fragment, useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
@@ -14,6 +16,7 @@ function fill(text: string, parts: Record<string, ReactNode>): ReactNode {
 
 export default function About() {
   const t = useT();
+  const live = useAsync(() => liveLookupEnabled(), []);
   useTitle(t("about.pageTitle"));
   const { hash } = useLocation();
   // jump to a section (/about#data) once the page is drawn
@@ -64,6 +67,8 @@ export default function About() {
 
       <section className="card" id="live">
         <h2>{t("about.live.title")}</h2>
+        {/* says so when it is off, rather than promising something nobody can use */}
+        {!live.loading && live.data !== true && <p className="callout" data-testid="live-off">{t("about.live.off")}</p>}
         <p>{t("about.live.text")}</p>
         <ul>
           <li>{fill(t("about.live.robots"), { robots: <code>robots.txt</code>, bot: <code>StripWiseBot</code> })}</li>

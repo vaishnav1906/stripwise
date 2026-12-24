@@ -622,5 +622,6 @@
   "search.alsoPacks": "also {packs}",
   "search.combinationsOnly": "No official generic has only “{q}”: the ones below combine it with other ingredients.",
   "search.cheapestBrands": "Cheapest brands with exactly this composition:",
-  "search.allBrands": "see all {n} brands"
+  "search.allBrands": "see all {n} brands",
+  "about.live.off": "Not available at the moment. This is how it works when it is switched on:"
 }
