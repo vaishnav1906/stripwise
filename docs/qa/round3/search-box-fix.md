@@ -1,6 +1,6 @@
 # Fix: text typed while a search is opening was wiped
 
-Date: 24 December 2026. Branch `fix-search-box`, cut from `main` at `0633675` (Batch 4B). Not merged or deployed.
+Date: 24 December 2026. Branch `fix-search-box`, cut from `main` at `0633675` (Batch 4B). Released the same day (below).
 
 ## How it was found
 
@@ -48,3 +48,25 @@ Two faults in `e2e/offline.py` were making runs crash or misreport. Neither chan
 Repaired test: 18/18 in 12 of 12 runs (9 with the fix, 3 on the Batch 4A build), with no crash.
 
 Evidence: `docs/qa/evidence/ST-*.txt`.
+
+## Released (24 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `0633675` to `b15aaef`; data guard (digest `0bec690c`, 173,434 products) and 479 unit tests passed again before the push.
+- Production deployment `dpl_yf1aQSRxsyU5wHAJGoi1SxwXY7h3`, READY, now serving stripwise-info.vercel.app, with bundle `index-CdIUH0ll.js` (the build tested locally and on the preview, `dpl_CrJBAt9sPFq1qyv4whm5yPMqZxPc`).
+
+| Suite (live) | Result |
+|---|---|
+| Typing while a search opens | 16/16 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Security-policy sweep | first run stopped (below); then 21/21 in 3 of 3 runs, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- **One stalled page load, cause unknown.** The first security sweep stopped because `/search?q=Dolo 650` did not go quiet within 30 seconds. Nothing was reported blocked. It could not be reproduced: 144 further loads of that page (25 alone, 119 with five browsers at once) all finished, the slowest in 2.4 seconds. The stopped run is kept as `LIVE-ST-csp-sweep-stalled.txt`.
+- Rollback targets: `dpl_3mrpnzQQQjasUNS8xPDkiXbWRWTR` (`0633675`), then `dpl_2QbH7HFYmPfzuBxbBnJYkry9q2Fd` (`a71682f`).
+
+Evidence: `docs/qa/evidence/LIVE-ST-*.txt`.
