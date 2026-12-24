@@ -1,6 +1,6 @@
 # QA batch 4C: polish
 
-Date: 24 December 2026. Branch `batch4c-polish`, cut from `main` at `490d393`. Not merged or deployed.
+Date: 24 December 2026. Branch `batch4c-polish`, cut from `main` at `490d393`. Released the same day (below).
 
 This answers the last two items of the QA's verdict after round 3, "sticky header bleed" and "og:image icon crop" (`qa-verdict-triage.md`).
 - **Product data unchanged:** shards digest `0bec690c`, 173,434 products.
@@ -47,3 +47,26 @@ Evidence: `docs/qa/evidence/B4C-*.txt`.
 ## Protected preview
 
 Deployment `dpl_3Ky5HcDXJuk19SrURH8wUrt8KykZ` (commit `207f7b7`), checked with the Vercel CLI: it serves the bundle tested locally and the preview picture.
+
+## Released (24 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `490d393` to `828474c`; data guard (digest `0bec690c`, 173,434 products) and 483 unit tests passed again before the push.
+- Production deployment `dpl_Aw1UA8eNy8HghbJ8wvbEJQg2eFWB`, READY, now serving stripwise-info.vercel.app, with bundle `index-CXQ4J5GQ.js` and a preview picture identical to the repository copy.
+
+| Suite (live) | Result |
+|---|---|
+| Solid bars | 6/6 (2/6 before) |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Security-policy sweep | 21/21, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Typing while a search opens | 16/16 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- The live About page says the live lookup is not available at the moment.
+- Rollback targets: the deployment of `490d393` (same app as `dpl_yf1aQSRxsyU5wHAJGoi1SxwXY7h3`, `b15aaef`), then `dpl_3mrpnzQQQjasUNS8xPDkiXbWRWTR` (`0633675`).
+
+Evidence: `docs/qa/evidence/LIVE-B4C-*.txt`.
