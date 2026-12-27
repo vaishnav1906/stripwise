@@ -98,7 +98,24 @@ function Community({ productId }: { productId: string }) {
   );
 }
 
-function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: { a: Alternative; comparison: Comparison; shard: string; onReport: (p: Product) => void; refProduct: Product | null; index?: number }) {
+/** "Report price paid" names its product for screen readers: a page can hold 55 of these buttons. The maker is added, and
+ *  the pack too where one maker lists the same name twice. */
+export function reportName(p: Product, all: Product[]): string {
+  const twins = all.filter((x) => x.name === p.name && x.manufacturer === p.manufacturer);
+  return [p.name, p.manufacturer, twins.length > 1 ? p.unitSize : ""].filter(Boolean).join(", ");
+}
+
+function ReportButton({ p, all, onReport }: { p: Product; all: Product[]; onReport: (p: Product) => void }) {
+  const t = useT();
+  return (
+    <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
+      <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
+      <span className="sr-only">: {reportName(p, all)}</span>
+    </button>
+  );
+}
+
+function ProductCard({ a, all, comparison, shard, onReport, refProduct, index = 0 }: { a: Alternative; all: Product[]; comparison: Comparison; shard: string; onReport: (p: Product) => void; refProduct: Product | null; index?: number }) {
   const p = a.product;
   const t = useT();
   return (
@@ -118,9 +135,7 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
         {/* beside the price itself, not the saving: a wrong price is wrong whether or not it is cheaper than this one */}
         {a.unusuallyCheap && <p className="small warn-text" style={{ margin: "2px 0 0" }} data-testid="unusual-price">{t("saving.unusual")}</p>}
         <Community productId={p.id} />
-        <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
-          <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
-        </button>
+        <ReportButton p={p} all={all} onReport={onReport} />
       </div>
       <div className="price-col">
         {p.unitPrice !== null ? (
@@ -169,7 +184,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   const stores = c.tier1 ? c.tier1.stores.filter((s) => !noShops || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
   const anyUnusual = Boolean(c.refWarning.unusuallyCheap) || [...c.tier2, ...c.otherRelease].some((a) => a.unusuallyCheap);
-  const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
+  const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} all={group.products} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
   return (
     <section className="stack tiers" aria-label={t("tiers.ariaCompared")} data-testid="tiers">
@@ -244,9 +259,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
           </ul>
           <Community productId={c.tier1.product.id} />
           <div className="row" style={{ marginTop: 10 }}>
-            <button className="linklike small" type="button" onClick={() => setReporting(c.tier1!.product)} data-testid="report-open">
-              <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
-            </button>
+            <ReportButton p={c.tier1.product} all={group.products} onReport={setReporting} />
             <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy">
               <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
             </Link>
@@ -316,7 +329,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
           </p>
           <ul className="result-list">
             {c.otherRelease.map((a, i) => (
-              <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={null} index={i} />
+              <ProductCard key={a.product.id} a={a} all={group.products} comparison={c} shard={shard} onReport={setReporting} refProduct={null} index={i} />
             ))}
           </ul>
         </section>

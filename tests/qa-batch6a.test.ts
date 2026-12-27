@@ -66,7 +66,7 @@ describe("products on hold", () => {
 describe("links to products whose file changed", () => {
   it("every one still opens from its old address, and a wrong address still finds nothing", async () => {
     const { moved } = json<MovedFile>("public/data/moved.json");
-    expect(Object.keys(moved)).toHaveLength(193);
+    expect(Object.keys(moved)).toHaveLength(231); // 193 in batch 6A; the 38 insulins of batch 6B were added
     for (const [id, now] of Object.entries(moved)) expect((await reader.product(id, now === "vd" ? "aa" : "vd"))?.product.id, id).toBe(id);
     expect(await reader.product("br-nosuch", "vd")).toBeNull();
     expect(await reader.product("constructor", "vd")).toBeNull();

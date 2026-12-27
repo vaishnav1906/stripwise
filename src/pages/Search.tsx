@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
-import { HeartPulse, WifiOff } from "lucide-react";
+import { AlertTriangle, HeartPulse, WifiOff } from "lucide-react";
 import { HeldNote } from "../components/HeldNote";
 import { MedicineCard } from "../components/MedicineCard";
 import { conditionsFor, isRestricted } from "../lib/conditions";
@@ -10,6 +10,7 @@ import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
 import { findBrands, mergePacks, productQuery, sortBrands, type WithPacks } from "../lib/searchIntent";
 import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
+import { byMedicine, type Lookalikes } from "../lib/lookalikes";
 import { shards, type NameHit } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useTitle } from "../lib/useTitle";
@@ -24,18 +25,19 @@ const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
 /** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
  *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
 type BrandHit = WithPacks<NameHit>;
-type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** products on hold with this name */ held: string[] };
+type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** products on hold with this name */ held: string[]; /** near, by medicine; null when that isn't known */ medicines: Lookalikes<BrandHit>[] | null };
 /** Names that only start with the word typed: the first ten, then "Show all" */
 const STARTS_SHOWN = 10;
 
-function BrandList({ hits, testid }: { hits: BrandHit[]; testid: string }) {
+function BrandList({ hits, testid, under }: { hits: BrandHit[]; testid: string; /** below a medicine's own heading */ under?: boolean }) {
   const t = useT();
+  const Name = under ? "h4" : "h3";
   return (
     <ul className="result-list stagger" data-testid={testid}>
       {hits.map((h, i) => (
         <li key={h.id} style={{ "--i": i } as React.CSSProperties}>
           <Link to={`/p/${h.shard}/${h.id}`} className="card med" data-testid="brand-card">
-            <h3>{h.name}</h3>
+            <Name>{h.name}</Name>
             <p className="small" style={{ margin: 0 }}>
               <FormBadge form={h.form} release={h.release} /> <span className="muted">{h.pack}</span>
               {h.otherPacks.length > 0 && <span className="muted" data-testid="other-packs"> · {t("search.alsoPacks", { packs: h.otherPacks.join(", ") })}</span>}
@@ -74,7 +76,7 @@ export default function Search() {
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
-    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], held: [] };
+    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], held: [], medicines: null };
     // only names where every word typed is a whole word of the name are answers; the rest start the same way. A form typed
     // with a brand ("calpol syrup") selects the brand's products in that form (see findBrands)
     const found = await withTimeout(findBrands(pq.text, shards.searchNames));
@@ -96,13 +98,14 @@ export default function Search() {
     }
     // merged before anything is counted, so "8 results" and "(32)" are the cards shown
     const [e, n, s] = await Promise.all([exact, near, similar].map((list) => mergePacks(list, shards.product)));
-    return { q, exact: e, near: n, starts: s, held };
+    return { q, exact: e, near: n, starts: s, held, medicines: await byMedicine(n, shards.product) };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
   const near = brands.data?.q === q ? brands.data.near : [];
   const starts = brands.data?.q === q ? brands.data.starts : [];
   const similar = [...near, ...starts];
+  const medicines = brands.data?.q === q ? brands.data.medicines : null;
   const [startsAllFor, setStartsAllFor] = useState<string | null>(null);
   const startsShown = startsAllFor === q ? starts : starts.slice(0, STARTS_SHOWN);
   const startWord = (pq.kind === "name" ? pq.text : q).split(/\s+/)[0] ?? "";
@@ -197,7 +200,22 @@ export default function Search() {
             <section data-testid="close-results">
               <h2>{t("search.didYouMean")}</h2>
               <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
-              <BrandList hits={near} testid="similar-list" />
+              {medicines && medicines.length > 1 ? (
+                <>
+                  <p className="callout warn" role="note" data-testid="different-medicines">
+                    <AlertTriangle size={20} aria-hidden="true" />
+                    <span>{t("search.differentMedicines", { n: medicines.length })}</span>
+                  </p>
+                  {medicines.map((m) => (
+                    <section key={m.ingredients.join("+")} className="lookalike" data-testid="lookalike-medicine">
+                      <h3>{m.ingredients.join(" + ")}</h3>
+                      <BrandList hits={m.hits} testid="similar-list" under />
+                    </section>
+                  ))}
+                </>
+              ) : (
+                <BrandList hits={near} testid="similar-list" />
+              )}
             </section>
           )}
           {starts.length > 0 && (

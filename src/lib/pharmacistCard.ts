@@ -1,6 +1,7 @@
 // The card a person can save or send on WhatsApp and show at the pharmacy counter, even with no signal.
 // buildCard() decides WHAT goes on it (pure, unit-tested); drawCard() paints it on a 1080x1350 canvas.
 import { CAUTION_TEXT } from "./compare";
+import { isInsulin } from "./flags";
 import type { Product, ProductGroup } from "./shardTypes";
 import type { Release } from "./types";
 
@@ -93,7 +94,7 @@ export function buildCard(input: {
           { label: "Expected price", value: priceLine(equivalent, asOf(equivalent)) },
         ]
       : null,
-    warning: careful ? `${group.nti ? "Narrow therapeutic index medicine." : "Modified-release medicine."} ${CAUTION_TEXT}` : null,
+    warning: careful ? `${isInsulin(group.descriptor.split(" | ")[0]) ? "Insulin." : group.nti ? "Narrow therapeutic index medicine." : "Modified-release medicine."} ${CAUTION_TEXT}` : null,
     noteEn: NOTE_EN,
     noteHi: NOTE_HI,
     footer: DISCLAIMER,

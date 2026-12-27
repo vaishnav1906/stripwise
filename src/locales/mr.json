@@ -126,7 +126,9 @@
     "sched.group.thiazide",
     "amount.cost",
     "list.typeMonthly",
-    "amount.confirmed"
+    "amount.confirmed",
+    "search.didYouMeanNote",
+    "search.differentMedicines"
   ],
   "skip": "मजकुराकडे जा",
   "lang.label": "भाषा",
@@ -415,7 +417,8 @@
   "search.generics": "जन औषधी जेनेरिक औषधे",
   "search.first40": "पहिले 40 ब्रँड दाखवले आहेत: शोध कमी करण्यासाठी मात्रा (strength) लिहा.",
   "search.didYouMean": "तुम्हाला हे म्हणायचे होते का…?",
-  "search.didYouMeanNote": "ही नावे फक्त तुम्ही लिहिलेल्यासारखी दिसतात. निवडण्यापूर्वी तुमच्या स्ट्रिपवरील नाव आणि मात्रा तपासा.",
+  "search.didYouMeanNote": "ही नावे फक्त तुम्ही लिहिलेल्या नावासारखी दिसतात, आणि ती वेगवेगळी औषधे असू शकतात. निवडण्यापूर्वी तुमच्या स्ट्रिपवरील नाव, घटक आणि मात्रा तपासा.",
+  "search.differentMedicines": "ही {n} वेगवेगळी औषधे आहेत, एकाच औषधाची वेगळी नावे नाहीत. चुकीचे औषध घेतल्यास अपाय होऊ शकतो. तुमच्या स्ट्रिपवर छापलेले नावच निवडा, किंवा फार्मासिस्टला विचारा.",
   "search.startsWith": "“{q}” ने सुरू होणारी इतर नावे ({n})",
   "search.showingFor": "“{q}” ची औषधे दाखवत आहोत.",
   "search.brandCount": "नेमक्या याच घटकांची {n} ब्रँड उत्पादने",

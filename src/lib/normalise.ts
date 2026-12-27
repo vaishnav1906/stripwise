@@ -212,7 +212,12 @@ export function findRoute(text: string, form: Form): Route | undefined {
 }
 
 export function findRelease(text: string): Release {
-  for (const [re, release] of RELEASE) if (re.test(text)) return release;
+  for (const [re, release] of RELEASE) {
+    if (!re.test(text)) continue;
+    // "Soluble Insulin" is a kind of insulin, not a tablet that dissolves in water (38 insulins carried a "DT" label)
+    if (release === "dispersible" && /\binsulin\b/i.test(text)) continue;
+    return release;
+  }
   return "immediate";
 }
 

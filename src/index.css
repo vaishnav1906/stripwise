@@ -273,8 +273,8 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 .result-list > li.card { border-radius: 0; border-width: 0 0 1px; background: transparent; box-shadow: none; padding: 18px 2px; margin: 0; }
 .med { display: block; text-decoration: none; color: inherit; padding: 18px 2px; border-radius: 0; }
 .med.card { background: transparent; border: 0; box-shadow: none; padding: 18px 2px; }
-.med:hover h3 { color: var(--brand); }
-.med h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; transition: color 0.15s; }
+.med:hover :is(h3, h4) { color: var(--brand); }
+.med :is(h3, h4) { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; transition: color 0.15s; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
 .kv dt { color: var(--muted); font-size: 0.92rem; }
 .kv dd { margin: 0; font-weight: 600; }
@@ -414,7 +414,6 @@ main:focus, main:focus-visible { outline: none; }
 .hero h1 .line:nth-child(2) { animation-delay: 0.08s; }
 .hero h1 em { display: inline-block; animation: settle 0.9s var(--ease-out) 0.35s both; }
 .hero .lead { animation: rise 0.8s var(--ease-out) 0.18s both; }
-.hero .search { animation: rise 0.8s var(--ease-out) 0.26s both; }
 .hero .tries { animation: fade 0.8s var(--ease-soft) 0.5s both; }
 .tries a { transition: color 0.2s, text-decoration-color 0.2s; }
 
@@ -559,4 +558,7 @@ h2 svg { vertical-align: -3px; }
 /* search results: brands under a generic, composition on brand cards (QA batch 4B) */
 .brand-peek { margin: 0 2px; line-height: 1.5; min-height: 1px; }
 .brand-peek:not(:empty) { padding-bottom: 14px; }
+/* "Did you mean": one block per medicine */
+.lookalike { margin-top: 22px; }
+.lookalike > h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .card.med .composition { color: var(--text); }

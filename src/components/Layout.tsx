@@ -81,7 +81,8 @@ export function Layout() {
       </header>
       <main id="main" ref={main} tabIndex={-1} className="wrap">
         {/* keyed by path: each page arrives with a soft rise */}
-        <div key={pathname} className="page-enter">
+        {/* except home: its search box is there from the start (QA batch 6B) */}
+        <div key={pathname} className={pathname === "/" ? undefined : "page-enter"}>
           <OfflineNote />
           <Suspense fallback={<p className="muted" role="status" data-testid="page-loading">{t("common.loading")}</p>}>
             <Outlet />

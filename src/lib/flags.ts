@@ -9,8 +9,13 @@ export const NARROW_THERAPEUTIC_INDEX = new Set([
   "theophylline", "sodium valproate", "valproate", "valproic acid",
 ]);
 
+/** Any insulin (soluble, isophane, glargine ...), but not an insulin syringe. A change of insulin brand is for a doctor to
+ *  make. Added in QA batch 6B by the developer; waits for a pharmacist (G9 in the review package). */
+export const isInsulin = (salt: string): boolean => /\binsulin\b/.test(salt) && !/\bsyringe\b/.test(salt);
+
 /** "warfarin sodium" and "sodium valproate" count, "warfarin" alone counts, "metformin" does not. */
 export function isNarrowTherapeuticIndex(salt: string): boolean {
+  if (isInsulin(salt)) return true;
   for (const s of NARROW_THERAPEUTIC_INDEX) {
     if (salt === s || salt.startsWith(`${s} `) || salt.endsWith(` ${s}`)) return true;
   }
