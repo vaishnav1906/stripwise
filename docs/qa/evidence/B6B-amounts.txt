@@ -1,0 +1,48 @@
+PASS My list: 3000 a month is asked about as 100 a day  (That comes to 100 a day. Is that right? That is more than most medicin)
+PASS My list: no rupee total or saving before the answer  (Amounts to confirm or correct first: 1. Listen)
+PASS My list: after confirming, the cost appears
+PASS My list: but no saving, even with the cheaper option chosen  (₹6,854.10 a month now about ₹6,854.10 a month (medicines counted: 1). a month is counted as 30 days, and a year as 12 of those months. listen about ₹6,854.10 a )
+PASS My list: and it says the app can't judge the amount
+PASS My list: the answer is remembered
+PASS My list: a different high amount is asked about again
+PASS My list: an ordinary amount is not asked about
+PASS My list: a custom amount starts empty  (Type how many are taken in a month to see the monthly cost.)
+PASS My list: and is used once typed
+PASS My list: a negative amount is explained  (Enter a number more than 0. Still using 60.)
+PASS My list: and the saved amount stays  ({'id': 'br-4oid1e', 'shard': 'vd', 'perMonth': 60})
+PASS My list: emptying the box to retype keeps the box and the amount
+PASS My list: the new amount is then saved
+PASS My list: a negative price is explained and not saved  ({'id': 'br-4oid1e', 'shard': 'vd', 'perMonth': 90, 'yourPrice': 30})
+PASS My list: the optional price can still be cleared
+PASS My list: half a tablet in a pack is explained
+PASS Calculator: 100 tramadol a day is asked about
+PASS Calculator: the per-tablet difference shows, no monthly or yearly saving
+PASS Calculator: nor in the list of brands below
+PASS Calculator: after confirming, the monthly cost and no monthly saving  (You confirmed 100 a day. Above 10 a day StripWise shows no saving, and it can't tell whether that is safe: only your doctor or pharmacist can. At the price you gave, that is about ₹30,000.00 a month. A month is counted as 30 days, and a year as 12 of those months.)
+PASS Calculator: nor in the list of brands
+PASS Calculator: 2 a day is not asked about
+PASS Calculator: -5 in box 1 is explained
+PASS Calculator: 1.5 in box 2 is explained
+PASS Calculator: -2 in box 3 is explained
+PASS Calculator: typing 0 on the way to 0.5 isn't called a mistake
+PASS Check: 100 a day in a link is asked about
+PASS Check: after confirming, the monthly cost and no monthly saving  (You confirmed 100 a day. Above 10 a day StripWise shows no saving, and it can't tell whether that is safe: only your doctor or pharmacist can. At the price you gave, that is about ₹9,000.00 a month. A month is counted as 30 days, and a year as 12 of those months.)
+PASS Check: 15 ml of a syrup a day is not asked about
+PASS Genlide: its own suspicious price carries a warning
+PASS Genlide: the other suspicious prices carry one too, though they are dearer  (12)
+PASS Genlide: the page says what 'unusually low' means
+PASS Nimesulide's page warns about the same products  (13 there, 12 here)
+PASS Check warns about them as well  (13)
+PASS Dolo 650: an ordinary price has no warning
+PASS Search: levothyroxine 0.05mg finds Thyroxine Sodium Tablets IP 50mcg
+PASS Search: levothyroxine 0.05mg: labelled a thyroid hormone, not anti-thyroid
+PASS Search: thyroxine 0.05 mg finds Thyroxine Sodium Tablets IP 50mcg
+PASS Search: thyroxine 0.05 mg: labelled a thyroid hormone, not anti-thyroid
+PASS Search: digoxin 250mcg finds Digoxin Tablets IP 0.25 mg
+PASS Search: folic acid 5000 mcg finds Folic Acid Tablets IP 5 mg
+PASS Search: thyronorm 0.05mg finds Thyronorm 50mcg and no other strength  (['Thyronorm 50mcg Tablet'])
+PASS My list asks in hi
+PASS My list asks in mr
+PASS no page errors  ([])
+
+46/46 passed
