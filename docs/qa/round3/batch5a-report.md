@@ -63,3 +63,28 @@ Evidence: `docs/qa/evidence/B5A-*.txt`.
 ## Protected preview
 
 Deployment `dpl_5SvgtRWqbcBLcbvLwhav6nAaJxDc` (commit `5bd2715`), checked with the Vercel CLI: it serves the bundle tested locally.
+
+## Released (27 December 2026)
+
+- Approved by the owner ("Merge and deploy"). The approval came while the local suites were still running; the merge waited until they had finished clean. `main` fast-forwarded from `cfb5eb1` to `d649214`; data guard (digest `0bec690c`, 173,434 products) and 506 unit tests passed again before the push.
+- Production deployment `dpl_AzBmgxe7CEZJJenL1E8JKFwHbj1R`, READY, now serving stripwise-info.vercel.app, with bundle `index-K4vlLBzR.js`, the one tested locally.
+
+| Suite (live) | Result |
+|---|---|
+| Layout at 7 widths | 182/182 (78/98 before, with fewer checks) |
+| Amounts, numbers, warnings, units | 42/42 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Solid bars | 6/6 |
+| Security-policy sweep | 21/21, nothing blocked |
+| Live-lookup safety | 4/4 |
+| Typing while a search opens | 16/16 |
+| Search race | 16/16 |
+| Pages offline | 22/22 |
+| Offline | 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- The journeys and the 150-search set were run on the local build only.
+- Rollback target: `dpl_AR7dM6VgoLia2u5cA6nZuTKJ8S9U` (`cfb5eb1`, the same app as batch 4C). Rolling back brings the broken savings banner back.
+
+Evidence: `docs/qa/evidence/LIVE-B5A-*.txt`.
