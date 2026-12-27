@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeartPulse, WifiOff } from "lucide-react";
-import { HeldSearchNote } from "../components/HeldNote";
+import { HeldNote } from "../components/HeldNote";
 import { MedicineCard } from "../components/MedicineCard";
 import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
@@ -24,7 +24,7 @@ const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
 /** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
  *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
 type BrandHit = WithPacks<NameHit>;
-type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[] };
+type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** products on hold with this name */ held: string[] };
 /** Names that only start with the word typed: the first ten, then "Show all" */
 const STARTS_SHOWN = 10;
 
@@ -74,25 +74,29 @@ export default function Search() {
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
-    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [] };
+    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], held: [] };
     // only names where every word typed is a whole word of the name are answers; the rest start the same way. A form typed
     // with a brand ("calpol syrup") selects the brand's products in that form (see findBrands)
     const found = await withTimeout(findBrands(pq.text, shards.searchNames));
     const exact = found.exact;
     let similar = found.rest;
     let near: NameHit[] = [];
+    let held: string[] = [];
     if (exact.length === 0) {
       // "Amlokind AT", "Montair LC": no product by exactly that name, but the brand exists
       const first = pq.text.split(/\s+/)[0].replace(/[^a-z0-9]/gi, "");
       if (similar.length === 0 && /\s/.test(pq.text) && first.length >= 3) similar = sortBrands(await withTimeout(shards.searchNames(first, 40)));
       // a slip ("Relide", "Mnoz", "lOmark"): names a slip away come first. Not needed when a generic named by the word
       // typed already answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
-      near = genericNamed ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
+      // a product on hold is what was meant: names that only look like it are never offered for it (without this,
+      // "Lupisulide Cold", a painkiller, was answered with "Did you mean Lupisulin", an insulin)
+      held = await shards.heldNames(pq.text);
+      near = genericNamed || held.length > 0 ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
       similar = similar.filter((h) => !near.some((n) => n.id === h.id));
     }
     // merged before anything is counted, so "8 results" and "(32)" are the cards shown
     const [e, n, s] = await Promise.all([exact, near, similar].map((list) => mergePacks(list, shards.product)));
-    return { q, exact: e, near: n, starts: s };
+    return { q, exact: e, near: n, starts: s, held };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
@@ -163,7 +167,7 @@ export default function Search() {
                   : t(exact.length + generics.length === 1 ? "search.countOne" : "search.count", { n: exact.length + generics.length, q })}
             </p>
           )}
-          {current && exact.length === 0 && pq.kind === "name" && <HeldSearchNote q={pq.text} />}
+          {current && brands.data && brands.data.held.length > 0 && <HeldNote names={brands.data.held} />}
           {exact.length > 0 && (
             <section data-testid="brand-results">
               <h2>{t("search.brands")}</h2>

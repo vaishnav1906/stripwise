@@ -58,7 +58,10 @@ with sync_playwright() as p:
     go("/search?q=lupisulide cold", "[data-testid=held-note]")
     check("Search: Lupisulide Cold is said to be on hold", "Lupisulide Cold Tablet: on hold" in T("[data-testid=held-note]"), T("[data-testid=held-note]")[:80])
     check("Search: and isn't among the results", not any("Lupisulide Cold" in x for x in pg.locator("[data-testid=brand-card]").all_inner_texts()))
+    check("Search: no look-alike is offered for it (insulin was, 'Lupisulin')", n("[data-testid=close-results]") == 0 and "nsulin" not in T("main"))
     shot("held-search")
+    for q in ("cetmet cold", "suhit cold", "cetcip cold", "ambrolite cold", "zextra 600"):
+        go("/search?q=" + q, "[data-testid=held-note]"); check(f"Search: {q}: on hold, no look-alikes", n("[data-testid=close-results]") == 0)
     go("/p/mm/br-512s6y", "[data-testid=held-page]")
     check("Its old page says so instead of 'not found'", n("[data-testid=held-note]") == 1 and n("[data-testid=not-found-page]") == 0)
     go("/p/mm/br-nosuch", "[data-testid=not-found-page]"); check("A wrong address is still 'not found'", True)
