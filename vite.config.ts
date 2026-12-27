@@ -7,14 +7,22 @@ import { defineConfig } from "vitest/config";
 
 type Route = { source: string; destination?: string; has?: { type: string; key: string }[]; headers?: { key: string; value: string }[] };
 
-/** The local preview follows vercel.json as Vercel does: the same headers, a page's own HTML file, and 404.html for the rest. */
+/** The local preview follows vercel.json as Vercel does: the same redirects and headers, a page's own HTML file, and 404.html for the rest. */
 function likeVercel(): Plugin {
   return {
     name: "stripwise-like-vercel",
     configurePreviewServer(server) {
-      const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: Route[]; rewrites: Route[] };
+      const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: Route[]; rewrites: Route[]; redirects: Route[] };
+      const fill = (to: string, params: Record<string, string>) => to.replace(/:(\w+)/g, (_, k: string) => params[k] ?? "");
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? "/", "http://localhost");
+        for (const r of config.redirects) {
+          const hit = match<Record<string, string>>(r.source)(url.pathname);
+          if (!hit) continue;
+          const [path, hash] = fill(r.destination ?? "/", hit.params).split("#");
+          res.writeHead(308, { Location: path + url.search + (hash ? `#${hash}` : "") });
+          return res.end();
+        }
         for (const h of config.headers) {
           if (!pathToRegexp(h.source).test(url.pathname) || !(h.has ?? []).every((c) => url.searchParams.has(c.key))) continue;
           for (const { key, value } of h.headers ?? []) res.setHeader(key, value);
@@ -23,7 +31,7 @@ function likeVercel(): Plugin {
         for (const r of config.rewrites) {
           const hit = match<Record<string, string>>(r.source)(url.pathname);
           if (!hit) continue;
-          const file = (r.destination ?? "").replace(/:(\w+)/g, (_, k: string) => hit.params[k] ?? "");
+          const file = fill(r.destination ?? "", hit.params);
           if (!existsSync(`dist${file}`)) break;
           req.url = file + url.search;
           return next();

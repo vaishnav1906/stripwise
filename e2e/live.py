@@ -39,8 +39,9 @@ with sync_playwright() as p:
         page = ctx.new_page()
         errors = []
         # QA round 3, batch 3: an unknown address now answers with a real 404 status (M11), and Chrome logs that status
-        # as a console error. Only that one expected 404, for the deliberately unknown /zzz below, is not counted.
-        expected_404 = lambda m: "status of 404" in m.text and (m.location.get("url") or "").rstrip("/").endswith("/zzz")
+        # as a console error. Only the expected 404s, for the deliberately unknown addresses below, are not counted: /zzz, and since batch
+        # 5C /m/does-not-exist, because a medicine that doesn't exist is now a real 404 too.
+        expected_404 = lambda m: "status of 404" in m.text and (m.location.get("url") or "").rstrip("/").endswith(("/zzz", "/m/does-not-exist"))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" and not expected_404(m) else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
         seen, queue = set(), ["/", "/search?q=paracetamol", "/check", "/list", "/list/print", "/coverage", "/strip", "/about", "/lookup?q=Pan%2040"]
