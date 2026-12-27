@@ -60,4 +60,4 @@ Evidence: `docs/qa/evidence/B5B-*.txt`.
 ## Protected preview
 
 Deployment `dpl_BeXsuwiEndcKQKGxKFTReCGZbmJV` (commit `59691a9`), checked with the Vercel CLI: it serves the bundle tested locally.
-- **The `noindex` headers can't be proved on a preview,** because Vercel puts `noindex` on every page of every preview. The rules it compiled for this deployment were read back instead and matched against real addresses: the private pages match, and the home, medicine, condition, About and plain Check pages don't. The real headers are to be checked right after a release.
+- **The `noindex` headers are not yet proved on Vercel.** Vercel puts `noindex` on every page of every preview, so a preview can't show whether our rules work. The unit tests match the rules in `vercel.json` against real addresses, with the pattern library Vercel uses: the private pages match; the home, medicine, condition, About and plain Check pages don't. Vercel accepted the configuration. The real headers must be checked right after a release, both ways: the private pages have it, and the public pages don't.
