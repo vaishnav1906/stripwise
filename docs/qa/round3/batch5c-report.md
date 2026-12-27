@@ -63,3 +63,7 @@ All runs used the final build (`index-DK8aMUj5.js`), local, under the site's sec
 The first full run failed one check on each screen size in the browser suite: "no console errors". Three of the four 404s behind it came from the local preview, which did not yet follow the redirects for old addresses. The fourth is the new real 404 described under "Existing tests". The preview was fixed, and the browser, journey, security-policy and page suites were run again on the same build.
 
 Evidence: `docs/qa/evidence/B5C-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_ENraP7oFtuYqJx6t1FdXfMaYhqrq` (commit `477512a`), checked with the Vercel CLI. It serves the bundle tested locally. Real pages answered with their own title and address; private and brand pages with no address; `/m/zzz` with a 404.
