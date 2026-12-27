@@ -53,11 +53,19 @@ All on the final build (`index-DhQmD2WV.js`), local, under the site's security p
 | **New:** Saridon, holds, groups, shop links, moved links (`e2e/safety.py`) | **43/43**. Against production before the release, three of the first five Saridon checks fail (no note, five shop links, the old sentence); it then stops, because Check has no note there |
 | Amounts and warnings | 46/46 (42 before; 4 more checks, 3 changed on purpose) |
 | P0; Stage 2; search safety; search 150-set | identical to before |
-| Journeys | 99/100: D2-03 fails by design, as before. The 40 brands it draws at random are a different 40, because the product list is five shorter; all 40 pass |
+| Journeys | **98/100** (99 before). D2-03 fails by design, as before. **D1-16 is a new failure**: Cipladine Ointment shows povidone iodine 10%, the independent dataset says 5%. See below |
 | Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
 | Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
 | Typing while a search opens; search race | 16/16; 16/16 |
 | Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+**The Cipladine failure.** The 40 brands are drawn at random from the product list. The list is five shorter, so a different
+40 were drawn, and this one had never been drawn. 6A did not cause it: the live site shows the same 10%, and so does our
+source catalogue. Two sources disagree and only the label can settle it. The listing is unchanged and the question is open.
+Run again with the 40 brands drawn before, the journeys are identical to batch 5C: 99/100 (`B6A-journeys-same-brands.txt`).
+
+The first version of this report (commit `c594e65`, pushed to this branch) said 99/100 with all 40 brands passing. That was
+wrong: it was written before the results had been read.
 
 A first full run was stopped part-way, when the insulin suggestion was found; its results were discarded.
 
@@ -65,6 +73,7 @@ A first full run was stopped part-way, when the insulin suggestion was found; it
 
 - **Nobody qualified has reviewed any of this.** New questions for the reviewer: G3 (updated) and G5 to G8 in
   `regulatory-pharmacist-review.md`. Hindi and Marathi wording was written by the developer and awaits review.
+- Cipladine Ointment (Cipla): 5% or 10% povidone iodine? The tube has to be checked. The app shows 10%.
 - Saridon's current status was not confirmed: no official document from 2025 or 2026 was found.
 - Two other combinations have the same "stayed" status in our record and are in the app without a note:
   imipramine + diazepam (61 products) and paracetamol + phenylephrine + caffeine (1). Left for the owner's decision.
