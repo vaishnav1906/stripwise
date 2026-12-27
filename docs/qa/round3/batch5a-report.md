@@ -59,3 +59,7 @@ Evidence: `docs/qa/evidence/B5A-*.txt`.
 - The amount question is a check for typing mistakes, not for safe doses (above).
 - Genlide's price of Rs 0.025 a tablet still shows as ₹0.03.
 - Batches 5B and 5C of the triage are not started.
+
+## Protected preview
+
+Deployment `dpl_5SvgtRWqbcBLcbvLwhav6nAaJxDc` (commit `5bd2715`), checked with the Vercel CLI: it serves the bundle tested locally.
