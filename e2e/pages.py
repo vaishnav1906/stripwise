@@ -1,6 +1,6 @@
 """Batch 5C: each page's own HTML, heading levels, plain numbers, the card as text, suggestions, the 30-day note, the footer.
 Usage: python e2e/pages.py <url> [folder for screenshots]"""
-import html, json, re, sys, urllib.error, urllib.request
+import html, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
 
@@ -41,11 +41,18 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome"); c = b.new_context(viewport={"width": 1280, "height": 900}); pg = c.new_page()
     pg.on("pageerror", lambda e: errors.append(str(e)[:200]))
     T = lambda s: pg.locator(s).first.inner_text()
+    def until(js, seconds=15):
+        """Asked from here: Playwright's wait_for_function re-runs its text inside the page, which the site's policy blocks"""
+        end = time.time() + seconds
+        while time.time() < end:
+            if pg.evaluate(js): return True
+            pg.wait_for_timeout(100)
+        return False
     def shot(n):
         if SHOTS: pg.screenshot(path=f"{SHOTS}/5c-{n}.png")
     # the numbers on the home page: whatever is painted is the final value or a dash
     c.add_init_script("""window.__seen = new Set(); new MutationObserver(() => document.querySelectorAll('.facts .figure').forEach((e) => window.__seen.add(e.textContent))).observe(document, {subtree: true, childList: true, characterData: true});""")
-    pg.goto(BASE + "/"); pg.wait_for_function("[...document.querySelectorAll('.facts .figure')].every((e) => /\\d/.test(e.textContent))"); pg.mouse.wheel(0, 600); pg.wait_for_timeout(1500)
+    pg.goto(BASE + "/"); until("[...document.querySelectorAll('.facts .figure')].every((e) => /\\d/.test(e.textContent))"); pg.mouse.wheel(0, 600); pg.wait_for_timeout(1500)
     final = pg.locator(".facts .figure").all_inner_texts(); seen = pg.evaluate("[...window.__seen]")
     check("Home: numbers never count through false values", set(seen) <= set(final) | {"—"}, f"{seen}")
     shot("home")
@@ -70,7 +77,7 @@ with sync_playwright() as p:
 
     # suggestions, then a brand's page
     pg.goto(BASE + "/"); pg.fill("#q", "dol"); pg.wait_for_selector("[data-testid=suggestions] li[data-kind=brand]")
-    pg.wait_for_function("[...document.querySelectorAll('[data-testid=suggestions] li')].some((e) => /^Dolo /.test(e.innerText))", timeout=5000)
+    until("[...document.querySelectorAll('[data-testid=suggestions] li')].some((e) => /^Dolo /.test(e.innerText))", 5)
     s = [x.split("\n")[0] for x in pg.locator("[data-testid=suggestions] li[data-kind=brand]").all_inner_texts()]
     check("Typing 'dol' offers Dolo", any(x.startswith("Dolo ") for x in s) and s[0].startswith("Dol "), s); shot("dol")
     pg.fill("#q", "dolo 650"); pg.locator("[data-testid=suggestions] li", has_text="Dolo 650 Tablet").first.click(); pg.wait_for_selector("[data-testid=product-page] [data-testid=tier-item]")

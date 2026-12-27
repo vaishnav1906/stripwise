@@ -50,7 +50,7 @@ All runs used the final build (`index-DK8aMUj5.js`), local, under the site's sec
 | Suite | Production (`be8ec76`) | Batch 5C |
 |---|---|---|
 | Unit tests | 535 | **557**: 22 new in `tests/qa-batch5c.test.ts` |
-| **New:** pages, headings, card text, suggestions (`e2e/pages.py`) | the first 5 checks, on each page's HTML, all fail; the rest did not run to the end there | **34/34** |
+| **New:** pages, headings, card text, suggestions (`e2e/pages.py`) | 16 of the first 26 checks fail, for the problems this batch fixes; it then stops, because the card has no text version there | **34/34** |
 | P0; Stage 2; search safety; search 150-set | as validated | identical |
 | Journeys (99/100, D2-03) | as validated | same as batch 5B |
 | Browser suite | 488/488 | 488/488 |
