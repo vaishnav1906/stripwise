@@ -3,7 +3,7 @@
 import { FIRST_LETTER_MIN, LONG_WORD, nearDistance, slipDistance } from "./searchIntent";
 import { shardOf } from "./canonical";
 import type { Form, Release } from "./types";
-import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type TailIndexFile, tailIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
+import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type MovedFile, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type TailIndexFile, tailIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -48,7 +48,7 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   }
 
   /** The product with this id, and its group: the name index says which shard to look in. */
-  async function product(id: string, shardName: string): Promise<{ product: Product; group: ProductGroup } | null> {
+  async function productIn(id: string, shardName: string): Promise<{ product: Product; group: ProductGroup } | null> {
     const file = await shard(shardName);
     if (!file) return null;
     for (const key of Object.keys(file.g)) {
@@ -59,6 +59,27 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
       }
     }
     return null;
+  }
+
+  const movedFile = () => load<MovedFile>("moved.json").catch(() => null);
+  const entry = (o: Record<string, string> | undefined, id: string): string | null => (o && Object.prototype.hasOwnProperty.call(o, id) ? o[id] : null);
+
+  /** As productIn; an older link or saved list may name the file the product was in before the data was rebuilt. */
+  async function product(id: string, shardName: string): Promise<{ product: Product; group: ProductGroup } | null> {
+    const found = await productIn(id, shardName);
+    if (found) return found;
+    const now = entry((await movedFile())?.moved, id);
+    return now && now !== shardName ? productIn(id, now) : null;
+  }
+
+  /** The name of a product that is on hold (kept out of the app until a question about it is settled), or null */
+  const heldName = async (id: string): Promise<string | null> => entry((await movedFile())?.held, id);
+
+  /** Products on hold whose name starts with what was typed: a search for one says so */
+  async function heldNames(query: string): Promise<string[]> {
+    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (q.length < 4) return [];
+    return [...new Set(Object.values((await movedFile())?.held ?? {}))].filter((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(q)).sort();
   }
 
   const manifest = () => load<Manifest>("manifest.json");
@@ -207,7 +228,7 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
   /** Official generic id -> how many brands have exactly its composition (absent: none, or not compared) */
   const genericBrands = () => load<{ v: number; c: Record<string, number> }>("generic-brands.json").then((f) => f?.c ?? {});
 
-  return { shard, group, product, searchNames, nearNames, manifest, isBrandWord, genericBrands };
+  return { shard, group, product, heldName, heldNames, searchNames, nearNames, manifest, isBrandWord, genericBrands };
 }
 
 export type ShardReader = ReturnType<typeof createShardReader>;

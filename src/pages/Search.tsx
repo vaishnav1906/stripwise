@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeartPulse, WifiOff } from "lucide-react";
+import { HeldSearchNote } from "../components/HeldNote";
 import { MedicineCard } from "../components/MedicineCard";
 import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
@@ -162,6 +163,7 @@ export default function Search() {
                   : t(exact.length + generics.length === 1 ? "search.countOne" : "search.count", { n: exact.length + generics.length, q })}
             </p>
           )}
+          {current && exact.length === 0 && pq.kind === "name" && <HeldSearchNote q={pq.text} />}
           {exact.length > 0 && (
             <section data-testid="brand-results">
               <h2>{t("search.brands")}</h2>

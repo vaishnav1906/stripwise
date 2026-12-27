@@ -1,5 +1,5 @@
 import { FileWarning, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
-import { scheduleFor, SCHEDULES_AS_OF, SCHEDULES_SOURCE_URL, type ScheduleInfo } from "../lib/schedules";
+import { GROUPS, scheduleFor, SCHEDULES_AS_OF, SCHEDULES_SOURCE_URL, type ScheduleInfo } from "../lib/schedules";
 import { monthLabel } from "../lib/sources";
 import { useT } from "../lib/i18n";
 import type { Form } from "../lib/types";
@@ -10,7 +10,7 @@ export function saltsFromDescriptor(descriptor: string): string[] {
 }
 
 function headline(t: ReturnType<typeof useT>, info: ScheduleInfo): string {
-  if (info.kind === "unlisted") return t("sched.unlisted.title");
+  if (info.kind === "unlisted") return t(info.group ? "sched.group.title" : "sched.unlisted.title");
   if (info.kind === "injection") return t("sched.injection.title");
   if (info.kind === "external-exempt") return t("sched.exempt.title");
   return t(`sched.${info.schedule}.title`);
@@ -27,19 +27,19 @@ export function ScheduleNote({ salts, form, compact = false }: { salts: string[]
   if (compact) {
     return (
       <span className={`sched-chip ${tone}`} data-testid="schedule-chip" data-schedule={code}>
-        <Icon size={13} aria-hidden="true" /> {info.kind === "scheduled" ? t(`sched.${info.schedule}.chip`) : info.kind === "external-exempt" ? t("sched.exempt.chip") : info.kind === "injection" ? t("sched.injection.chip") : t("sched.unlisted.chip")}
+        <Icon size={13} aria-hidden="true" /> {info.kind === "scheduled" ? t(`sched.${info.schedule}.chip`) : info.kind === "external-exempt" ? t("sched.exempt.chip") : info.kind === "injection" ? t("sched.injection.chip") : t(info.group ? "sched.group.chip" : "sched.unlisted.chip")}
       </span>
     );
   }
   return (
-    <section className={`sched-note ${tone}`} data-testid="schedule-note" data-schedule={code} aria-label={t("sched.question")}>
+    <section className={`sched-note ${tone}`} data-testid="schedule-note" data-schedule={code} data-group={info.kind === "unlisted" ? info.group : undefined} aria-label={t("sched.question")}>
       <Icon size={22} aria-hidden="true" />
       <div>
         <p className="sched-q">{t("sched.question")}</p>
         <p className="sched-head"><strong>{headline(t, info)}</strong></p>
         <p className="sched-text">
           {info.kind === "unlisted"
-            ? t("sched.unlisted.text")
+            ? info.group ? t("sched.group.text", { group: t(`sched.group.${info.group}`), schedule: GROUPS[info.group].schedule }) : t("sched.unlisted.text")
             : info.kind === "injection"
               ? t("sched.injection.text")
             : info.kind === "external-exempt"

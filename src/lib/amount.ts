@@ -2,6 +2,8 @@
 //   - An amount above ASK_ABOVE_PER_DAY a day is asked about before any monthly figure or saving is built on it. This
 //     catches typing slips (100 for 10) and amounts nobody should read as normal. It is NOT a dose check: the app has no
 //     maximum doses, and an amount that isn't asked about has not been judged safe.
+//   - No saving is ever worked out above that amount, even once confirmed: only the cost (batch 6A). A bigger saving for
+//     taking more is the last thing to show there. Real maximum doses need a pharmacist's numbers.
 //   - A number that can't be right (zero, negative, half a tablet in a pack) is explained, never silently dropped, and
 //     never replaces what was saved before.
 import type { PackUnit } from "./types";
@@ -32,8 +34,11 @@ export function typedNumber(text: string, kind: NumberKind = "positive"): number
   return text.trim() === "" || numberProblem(text, kind) !== null ? undefined : Number(text);
 }
 
-/** The daily amount that monthly figures may use: none while it is wrong, or too high to use before it is confirmed */
-export function usablePerDay(values: { perDay: string; okPerDay?: number }, unit: PackUnit): number | undefined {
+/** Is this amount too high for a saving to be shown, confirmed or not? */
+export const noSavingAt = (perDay: number | null | undefined, unit: PackUnit): boolean => mustConfirm(perDay, unit);
+
+/** The daily amount a monthly SAVING may use: none while it is wrong or too high */
+export function usablePerDay(values: { perDay: string }, unit: PackUnit): number | undefined {
   const perDay = typedNumber(values.perDay);
-  return mustConfirm(perDay, unit, values.okPerDay) ? undefined : perDay;
+  return noSavingAt(perDay, unit) ? undefined : perDay;
 }

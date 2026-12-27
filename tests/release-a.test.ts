@@ -41,8 +41,9 @@ describe("Release A: only group A single-drug rules say 'banned'", () => {
 });
 
 describe("Release B: products pending verification are held whatever the rules say", () => {
-  it("13 names are listed, each with its question", () => {
-    expect(held).toHaveLength(13);
+  it("the 13 names of Release B are still listed; batch 6A added five 'Cold' products (27 Dec 2026)", () => {
+    expect(held).toHaveLength(18);
+    expect(held.slice(13).every((h) => / Cold /.test(h.name))).toBe(true);
   });
   it("a listed product is held (HELD_PENDING_VERIFICATION) even if no rule would hold it", () => {
     const r = gateRow(row("Nam Safe 200 mg/100 mg Tablet", "Nimesulide (100mg) + Racemethionine (200mg)", "strip of 10 tablets", "Lincoln Pharmaceuticals Ltd"));

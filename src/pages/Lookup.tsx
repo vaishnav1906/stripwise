@@ -3,6 +3,7 @@ import { ScanLine } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AskAI } from "../components/AskAI";
+import { HeldSearchNote } from "../components/HeldNote";
 import { LiveLookup } from "../components/LiveLookup";
 import { buildNotFoundPrompt, notFoundSearches } from "../lib/prompts";
 import { useTitle } from "../lib/useTitle";
@@ -47,6 +48,8 @@ export default function Lookup() {
           {tr("lookup.notListedText")}
         </p>
       </header>
+
+      <HeldSearchNote q={q} />
 
       <section className="card">
         <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> {tr("lookup.useStrip")}</h2>

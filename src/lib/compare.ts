@@ -3,6 +3,7 @@
 //   1. A per-unit comparison or saving is NEVER computed between products priced in different units (g vs ml).
 //   2. For narrow-therapeutic-index and modified-release medicines there is no "best saving" badge, and a caution
 //      banner always comes with the results.
+import { courtCase, type CourtCase } from "./courtCases";
 import { STORES, type StoreId } from "./pharmacyLinks";
 import type { StoreAggregate } from "./priceReports";
 import type { Product, ProductGroup } from "./shardTypes";
@@ -93,6 +94,8 @@ export type Comparison = {
   bestAnyId: string | null;
   /** the category-ban notification awaiting review, when the group is not compared because of it */
   review: string | null;
+  /** the combination was prohibited and is before the courts: a neutral note, and no online shops (see courtCases.ts) */
+  court: CourtCase | null;
   /** Modified release only: the label the comparison is made for (the reference's, or the one typed), null if none */
   releaseLabel: ReleaseLabel | null;
   /** Modified release only: the same ingredients and strength with a different release label (SR vs XL). Not called the
@@ -249,6 +252,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     bestSavingId,
     bestAnyId,
     review: group.review ?? null,
+    court: courtCase(group.descriptor.split(" | ")[0].split("; ").map((x) => x.split("=")[0].trim())),
     releaseLabel: label,
     otherRelease,
     refWarning: ref ? warningFor(ref) : {},

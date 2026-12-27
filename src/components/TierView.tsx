@@ -23,7 +23,7 @@ import { PharmacistCardButton } from "./PharmacistCard";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { ReportPrice } from "./ReportPrice";
 import { ScheduleNote, saltsFromDescriptor } from "./ScheduleNote";
-import { ReviewNote } from "./BannedWarning";
+import { CourtNote, ReviewNote } from "./BannedWarning";
 import { scheduleFor } from "../lib/schedules";
 import { priceMonth, priceStatus } from "../lib/priceStatus";
 import { pmbiAsOf } from "../lib/data";
@@ -163,8 +163,10 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   // and nearby pharmacies are shown for them
   const sched = scheduleFor(saltsFromDescriptor(group.descriptor), group.form);
   const rxOnly = sched.kind === "injection" || (sched.kind === "scheduled" && sched.schedule !== "G");
-  // no online sellers for prescription-only medicines, nor for a composition a category ban may cover
-  const stores = c.tier1 ? c.tier1.stores.filter((s) => !(rxOnly || c.review) || !s.url) : [];
+  // no online sellers for prescription-only medicines, nor for a composition a category ban may cover, one before the
+  // courts, one that appears to belong to a group on the schedules, or one whose brand only a doctor should change
+  const noShops = rxOnly || c.review || c.court || c.caution.text || (sched.kind === "unlisted" && sched.group);
+  const stores = c.tier1 ? c.tier1.stores.filter((s) => !noShops || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
   const anyUnusual = Boolean(c.refWarning.unusuallyCheap) || [...c.tier2, ...c.otherRelease].some((a) => a.unusuallyCheap);
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
@@ -181,6 +183,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
       )}
 
       {c.review && <ReviewNote notification={c.review} />}
+      {c.court && <CourtNote court={c.court} />}
 
       <ScheduleNote salts={saltsFromDescriptor(group.descriptor)} form={group.form} />
 

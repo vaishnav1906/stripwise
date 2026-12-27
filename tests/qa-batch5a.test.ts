@@ -30,7 +30,9 @@ describe("D3: an unusually high daily amount is asked about before anything is w
     expect(mustConfirm(100, "tablet", 100)).toBe(false);
     expect(mustConfirm(101, "tablet", 100)).toBe(true);
     expect(usablePerDay({ perDay: "100" }, "tablet")).toBeUndefined();
-    expect(usablePerDay({ perDay: "100", okPerDay: 100 }, "tablet")).toBe(100);
+    // changed on purpose in batch 6A: a saving is never worked out above 10 a day, confirmed or not (it was 100 here)
+    expect(usablePerDay({ perDay: "10" }, "tablet")).toBe(10);
+    expect(usablePerDay({ perDay: "10.5" }, "tablet")).toBeUndefined();
     expect(usablePerDay({ perDay: "-2" }, "tablet")).toBeUndefined();
   });
   it("reads a monthly amount as its daily one: 3000 a month is 100 a day", () => {

@@ -29,6 +29,7 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
     );
   }
 
+  if (c.court) parts.push(t("court.title"), t("court.text", { notification: c.court.notification }));
   if (c.caution.text) {
     parts.push(t("caution.text"));
     if (c.caution.nti) parts.push(t("caution.nti"));

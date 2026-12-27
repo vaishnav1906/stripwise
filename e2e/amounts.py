@@ -28,7 +28,11 @@ with sync_playwright() as p:
     check("My list: no rupee total or saving before the answer", "₹" not in T("[data-testid=list-totals]") and "₹" not in T("[data-testid=item-monthly]"), T("[data-testid=list-totals]")[:80])
     shot("list-ask")
     pg.click("[data-testid=amount-yes]")
-    check("My list: after confirming, the figures appear", "₹" in T("[data-testid=list-totals]") and not has("[data-testid=amount-check]"))
+    # changed on purpose in batch 6A: the cost appears after confirming, a saving never does above 10 a day
+    check("My list: after confirming, the cost appears", "₹" in T("[data-testid=list-totals]") and not has("[data-testid=amount-check]"))
+    pg.select_option("[data-testid=choice]", "generic")
+    words = (T("[data-testid=list-totals]") + " " + T("[data-testid=item-monthly]")).lower()
+    check("My list: but no saving, even with the cheaper option chosen", not any(w in words for w in ("less", "save", "saving")) and "₹" in words, words[:160])
     check("My list: and it says the app can't judge the amount", "can't tell whether that is safe" in T("[data-testid=amount-confirmed]"))
     pg.reload(); pg.wait_for_selector("[data-testid=amount-confirmed]")
     check("My list: the answer is remembered", not has("[data-testid=amount-check]"))
@@ -36,6 +40,13 @@ with sync_playwright() as p:
     check("My list: a different high amount is asked about again", "110 a day" in T("[data-testid=amount-check]"))
     pg.fill("[data-testid=per-month]", "60")
     check("My list: an ordinary amount is not asked about", not has("[data-testid=amount-check]") and not has("[data-testid=amount-confirmed]") and "₹" in T("[data-testid=item-monthly]"))
+
+    # ---- My list: "Custom amount" starts empty (batch 6A; it used to fill in 30)
+    my_list(dolo)
+    pg.select_option("[data-testid=frequency]", "custom")
+    check("My list: a custom amount starts empty", pg.input_value("[data-testid=per-month]") == "" and "perMonth" not in stored() and "₹" not in T("[data-testid=item-monthly]"), T("[data-testid=item-monthly]"))
+    pg.locator("[data-testid=per-month]").press_sequentially("60")
+    check("My list: and is used once typed", stored().get("perMonth") == 60 and "₹" in T("[data-testid=item-monthly]"))
 
     # ---- My list: wrong numbers never erase what was saved
     pg.fill("[data-testid=per-month]", "-5")
@@ -61,7 +72,8 @@ with sync_playwright() as p:
     check("Calculator: nor in the list of brands below", not any("a month" in x for x in pg.locator("[data-testid=saving]").all_inner_texts()))
     shot("calculator-ask")
     pg.click("[data-testid=amount-yes]")
-    check("Calculator: the monthly figure comes after confirming", "a month" in T("[data-testid=savings-result]"))
+    check("Calculator: after confirming, the monthly cost and no monthly saving", "₹30,000" in T("[data-testid=amount-confirmed]") and "a month" not in T("[data-testid=savings-result]"), T("[data-testid=amount-confirmed]"))
+    check("Calculator: nor in the list of brands", not any("a month" in x for x in pg.locator("[data-testid=saving]").all_inner_texts()))
     box.nth(2).fill("2")
     check("Calculator: 2 a day is not asked about", not has("[data-testid=amount-check]") and "a month" in T("[data-testid=savings-result]"))
     for i, bad, word in ((0, "-5", "more than 0"), (1, "1.5", "whole number"), (2, "-2", "more than 0")):
@@ -75,7 +87,7 @@ with sync_playwright() as p:
     pg.goto(BASE + "/check?c=Paracetamol 650 mg&f=tablet&n=10&p=30&d=100"); pg.wait_for_selector("[data-testid=check-match]")
     check("Check: 100 a day in a link is asked about", "100 a day" in T("[data-testid=amount-check]") and "a month" not in T("[data-testid=savings-result]"))
     pg.click("[data-testid=amount-yes]")
-    check("Check: the monthly figure comes after confirming", "a month" in T("[data-testid=savings-result]"))
+    check("Check: after confirming, the monthly cost and no monthly saving", "₹9,000" in T("[data-testid=amount-confirmed]") and not any("a month" in x for x in pg.locator("[data-testid=savings-result]").all_inner_texts() + pg.locator("[data-testid=saving]").all_inner_texts()), T("[data-testid=amount-confirmed]"))
     pg.goto(BASE + "/check?c=Paracetamol 125 mg/5 ml&f=syrup&n=60&p=60&d=15"); pg.wait_for_selector("[data-testid=check-results]")
     check("Check: 15 ml of a syrup a day is not asked about", not has("[data-testid=amount-check]"))
 

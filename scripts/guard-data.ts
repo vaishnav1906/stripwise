@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { keyFromDescriptor, shardOf } from "../src/lib/canonical";
 import { digestOf } from "./ingest/shards";
-import { nameFile, type Manifest, type NamesFile, type ShardFile } from "../src/lib/shardTypes";
+import { nameFile, type Manifest, type MovedFile, type NamesFile, type ShardFile } from "../src/lib/shardTypes";
 
 const fail = (msg: string) => {
   console.error(`\n${msg}\n`);
@@ -73,3 +73,7 @@ console.log(`Shards OK: ${shardNames.length} files, ${items} products (${manifes
 for (const p of manifest.namePrefixes ?? []) {
   if (!existsSync(`${dataDir}/names/${nameFile(p)}`)) fail(`The manifest lists names/${nameFile(p)} but the file is missing. Run \`npm run data\`.`);
 }
+// older links to products that moved must lead somewhere, and a product on hold must not be in the files as well
+const movedFile = JSON.parse(readFileSync(`${dataDir}/moved.json`, "utf8")) as MovedFile;
+for (const [id, name] of Object.entries(movedFile.moved)) if (!texts.get(name)?.includes(`"${id}"`)) fail(`moved.json sends ${id} to shard ${name}, which doesn't have it. Run \`npm run data\`.`);
+for (const id of Object.keys(movedFile.held)) if (ids.has(id)) fail(`${id} is on hold but is in the shards. Run \`npm run data\`.`);

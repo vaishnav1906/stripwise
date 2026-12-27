@@ -103,3 +103,7 @@ const RESERVED = /^(?:con|prn|aux|nul|com\d|lpt\d)$/;
 export function nameFile(prefix: string): string {
   return `${RESERVED.test(prefix) ? `_${prefix}` : prefix}.json`;
 }
+
+/** /data/moved.json: read only when a product isn't in the file its link or saved list names. `moved`: product id ->
+ *  the file it is in now. `held`: products kept out of the app until their label or a reviewer settles a question. */
+export type MovedFile = { v: number; moved: Record<string, string>; held: Record<string, string> };

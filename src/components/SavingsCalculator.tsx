@@ -31,7 +31,7 @@ export function SavingsCalculator({ m, values, onChange }: { m: Medicine; values
         <NumberField id={`${id}-d`} label={<>{t("calc.perDay", { unit: unitNames(t.lang, unit) })} <small>{t("check.perDayHelp")}</small></>} inputMode="decimal" min="0" step="0.5" value={values.perDay} onChange={set("perDay")} placeholder="e.g. 2" />
       </div>
       <div style={{ marginTop: 14 }}>
-        <AmountCheck perDay={typedNumber(values.perDay)} unit={unit} confirmed={values.okPerDay} onConfirm={(okPerDay) => onChange({ ...values, okPerDay })} />
+        <AmountCheck perDay={typedNumber(values.perDay)} unit={unit} confirmed={values.okPerDay} onConfirm={(okPerDay) => onChange({ ...values, okPerDay })} unitPrice={(typedNumber(values.price) ?? NaN) / (typedNumber(values.qty, packKind(unit)) ?? NaN)} />
       </div>
       <div style={{ marginTop: 14 }} aria-live="polite">
         {m.perUnit === null ? (

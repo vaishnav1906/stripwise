@@ -12,7 +12,7 @@ import { runPipeline, type PipelineInput } from "./ingest/pipeline";
 import { buildShards, CURATED_SOURCE, genericBrandCounts } from "./ingest/shards";
 import { loadBanned } from "./ingest/banned";
 import { buildKendraShards } from "./ingest/kendraShards";
-import { nameFile } from "../src/lib/shardTypes";
+import { nameFile, type MovedFile, type ShardFile } from "../src/lib/shardTypes";
 import { BRANDS_CREDIT } from "../src/lib/sources";
 import type { DataFile } from "../src/lib/types";
 
@@ -160,6 +160,12 @@ function main() {
   for (const [name, text] of shardBuild.names) writeFileSync(`public/data/names/${nameFile(name)}`, text);
   // how many brands share each official generic's composition (search shows it on the generic's card)
   writeFileSync("public/data/generic-brands.json", JSON.stringify({ v: 1, c: genericBrandCounts(shardBuild.shards) }));
+  // where a product went when its link names another file, and which products are on hold (the app then says so)
+  const inShard = new Map([...shardBuild.shards].flatMap(([name, text]) => Object.values((JSON.parse(text) as ShardFile).g).flatMap((g) => g[4].map((i) => [i[0], name] as const))));
+  const curatedMoves = (JSON.parse(readFileSync("data/curated/moved-products.json", "utf8")) as { moved: Record<string, string> }).moved;
+  const moved = Object.fromEntries(Object.keys(curatedMoves).filter((id) => inShard.has(id)).map((id) => [id, inShard.get(id)!]));
+  const held = Object.fromEntries(out.quarantined.filter((q) => q.reasons.includes("HELD_PENDING_VERIFICATION")).map((q) => [q.id, q.name]));
+  writeFileSync("public/data/moved.json", JSON.stringify({ v: 1, moved, held } satisfies MovedFile));
   // the Kendra directory (only when the official list was supplied: no store is ever made up)
   rmSync("public/data/kendras", { recursive: true, force: true });
   const kendraFiles = buildKendraShards(out.kendras);

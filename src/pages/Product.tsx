@@ -1,8 +1,10 @@
 import { AlertTriangle, Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
+import { HeldNote } from "../components/HeldNote";
 import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
 import { AdviceNote } from "../components/AdviceNote";
+import { shardOf } from "../lib/canonical";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
 import { rupees, rupeesShort } from "../lib/money";
@@ -13,6 +15,21 @@ import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
+
+/** No such product: either it is on hold, which the page says, or the address is wrong */
+function Missing({ id }: { id: string }) {
+  const t = useT();
+  const held = useAsync(() => shards.heldName(id), [id]);
+  if (held.loading) return <p className="muted" role="status">{t("common.loading")}</p>;
+  if (!held.data) return <NotFound what="medicine" />;
+  return (
+    <div className="stack" data-testid="held-page">
+      <p className="small"><Link to="/">← {t("nav.search")}</Link></p>
+      <h1>{held.data}</h1>
+      <HeldNote names={[held.data]} />
+    </div>
+  );
+}
 
 /** One brand (or chain product) and everything with exactly the same composition, in three tiers. */
 export default function ProductPage() {
@@ -41,7 +58,7 @@ export default function ProductPage() {
       </div>
     );
   }
-  if (!found) return <NotFound what="medicine" />;
+  if (!found) return <Missing id={id} />;
 
   const { product, group } = found;
   const inList = list.some((i) => i.id === product.id);
@@ -115,7 +132,7 @@ export default function ProductPage() {
             <Link className="btn secondary small" to="/list">{t("med.viewList")}</Link>
           </>
         ) : (
-          <button className="btn secondary small" type="button" onClick={() => addToList(product.id, shard)} data-testid="add-to-list">
+          <button className="btn secondary small" type="button" onClick={() => addToList(product.id, shardOf(group.key))} data-testid="add-to-list">
             <ListPlus size={16} aria-hidden="true" /> {t("check.add")}
           </button>
         )}

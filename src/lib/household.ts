@@ -21,6 +21,8 @@ export type HouseholdInput = {
   choice: Choice;
   /** NTI or modified-release: no switch is suggested, so it adds nothing to the "could save" figure */
   careful?: boolean;
+  /** The amount is above the one a saving may be shown for (lib/amount.ts): only the cost is worked out */
+  noSaving?: boolean;
 };
 
 export type HouseholdLine = {
@@ -49,7 +51,7 @@ export function perDayOf(item: { perDay?: number; perMonth?: number }): number |
   return units === null ? null : r2(units / 30);
 }
 
-const chosenOf = (i: HouseholdInput) => (i.choice === "brand" ? i.brand : i.choice === "generic" ? i.generic : i.choice === "janaushadhi" ? (i.janAushadhi ?? null) : i.current);
+const chosenOf = (i: HouseholdInput) => (i.noSaving ? i.current : i.choice === "brand" ? i.brand : i.choice === "generic" ? i.generic : i.choice === "janaushadhi" ? (i.janAushadhi ?? null) : i.current);
 
 /** The cheapest option priced in the same unit as what is taken now */
 const cheapestOf = ({ brand, generic, current }: HouseholdInput) =>
@@ -81,7 +83,7 @@ export function householdLine(input: HouseholdInput): HouseholdLine {
   if (currentMonthly !== null && chosenMonthly !== null && !unitMismatch) monthlySaving = r2(currentMonthly - chosenMonthly);
 
   const cheapest = cheapestOf(input);
-  const potential = !input.careful && currentMonthly !== null && cheapest && units ? r2(Math.max(0, currentMonthly - cheapest.unitPrice * units)) : null;
+  const potential = !input.careful && !input.noSaving && currentMonthly !== null && cheapest && units ? r2(Math.max(0, currentMonthly - cheapest.unitPrice * units)) : null;
 
   return { currentMonthly, chosenMonthly, monthlySaving, potentialMonthlySaving: potential, unitMismatch };
 }

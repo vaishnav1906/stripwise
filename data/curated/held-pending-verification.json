@@ -79,6 +79,36 @@
       "manufacturer": "Suremed Lifecare Pvt Ltd",
       "listed_composition": "clomiphene 100 mg / enclomiphene 100 mg (two rows)",
       "question": "same maker, same name, two different compositions: which is on the label? (held-rows-verification.md)"
+    },
+    {
+      "name": "Lupisulide Cold Tablet",
+      "manufacturer": "Lupin Ltd",
+      "listed_composition": "nimesulide 100 mg",
+      "question": "G5: a 'Cold' product listed with one ingredient, beside the same maker's plain Lupisulide Tablet. The other ingredients may be missing from the source: what does the label say?"
+    },
+    {
+      "name": "Cetcip Cold 5mg Tablet",
+      "manufacturer": "Cipla Ltd",
+      "listed_composition": "cetirizine 5 mg",
+      "question": "G5: a 'Cold' product listed with one ingredient, beside the same maker's plain Cetcip Tablet. The other ingredients may be missing from the source: what does the label say?"
+    },
+    {
+      "name": "Cetmet Cold Tablet",
+      "manufacturer": "Almet Corporation Ltd",
+      "listed_composition": "cetirizine 10 mg",
+      "question": "G5: a 'Cold' product listed with one ingredient, beside the same maker's plain Cetmet 10mg Tablet. The other ingredients may be missing from the source: what does the label say?"
+    },
+    {
+      "name": "Suhit Cold Tablet",
+      "manufacturer": "Ramose Laboratories Pvt Ltd",
+      "listed_composition": "cetirizine 10 mg",
+      "question": "G5: a 'Cold' product listed with one ingredient, beside the same maker's plain Suhit Tablet. The other ingredients may be missing from the source: what does the label say?"
+    },
+    {
+      "name": "Ambrolite Cold Syrup",
+      "manufacturer": "Tablets India Limited",
+      "listed_composition": "ambroxol 30 mg/5 ml",
+      "question": "G5: a 'Cold' product listed with one ingredient, beside the same maker's plain Ambrolite Syrup. The other ingredients may be missing from the source: what does the label say?"
     }
   ]
 }

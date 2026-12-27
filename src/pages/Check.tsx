@@ -7,7 +7,8 @@ import { Flags } from "../components/Flags";
 import { priceText } from "../components/MedicineCard";
 import { ProbableList, SimilarList } from "../components/MatchLists";
 import { SavingsSummary } from "../components/SavingsSummary";
-import { mustConfirm, packKind, typedNumber } from "../lib/amount";
+import { mustConfirm, packKind, typedNumber, noSavingAt } from "../lib/amount";
+import { courtCase } from "../lib/courtCases";
 import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
 import { perUnitText, savings } from "../lib/money";
@@ -18,7 +19,7 @@ import type { Form, Medicine, PackUnit, Route } from "../lib/types";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
-import { BannedWarning, useBanned } from "../components/BannedWarning";
+import { BannedWarning, CourtNote, useBanned } from "../components/BannedWarning";
 import { canonicalKey } from "../lib/canonical";
 import { releaseLabel } from "../lib/releaseLabel";
 import { shards } from "../lib/shards";
@@ -52,9 +53,9 @@ const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsul
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 
-/** `perDay` is the amount given; `confirmed`: monthly figures may use it (see lib/amount.ts) */
+/** `perDay` is the amount given; `confirmed`: the person has said a high one is right (see lib/amount.ts) */
 function Result({ m, price, qty, perDay, confirmed }: { m: Medicine; price: number; qty: number; perDay: number; confirmed: boolean }) {
-  const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay: confirmed ? perDay : null }) : null;
+  const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay: noSavingAt(perDay, m.packUnit) ? null : perDay }) : null;
   const [added, setAdded] = useState(false);
   const t = useT();
   return (
@@ -143,6 +144,7 @@ export default function Check() {
   const matches = parsed ? findMatches(parsed, data.catalog) : null;
   // a combination prohibited in India: warn, and offer no "equivalents" for it
   const banned = useBanned(parsed);
+  const court = parsed ? courtCase(parsed.components.map((x) => x.salt)) : null;
   // drops with no route can't be matched to anything: say why instead of showing nothing
   const routeNeeded = parsed?.form === "drops" && !parsed.route;
   const noStrength = parsed ? parsed.components.some((x) => !x.strength) && !parsed.total : false;
@@ -243,7 +245,9 @@ export default function Check() {
             </div>
           )}
 
-          <AmountCheck perDay={Number.isFinite(perDay) ? perDay : null} unit={unit} confirmed={okPerDay} onConfirm={setOkPerDay} />
+          <AmountCheck perDay={Number.isFinite(perDay) ? perDay : null} unit={unit} confirmed={okPerDay} onConfirm={setOkPerDay} unitPrice={price / qty} />
+
+          {!tiers.data && court && <CourtNote court={court} />}
 
           {exact.length > 0 ? (
             <>
@@ -286,7 +290,7 @@ export default function Check() {
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
               <h2>{t("check.everyProduct")}</h2>
-              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) && confirmed ? perDay : undefined} releaseLabel={typedLabel} />
+              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) && !noSavingAt(perDay, unit) ? perDay : undefined} releaseLabel={typedLabel} />
             </section>
           )}
 

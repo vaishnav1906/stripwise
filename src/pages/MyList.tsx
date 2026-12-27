@@ -3,13 +3,14 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CardPanel } from "../components/PharmacistCard";
 import { FormBadge } from "../components/FormBadge";
+import { HeldNote } from "../components/HeldNote";
 import { canonicalDescriptor, shardOf } from "../lib/canonical";
 import { compareGroup, type Alternative } from "../lib/compare";
 import { AdviceNote } from "../components/AdviceNote";
 import { asOfText, data, pmbiAsOf } from "../lib/data";
 import { AmountCheck } from "../components/AmountCheck";
 import { NumberField } from "../components/NumberField";
-import { mustConfirm, packKind, typedNumber } from "../lib/amount";
+import { mustConfirm, noSavingAt, packKind, typedNumber } from "../lib/amount";
 import { claimMonths, householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdInput, type HouseholdLine, type PricePoint } from "../lib/household";
 import { rupees, rupeesShort } from "../lib/money";
 import { removeFromList, updateItem, type ListItem } from "../lib/myList";
@@ -40,6 +41,8 @@ type Resolved = {
   careful: boolean;
   /** the saved product's own listed price carries a warning (unusually low, or listed twice at different prices) */
   flagged?: boolean;
+  /** kept out of the app until a question about it is settled (data/curated/held-pending-verification.json) */
+  held?: boolean;
 };
 
 /** Finds each saved medicine, its group, and the cheapest brand and generic options with the same unit. */
@@ -66,6 +69,9 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
             group = found.group;
             name = found.product.name;
             descriptor = found.group.descriptor;
+          } else {
+            const heldAs = await shards.heldName(item.id);
+            if (heldAs) return { item, name: heldAs, descriptor: null, group: null, current: null, brand: null, generic: null, janAushadhi: null, careful: false, held: true };
           }
         }
       } catch {
@@ -109,6 +115,7 @@ function inputFor(r: Resolved): HouseholdInput {
     // a choice that no longer has an option (the chain became dearer, the price was withdrawn) counts as no choice
     choice: r.item.choice === "janaushadhi" && !r.janAushadhi ? (r.generic?.source === "pmbi" ? "generic" : "current") : (r.item.choice ?? "current"),
     careful: r.careful,
+    noSaving: noSavingAt(perDayOf(r.item), r.current?.unitType ?? "unit"),
   };
 }
 
@@ -121,7 +128,9 @@ function Row({ r }: { r: Resolved }) {
   const unit = r.current?.unitType ?? "unit";
   const unitWord = unitName(t.lang, unit);
   const unitWords = unitNames(t.lang, unit);
-  const freq = item.perMonth !== undefined ? "custom" : item.perDay !== undefined ? String(item.perDay) : "";
+  // "Custom amount" opens an empty box: an amount nobody typed is never worked out
+  const [custom, setCustom] = useState(false);
+  const freq = custom || item.perMonth !== undefined ? "custom" : item.perDay !== undefined ? String(item.perDay) : "";
   // what is in the boxes; only a number that can be right is saved, so a slip never erases what was there
   const [boxes, setBoxes] = useState({ perMonth: String(item.perMonth ?? ""), yourPrice: String(item.yourPrice ?? ""), yourQty: String(item.yourQty ?? "") });
   const type = (key: keyof typeof boxes, kind: "positive" | "whole" = "positive") => (text: string) => {
@@ -142,6 +151,7 @@ function Row({ r }: { r: Resolved }) {
         </button>
       </div>
       {r.group && <p className="small" style={{ margin: "4px 0" }}><FormBadge form={r.group.form} release={r.group.release} /></p>}
+      {r.held && <HeldNote names={[r.name]} />}
       {r.careful && <p className="small warn-text">{t("caution.short")}</p>}
       {r.flagged && <p className="small warn-text" data-testid="list-unusual">{t("list.unusualPrice")}</p>}
       <div className="grid two">
@@ -151,9 +161,10 @@ function Row({ r }: { r: Resolved }) {
             value={freq}
             onChange={(e) => {
               const v = e.target.value;
+              setCustom(v === "custom");
               if (v === "custom") {
-                setBoxes((b) => ({ ...b, perMonth: String(item.perMonth ?? 30) }));
-                updateItem(item.id, { perDay: undefined, perMonth: item.perMonth ?? 30 });
+                setBoxes((b) => ({ ...b, perMonth: String(item.perMonth ?? "") }));
+                updateItem(item.id, { perDay: undefined });
               }
               else updateItem(item.id, { perDay: v === "" ? undefined : Number(v), perMonth: undefined });
             }}
@@ -194,7 +205,7 @@ function Row({ r }: { r: Resolved }) {
       </div>
       <p className="small" style={{ margin: "10px 0 0" }} data-testid="item-monthly">
         {line.currentMonthly === null
-          ? unconfirmed(r) ? t("amount.hidden") : t("list.chooseHowOften")
+          ? unconfirmed(r) ? t("amount.hidden") : t(freq === "custom" ? "list.typeMonthly" : "list.chooseHowOften")
           : line.unitMismatch
             ? t("list.unitMismatch")
             : line.monthlySaving !== null && line.monthlySaving > 0
