@@ -128,6 +128,30 @@ export function sortBrands<T extends { name: string; form: string }>(hits: T[]):
     .map((x) => x.h);
 }
 
+/** True while one word is still being typed ("dol"), rather than a name with its strength or form ("dolo 650") */
+export const isOneWord = (text: string) => /^[a-z]+$/i.test(text.trim());
+
+/** Of the products named exactly the word typed, how many come first; and how many of each longer name follow */
+const EXACT_FIRST = 5;
+const PER_NAME = 3;
+
+/**
+ * The order for as-you-type suggestions of one word. "dol" is a brand, but also the start of "dolo": listing every Dol
+ * product first left no room for Dolo. So the word itself comes first, then the longer names, those with the most
+ * products first (the shorter name on a tie), a few of each; whatever is left follows.
+ */
+export function suggestOrder<T extends { id: string; name: string; form: string }>(exact: T[], rest: T[]): T[] {
+  const names = new Map<string, T[]>();
+  for (const h of sortBrands(rest)) {
+    const word = tokens(h.name)[0] ?? "";
+    names.set(word, [...(names.get(word) ?? []), h]);
+  }
+  const bySize = [...names].sort(([a, x], [b, y]) => y.length - x.length || a.length - b.length).map(([, g]) => g);
+  const first = [...exact.slice(0, EXACT_FIRST), ...bySize.flatMap((g) => g.slice(0, PER_NAME))];
+  const shown = new Set(first.map((h) => h.id));
+  return [...first, ...[...exact, ...rest].filter((h) => !shown.has(h.id))];
+}
+
 /** A form word typed with a brand name ("calpol syrup"): people say "syrup" for suspensions and drops too */
 const FORM_WORDS: [RegExp, string[]][] = [
   [/^(?:syrups?|suspensions?|liquids?)$/, ["syrup", "suspension", "solution", "liquid", "emulsion", "drops"]],

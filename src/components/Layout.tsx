@@ -5,6 +5,7 @@ import { OfflineNote } from "./OfflineNote";
 import { asOfText, data } from "../lib/data";
 import { useMyList } from "../lib/useMyList";
 import { useT } from "../lib/i18n";
+import { setPageAddress } from "../lib/pageAddress";
 import { stopSpeaking } from "../lib/speech";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -33,12 +34,8 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const t = useT();
 
-  // each page names its own address for search engines and link previews (index.html carries the home page's)
-  useEffect(() => {
-    const url = `https://stripwise-info.vercel.app${pathname}`;
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
-    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-  }, [pathname]);
+  // each page names its own address for search engines (its HTML does too: scripts/build-pages.ts)
+  useEffect(() => setPageAddress(pathname), [pathname]);
 
   // a new page: start at the top and move focus to the content, so keyboard and screen-reader users aren't stranded
   useEffect(() => {
@@ -106,12 +103,12 @@ export function Layout() {
             </p>
             <p>{t("footer.names")}</p>
             <p className="small" data-testid="footer-affiliation">{t("footer.affiliation")}</p>
-            <p>
-              Prices: Jan Aushadhi product and MRP list, PMBI, as of {asOfText()} (
+            <p data-testid="footer-prices">
+              {t("footer.prices", { date: asOfText() })} (
               <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">
-                source
+                {t("footer.source")}
               </a>
-              ). Independent: not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy.
+              ). {t("footer.independent")}
             </p>
           </div>
           <div className="footer-links">

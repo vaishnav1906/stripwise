@@ -23,7 +23,7 @@ export function SavingsSummary({ s, unit, officialPerUnit }: { s: Savings; unit:
         {s.perMonth !== null && (
           <>
             {" "}
-            {t("sum.month", { month: rupees(s.perMonth), year: rupees(s.perYear ?? 0) })}
+            {t("sum.month", { month: rupees(s.perMonth), year: rupees(s.perYear ?? 0) })} {t("common.monthNote")}
           </>
         )}{" "}
         {t("sum.footer")}

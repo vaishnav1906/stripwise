@@ -76,6 +76,11 @@ h1 { font-size: clamp(2.1rem, 5.4vw, 3.3rem); letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
 h3 { font-size: 1.15rem; }
 h4 { font-size: 1.05rem; }
+.item-title { font-size: 1.15rem; margin: 0; }
+.card-text { margin-top: 12px; }
+.card-text summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
+.card-text dt { font-weight: 600; margin-top: 8px; }
+.card-text dd { margin: 0; overflow-wrap: anywhere; }
 p { margin: 0 0 0.85em; text-wrap: pretty; }
 a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -237,7 +242,7 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 .ways a { display: grid; align-content: start; gap: 8px; padding: 26px 26px 28px 0; text-decoration: none; color: var(--text); border-bottom: 1px solid transparent; }
 .ways a + a { padding-left: 26px; border-left: 1px solid var(--rule); }
 .ways .n { font-family: var(--serif); color: var(--accent); font-size: 0.95rem; letter-spacing: 0.02em; }
-.ways h3 { font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+.ways h2 { font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 8px; }
 .ways p { color: var(--muted); margin: 0; font-size: 0.95rem; }
 .ways .go { color: var(--brand); font-weight: 600; font-size: 0.9rem; display: inline-flex; gap: 6px; align-items: center; }
 .ways a:hover .go { gap: 10px; }
@@ -297,9 +302,9 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 .tier-title { display: flex; align-items: baseline; gap: 12px; font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0 0 14px; }
 .tier1 { background: var(--surface); border: 1px solid var(--border); }
 .tier-card { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(min(280px, 45%)); gap: 6px 28px; align-items: start; padding: 20px 2px; }
-.tier-card h4 { font-family: var(--sans); font-size: 1.04rem; font-weight: 600; margin: 0 0 2px; letter-spacing: 0; }
-.tier-card h4 a { color: var(--text); text-decoration: none; }
-.tier-card h4 a:hover { color: var(--brand); text-decoration: underline; }
+.tier-card h3 { font-family: var(--sans); font-size: 1.04rem; font-weight: 600; margin: 0 0 2px; letter-spacing: 0; }
+.tier-card h3 a { color: var(--text); text-decoration: none; }
+.tier-card h3 a:hover { color: var(--brand); text-decoration: underline; }
 .tier-card .maker { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .tier-card .price-col { display: grid; justify-items: end; text-align: right; gap: 1px; min-width: 130px; }
 .tier-card .price-col > span:first-child, .tier-card .price-col > .unit-figure { line-height: 1; }
@@ -458,8 +463,8 @@ main:focus, main:focus-visible { outline: none; }
 .linklike, .chip, .filter-pill, .segmented button { transition: color 0.2s, background 0.2s, border-color 0.2s; }
 .ways a .go svg { transition: transform 0.25s var(--ease-out); }
 .ways a:hover .go svg { transform: translateX(4px); }
-.ways a h3 { transition: color 0.2s; }
-.ways a:hover h3 { color: var(--brand); }
+.ways a h2 { transition: color 0.2s; }
+.ways a:hover h2 { color: var(--brand); }
 
 /* dialog, cards, store list */
 .report-dialog[open] { animation: pop 0.28s var(--ease-out) both; }

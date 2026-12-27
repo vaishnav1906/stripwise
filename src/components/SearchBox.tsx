@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { data } from "../lib/data";
-import { findBrands, mergePacks, productQuery } from "../lib/searchIntent";
+import { findBrands, isOneWord, mergePacks, productQuery, suggestOrder } from "../lib/searchIntent";
 import { shards, type NameHit } from "../lib/shards";
 import type { Form, Release } from "../lib/types";
 import { FormBadge } from "./FormBadge";
@@ -24,9 +24,12 @@ async function suggest(q: string): Promise<Suggestion[]> {
     // "650 dolo" is "dolo 650"; "calpol syrup" looks up Calpol and puts its liquids first
     const pq = productQuery(text);
     const typed = pq.kind === "name" ? pq.text : text;
-    const found = await findBrands(typed, shards.searchNames);
+    // one word still being typed: every name it starts is looked at (the file is already loaded), not the first 40
+    const oneWord = isOneWord(typed);
+    const found = await findBrands(typed, shards.searchNames, oneWord ? 5000 : undefined);
+    const ordered = oneWord ? suggestOrder(found.exact, found.rest) : [...found.exact, ...found.rest];
     // another pack of the same product is the same choice here
-    brands = (await mergePacks([...found.exact, ...found.rest].slice(0, 12), shards.product)).slice(0, 8);
+    brands = (await mergePacks(ordered.slice(0, 12), shards.product)).slice(0, 8);
   } catch {
     brands = []; // offline and not saved yet: generics still work
   }

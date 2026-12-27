@@ -1,6 +1,5 @@
 import { ArrowRight, Camera, HeartPulse, MapPin, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CountUp } from "../components/CountUp";
 import { MedicineKinds } from "../components/MedicineKinds";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
@@ -40,15 +39,15 @@ export default function Home() {
 
       <section className="facts" aria-label="StripWise in numbers">
         <div>
-          {manifest.data ? <CountUp className="figure" value={manifest.data.counts.skus} /> : <span className="figure">{n(undefined)}</span>}
+          <span className="figure">{n(manifest.data?.counts.skus)}</span>
           <span className="small">{t("home.fact.products")}</span>
         </div>
         <div>
-          {manifest.data?.counts.kendras ? <CountUp className="figure" value={manifest.data.counts.kendras} /> : <span className="figure">{n(undefined)}</span>}
+          <span className="figure">{n(manifest.data?.counts.kendras)}</span>
           <span className="small">{t("home.fact.kendras")}</span>
         </div>
         <div>
-          <CountUp className="figure" value={data.meta.count} />
+          <span className="figure">{n(data.meta.count)}</span>
           <span className="small">{t("home.fact.generics")}</span>
         </div>
       </section>
@@ -56,25 +55,25 @@ export default function Home() {
       <section className="ways reveal" aria-label="Ways to use StripWise">
         <Link to="/photo" data-testid="home-photo">
           <span className="n">01</span>
-          <h3><Camera size={20} aria-hidden="true" /> {t("home.way1.title")}</h3>
+          <h2><Camera size={20} aria-hidden="true" /> {t("home.way1.title")}</h2>
           <p>{t("home.way1.text")}</p>
           <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
         <Link to="/check">
           <span className="n">02</span>
-          <h3><ScanLine size={20} aria-hidden="true" /> {t("home.way2.title")}</h3>
+          <h2><ScanLine size={20} aria-hidden="true" /> {t("home.way2.title")}</h2>
           <p>{t("home.way2.text")}</p>
           <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
         <Link to="/stores">
           <span className="n">03</span>
-          <h3><MapPin size={20} aria-hidden="true" /> {t("home.way3.title")}</h3>
+          <h2><MapPin size={20} aria-hidden="true" /> {t("home.way3.title")}</h2>
           <p>{t("home.way3.text")}</p>
           <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
         <Link to="/conditions" data-testid="home-conditions">
           <span className="n">04</span>
-          <h3><HeartPulse size={20} aria-hidden="true" /> {t("home.way4.title")}</h3>
+          <h2><HeartPulse size={20} aria-hidden="true" /> {t("home.way4.title")}</h2>
           <p>{t("home.way4.text")}</p>
           <span className="go">{t("home.go")} <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>

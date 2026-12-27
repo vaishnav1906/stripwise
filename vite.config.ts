@@ -1,19 +1,45 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
+import { match, pathToRegexp } from "path-to-regexp";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
-/** The headers vercel.json sends with every response, so the local preview runs under the same security policy. */
-function siteHeaders(): Record<string, string> {
-  const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
-  const all = config.headers.find((h) => h.source === "/(.*)");
-  return Object.fromEntries((all?.headers ?? []).map((h) => [h.key, h.value]));
+type Route = { source: string; destination?: string; has?: { type: string; key: string }[]; headers?: { key: string; value: string }[] };
+
+/** The local preview follows vercel.json as Vercel does: the same headers, a page's own HTML file, and 404.html for the rest. */
+function likeVercel(): Plugin {
+  return {
+    name: "stripwise-like-vercel",
+    configurePreviewServer(server) {
+      const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: Route[]; rewrites: Route[] };
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url ?? "/", "http://localhost");
+        for (const h of config.headers) {
+          if (!pathToRegexp(h.source).test(url.pathname) || !(h.has ?? []).every((c) => url.searchParams.has(c.key))) continue;
+          for (const { key, value } of h.headers ?? []) res.setHeader(key, value);
+        }
+        if (existsSync(`dist${decodeURIComponent(url.pathname)}`) && url.pathname !== "/") return next();
+        for (const r of config.rewrites) {
+          const hit = match<Record<string, string>>(r.source)(url.pathname);
+          if (!hit) continue;
+          const file = (r.destination ?? "").replace(/:(\w+)/g, (_, k: string) => hit.params[k] ?? "");
+          if (!existsSync(`dist${file}`)) break;
+          req.url = file + url.search;
+          return next();
+        }
+        if (url.pathname.startsWith("/api/")) return next();
+        res.statusCode = 404;
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(readFileSync("dist/404.html"));
+      });
+    },
+  };
 }
 
 /**
- * After the build: the service worker learns this release's files (so every page opens offline once the app has
- * loaded), and 404.html is the app itself, served with a real 404 status for addresses that aren't pages.
+ * After the build: the service worker learns this release's files, so every page opens offline once the app has
+ * loaded. (scripts/build-pages.ts then writes each page's own HTML, and 404.html.)
  */
 function releaseFiles(): Plugin {
   return {
@@ -29,17 +55,13 @@ function releaseFiles(): Plugin {
         .replace('const BUILD = "dev";', `const BUILD = "${build}";`)
         .replace("const PRECACHE = [];", `const PRECACHE = ${JSON.stringify(files)};`);
       writeFileSync("dist/sw.js", sw);
-      copyFileSync("dist/index.html", "dist/404.html");
-      const notFound = readFileSync("dist/404.html", "utf8").replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n    <meta name="robots" content="noindex" />');
-      writeFileSync("dist/404.html", notFound);
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), releaseFiles()],
+  plugins: [react(), releaseFiles(), likeVercel()],
   server: { proxy: { "/api": "http://localhost:3001" } },
-  preview: { headers: siteHeaders() },
   test: {
     environment: "node",
     include: ["tests/**/*.test.{ts,tsx}"],

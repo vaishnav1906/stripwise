@@ -136,7 +136,7 @@ function Row({ r }: { r: Resolved }) {
   return (
     <li className="card" data-testid="list-item">
       <div className="row between">
-        <h3 style={{ margin: 0 }}><Link to={link}>{r.name}</Link></h3>
+        <h2 className="item-title"><Link to={link}>{r.name}</Link></h2>
         <button className="btn danger small" type="button" onClick={() => removeFromList(item.id)} aria-label={t("list.removeName", { name: r.name })}>
           <Trash2 size={16} aria-hidden="true" /> {t("list.remove")}
         </button>
@@ -279,6 +279,7 @@ export default function MyList() {
               {summary.skipped > toConfirm && <>{t("household.skipped", { count: summary.skipped - toConfirm })} </>}
               {toConfirm > 0 && <strong data-testid="household-to-confirm">{t("household.toConfirm", { count: toConfirm })}</strong>}
             </p>
+            <p className="small muted" style={{ margin: "6px 0 0" }} data-testid="month-note">{t("common.monthNote")}</p>
             {months.length > 0 && <p className="small muted" style={{ margin: "6px 0 0" }} data-testid="household-dates">{t("household.dates", { months: months.join(", ") })}</p>}
           </>
         )}

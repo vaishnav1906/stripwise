@@ -184,9 +184,12 @@ export default function Stores() {
           {shown.length === 0 ? (
             <p className="muted" data-testid="no-stores">{t("store.none")}</p>
           ) : (
-            <ul className="result-list stagger" data-testid="store-list">
-              {shown.slice(0, 60).map((s, i) => <StoreCard key={s.id} s={s} i={i} />)}
-            </ul>
+            <>
+              <h2 className="sr-only">{t("store.listTitle")}</h2>
+              <ul className="result-list stagger" data-testid="store-list">
+                {shown.slice(0, 60).map((s, i) => <StoreCard key={s.id} s={s} i={i} />)}
+              </ul>
+            </>
           )}
           {phase.pharmacies.length > 0 && <p className="small muted">{t("store.osmCredit")}</p>}
         </>

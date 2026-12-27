@@ -3,9 +3,9 @@
 // Runs before each build, so the list always matches the shipped data. No dates: the file changes only when pages do.
 import { readFileSync, writeFileSync } from "node:fs";
 import { CONDITIONS } from "../src/lib/conditions";
+import { SITE } from "../src/lib/pageAddress";
 
-export const SITE = "https://stripwise-info.vercel.app";
-const PAGES = ["/", "/check", "/photo", "/conditions", "/coverage", "/about", "/privacy"];
+const PAGES = ["/", "/check", "/photo", "/strip", "/conditions", "/coverage", "/about", "/privacy"];
 
 export function sitemapPaths(): string[] {
   const file = JSON.parse(readFileSync("src/data/medicines.json", "utf8")) as { rows: [string, ...unknown[]][] };

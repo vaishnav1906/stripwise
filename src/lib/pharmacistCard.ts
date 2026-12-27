@@ -115,6 +115,17 @@ export function buildListCard(items: { name: string; descriptor: string; choice:
   };
 }
 
+/** The same card as text, in the order it is painted: for screen readers, and for reading without the picture. */
+export function cardLines(card: CardData): CardLine[] {
+  return [
+    ...(card.prescribed ?? []),
+    ...card.composition,
+    ...(card.list ?? []).map((i) => ({ label: i.name, value: `${i.composition}. ${i.choice}` })),
+    ...(card.equivalent ?? []),
+    ...(card.warning ? [{ label: "Take care", value: card.warning }] : []),
+  ];
+}
+
 // ---------------------------------------------------------------- drawing
 
 type Ctx = Pick<CanvasRenderingContext2D, "fillStyle" | "font" | "fillRect" | "fillText" | "measureText" | "strokeStyle" | "lineWidth" | "strokeRect" | "textBaseline">;

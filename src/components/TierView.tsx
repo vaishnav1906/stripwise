@@ -104,12 +104,12 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
   return (
     <li className="tier-card" data-testid="tier-item" data-id={p.id} data-unit-price={p.unitPrice ?? ""} style={{ "--i": index } as React.CSSProperties}>
       <div className="tier-main">
-        <h4>
+        <h3>
           {p.source === "pmbi" ? <Link to={`/m/${p.id}`}>{p.name}</Link> : <Link to={`/p/${shard}/${p.id}`}>{p.name}</Link>}
           {a.otherLabel && (
             <> <span className="chip" data-testid="release-label">{a.otherLabel === "none" ? t("tiers.labelNone") : a.otherLabel}</span></>
           )}
-        </h4>
+        </h3>
         <p className="small muted maker">
           {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
           {p.drugCode ? <span className="drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
@@ -189,7 +189,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
         <span data-testid="descriptor">{ingredientsFromDescriptor(group.descriptor).join(" + ")}</span>
       </p>
 
-      <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}</p>
+      <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}{perDay ? ` ${t("common.monthNote")}` : ""}</p>
       {anyUnusual && <p className="small muted" data-testid="unusual-rule" style={{ margin: 0 }}>{t("price.unusualRule")}</p>}
       {anyAlternatives && <AdviceNote />}
 

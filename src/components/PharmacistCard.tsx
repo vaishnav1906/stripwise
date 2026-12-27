@@ -4,7 +4,7 @@ import { Download, IdCard, Share2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { Comparison } from "../lib/compare";
 import { asOfText } from "../lib/data";
-import { buildCard, CARD_HEIGHT, CARD_WIDTH, drawCard, type CardData } from "../lib/pharmacistCard";
+import { buildCard, cardLines, CARD_HEIGHT, CARD_WIDTH, drawCard, type CardData } from "../lib/pharmacistCard";
 import type { Product, ProductGroup } from "../lib/shardTypes";
 import { BRANDS_CREDIT, monthLabel } from "../lib/sources";
 
@@ -57,7 +57,7 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
 
   return (
     <div className="card-panel" data-testid="card-panel">
-      {url ? <img src={url} alt={t("list.cardButton")} className="card-preview" data-testid="card-preview" /> : <p className="muted small">{t("card.making")}</p>}
+      {url ? <img src={url} alt={t("card.alt")} className="card-preview" data-testid="card-preview" /> : <p className="muted small">{t("card.making")}</p>}
       <div className="row" style={{ marginTop: 10 }}>
         {url && (
           <a className="btn" href={url} download={fileName} data-testid="card-download">
@@ -81,6 +81,24 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
         )}
       </div>
       <p className="small muted" role="status">{status}</p>
+      {/* the card is in English for the pharmacist, whatever the app's language */}
+      <details className="card-text" data-testid="card-text">
+        <summary>{t("card.asText")}</summary>
+        <div lang="en">
+          <p><strong>{card.title}</strong></p>
+          <dl>
+            {cardLines(card).map((l, i) => (
+              <div key={i}>
+                <dt>{l.label}</dt>
+                <dd>{l.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{card.noteEn}</p>
+          <p lang="hi">{card.noteHi}</p>
+          <p className="small muted">{card.footer}</p>
+        </div>
+      </details>
     </div>
   );
 }

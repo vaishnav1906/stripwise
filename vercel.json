@@ -43,23 +43,23 @@
     },
     {
       "source": "/:page(search|lookup|check|photo|list|coverage|strip|stores|conditions|about|privacy)",
-      "destination": "/index.html"
+      "destination": "/:page.html"
     },
     {
       "source": "/list/print",
-      "destination": "/index.html"
+      "destination": "/list/print.html"
     },
     {
       "source": "/m/:id",
-      "destination": "/index.html"
+      "destination": "/m/:id.html"
     },
     {
       "source": "/p/:shard/:id",
-      "destination": "/index.html"
+      "destination": "/app.html"
     },
     {
       "source": "/conditions/:id",
-      "destination": "/index.html"
+      "destination": "/conditions/:id.html"
     }
   ],
   "headers": [

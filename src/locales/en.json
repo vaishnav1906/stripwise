@@ -644,5 +644,12 @@
   "units.unit": "units",
   "search.brandCountOne": "1 branded product with exactly this composition",
   "list.janAushadhiNone": "Jan Aushadhi (none cheaper found)",
-  "household.dates": "Worked out from listed prices of: {months}. Today's difference may be different."
+  "household.dates": "Worked out from listed prices of: {months}. Today's difference may be different.",
+  "common.monthNote": "A month is counted as 30 days, and a year as 12 of those months.",
+  "card.asText": "Read the card as text",
+  "card.alt": "Card for the pharmacist. The same details are below as text.",
+  "store.listTitle": "Stores",
+  "footer.prices": "Prices: Jan Aushadhi product and MRP list, PMBI, as of {date}",
+  "footer.source": "source",
+  "footer.independent": "Independent: not affiliated with or endorsed by PMBI, Jan Aushadhi, NPPA or any pharmacy."
 }

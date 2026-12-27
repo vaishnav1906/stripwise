@@ -70,6 +70,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
+          // only the home page is saved: every other page's HTML has its own title, and any page opens from the home page's
+          if (url.pathname !== "/") return res;
           if (res.ok) keep(event, SHELL, "/", res);
           return res;
         })
