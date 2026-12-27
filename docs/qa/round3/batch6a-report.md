@@ -1,6 +1,6 @@
 # Batch 6A: safety fixes from the re-audit of 27 Dec 2026
 
-Branch `qa-batch6a`. Not merged, not deployed. Triage: `reaudit-triage-2026-12-27.md`.
+Branch `qa-batch6a`. Released on 27 December 2026 (last section). Triage: `reaudit-triage-2026-12-27.md`.
 
 The owner decided two things without waiting for a reviewer: Saridon's note and links, and the hold on the "Cold"
 products. Both are interim, and neither is a reviewer's finding.
@@ -82,3 +82,30 @@ A first full run was stopped part-way, when the insulin suggestion was found; it
   new wording, but keep their shop links.
 - 10 a day is a typing safeguard, not a dose limit. No maximum doses exist until a pharmacist supplies them.
 - Seen, not fixed: 38 insulin listings ("Soluble Insulin") carry a "DT" (dispersible tablet) badge, on the live site too.
+
+## Protected preview
+
+Deployment `dpl_BmeGQjkH32VJaF6FL1kRnNCwQVju` (commit `a60d858`), checked with the Vercel CLI: the bundle tested locally, digest `bbe5bdc6`.
+
+## Released (27 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `376892a` to `a60d858`. The unit tests were not run again
+  before the push: the code is the tested commit `aae2d3e`, and only documents changed after it.
+- Production deployment `dpl_7Tb9KjdYz7SnGqhBQPtsRQDfVjat`, READY, serving stripwise-info.vercel.app with bundle `index-DhQmD2WV.js` and digest `bbe5bdc6`, both as tested.
+
+| Suite (live) | Result |
+|---|---|
+| Saridon, holds, groups, shop links, moved links | 43/43 |
+| Amounts and warnings | 46/46 |
+| Pages; private pages and choices; layout | 34/34; 27/27; 182/182 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Solid bars; security-policy sweep; live-lookup safety | 6/6; 21/21, nothing blocked; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- The journeys (98/100) and the 150-search set were run on the local build only.
+- Rollback target: `dpl_84PS4NUAmZiwm8Zgib7Fs8mjnLnL` (`376892a`, batch 5C). Rolling back brings Saridon's shop links back.
+
+Evidence: `docs/qa/evidence/LIVE-B6A-*.txt`.
