@@ -114,7 +114,8 @@ export function GenericBrandPeek({ m, count }: { m: Medicine; count?: number }) 
               {b.price !== null && <span className="muted"> {rupeesShort(b.price)}/{unitName(t.lang, b.unit)}</span>}
             </span>
           ))}
-          {count ? (
+          {/* a single one is already linked right here */}
+          {count && count > 1 ? (
             <>
               {" · "}
               <Link to={`/m/${m.id}`} data-testid="peek-all">{t("search.allBrands", { n: count })}</Link>

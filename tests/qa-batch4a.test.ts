@@ -135,10 +135,11 @@ describe("privacy notice (verdict item 6)", () => {
     for (const lang of ["en", "hi", "mr"] as const) expect(DICTS[lang]["about.privacy.stores"]).not.toMatch(/stays on this device|इसी डिवाइस पर रहता है|याच डिव्हाइसवर राहतो/);
   });
 
-  it("says searches and PIN codes are in the page address and reach the host when opened, reloaded or shared", () => {
-    expect(privacy).toContain("?q=dolo or ?pin=400001");
+  // changed in batch 5B (27 Dec 2026): a typed PIN is no longer put in the address, so the notice no longer says it is
+  it("says searches are in the page address and reach the host when opened, reloaded or shared", () => {
+    expect(privacy).toContain("(for example ?q=dolo)");
     expect(privacy).toMatch(/opened, reloaded or shared, it reaches our host \(Vercel\)/);
-    expect(privacy).toContain('PRIVACY_UPDATED = "2026-12-23"');
+    expect(privacy).toContain('PRIVACY_UPDATED = "2026-12-27"');
   });
 });
 

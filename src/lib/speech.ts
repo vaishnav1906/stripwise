@@ -53,12 +53,13 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
   return parts.join(" ");
 }
 
-export function householdSpeech(lang: Lang, s: HouseholdSummary): string {
+export function householdSpeech(lang: Lang, s: HouseholdSummary, months: string[] = []): string {
   const t = (k: string, v?: Record<string, string | number>) => translate(lang, k, v);
   const parts: string[] = [];
   if (s.counted === 0) parts.push(t("speech.householdNone"));
   else if (s.monthlySaving > 0) {
     parts.push(t("speech.household", { now: spokenRupees(s.currentMonthly), chosen: spokenRupees(s.chosenMonthly), saving: spokenRupees(s.monthlySaving), year: spokenRupees(s.yearlySaving) }));
+    if (months.length > 0) parts.push(t("household.dates", { months: months.join(", ") }));
   } else parts.push(t("speech.householdSame", { now: spokenRupees(s.currentMonthly) }));
   parts.push(t("speech.info"));
   return parts.join(" ");

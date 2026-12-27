@@ -1,7 +1,6 @@
 import { Clock, ExternalLink, LocateFixed, MapPin, Navigation, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useT } from "../lib/i18n";
 import { shards } from "../lib/shards";
 import { currentPosition, kendrasForPin, kendrasNear, osmPharmacies } from "../lib/storeData";
@@ -54,10 +53,14 @@ export default function Stores() {
   const t = useT();
   useTitle(t("store.title"));
   const [params, setParams] = useSearchParams();
+  // The PIN never stays in the address (deep QA, D5): it is kept in this tab's history entry, so Back and reload still
+  // show the same stores. A link that has one (?pin=411001) works, and is then tidied.
+  const { state } = useLocation();
+  const typedPin = params.get("pin") ?? (state as { pin?: string } | null)?.pin ?? null;
   const initial = (params.get("filter") ?? "all") as Filter;
   const [filter, setFilter] = useState<Filter>(FILTERS.includes(initial) ? initial : "all");
   const [only24, setOnly24] = useState(false);
-  const [pinText, setPinText] = useState(params.get("pin") ?? "");
+  const [pinText, setPinText] = useState(typedPin ?? "");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const code = params.get("code")?.replace(/\D/g, "").slice(0, 8) || null;
   const manifest = useAsync(() => shards.manifest().catch(() => null), []);
@@ -93,16 +96,21 @@ export default function Stores() {
     e.preventDefault();
     const pin = validPin(pinText);
     if (!pin) return setPhase({ kind: "idle", error: t("store.pinInvalid") });
-    const next = new URLSearchParams(params);
-    next.set("pin", pin);
-    setParams(next, { replace: true });
+    keepPin(pin);
     void load({ kind: "pin", pin });
   };
 
-  // a PIN in the address (shared link, back button) is looked up straight away; a malformed one says so
+  const keepPin = (pin: string | null) => {
+    const next = new URLSearchParams(params);
+    next.delete("pin");
+    setParams(next, { replace: true, state: pin ? { pin } : null });
+  };
+
+  // a PIN from a link, Back or a reload is looked up straight away; a malformed one says so
   useEffect(() => {
-    const raw = params.get("pin");
+    const raw = typedPin;
     const pin = validPin(raw ?? "");
+    if (params.has("pin")) keepPin(pin);
     if (raw !== null && raw.trim() !== "" && !pin) setPhase({ kind: "idle", error: t("store.pinInvalid") });
     else if (pin && phase.kind === "idle" && !phase.error) void load({ kind: "pin", pin });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -111,7 +119,10 @@ export default function Stores() {
   const where = phase.kind === "done" || phase.kind === "loading" ? phase.where : null;
   const mapsAt: LatLng | string | null = where ? (where.kind === "gps" ? where.at : where.pin) : null;
   const all = phase.kind === "done" ? [...phase.kendras, ...phase.pharmacies] : [];
-  const shown = all.filter((s) => (filter === "all" || s.kind === filter) && (!only24 || s.open24));
+  // the official Kendra list has no opening hours, so "Open 24 hours" is only offered for the map's pharmacies
+  const hours = phase.kind === "done" && phase.where.kind === "gps";
+  const shown = all.filter((s) => (filter === "all" || s.kind === filter) && (!only24 || !hours || s.open24));
+  const kendrasShown = filter === "all" || filter === "janaushadhi";
 
   return (
     <div className="stack" data-testid="stores-page">
@@ -155,16 +166,18 @@ export default function Stores() {
                 {t(`store.filter.${f}`)}
               </button>
             ))}
-            <button type="button" className="chip filter-pill" aria-pressed={only24} onClick={() => setOnly24((v) => !v)} data-filter="24">
-              <Clock size={12} aria-hidden="true" /> {t("store.only24")}
-            </button>
+            {hours && (
+              <button type="button" className="chip filter-pill" aria-pressed={only24} onClick={() => setOnly24((v) => !v)} data-filter="24">
+                <Clock size={12} aria-hidden="true" /> {t("store.only24")}
+              </button>
+            )}
           </div>
-          {!directoryLoaded && (filter === "all" || filter === "janaushadhi") && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
-          {phase.where.kind === "gps" && directoryLoaded && phase.kendras.length === 0 && (filter === "all" || filter === "janaushadhi") && (
+          {!directoryLoaded && kendrasShown && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
+          {phase.where.kind === "gps" && directoryLoaded && phase.kendras.length === 0 && kendrasShown && (
             <p className="small" data-testid="gps-kendra-hint">{t("store.gpsKendraHint")}</p>
           )}
           {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })} · {t("store.pinNoOsm")}</p>}
-          {phase.where.kind === "pin" && directoryLoaded && (
+          {phase.where.kind === "pin" && directoryLoaded && kendrasShown && (
             <p className="small" data-testid="kendra-count">{t("store.kendraCount", { n: phase.kendras.filter((k) => k.pincode === (phase.where.kind === "pin" ? phase.where.pin : "")).length, near: phase.kendras.filter((k) => k.pincode !== (phase.where.kind === "pin" ? phase.where.pin : "")).length, pin: phase.where.pin, prefix: phase.where.pin.slice(0, 3) })}{shown.length > 60 ? ` ${t("store.first60")}` : ""}</p>
           )}
           {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}

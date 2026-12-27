@@ -101,3 +101,8 @@ export function useT() {
 export function unitName(lang: Lang, unit: string): string {
   return translate(lang, `unit.${unit}`);
 }
+
+/** "tablets", for labels about more than one: "2 tablets a day", "tablets in that pack" */
+export function unitNames(lang: Lang, unit: string): string {
+  return translate(lang, `units.${unit}`);
+}

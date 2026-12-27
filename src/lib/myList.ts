@@ -13,7 +13,7 @@ export type ListItem = {
   /** A high daily amount the person confirmed (see amount.ts); asked again when the amount changes */
   okPerDay?: number;
   /** Which option the person is thinking of */
-  choice?: "current" | "brand" | "generic";
+  choice?: "current" | "brand" | "generic" | "janaushadhi";
   /** What the person pays today, optional */
   yourPrice?: number;
   yourQty?: number;
@@ -32,7 +32,7 @@ function isItem(x: unknown): x is ListItem {
   const v = x as Record<string, unknown>;
   const num = (n: unknown) => n === undefined || (typeof n === "number" && Number.isFinite(n) && n >= 0);
   const okShard = v.shard === undefined || (typeof v.shard === "string" && /^[0-9a-z]{2}$/.test(v.shard));
-  const okChoice = v.choice === undefined || v.choice === "current" || v.choice === "brand" || v.choice === "generic";
+  const okChoice = v.choice === undefined || ["current", "brand", "generic", "janaushadhi"].includes(v.choice as string);
   return typeof v.id === "string" && v.id.length <= 40 && okShard && okChoice && num(v.perDay) && num(v.perMonth) && num(v.okPerDay) && num(v.yourPrice) && num(v.yourQty);
 }
 

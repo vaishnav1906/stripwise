@@ -116,6 +116,39 @@
       ]
     },
     {
+      "source": "/:page(search|list|stores|lookup)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/list/print",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/check",
+      "has": [
+        {
+          "type": "query",
+          "key": "c"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/404.html",
       "headers": [
         {

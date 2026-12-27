@@ -158,7 +158,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   const community = ref ? aggregate(reports, ref.id) : [];
   const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community, releaseLabel });
   // how many brands there are before the "established makers" filter, so the filter says what it left out
-  const allBrands = group.review ? 0 : group.products.filter((p) => p.source === "brand" && p.id !== ref?.id).length;
+  const allBrands = establishedOnly ? compareGroup(group, referenceId, { releaseLabel }).tier2.length : 0;
   // prescription-only medicines (Schedule H, H1, X, injections) are never linked to online sellers: only the printed MRP
   // and nearby pharmacies are shown for them
   const sched = scheduleFor(saltsFromDescriptor(group.descriptor), group.form);
@@ -210,7 +210,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       {c.tier1 && (
         <section className="card tier1" data-testid="tier1">
-          <h2 className="tier-title"><span className="tier-num">1</span> {t("tiers.t1")}</h2>
+          <h2 className="tier-title">{t("tiers.t1")}</h2>
           <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.name} · {c.tier1.product.manufacturer}</p>
           <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
           <ul className="store-rows" data-testid="store-rows" id="tier1-stores">
@@ -253,7 +253,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       <section data-testid="tier2">
         <div className="row between">
-          <h2 className="tier-title"><span className="tier-num">2</span> {ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
+          <h2 className="tier-title">{ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
             <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-2">{t("kinds.k2.title")}</Link></h2>
           <div className="segmented" role="group" aria-label={t("tiers.ariaWhichBrands")}>
             <button type="button" aria-pressed={!establishedOnly} onClick={() => setEstablishedOnly(false)} data-testid="filter-all">{t("tiers.all")}</button>
@@ -282,13 +282,13 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
       </section>
 
       <section data-testid="tier3">
-        <h2 className="tier-title"><span className="tier-num">3</span> {t("tiers.t3")}{" "}
+        <h2 className="tier-title">{t("tiers.t3")}{" "}
           <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-3">{t("kinds.k3.title")}</Link></h2>
         {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (
           <p className="muted small">{t("tiers.none3")}</p>
         ) : (
           <ul className="result-list stagger">
-            {[...c.tier3.janAushadhi, ...c.tier3.chains].map(card)}
+            {[...c.tier3.janAushadhi, ...c.tier3.chains].sort((a, b) => (a.product.unitPrice ?? Infinity) - (b.product.unitPrice ?? Infinity)).map(card)}
           </ul>
         )}
         {c.tier3.janAushadhi.length > 0 && (

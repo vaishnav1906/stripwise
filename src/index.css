@@ -295,7 +295,6 @@ form.search:not(.suggest-wrap) { padding-left: 20px; }
 }
 .tiers > section + section { margin-top: 44px; }
 .tier-title { display: flex; align-items: baseline; gap: 12px; font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0 0 14px; }
-.tier-num { font-family: var(--serif); font-size: 0.95rem; color: var(--accent); font-style: italic; flex: none; }
 .tier1 { background: var(--surface); border: 1px solid var(--border); }
 .tier-card { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(min(280px, 45%)); gap: 6px 28px; align-items: start; padding: 20px 2px; }
 .tier-card h4 { font-family: var(--sans); font-size: 1.04rem; font-weight: 600; margin: 0 0 2px; letter-spacing: 0; }

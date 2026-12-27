@@ -8,6 +8,7 @@ import type { StoreAggregate } from "./priceReports";
 import type { Product, ProductGroup } from "./shardTypes";
 import type { Release } from "./types";
 import { conflictingPrices, priceStatus } from "./priceStatus";
+import { listingKey, withoutCopies } from "./brandKey";
 import { releaseLabel, type ReleaseLabel } from "./releaseLabel";
 
 
@@ -178,7 +179,9 @@ export function storeRows(product: Product, opts: Pick<CompareOptions, "cached" 
 export function compareGroup(group: ProductGroup, referenceId: string | null, opts: CompareOptions = {}): Comparison {
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   // a composition that may fall under a category ban (awaiting a qualified reviewer) is never compared
-  const all = group.review ? [] : group.products.filter((p) => p.id !== ref?.id);
+  // an exact copy of a listing is shown once, and the product's own copy isn't "another brand"
+  const brands = withoutCopies(group.products.filter((p) => p.source === "brand" && p.id !== ref?.id && !(ref?.source === "brand" && listingKey(p) === listingKey(ref))));
+  const all = group.review ? [] : [...brands, ...group.products.filter((p) => p.source !== "brand" && p.id !== ref?.id)];
   const alt = (p: Product) => alternative(p, ref, opts.perDay);
 
   // modified release: only the same release label is "the same"; SR vs XL, ER, PR... is listed apart (see releaseLabel.ts)

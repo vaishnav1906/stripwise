@@ -6,21 +6,23 @@ import { FormBadge } from "../components/FormBadge";
 import { canonicalDescriptor, shardOf } from "../lib/canonical";
 import { compareGroup, type Alternative } from "../lib/compare";
 import { AdviceNote } from "../components/AdviceNote";
-import { asOfText, data } from "../lib/data";
+import { asOfText, data, pmbiAsOf } from "../lib/data";
 import { AmountCheck } from "../components/AmountCheck";
 import { NumberField } from "../components/NumberField";
 import { mustConfirm, packKind, typedNumber } from "../lib/amount";
-import { householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdLine, type PricePoint } from "../lib/household";
+import { claimMonths, householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdInput, type HouseholdLine, type PricePoint } from "../lib/household";
 import { rupees, rupeesShort } from "../lib/money";
 import { removeFromList, updateItem, type ListItem } from "../lib/myList";
 import { buildListCard } from "../lib/pharmacistCard";
 import { copyText } from "../lib/prompts";
+import { priceMonth } from "../lib/priceStatus";
 import { shards } from "../lib/shards";
+import { monthLabel } from "../lib/sources";
 import type { Product, ProductGroup } from "../lib/shardTypes";
 import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
-import { unitName, useT } from "../lib/i18n";
+import { unitName, unitNames, useT } from "../lib/i18n";
 import { householdSpeech } from "../lib/speech";
 import { ListenButton } from "../components/ListenButton";
 
@@ -31,7 +33,10 @@ type Resolved = {
   group: ProductGroup | null;
   current: Product | null;
   brand: Product | null;
+  /** the cheapest of Jan Aushadhi and the generic chains */
   generic: Product | null;
+  /** the cheapest Jan Aushadhi medicine, when a generic chain is cheaper still */
+  janAushadhi: Product | null;
   careful: boolean;
   /** the saved product's own listed price carries a warning (unusually low, or listed twice at different prices) */
   flagged?: boolean;
@@ -68,6 +73,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
       }
       let brand: Product | null = null;
       let generic: Product | null = null;
+      let janAushadhi: Product | null = null;
       let flagged = false;
       if (group && current) {
         const c = compareGroup(group, current.id);
@@ -77,31 +83,36 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
           list.find((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)?.product ?? null;
         brand = cheapest(c.tier2);
         generic = cheapest([...c.tier3.janAushadhi, ...c.tier3.chains].sort((a, b) => (a.product.unitPrice ?? Infinity) - (b.product.unitPrice ?? Infinity)));
+        if (generic && generic.source !== "pmbi") janAushadhi = cheapest(c.tier3.janAushadhi);
         // the saved product itself may be one whose listed price looks wrong: say so on its row
         flagged = Boolean(c.refWarning.unusuallyCheap || c.refWarning.conflictRange);
       }
       const careful = Boolean(group && (group.nti || ["sustained", "delayed", "dispersible", "dissolving"].includes(group.release)));
-      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, careful, flagged };
+      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, janAushadhi, careful, flagged };
     }),
   );
 }
 
-const point = (p: Product | null, label: string): PricePoint | null => (p && p.unitPrice !== null ? { name: p.name, unitPrice: p.unitPrice, unitType: p.unitType, label } : null);
+const point = (p: Product | null, label: string): PricePoint | null => (p && p.unitPrice !== null ? { name: p.name, unitPrice: p.unitPrice, unitType: p.unitType, label, month: priceMonth(p, pmbiAsOf()) ?? undefined } : null);
 
 /** A high amount that hasn't been confirmed yet: nothing is worked out from it */
 const unconfirmed = (r: Resolved) => mustConfirm(perDayOf(r.item), r.current?.unitType ?? "unit", r.item.okPerDay);
 
-export function lineFor(r: Resolved): HouseholdLine {
+function inputFor(r: Resolved): HouseholdInput {
   const own = r.item.yourPrice && r.item.yourQty && r.current ? { name: r.current.name, unitPrice: r.item.yourPrice / r.item.yourQty, unitType: r.current.unitType } : null;
-  return householdLine({
+  return {
     current: own ?? point(r.current, "listed"),
     brand: point(r.brand, "brand"),
     generic: point(r.generic, "generic"),
+    janAushadhi: point(r.janAushadhi, "janaushadhi"),
     unitsPerMonth: unconfirmed(r) ? null : unitsPerMonth(r.item.perDay, r.item.perMonth),
-    choice: r.item.choice ?? "current",
+    // a choice that no longer has an option (the chain became dearer, the price was withdrawn) counts as no choice
+    choice: r.item.choice === "janaushadhi" && !r.janAushadhi ? (r.generic?.source === "pmbi" ? "generic" : "current") : (r.item.choice ?? "current"),
     careful: r.careful,
-  });
+  };
 }
+
+export const lineFor = (r: Resolved): HouseholdLine => householdLine(inputFor(r));
 
 function Row({ r }: { r: Resolved }) {
   const { item } = r;
@@ -109,6 +120,7 @@ function Row({ r }: { r: Resolved }) {
   const t = useT();
   const unit = r.current?.unitType ?? "unit";
   const unitWord = unitName(t.lang, unit);
+  const unitWords = unitNames(t.lang, unit);
   const freq = item.perMonth !== undefined ? "custom" : item.perDay !== undefined ? String(item.perDay) : "";
   // what is in the boxes; only a number that can be right is saved, so a slip never erases what was there
   const [boxes, setBoxes] = useState({ perMonth: String(item.perMonth ?? ""), yourPrice: String(item.yourPrice ?? ""), yourQty: String(item.yourQty ?? "") });
@@ -149,17 +161,17 @@ function Row({ r }: { r: Resolved }) {
           >
             <option value="">{t("list.choose")}</option>
             <option value="1">{t("list.perDay", { n: 1, unit: unitWord })}</option>
-            <option value="2">{t("list.perDay", { n: 2, unit: unitWord })}</option>
-            <option value="3">{t("list.perDay", { n: 3, unit: unitWord })}</option>
+            <option value="2">{t("list.perDay", { n: 2, unit: unitWords })}</option>
+            <option value="3">{t("list.perDay", { n: 3, unit: unitWords })}</option>
             <option value="custom">{t("list.custom")}</option>
           </select>
         </label>
         {freq === "custom" && (
-          <NumberField label={t("list.unitsMonth", { unit: unitWord })} min="1" step="any" inputMode="decimal" value={boxes.perMonth} onChange={type("perMonth")} errorNote={kept("perMonth")} data-testid="per-month" />
+          <NumberField label={t("list.unitsMonth", { unit: unitWords })} min="1" step="any" inputMode="decimal" value={boxes.perMonth} onChange={type("perMonth")} errorNote={kept("perMonth")} data-testid="per-month" />
         )}
         <label className="field">
           {t("list.option")}
-          <select value={item.choice ?? "current"} onChange={(e) => updateItem(item.id, { choice: e.target.value as Choice })} data-testid="choice">
+          <select value={inputFor(r).choice} onChange={(e) => updateItem(item.id, { choice: e.target.value as Choice })} data-testid="choice">
             <option value="current">{t("list.keepCurrent")}{r.current?.unitPrice ? ` (${rupeesShort(r.current.unitPrice)}/${unitWord})` : ""}</option>
             <option value="brand" disabled={!r.brand}>{r.brand ? `${t("list.cheaperBrand")}: ${r.brand.name} (${rupeesShort(r.brand.unitPrice ?? 0)}/${unitWord})` : t("list.cheaperBrandNone")}</option>
             <option value="generic" disabled={!r.generic}>
@@ -167,10 +179,15 @@ function Row({ r }: { r: Resolved }) {
                 ? `${r.generic.source === "pmbi" ? t("list.janAushadhi") : r.generic.chain ?? t("list.genericChain")}: ${r.generic.name} (${rupeesShort(r.generic.unitPrice ?? 0)}/${unitWord})`
                 : t("list.genericNone")}
             </option>
+            {r.generic && r.generic.source !== "pmbi" && (
+              <option value="janaushadhi" disabled={!r.janAushadhi}>
+                {r.janAushadhi ? `${t("list.janAushadhi")}: ${r.janAushadhi.name} (${rupeesShort(r.janAushadhi.unitPrice ?? 0)}/${unitWord})` : t("list.janAushadhiNone")}
+              </option>
+            )}
           </select>
         </label>
         <NumberField label={<>{t("list.yourPrice")} <small>{t("list.optional")}</small></>} min="0" step="0.01" inputMode="decimal" value={boxes.yourPrice} onChange={type("yourPrice")} errorNote={kept("yourPrice")} data-testid="your-price" />
-        <NumberField label={t("list.unitsInPack", { unit: unitWord })} kind={packKind(unit)} min="1" step={packKind(unit) === "whole" ? "1" : "any"} inputMode="decimal" value={boxes.yourQty} onChange={type("yourQty", packKind(unit))} errorNote={kept("yourQty")} data-testid="your-qty" />
+        <NumberField label={t("list.unitsInPack", { unit: unitWords })} kind={packKind(unit)} min="1" step={packKind(unit) === "whole" ? "1" : "any"} inputMode="decimal" value={boxes.yourQty} onChange={type("yourQty", packKind(unit))} errorNote={kept("yourQty")} data-testid="your-qty" />
       </div>
       <div style={{ marginTop: 10 }}>
         <AmountCheck perDay={perDayOf(item)} unit={unit} confirmed={item.okPerDay} onConfirm={(okPerDay) => updateItem(item.id, { okPerDay })} />
@@ -188,6 +205,13 @@ function Row({ r }: { r: Resolved }) {
   );
 }
 
+/** What the pharmacist's card says for a medicine */
+function askFor(r: Resolved): string {
+  const choice = inputFor(r).choice;
+  const p = choice === "brand" ? r.brand : choice === "generic" ? r.generic : choice === "janaushadhi" ? r.janAushadhi : null;
+  return p ? `Ask for: ${p.name}${p.drugCode ? ` (Jan Aushadhi code ${p.drugCode})` : ""}` : "Keep current brand";
+}
+
 export default function MyList() {
   const t = useT();
   useTitle(t("household.title"));
@@ -199,13 +223,14 @@ export default function MyList() {
   // the list's numbers change without refetching: merge fresh settings into what was resolved
   const resolved = useMemo(() => (state.data ?? []).map((r) => ({ ...r, item: list.find((i) => i.id === r.item.id) ?? r.item })).filter((r) => list.some((i) => i.id === r.item.id)), [state.data, list]);
   const summary = householdSummary(resolved.map(lineFor));
+  const months = claimMonths(resolved.map(inputFor)).map(monthLabel);
   const toConfirm = resolved.filter(unconfirmed).length;
   const card = useMemo(
     () => buildListCard(resolved.filter((r) => r.descriptor).map((r) => ({
       name: r.name,
       descriptor: r.descriptor!,
       careful: r.careful,
-      choice: r.item.choice === "brand" && r.brand ? `Ask for: ${r.brand.name}` : r.item.choice === "generic" && r.generic ? `Ask for: ${r.generic.name}${r.generic.drugCode ? ` (Jan Aushadhi code ${r.generic.drugCode})` : ""}` : "Keep current brand",
+      choice: askFor(r),
     }))),
     [resolved],
   );
@@ -254,10 +279,11 @@ export default function MyList() {
               {summary.skipped > toConfirm && <>{t("household.skipped", { count: summary.skipped - toConfirm })} </>}
               {toConfirm > 0 && <strong data-testid="household-to-confirm">{t("household.toConfirm", { count: toConfirm })}</strong>}
             </p>
+            {months.length > 0 && <p className="small muted" style={{ margin: "6px 0 0" }} data-testid="household-dates">{t("household.dates", { months: months.join(", ") })}</p>}
           </>
         )}
         <div style={{ marginTop: 10 }}>
-          <ListenButton build={(lang) => householdSpeech(lang, summary)} testId="listen-household" />
+          <ListenButton build={(lang) => householdSpeech(lang, summary, months)} testId="listen-household" />
         </div>
       </section>
 

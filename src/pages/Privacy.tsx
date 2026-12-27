@@ -7,13 +7,13 @@ import type { Lang } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 
 const REPO = "https://github.com/vaishnav1906/stripwise";
-export const PRIVACY_UPDATED = "2026-12-23";
+export const PRIVACY_UPDATED = "2026-12-27";
 
 type L = Record<Lang, string>;
 const L = (en: string, hi: string, mr: string): L => ({ en, hi, mr });
 
 const TITLE = L("Privacy notice", "गोपनीयता सूचना", "गोपनीयता सूचना");
-const UPDATED = L("Last updated: 23 December 2026", "अंतिम अपडेट: 23 दिसंबर 2026", "शेवटचे अद्यतन: 23 डिसेंबर 2026");
+const UPDATED = L("Last updated: 27 December 2026", "अंतिम अपडेट: 27 दिसंबर 2026", "शेवटचे अद्यतन: 27 डिसेंबर 2026");
 
 const SECTIONS: { id: string; title: L; body: L[] }[] = [
   {
@@ -37,9 +37,9 @@ const SECTIONS: { id: string; title: L; body: L[] }[] = [
         "शोध, तुलना आणि स्ट्रिपचे फोटो तुमच्या ब्राउझरमध्येच हाताळले जातात. फोटो तुमच्या डिव्हाइसवर वाचला जातो आणि कधीही अपलोड किंवा सेव्ह होत नाही.",
       ),
       L(
-        "What you search for and a PIN code you type are put in the page's address (for example ?q=dolo or ?pin=400001), so you can go back or share the page. Moving around inside the app sends nothing, but when an address like that is opened, reloaded or shared, it reaches our host (Vercel) like any web address, and may appear in its short-lived technical logs.",
-        "आप जो खोजते हैं और जो PIN कोड लिखते हैं, वह पेज के पते में आ जाता है (जैसे ?q=dolo या ?pin=400001), ताकि आप वापस जा सकें या पेज शेयर कर सकें। ऐप के अंदर आगे-पीछे जाने से कुछ नहीं भेजा जाता, लेकिन जब ऐसा पता खोला, दोबारा लोड या शेयर किया जाता है, तो वह किसी भी वेब पते की तरह हमारे होस्ट (Vercel) तक पहुँचता है, और उसके कुछ समय तक रखे जाने वाले तकनीकी लॉग में दिख सकता है।",
-        "तुम्ही जे शोधता आणि जो PIN कोड लिहिता, तो पानाच्या पत्त्यात येतो (उदा. ?q=dolo किंवा ?pin=400001), म्हणजे तुम्ही मागे जाऊ शकता किंवा पान शेअर करू शकता. ॲपमध्ये इकडे-तिकडे जाताना काहीही पाठवले जात नाही, पण असा पत्ता उघडला, पुन्हा लोड केला किंवा शेअर केला, की तो कोणत्याही वेब पत्त्याप्रमाणे आमच्या होस्टकडे (Vercel) पोहोचतो, आणि त्याच्या थोड्या काळ ठेवल्या जाणाऱ्या तांत्रिक लॉगमध्ये दिसू शकतो.",
+        "What you search for is put in the page's address (for example ?q=dolo), so you can go back or share the page. We ask search engines not to list such pages. Moving around inside the app sends nothing, but when an address like that is opened, reloaded or shared, it reaches our host (Vercel) like any web address, and may appear in its short-lived technical logs.",
+        "आप जो खोजते हैं, वह पेज के पते में आ जाता है (जैसे ?q=dolo), ताकि आप वापस जा सकें या पेज शेयर कर सकें। हम सर्च इंजनों से कहते हैं कि ऐसे पेज अपनी सूची में न दिखाएँ। ऐप के अंदर आगे-पीछे जाने से कुछ नहीं भेजा जाता, लेकिन जब ऐसा पता खोला, दोबारा लोड या शेयर किया जाता है, तो वह किसी भी वेब पते की तरह हमारे होस्ट (Vercel) तक पहुँचता है, और उसके कुछ समय तक रखे जाने वाले तकनीकी लॉग में दिख सकता है।",
+        "तुम्ही जे शोधता ते पानाच्या पत्त्यात येते (उदा. ?q=dolo), म्हणजे तुम्ही मागे जाऊ शकता किंवा पान शेअर करू शकता. अशी पाने यादीत दाखवू नका, असे आम्ही सर्च इंजिनांना सांगतो. ॲपमध्ये इकडे-तिकडे जाताना काहीही पाठवले जात नाही, पण असा पत्ता उघडला, पुन्हा लोड केला किंवा शेअर केला, की तो कोणत्याही वेब पत्त्याप्रमाणे आमच्या होस्टकडे (Vercel) पोहोचतो, आणि त्याच्या थोड्या काळ ठेवल्या जाणाऱ्या तांत्रिक लॉगमध्ये दिसू शकतो.",
       ),
       L(
         "Saved only in this browser: My medicines, your language, any prices you report, and nearby-pharmacy results for 15 minutes. Clearing your browser data removes them.",
@@ -53,9 +53,9 @@ const SECTIONS: { id: string; title: L; body: L[] }[] = [
     title: L("Your location (nearby stores)", "आपकी लोकेशन (पास की दुकानें)", "तुमचे ठिकाण (जवळची दुकाने)"),
     body: [
       L(
-        "Only when you tap \"Use my location\", and only after your browser asks you. The position is rounded to about 1 km and sent, with your device's internet address as for any web request, to the public Overpass API server (overpass-api.de), which answers questions about OpenStreetMap's map data, to list pharmacies within 3 km. StripWise does not store it. A PIN code you type is looked up in your browser, in our own Kendra list; it is in the page's address, as explained above.",
-        "केवल जब आप \"मेरी लोकेशन इस्तेमाल करें\" पर टैप करें, और आपका ब्राउज़र आपसे पूछ ले। लोकेशन को लगभग 1 किमी तक गोल करके, किसी भी वेब अनुरोध की तरह आपके डिवाइस के इंटरनेट पते के साथ, सार्वजनिक Overpass API सर्वर (overpass-api.de) को भेजा जाता है, जो OpenStreetMap के नक्शे के डेटा से 3 किमी के भीतर फ़ार्मेसी बताता है। StripWise इसे सेव नहीं करता। आपका लिखा PIN कोड आपके ब्राउज़र में ही हमारी अपनी केंद्र सूची में खोजा जाता है; वह पेज के पते में होता है, जैसा ऊपर बताया गया है।",
-        "फक्त तुम्ही \"माझे ठिकाण वापरा\" वर टॅप केल्यावर, आणि तुमच्या ब्राउझरने विचारल्यानंतर. ठिकाण सुमारे 1 किमीपर्यंत पूर्णांकित करून, कोणत्याही वेब विनंतीप्रमाणे तुमच्या डिव्हाइसच्या इंटरनेट पत्त्यासह, सार्वजनिक Overpass API सर्व्हरला (overpass-api.de) पाठवले जाते, जो OpenStreetMap च्या नकाशा डेटामधून 3 किमीच्या आतील फार्मसी सांगतो. StripWise ते साठवत नाही. तुम्ही लिहिलेला PIN कोड तुमच्या ब्राउझरमध्येच आमच्या केंद्र यादीत शोधला जातो; तो पानाच्या पत्त्यात असतो, वर सांगितल्याप्रमाणे.",
+        "Only when you tap \"Use my location\", and only after your browser asks you. The position is rounded to about 1 km and sent, with your device's internet address as for any web request, to the public Overpass API server (overpass-api.de), which answers questions about OpenStreetMap's map data, to list pharmacies within 3 km. StripWise does not store it. A PIN code you type is looked up in your browser, in our own Kendra list. It is not put in the page's address: it is kept in this tab's history on your device, so that Back and reload still work. An old link that has a PIN in its address still opens, and then removes it from the address.",
+        "केवल जब आप \"मेरी लोकेशन इस्तेमाल करें\" पर टैप करें, और आपका ब्राउज़र आपसे पूछ ले। लोकेशन को लगभग 1 किमी तक गोल करके, किसी भी वेब अनुरोध की तरह आपके डिवाइस के इंटरनेट पते के साथ, सार्वजनिक Overpass API सर्वर (overpass-api.de) को भेजा जाता है, जो OpenStreetMap के नक्शे के डेटा से 3 किमी के भीतर फ़ार्मेसी बताता है। StripWise इसे सेव नहीं करता। आपका लिखा PIN कोड आपके ब्राउज़र में ही हमारी अपनी केंद्र सूची में खोजा जाता है; वह पेज के पते में नहीं डाला जाता: वह आपके डिवाइस पर इसी टैब के इतिहास में रहता है, ताकि वापस जाना और दोबारा लोड करना काम करे। जिस पुराने लिंक के पते में PIN है, वह अब भी खुलता है, और फिर PIN पते से हटा दिया जाता है।",
+        "फक्त तुम्ही \"माझे ठिकाण वापरा\" वर टॅप केल्यावर, आणि तुमच्या ब्राउझरने विचारल्यानंतर. ठिकाण सुमारे 1 किमीपर्यंत पूर्णांकित करून, कोणत्याही वेब विनंतीप्रमाणे तुमच्या डिव्हाइसच्या इंटरनेट पत्त्यासह, सार्वजनिक Overpass API सर्व्हरला (overpass-api.de) पाठवले जाते, जो OpenStreetMap च्या नकाशा डेटामधून 3 किमीच्या आतील फार्मसी सांगतो. StripWise ते साठवत नाही. तुम्ही लिहिलेला PIN कोड तुमच्या ब्राउझरमध्येच आमच्या केंद्र यादीत शोधला जातो; तो पानाच्या पत्त्यात टाकला जात नाही: तो तुमच्या डिव्हाइसवर याच टॅबच्या इतिहासात राहतो, म्हणजे मागे जाणे आणि पुन्हा लोड करणे चालते. ज्या जुन्या लिंकच्या पत्त्यात PIN आहे ती अजूनही उघडते, आणि मग PIN पत्त्यातून काढला जातो.",
       ),
     ],
   },

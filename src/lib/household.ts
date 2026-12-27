@@ -2,9 +2,11 @@
 // Same rule as everywhere else: a saving is only worked out when both prices are per the SAME unit.
 import type { PackUnit } from "./types";
 
-export type Choice = "current" | "brand" | "generic";
+/** "generic" is the cheapest of Jan Aushadhi and the generic chains; "janaushadhi" is offered beside it when a chain is
+ *  cheaper, so the official medicine never disappears from the list */
+export type Choice = "current" | "brand" | "generic" | "janaushadhi";
 
-export type PricePoint = { name: string; unitPrice: number; unitType: PackUnit; label?: string };
+export type PricePoint = { name: string; unitPrice: number; unitType: PackUnit; label?: string; /** "2022-11": when a listed price is from; none for a price the person typed */ month?: string };
 
 export type HouseholdInput = {
   /** What is taken today: the person's own price if they gave one, else the listed price */
@@ -13,6 +15,8 @@ export type HouseholdInput = {
   brand: PricePoint | null;
   /** The cheapest Jan Aushadhi or generic-chain equivalent (tier 3) */
   generic: PricePoint | null;
+  /** The cheapest Jan Aushadhi equivalent, when a generic chain is cheaper still */
+  janAushadhi?: PricePoint | null;
   unitsPerMonth: number | null;
   choice: Choice;
   /** NTI or modified-release: no switch is suggested, so it adds nothing to the "could save" figure */
@@ -45,9 +49,29 @@ export function perDayOf(item: { perDay?: number; perMonth?: number }): number |
   return units === null ? null : r2(units / 30);
 }
 
+const chosenOf = (i: HouseholdInput) => (i.choice === "brand" ? i.brand : i.choice === "generic" ? i.generic : i.choice === "janaushadhi" ? (i.janAushadhi ?? null) : i.current);
+
+/** The cheapest option priced in the same unit as what is taken now */
+const cheapestOf = ({ brand, generic, current }: HouseholdInput) =>
+  [brand, generic].filter((p): p is PricePoint => Boolean(p && current && p.unitType === current.unitType)).sort((a, b) => a.unitPrice - b.unitPrice)[0];
+
+/** The months of the listed prices behind the savings shown ("2022-11", "2026-12"), oldest first: the claim names them */
+export function claimMonths(inputs: HouseholdInput[]): string[] {
+  const months = new Set<string>();
+  for (const i of inputs) {
+    const line = householdLine(i);
+    if (line.currentMonthly === null || line.chosenMonthly === null || line.unitMismatch) continue;
+    const used: (PricePoint | null | undefined)[] = [];
+    if (line.monthlySaving) used.push(i.current, chosenOf(i));
+    if (line.potentialMonthlySaving) used.push(i.current, cheapestOf(i));
+    for (const p of used) if (p?.month) months.add(p.month);
+  }
+  return [...months].sort();
+}
+
 export function householdLine(input: HouseholdInput): HouseholdLine {
   const { current, unitsPerMonth: units } = input;
-  const chosen = input.choice === "brand" ? input.brand : input.choice === "generic" ? input.generic : current;
+  const chosen = chosenOf(input);
   const monthly = (p: PricePoint | null) => (p && units ? r2(p.unitPrice * units) : null);
   const currentMonthly = monthly(current);
   const chosenMonthly = monthly(chosen);
@@ -56,8 +80,7 @@ export function householdLine(input: HouseholdInput): HouseholdLine {
   let monthlySaving: number | null = null;
   if (currentMonthly !== null && chosenMonthly !== null && !unitMismatch) monthlySaving = r2(currentMonthly - chosenMonthly);
 
-  const options = [input.brand, input.generic].filter((p): p is PricePoint => Boolean(p && current && p.unitType === current.unitType));
-  const cheapest = options.sort((a, b) => a.unitPrice - b.unitPrice)[0];
+  const cheapest = cheapestOf(input);
   const potential = !input.careful && currentMonthly !== null && cheapest && units ? r2(Math.max(0, currentMonthly - cheapest.unitPrice * units)) : null;
 
   return { currentMonthly, chosenMonthly, monthlySaving, potentialMonthlySaving: potential, unitMismatch };

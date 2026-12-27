@@ -4,6 +4,7 @@
 //   public/data/manifest.json      counts, sources and licence, and a digest the build guard checks
 // Pure (no file access), so the tests can run it on fixtures.
 import { releaseLabel } from "../../src/lib/releaseLabel";
+import { withoutCopies } from "../../src/lib/brandKey";
 import { canonicalDescriptor, shardOf } from "../../src/lib/canonical";
 import { isNarrowTherapeuticIndex } from "../../src/lib/flags";
 import { FIRST_LETTER_MIN } from "../../src/lib/searchIntent";
@@ -187,10 +188,10 @@ export function genericBrandCounts(shards: Map<string, string>): Record<string, 
     for (const group of Object.values(file.g)) {
       if (group[5]) continue;
       const items = group[4];
-      const brands = items.filter((it) => it[0].startsWith("br-"));
+      const brands = withoutCopies(items.filter((it) => it[0].startsWith("br-")).map(([, , name, manufacturer, unitSize, , , mrp]) => ({ name, manufacturer, unitSize, mrp })));
       for (const it of items) {
         if (!it[0].startsWith("ja-")) continue;
-        const n = group[2] === "sustained" ? brands.filter((b) => releaseLabel(b[2]) === releaseLabel(it[2])).length : brands.length;
+        const n = group[2] === "sustained" ? brands.filter((b) => releaseLabel(b.name) === releaseLabel(it[2])).length : brands.length;
         if (n > 0) out[it[0]] = n;
       }
     }

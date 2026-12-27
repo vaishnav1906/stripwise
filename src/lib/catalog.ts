@@ -37,13 +37,18 @@ export function buildCatalog(data: DataFile): Medicine[] {
 }
 
 export function groupCounts(catalog: Medicine[]) {
+  // the official list writes some groups two ways ("Anti-Viral", "Anti-viral"): one row, under the commoner spelling
+  const spelt = new Map<string, number>();
+  for (const m of catalog) spelt.set(m.group, (spelt.get(m.group) ?? 0) + 1);
   const map = new Map<string, { group: string; total: number; priced: number; forms: Map<string, number> }>();
   for (const m of catalog) {
-    const row = map.get(m.group) ?? { group: m.group, total: 0, priced: 0, forms: new Map() };
+    const key = m.group.toLowerCase();
+    const row = map.get(key) ?? { group: m.group, total: 0, priced: 0, forms: new Map() };
+    if (spelt.get(m.group)! > spelt.get(row.group)!) row.group = m.group;
     row.total += 1;
     if (m.mrp > 0) row.priced += 1;
     row.forms.set(m.parsed.form, (row.forms.get(m.parsed.form) ?? 0) + 1);
-    map.set(m.group, row);
+    map.set(key, row);
   }
   return [...map.values()].sort((a, b) => b.total - a.total || a.group.localeCompare(b.group));
 }

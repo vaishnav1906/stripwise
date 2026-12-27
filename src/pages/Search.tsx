@@ -179,7 +179,7 @@ export default function Search() {
                   const n = brandCounts.data?.[m.id];
                   return (
                     <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
-                      <MedicineCard m={m} note={n ? t("search.brandCount", { n }) : undefined} />
+                      <MedicineCard m={m} note={n ? t(n === 1 ? "search.brandCountOne" : "search.brandCount", { n }) : undefined} />
                       {n ? <GenericBrandPeek m={m} count={n} /> : null}
                     </li>
                   );
