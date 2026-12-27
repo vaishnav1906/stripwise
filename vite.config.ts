@@ -75,5 +75,7 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["tests/setup.ts"],
     css: false,
+    // some tests read all 1,296 data files; with every test file running at once that can take longer than the usual 5 s
+    testTimeout: 30_000,
   },
 });

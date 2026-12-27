@@ -1,6 +1,6 @@
 # Batch 6B: clearer names, and insulin
 
-Date: 27 December 2026. Branch `qa-batch6b`, cut from `main` at `dc67c20`. Not merged, not deployed.
+Date: 27 December 2026. Branch `qa-batch6b`, cut from `main` at `dc67c20`. Released on 28 December 2026 (last section).
 Triage: `reaudit-triage-2026-12-27.md`.
 
 ## What changed
@@ -69,3 +69,40 @@ our catalogue, and both builds offer the same names. The true score was 44/50 be
 - Other names read as a release type by mistake were seen and left alone, because changing them changes what is compared:
   brands ending in "XL", "PR" or "MD" on creams, syrups and injections (e.g. Trfy-XL Cream). They are compared with fewer products
   than they could be, never with more.
+
+## Protected preview
+
+Deployment `dpl_BRowQFp7QHB3WxKQPQMneXwbbv1v` (commit `ea7a8e9`), checked with the Vercel CLI: the bundle tested locally, digest `9453b248`.
+
+## Released (28 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `dc67c20` to `ea7a8e9`.
+- Production deployment `dpl_Bi3YW45XdJQfNoUMwmwS3RmEUL1R`, READY, serving stripwise-info.vercel.app with bundle `index-BGydc49H.js` and digest `9453b248`, both as tested.
+
+**The merge went ahead although two unit tests had just failed.** The tests ran in the same command as the merge, and the
+command did not stop on a failure. It should have. The two (one on release labels, one on the five "Cold" products on hold)
+passed when run alone. Their error text was not kept; a repeat of the whole set failed a third test with "timed out in
+5000ms". All three read every data file. With the limit raised to 30 seconds (`vite.config.ts`, no expected result changed),
+589/589 passed in five full runs in a row on the released code. The five products are on hold on the live site. From now on
+the merge command stops on any failure.
+
+| Suite (live) | Result |
+|---|---|
+| Names by medicine, buttons, search box, insulin | 37/37 |
+| Batch 6A safety; amounts | 43/43; 46/46 |
+| Pages; private pages and choices | 34/34; 27/27 |
+| Layout | first run 179/180: Dolo 650 at 1024 px did not load within 20 seconds. Second run 182/182 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Solid bars; security-policy sweep; live-lookup safety | 6/6; 21/21, nothing blocked; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Search safety | Hindi 20/20, Marathi 20/20. Typos: first run 58/60 ("Pariwvae CR" showed nothing yet), second run 59/60, as locally |
+
+- **The two slow answers were not explained.** 80 fresh loads of Dolo 650's page and search afterwards all finished (median under
+  1 second, slowest 1.2). A `/search?q=Dolo 650` load also stalled once on 24 December. A passing network problem is likely, not proven.
+- "Did you mean" now waits for the compositions, up to 2.5 seconds, so on a slow connection it can appear later than before.
+- The journeys (98/100) and the 150-search set were run on the local build only.
+- Rollback target: `dpl_2GHzYmKZS5oTBcqow2uqvFYZs392` (`dc67c20`, batch 6A). Rolling back brings back the insulins' shop links.
+
+Evidence: `docs/qa/evidence/LIVE-B6B-*.txt`.
