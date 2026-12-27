@@ -56,3 +56,8 @@ All runs used the final build (`index-1NVxNNmn.js`), local, under the site's sec
 | Pages offline; offline | 22/22; 18/18 | the same (offline 3 of 3 runs) |
 
 Evidence: `docs/qa/evidence/B5B-*.txt`.
+
+## Protected preview
+
+Deployment `dpl_BeXsuwiEndcKQKGxKFTReCGZbmJV` (commit `59691a9`), checked with the Vercel CLI: it serves the bundle tested locally.
+- **The `noindex` headers can't be proved on a preview,** because Vercel puts `noindex` on every page of every preview. The rules it compiled for this deployment were read back instead and matched against real addresses: the private pages match, and the home, medicine, condition, About and plain Check pages don't. The real headers are to be checked right after a release.
