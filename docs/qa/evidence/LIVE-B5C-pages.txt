@@ -1,0 +1,36 @@
+PASS HTML: listed pages name themselves  (74 pages; [])
+PASS HTML: private pages name no address  ([])
+PASS HTML: every page has its own title  (18/18)
+PASS HTML: unknown pages are a real 404, not listed  ([404, 404, 404])
+PASS Sitemap has /strip  (2495)
+PASS Home: numbers never count through false values  (['—', '2,453', '1,73,434', '21,963'])
+PASS Headings: home  (11 headings)
+PASS Headings: search  (20 headings)
+PASS Headings: generic  (67 headings)
+PASS Headings: check  (68 headings)
+PASS Headings: stores  (33 headings)
+PASS Headings: conditions  (41 headings)
+PASS Headings: condition  (5 headings)
+PASS Headings: photo  (1 headings)
+PASS Headings: strip  (3 headings)
+PASS Headings: coverage  (3 headings)
+PASS Headings: about  (8 headings)
+PASS Headings: privacy  (8 headings)
+PASS The app keeps the title its HTML had  ([])
+PASS A private page opened from a listed one drops the address
+PASS ...and a listed page gets its own back
+PASS Typing 'dol' offers Dolo  (['Dol 3A 50mg/10mg Tablet', 'Dol Proxyvon 50mg Tablet', 'Dol Proxyvon 50mg Tablet ER', 'Dol Proxyvon 75mg Tablet', 'Dol 80 Tablet', 'Dolo 500 Tablet', 'Dolo 650 Tablet', 'Doltan H 12.5mg/20mg Tablet'])
+PASS A brand's page names its own address once it opens
+PASS Headings: brand  (60 headings)
+PASS A brand's HTML names no wrong address
+PASS Card: the picture says where its text is
+PASS Card as text: medicine, composition, price, notes  (Read the card as text /  / StripWise — Medicine Composition Reference /  / Prescribed / scanned / Do)
+PASS 30-day note: not shown before there is a monthly figure
+PASS 30-day note: My list
+PASS Headings: My list  ([[1, 'My medicines'], [2, 'Dolo 650 Tablet']])
+PASS 30-day note: savings on Check
+PASS Footer price line in hi  (कीमतें: जन औषधि उत्पाद और MRP सूची, PMBI, 9 December 2026 तक (स्रोत). स्वतंत्र: )
+PASS Footer price line in mr  (किमती: जन औषधी उत्पादने आणि MRP यादी, PMBI, 9 December 2026 पर्यंत (स्रोत). स्वत)
+PASS no page errors  ([])
+
+34/34 passed

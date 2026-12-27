@@ -67,3 +67,26 @@ Evidence: `docs/qa/evidence/B5C-*.txt`.
 ## Protected preview
 
 Deployment `dpl_ENraP7oFtuYqJx6t1FdXfMaYhqrq` (commit `477512a`), checked with the Vercel CLI. It serves the bundle tested locally. Real pages answered with their own title and address; private and brand pages with no address; `/m/zzz` with a 404.
+
+## Released (27 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `be8ec76` to `87f5fbc`; data guard (digest `0bec690c`, 173,434 products) and 557 unit tests passed again before the push.
+- Production deployment `dpl_CjRWaHWTKT8XeuQYSL7NctFAGoKy`, READY, serving stripwise-info.vercel.app with bundle `index-DK8aMUj5.js`, the one tested locally.
+- Live pages checked by hand: listed pages send their own title and address; private and brand pages name none; `/m/zzz`, `/conditions/zzz` and `/zzz` answer 404; old addresses still redirect; the `noindex` headers are unchanged.
+
+| Suite (live) | Result |
+|---|---|
+| Pages, headings, card text, suggestions | 34/34 |
+| Private pages and choices | 27/27 |
+| Layout at 7 widths; amounts and warnings | 182/182; 42/42 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Solid bars; security-policy sweep; live-lookup safety | 6/6; 21/21, nothing blocked; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- The journeys and the 150-search set were run on the local build only.
+- Rollback target: `dpl_8Z3jv75y5p5GvKMuCEe9fiXsvAqf` (`be8ec76`, batch 5B).
+
+Evidence: `docs/qa/evidence/LIVE-B5C-*.txt`.
