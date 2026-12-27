@@ -1,0 +1,29 @@
+PASS PIN typed: stores listed, and the PIN is not in the address  (https://stripwise-info.vercel.app/stores?filter=janaushadhi&code=28)
+PASS PIN typed: no request carries the full PIN  ([])
+PASS Back shows the same stores again  (31)
+PASS Reload shows them too, and sends no PIN
+PASS An old link with a PIN still works, then drops it from the address  (https://stripwise-info.vercel.app/stores)
+PASS An old link with a bad PIN still says so
+PASS Kendras: the order and the missing opening hours are stated  (Jan Aushadhi Kendras with PIN 411001: 2. With nearby PIN codes (411…): 29, in PIN order, not by distance. The official l)
+PASS Kendras: the numbers match the list  (('2', '29'))
+PASS Kendras: no 24-hour filter that could never match
+PASS Another filter: no Kendra count above an empty list
+PASS My list: Dolo 650 offers Jan Aushadhi beside the cheaper chain  (['DavaIndia: DavaIndia Paracetamol 650mg Tablet (₹1/tablet)', 'Jan Aushadhi: Paracetamol Tablets IP 650 mg (₹1.03/tablet)'])
+PASS My list: an earlier 'generic' choice still means the cheapest
+PASS My list: choosing Jan Aushadhi changes the figure  (Now about ₹137.08 a month; with this option about ₹61.88: ₹75.20 less.)
+PASS My list: the claim names the months of its prices  (Worked out from listed prices of: Nov 2022, Dec 2026. Today's difference may be different.)
+PASS My list: the choice is remembered
+PASS My list: 1 tablet, 2 tablets  (['Choose…', '1 tablet a day', '2 tablets a day', '3 tablets a day', 'Custom amount a month'])
+PASS My list: tablets in that pack
+PASS My list: no dates line when there is no claim
+PASS Dolo 650: Jan Aushadhi and chains are in price order  ([1.0, 1.0313, 1.5, 1.6])
+PASS Section headings start with words, not a number  (["Where it's sold", 'Other brands, cheapest first Branded generic', 'Jan Aushadhi and generic chains Generic'])
+PASS Medicine page: tablets in your pack
+PASS Search: one is '1 branded product', with no 'see all 1'  (Vitamin A Capsule IP 25000 IU: 'er capsule · 1 branded product with exactly this composition')
+PASS Coverage: no group appears twice  (63)
+PASS Privacy notice: a PIN is not put in the address
+PASS Stores: the order is stated in hi
+PASS Stores: the order is stated in mr
+PASS no page errors  ([])
+
+27/27 passed

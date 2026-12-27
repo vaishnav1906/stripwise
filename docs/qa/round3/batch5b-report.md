@@ -61,3 +61,25 @@ Evidence: `docs/qa/evidence/B5B-*.txt`.
 
 Deployment `dpl_BeXsuwiEndcKQKGxKFTReCGZbmJV` (commit `59691a9`), checked with the Vercel CLI: it serves the bundle tested locally.
 - **The `noindex` headers are not yet proved on Vercel.** Vercel puts `noindex` on every page of every preview, so a preview can't show whether our rules work. The unit tests match the rules in `vercel.json` against real addresses, with the pattern library Vercel uses: the private pages match; the home, medicine, condition, About and plain Check pages don't. Vercel accepted the configuration. The real headers must be checked right after a release, both ways: the private pages have it, and the public pages don't.
+
+## Released (27 December 2026)
+
+- Approved by the owner ("Merge and deploy"). `main` fast-forwarded from `21c0b4b` to `2832633`; data guard (digest `0bec690c`, 173,434 products) and 535 unit tests passed again before the push.
+- Production deployment `dpl_BaUy9VrvjxB7CTuMtgX6TyhjZ6xd`, READY, serving stripwise-info.vercel.app with bundle `index-1NVxNNmn.js`, the one tested locally.
+- **The `noindex` headers work on the live site, both ways.** They are sent for `/search`, `/search?q=`, `/stores`, `/stores?pin=`, `/list`, `/list/print`, `/lookup` and `/check?c=`. They are not sent for `/`, `/check`, `/about`, `/privacy`, `/photo`, `/coverage`, or the medicine, brand and condition pages checked. The live sitemap has 2,494 pages and no `/stores`.
+
+| Suite (live) | Result |
+|---|---|
+| Private pages and choices | 27/27 |
+| Layout at 7 widths; amounts and warnings | 182/182; 42/42 |
+| Batch 4B checks | 14/14 |
+| Browser suite | 488/488 |
+| Solid bars; security-policy sweep; live-lookup safety | 6/6; 21/21, nothing blocked; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Search safety | typos 59/60, Hindi 20/20, Marathi 20/20 (unchanged) |
+
+- The journeys and the 150-search set were run on the local build only.
+- Rollback target: `dpl_4pbe9WsXipQmkob5Mgrs7HPUrNPV` (`21c0b4b`, batch 5A).
+
+Evidence: `docs/qa/evidence/LIVE-B5B-*.txt`.
