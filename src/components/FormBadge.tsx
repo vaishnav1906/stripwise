@@ -6,7 +6,7 @@ const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "
 function Icon({ form }: { form: Form }) {
   switch (form) {
     case "tablet":
-      return <svg {...S}><circle cx="12" cy="12" r="8" /><path d="M6.5 17.5 17.5 6.5" /></svg>;
+      return <svg {...S}><ellipse cx="12" cy="9.5" rx="9" ry="4.5" /><path d="M3 9.5v5c0 2.5 4 4.5 9 4.5s9-2 9-4.5v-5M8.5 9.5h7" /></svg>;
     case "capsule":
       return <svg {...S}><rect x="3" y="8" width="18" height="8" rx="4" /><path d="M12 8v8" /></svg>;
     case "syrup": case "suspension": case "solution": case "liquid": case "emulsion": case "mouthwash":

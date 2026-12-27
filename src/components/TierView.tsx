@@ -81,7 +81,6 @@ function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product 
           {" "}{t("saving.mixedDates", { a: monthLabel(priceMonth(refProduct, pmbiAsOf()) ?? ""), b: monthLabel(priceMonth(a.product, pmbiAsOf()) ?? "") })}
         </span>
       )}
-      {a.unusuallyCheap && <span className="muted" data-testid="unusual-price"> · {t("saving.unusual")}</span>}
     </p>
   );
 }
@@ -116,6 +115,8 @@ function ProductCard({ a, comparison, shard, onReport, refProduct, index = 0 }: 
           {p.drugCode ? <span className="drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
         </p>
         <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} />
+        {/* beside the price itself, not the saving: a wrong price is wrong whether or not it is cheaper than this one */}
+        {a.unusuallyCheap && <p className="small warn-text" style={{ margin: "2px 0 0" }} data-testid="unusual-price">{t("saving.unusual")}</p>}
         <Community productId={p.id} />
         <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
           <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
@@ -165,6 +166,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   // no online sellers for prescription-only medicines, nor for a composition a category ban may cover
   const stores = c.tier1 ? c.tier1.stores.filter((s) => !(rxOnly || c.review) || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
+  const anyUnusual = Boolean(c.refWarning.unusuallyCheap) || [...c.tier2, ...c.otherRelease].some((a) => a.unusuallyCheap);
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
   return (
@@ -188,6 +190,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
       </p>
 
       <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}</p>
+      {anyUnusual && <p className="small muted" data-testid="unusual-rule" style={{ margin: 0 }}>{t("price.unusualRule")}</p>}
       {anyAlternatives && <AdviceNote />}
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />

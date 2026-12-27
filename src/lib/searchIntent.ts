@@ -4,6 +4,7 @@
 //   - Everyday Hindi/Hinglish filler ("ki", "dawa", "goli") is not part of a medicine's name.
 //   - "bp", "sugar" and "thyroid" ask about a condition, not a product with that word in its name.
 //   - Common abbreviations ("ORS", "HCQ") mean an ingredient: search for it, not for brands that start with the letters.
+import { otherMassUnits } from "./normalise";
 import { editDistance } from "./stripText";
 
 const FILLER = new Set(["ki", "ka", "ke", "ko", "dawa", "dawai", "davai", "dava", "goli", "golee", "golia", "goliyan", "medicine", "ke liye", "liye", "wali", "vali"]);
@@ -164,6 +165,11 @@ export async function findBrands<T extends { id: string; name: string; form: str
 ): Promise<{ exact: T[]; rest: T[] }> {
   const hits = await searchNames(text, limit);
   const whole = hits.filter((h) => isWholeWordMatch(h.name, text));
+  // the strength typed in the other unit ("thyronorm 0.05mg" for "Thyronorm 50mcg Tablet")
+  for (const inOther of whole.length === 0 ? otherMassUnits(text) : []) {
+    const same = (await searchNames(inOther, limit)).filter((h) => isWholeWordMatch(h.name, inOther));
+    if (same.length > 0) return { exact: sortBrands(same), rest: [] };
+  }
   const others = hits.filter((h) => !whole.includes(h));
   const split = whole.length === 0 ? splitFormWord(text) : null;
   if (!split) return { exact: sortBrands(whole), rest: sortBrands(others) };

@@ -50,12 +50,38 @@ export function sameStrength(a?: Strength, b?: Strength): boolean {
   return comparableStrength(a) === comparableStrength(b);
 }
 
+const round9 = (n: number) => Math.round(n * 1e9) / 1e9;
+
+/** One number for the same quantity in mg, mcg or g; null for units that aren't a mass (IU, ml, %). Check, search and
+ *  the equivalence keys all use this one rule. */
+export function massInMg(value: number, unit: string): number | null {
+  const per = { mg: 1, mcg: 0.001, g: 1000 }[unit];
+  return per === undefined ? null : round9(value * per);
+}
+
+/**
+ * The mass strengths in a text written the other ways a name may print them: "levothyroxine 0.05 mg" ->
+ * "levothyroxine 50 mcg", "meropenem 1000mg" -> "meropenem 1 g". Empty when the text has none. Grams are offered only
+ * from 0.1 g up: nobody prints 0.00005 g.
+ */
+export function otherMassUnits(text: string): string[] {
+  const written = (to: "mg" | "mcg" | "g" | "gm") =>
+    text.replace(/(\d+(?:\.\d+)?)\s*(mg|mcg|gm?)(?![a-z])/gi, (all, n: string, unit: string) => {
+      const mg = massInMg(Number(n), unit.toLowerCase().replace("gm", "g"))!;
+      if (to === "mcg") return `${round9(mg * 1000)} mcg`;
+      return to === "mg" ? `${mg} mg` : mg >= 100 ? `${round9(mg / 1000)} ${to}` : all;
+    });
+  const plain = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+  return [...new Map((["mg", "mcg", "g", "gm"] as const).map((u) => [plain(written(u)), written(u)])).entries()].filter(([k]) => k !== plain(text)).map(([, v]) => v);
+}
+
 /** 500 mcg equals 0.5 mg and 125 mg/5 ml equals 25 mg/ml: the same quantity written two ways. */
 export function comparableStrength(s: Strength): string {
   let value = s.value;
   let unit = s.unit;
-  if (unit === "mcg") {
-    value /= 1000;
+  const mg = massInMg(value, unit);
+  if (mg !== null) {
+    value = mg;
     unit = "mg";
   }
   if (s.per) {

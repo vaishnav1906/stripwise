@@ -4,6 +4,15 @@ import { parseMedicine } from "./normalise";
 import { parsePackSize, unitBasis } from "./pack";
 import type { DataFile, Medicine } from "./types";
 
+/**
+ * The official list files thyroxine under "Anti-Thyroid", together with carbimazole and methimazole. Those reduce the
+ * thyroid's hormone; thyroxine IS that hormone, so on its card the label said the opposite of what it does. Shown as
+ * "Thyroid hormone" instead (deep QA, D4). No other official group name is changed.
+ */
+function groupOf(official: string, salts: string[]): string {
+  return official === "Anti-Thyroid" && salts.every((s) => /^(?:levo)?thyroxine\b|^liothyronine\b/.test(s)) ? "Thyroid hormone" : official;
+}
+
 /** Builds the full list of medicines from the compact data file (parses every official name). */
 export function buildCatalog(data: DataFile): Medicine[] {
   return data.rows.map(([drugCode, name, unitSize, mrp, groupIndex]) => {
@@ -14,7 +23,7 @@ export function buildCatalog(data: DataFile): Medicine[] {
       id: `ja-${drugCode}`,
       drugCode,
       name,
-      group: data.groups[groupIndex] ?? "Other",
+      group: groupOf(data.groups[groupIndex] ?? "Other", parsed.components.map((c) => c.salt)),
       parsed,
       canonicalKey: canonicalKey(parsed),
       unitSize,

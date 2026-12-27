@@ -623,5 +623,15 @@
   "search.combinationsOnly": "No official generic has only “{q}”: the ones below combine it with other ingredients.",
   "search.cheapestBrands": "Cheapest brands with exactly this composition:",
   "search.allBrands": "see all {n} brands",
-  "about.live.off": "Not available at the moment. This is how it works when it is switched on:"
+  "about.live.off": "Not available at the moment. This is how it works when it is switched on:",
+  "amount.ask": "That comes to {n} a day. Is that right?",
+  "amount.askText": "That is more than most medicines are taken. Correct it if it's a typing mistake; if not, check it against your prescription first. Monthly figures wait for your answer.",
+  "amount.yes": "Yes, {n} a day is prescribed",
+  "amount.confirmed": "You confirmed {n} a day. StripWise can't tell whether that is safe: only your doctor or pharmacist can.",
+  "amount.hidden": "Confirm or correct the amount to see the monthly cost.",
+  "household.toConfirm": "Amounts to confirm or correct first: {count}.",
+  "num.positive": "Enter a number more than 0.",
+  "num.whole": "Enter a whole number.",
+  "num.kept": "Still using {n}.",
+  "price.unusualRule": "“Unusually low” means less than a quarter of the middle price among the brands of this medicine. Such a price is often a mistake in the data."
 }

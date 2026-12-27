@@ -7,6 +7,7 @@ import { Flags } from "../components/Flags";
 import { priceText } from "../components/MedicineCard";
 import { SimilarList } from "../components/MatchLists";
 import { SavingsCalculator, type CalcValues } from "../components/SavingsCalculator";
+import { packKind, typedNumber, usablePerDay } from "../lib/amount";
 import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
 import { perUnitText } from "../lib/money";
@@ -36,11 +37,16 @@ export default function MedicinePage() {
 
   const inList = list.some((i) => i.id === m.id);
   const matches = findMatches(m.parsed, data.catalog, m.id);
-  const toNum = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) || Number(s) < 0 ? undefined : Number(s));
 
   const save = () => {
     addToList(m.id);
-    updateItem(m.id, { perDay: toNum(values.perDay), yourPrice: toNum(values.price), yourQty: toNum(values.qty) });
+    const perDay = typedNumber(values.perDay);
+    updateItem(m.id, {
+      perDay,
+      okPerDay: perDay !== undefined && values.okPerDay === perDay ? perDay : undefined,
+      yourPrice: typedNumber(values.price),
+      yourQty: typedNumber(values.qty, packKind(m.packUnit)),
+    });
   };
 
   const composition = describeComposition(m.parsed);
@@ -125,7 +131,7 @@ export default function MedicinePage() {
       {tiers.data && tiers.data.products.length > 1 && (
         <section className="stack">
           <h2>{t("med.brands")}</h2>
-          <TierView group={tiers.data} referenceId={tiers.data.products.some((p) => p.id === m.id) ? m.id : null} perDay={Number(values.perDay) || undefined} />
+          <TierView group={tiers.data} referenceId={tiers.data.products.some((p) => p.id === m.id) ? m.id : null} perDay={usablePerDay(values, m.packUnit)} />
         </section>
       )}
 

@@ -7,7 +7,10 @@ import { canonicalDescriptor, shardOf } from "../lib/canonical";
 import { compareGroup, type Alternative } from "../lib/compare";
 import { AdviceNote } from "../components/AdviceNote";
 import { asOfText, data } from "../lib/data";
-import { householdLine, householdSummary, unitsPerMonth, type Choice, type HouseholdLine, type PricePoint } from "../lib/household";
+import { AmountCheck } from "../components/AmountCheck";
+import { NumberField } from "../components/NumberField";
+import { mustConfirm, packKind, typedNumber } from "../lib/amount";
+import { householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdLine, type PricePoint } from "../lib/household";
 import { rupees, rupeesShort } from "../lib/money";
 import { removeFromList, updateItem, type ListItem } from "../lib/myList";
 import { buildListCard } from "../lib/pharmacistCard";
@@ -33,8 +36,6 @@ type Resolved = {
   /** the saved product's own listed price carries a warning (unusually low, or listed twice at different prices) */
   flagged?: boolean;
 };
-
-const num = (s: string): number | undefined => (s.trim() === "" || !Number.isFinite(Number(s)) || Number(s) < 0 ? undefined : Number(s));
 
 /** Finds each saved medicine, its group, and the cheapest brand and generic options with the same unit. */
 async function resolve(items: ListItem[]): Promise<Resolved[]> {
@@ -77,8 +78,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
         brand = cheapest(c.tier2);
         generic = cheapest([...c.tier3.janAushadhi, ...c.tier3.chains].sort((a, b) => (a.product.unitPrice ?? Infinity) - (b.product.unitPrice ?? Infinity)));
         // the saved product itself may be one whose listed price looks wrong: say so on its row
-        const asListed = compareGroup(group, null);
-        flagged = [...asListed.tier2, ...asListed.tier3.janAushadhi, ...asListed.tier3.chains].some((a) => a.product.id === current!.id && (a.unusuallyCheap || a.conflictRange));
+        flagged = Boolean(c.refWarning.unusuallyCheap || c.refWarning.conflictRange);
       }
       const careful = Boolean(group && (group.nti || ["sustained", "delayed", "dispersible", "dissolving"].includes(group.release)));
       return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, careful, flagged };
@@ -88,13 +88,16 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
 
 const point = (p: Product | null, label: string): PricePoint | null => (p && p.unitPrice !== null ? { name: p.name, unitPrice: p.unitPrice, unitType: p.unitType, label } : null);
 
+/** A high amount that hasn't been confirmed yet: nothing is worked out from it */
+const unconfirmed = (r: Resolved) => mustConfirm(perDayOf(r.item), r.current?.unitType ?? "unit", r.item.okPerDay);
+
 export function lineFor(r: Resolved): HouseholdLine {
   const own = r.item.yourPrice && r.item.yourQty && r.current ? { name: r.current.name, unitPrice: r.item.yourPrice / r.item.yourQty, unitType: r.current.unitType } : null;
   return householdLine({
     current: own ?? point(r.current, "listed"),
     brand: point(r.brand, "brand"),
     generic: point(r.generic, "generic"),
-    unitsPerMonth: unitsPerMonth(r.item.perDay, r.item.perMonth),
+    unitsPerMonth: unconfirmed(r) ? null : unitsPerMonth(r.item.perDay, r.item.perMonth),
     choice: r.item.choice ?? "current",
     careful: r.careful,
   });
@@ -107,6 +110,15 @@ function Row({ r }: { r: Resolved }) {
   const unit = r.current?.unitType ?? "unit";
   const unitWord = unitName(t.lang, unit);
   const freq = item.perMonth !== undefined ? "custom" : item.perDay !== undefined ? String(item.perDay) : "";
+  // what is in the boxes; only a number that can be right is saved, so a slip never erases what was there
+  const [boxes, setBoxes] = useState({ perMonth: String(item.perMonth ?? ""), yourPrice: String(item.yourPrice ?? ""), yourQty: String(item.yourQty ?? "") });
+  const type = (key: keyof typeof boxes, kind: "positive" | "whole" = "positive") => (text: string) => {
+    setBoxes((b) => ({ ...b, [key]: text }));
+    const n = typedNumber(text, kind);
+    // the amount stays as it was while its box is empty; the price and pack size are optional, so empty clears them
+    if (n !== undefined || (text.trim() === "" && key !== "perMonth")) updateItem(item.id, { [key]: n });
+  };
+  const kept = (key: keyof typeof boxes) => (item[key] !== undefined ? t("num.kept", { n: item[key]! }) : undefined);
   const link = r.current && r.current.source !== "pmbi" ? `/p/${item.shard ?? shardOf(r.group?.key ?? "")}/${item.id}` : `/m/${item.id}`;
 
   return (
@@ -127,7 +139,10 @@ function Row({ r }: { r: Resolved }) {
             value={freq}
             onChange={(e) => {
               const v = e.target.value;
-              if (v === "custom") updateItem(item.id, { perDay: undefined, perMonth: item.perMonth ?? 30 });
+              if (v === "custom") {
+                setBoxes((b) => ({ ...b, perMonth: String(item.perMonth ?? 30) }));
+                updateItem(item.id, { perDay: undefined, perMonth: item.perMonth ?? 30 });
+              }
               else updateItem(item.id, { perDay: v === "" ? undefined : Number(v), perMonth: undefined });
             }}
             data-testid="frequency"
@@ -140,10 +155,7 @@ function Row({ r }: { r: Resolved }) {
           </select>
         </label>
         {freq === "custom" && (
-          <label className="field">
-            {t("list.unitsMonth", { unit: unitWord })}
-            <input type="number" min="1" step="1" inputMode="numeric" defaultValue={item.perMonth ?? ""} onChange={(e) => updateItem(item.id, { perMonth: num(e.target.value) })} data-testid="per-month" />
-          </label>
+          <NumberField label={t("list.unitsMonth", { unit: unitWord })} min="1" step="any" inputMode="decimal" value={boxes.perMonth} onChange={type("perMonth")} errorNote={kept("perMonth")} data-testid="per-month" />
         )}
         <label className="field">
           {t("list.option")}
@@ -157,18 +169,15 @@ function Row({ r }: { r: Resolved }) {
             </option>
           </select>
         </label>
-        <label className="field">
-          {t("list.yourPrice")} <small>{t("list.optional")}</small>
-          <input type="number" min="0" step="0.01" inputMode="decimal" defaultValue={item.yourPrice ?? ""} onChange={(e) => updateItem(item.id, { yourPrice: num(e.target.value) })} />
-        </label>
-        <label className="field">
-          {t("list.unitsInPack", { unit: unitWord })}
-          <input type="number" min="1" step="1" inputMode="numeric" defaultValue={item.yourQty ?? ""} onChange={(e) => updateItem(item.id, { yourQty: num(e.target.value) })} />
-        </label>
+        <NumberField label={<>{t("list.yourPrice")} <small>{t("list.optional")}</small></>} min="0" step="0.01" inputMode="decimal" value={boxes.yourPrice} onChange={type("yourPrice")} errorNote={kept("yourPrice")} data-testid="your-price" />
+        <NumberField label={t("list.unitsInPack", { unit: unitWord })} kind={packKind(unit)} min="1" step={packKind(unit) === "whole" ? "1" : "any"} inputMode="decimal" value={boxes.yourQty} onChange={type("yourQty", packKind(unit))} errorNote={kept("yourQty")} data-testid="your-qty" />
+      </div>
+      <div style={{ marginTop: 10 }}>
+        <AmountCheck perDay={perDayOf(item)} unit={unit} confirmed={item.okPerDay} onConfirm={(okPerDay) => updateItem(item.id, { okPerDay })} />
       </div>
       <p className="small" style={{ margin: "10px 0 0" }} data-testid="item-monthly">
         {line.currentMonthly === null
-          ? t("list.chooseHowOften")
+          ? unconfirmed(r) ? t("amount.hidden") : t("list.chooseHowOften")
           : line.unitMismatch
             ? t("list.unitMismatch")
             : line.monthlySaving !== null && line.monthlySaving > 0
@@ -190,6 +199,7 @@ export default function MyList() {
   // the list's numbers change without refetching: merge fresh settings into what was resolved
   const resolved = useMemo(() => (state.data ?? []).map((r) => ({ ...r, item: list.find((i) => i.id === r.item.id) ?? r.item })).filter((r) => list.some((i) => i.id === r.item.id)), [state.data, list]);
   const summary = householdSummary(resolved.map(lineFor));
+  const toConfirm = resolved.filter(unconfirmed).length;
   const card = useMemo(
     () => buildListCard(resolved.filter((r) => r.descriptor).map((r) => ({
       name: r.name,
@@ -227,7 +237,7 @@ export default function MyList() {
 
       <section className="stat household" data-testid="list-totals" aria-live="polite">
         {summary.counted === 0 ? (
-          <p style={{ margin: 0 }}>{t("household.empty")}</p>
+          <p style={{ margin: 0 }}>{toConfirm > 0 ? t("household.toConfirm", { count: toConfirm }) : t("household.empty")}</p>
         ) : (
           <>
             <div className="big" data-testid="household-saving">
@@ -241,7 +251,8 @@ export default function MyList() {
               {summary.potentialMonthlySaving > summary.monthlySaving && (
                 <>{t("household.potential", { amount: rupees(summary.potentialMonthlySaving), year: rupees(summary.potentialYearlySaving) })} </>
               )}
-              {summary.skipped > 0 && <>{t("household.skipped", { count: summary.skipped })}</>}
+              {summary.skipped > toConfirm && <>{t("household.skipped", { count: summary.skipped - toConfirm })} </>}
+              {toConfirm > 0 && <strong data-testid="household-to-confirm">{t("household.toConfirm", { count: toConfirm })}</strong>}
             </p>
           </>
         )}

@@ -1,17 +1,20 @@
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { AmountCheck } from "../components/AmountCheck";
 import { AskAI } from "../components/AskAI";
+import { NumberField } from "../components/NumberField";
 import { Flags } from "../components/Flags";
 import { priceText } from "../components/MedicineCard";
 import { ProbableList, SimilarList } from "../components/MatchLists";
 import { SavingsSummary } from "../components/SavingsSummary";
+import { mustConfirm, packKind, typedNumber } from "../lib/amount";
 import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
 import { perUnitText, savings } from "../lib/money";
 import { addToList, updateItem } from "../lib/myList";
 import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
-import type { Form, Medicine, Route } from "../lib/types";
+import type { Form, Medicine, PackUnit, Route } from "../lib/types";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
@@ -49,8 +52,9 @@ const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsul
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 
-function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: number; perDay: number }) {
-  const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay }) : null;
+/** `perDay` is the amount given; `confirmed`: monthly figures may use it (see lib/amount.ts) */
+function Result({ m, price, qty, perDay, confirmed }: { m: Medicine; price: number; qty: number; perDay: number; confirmed: boolean }) {
+  const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay: confirmed ? perDay : null }) : null;
   const [added, setAdded] = useState(false);
   const t = useT();
   return (
@@ -76,6 +80,7 @@ function Result({ m, price, qty, perDay }: { m: Medicine; price: number; qty: nu
             addToList(m.id);
             updateItem(m.id, {
               perDay: Number.isFinite(perDay) ? perDay : undefined,
+              okPerDay: Number.isFinite(perDay) && confirmed ? perDay : undefined,
               yourPrice: Number.isFinite(price) ? price : undefined,
               yourQty: Number.isFinite(qty) ? qty : undefined,
             });
@@ -97,9 +102,12 @@ export default function Check() {
   const c = (params.get("c") ?? "").trim();
   const choice = FORMS.find((x) => x.value === params.get("f")) ?? FORMS.find((x) => x.form === params.get("f") && !x.route) ?? FORMS[0];
   const f = choice.form;
-  const price = toNum(params.get("p"));
-  const qty = toNum(params.get("n"));
-  const perDay = toNum(params.get("d"));
+  const unit = choice.qty as PackUnit;
+  const price = typedNumber(params.get("p") ?? "") ?? NaN;
+  const qty = typedNumber(params.get("n") ?? "", packKind(unit)) ?? NaN;
+  const perDay = typedNumber(params.get("d") ?? "") ?? NaN;
+  const [okPerDay, setOkPerDay] = useState<number | undefined>();
+  const confirmed = !mustConfirm(perDay, unit, okPerDay);
   // numbers in a shared link that aren't numbers (or are 0 or less) are left out, and the page says so
   const badParams = (["p", "n", "d"] as const).filter((k) => {
     const v = params.get(k);
@@ -157,7 +165,8 @@ export default function Check() {
     next.set("c", text);
     return `/check?${next.toString()}`;
   };
-  const qtyLabel = t(`check.qty.${FORMS.find((x) => x.value === form.f)?.qty ?? "tablet"}`);
+  const formUnit = (FORMS.find((x) => x.value === form.f)?.qty ?? "tablet") as PackUnit;
+  const qtyLabel = t(`check.qty.${formUnit}`);
   const havePack = Number.isFinite(qty) ? `${qty} per pack` : undefined;
 
   return (
@@ -179,18 +188,9 @@ export default function Check() {
               {FORMS.map((x) => <option key={x.value} value={x.value}>{t(`check.form.${FORM_KEY[x.value]}`)}</option>)}
             </select>
           </label>
-          <label className="field" htmlFor="n">
-            {qtyLabel}
-            <input id="n" type="number" inputMode="numeric" min="1" value={form.n} onChange={(e) => setForm({ ...form, n: e.target.value })} placeholder="e.g. 10" />
-          </label>
-          <label className="field" htmlFor="p">
-            {t("check.price")}
-            <input id="p" type="number" inputMode="decimal" min="0" step="0.01" value={form.p} onChange={(e) => setForm({ ...form, p: e.target.value })} placeholder="e.g. 30" />
-          </label>
-          <label className="field" htmlFor="d">
-            {t("check.perDay")} <small>{t("check.perDayHelp")}</small>
-            <input id="d" type="number" inputMode="decimal" min="0" step="0.5" value={form.d} onChange={(e) => setForm({ ...form, d: e.target.value })} placeholder="e.g. 2" />
-          </label>
+          <NumberField id="n" label={qtyLabel} kind={packKind(formUnit)} inputMode="decimal" min="1" step={packKind(formUnit) === "whole" ? "1" : "any"} value={form.n} onChange={(n) => setForm({ ...form, n })} placeholder="e.g. 10" />
+          <NumberField id="p" label={t("check.price")} inputMode="decimal" min="0" step="0.01" value={form.p} onChange={(p) => setForm({ ...form, p })} placeholder="e.g. 30" />
+          <NumberField id="d" label={<>{t("check.perDay")} <small>{t("check.perDayHelp")}</small></>} inputMode="decimal" min="0" step="0.5" value={form.d} onChange={(d) => setForm({ ...form, d })} placeholder="e.g. 2" />
         </div>
         {error && <p id="c-err" role="alert" style={{ color: "var(--danger)", marginTop: 10 }}>{error}</p>}
         <div style={{ marginTop: 14 }}>
@@ -243,10 +243,12 @@ export default function Check() {
             </div>
           )}
 
+          <AmountCheck perDay={Number.isFinite(perDay) ? perDay : null} unit={unit} confirmed={okPerDay} onConfirm={setOkPerDay} />
+
           {exact.length > 0 ? (
             <>
               <h2>{t("check.officialSame")}</h2>
-              {exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} />)}
+              {exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} confirmed={confirmed} />)}
             </>
           ) : (
             !noStrength && (
@@ -284,7 +286,7 @@ export default function Check() {
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
               <h2>{t("check.everyProduct")}</h2>
-              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) ? perDay : undefined} releaseLabel={typedLabel} />
+              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) && confirmed ? perDay : undefined} releaseLabel={typedLabel} />
             </section>
           )}
 

@@ -10,6 +10,8 @@ export type ListItem = {
   perDay?: number;
   /** Or a custom amount per month (wins over perDay) */
   perMonth?: number;
+  /** A high daily amount the person confirmed (see amount.ts); asked again when the amount changes */
+  okPerDay?: number;
   /** Which option the person is thinking of */
   choice?: "current" | "brand" | "generic";
   /** What the person pays today, optional */
@@ -31,7 +33,7 @@ function isItem(x: unknown): x is ListItem {
   const num = (n: unknown) => n === undefined || (typeof n === "number" && Number.isFinite(n) && n >= 0);
   const okShard = v.shard === undefined || (typeof v.shard === "string" && /^[0-9a-z]{2}$/.test(v.shard));
   const okChoice = v.choice === undefined || v.choice === "current" || v.choice === "brand" || v.choice === "generic";
-  return typeof v.id === "string" && v.id.length <= 40 && okShard && okChoice && num(v.perDay) && num(v.perMonth) && num(v.yourPrice) && num(v.yourQty);
+  return typeof v.id === "string" && v.id.length <= 40 && okShard && okChoice && num(v.perDay) && num(v.perMonth) && num(v.okPerDay) && num(v.yourPrice) && num(v.yourQty);
 }
 
 export function loadList(): ListItem[] {

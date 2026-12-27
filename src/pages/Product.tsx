@@ -1,4 +1,4 @@
-import { Check, ListPlus } from "lucide-react";
+import { AlertTriangle, Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
@@ -82,10 +82,19 @@ export default function ProductPage() {
         </div>
       </header>
 
+      {(c.refWarning.unusuallyCheap || c.refWarning.conflictRange) && (
+        <div className="callout warn" role="note" data-testid="own-price-warning">
+          <AlertTriangle size={18} aria-hidden="true" />
+          <span>{t("list.unusualPrice")}</span>
+        </div>
+      )}
+
       {best && best.savingPercent !== null && best.product.unitPrice !== null && (
         <section className="best-deal" data-testid="best-deal">
           {/* a saving is a claim: shown as it is, never animated from 0 */}
           <span className="figure" data-testid="saving-percent">{best.savingPercent}%</span>
+          {/* one text column beside the figure: however many lines are added, none can slip into the figure's column */}
+          <div className="best-deal-text">
           <p><strong>{t("product.less", { unit })}</strong></p>
           <AdviceNote />
           <p className="small">
@@ -95,6 +104,7 @@ export default function ProductPage() {
           <p className="small muted" data-testid="price-basis">
             {t("product.priceBasis", { refName: product.name, refStatus: priceStatusText(t, product), bestName: best.product.name, bestStatus: priceStatusText(t, best.product) })}
           </p>
+          </div>
         </section>
       )}
 

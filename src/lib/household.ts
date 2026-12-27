@@ -39,6 +39,12 @@ export function unitsPerMonth(perDay?: number, perMonth?: number): number | null
   return null;
 }
 
+/** What an item comes to per day, whichever way its amount was given */
+export function perDayOf(item: { perDay?: number; perMonth?: number }): number | null {
+  const units = unitsPerMonth(item.perDay, item.perMonth);
+  return units === null ? null : r2(units / 30);
+}
+
 export function householdLine(input: HouseholdInput): HouseholdLine {
   const { current, unitsPerMonth: units } = input;
   const chosen = input.choice === "brand" ? input.brand : input.choice === "generic" ? input.generic : current;

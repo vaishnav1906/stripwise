@@ -1,7 +1,7 @@
 import MiniSearch from "minisearch";
 import { editDistance } from "./stripText";
 import type { Form, Medicine, Release } from "./types";
-import { isOptionalSaltWord } from "./normalise";
+import { isOptionalSaltWord, massInMg, otherMassUnits } from "./normalise";
 
 /** Everyday words people type that the official list spells differently. */
 const QUERY_SYNONYMS: [RegExp, string][] = [
@@ -14,6 +14,8 @@ const QUERY_SYNONYMS: [RegExp, string][] = [
   [/\btabs?\b/g, "tablet"],
   [/\bcaps\b/g, "capsule"],
   [/\binj\b/g, "injection"],
+  [/(?<=\d\s*)(?:µg|μg|ug|micrograms?)(?![a-z])/g, "mcg"],
+  [/(?<=\d\s*)milligrams?(?![a-z])/g, "mg"],
 ];
 
 /** "Paracetamol500MG tabs" -> "paracetamol 500 mg tablet" */
@@ -67,7 +69,10 @@ type BindingMatch = { kind: "exact" | "loose" | "none"; fits: boolean };
  *  through a typo), whose strength must be the one typed; when no word names an ingredient (a name word, a group
  *  word), any ingredient's strength will do. A combination's total also counts ("amoxicillin 625" = 500 + 125). */
 function matchBinding(m: Medicine, b: Binding): BindingMatch {
-  const same = (v: number, u: string) => Math.abs(v - b.value) < 1e-9 && (b.unit === null || b.unit === u || (b.unit === "%" && u.startsWith("%")));
+  // with a unit typed, 0.05 mg is 50 mcg, as everywhere else in the app; with none, the number as the name prints it
+  const typedMg = b.unit === null ? null : massInMg(b.value, b.unit);
+  const same = (v: number, u: string) =>
+    typedMg !== null ? massInMg(v, u) === typedMg : Math.abs(v - b.value) < 1e-9 && (b.unit === null || b.unit === u || (b.unit === "%" && u.startsWith("%")));
   const comps = m.parsed.components;
   const unit0 = comps[0]?.strength?.unit;
   const total = m.parsed.total ?? (comps.length > 1 && comps.every((c) => c.strength && c.strength.unit === unit0)
@@ -150,6 +155,11 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
       const query = typed.filter((w) => !saltWords.includes(w) && !(wantLiquid && liquidWords.includes(w))).join(" ");
       if (query.length < 2) return { found: [], ingredientWords: [] };
       let hits = mini.search(query, { combineWith: "AND" });
+      // names that print the same strength in the other unit ("0.05 mg" and "50 mcg") are answers too
+      for (const inOther of otherMassUnits(query)) {
+        const seen = new Set(hits.map((h) => h.id));
+        hits = [...hits, ...mini.search(inOther, { combineWith: "AND" }).filter((h) => !seen.has(h.id))];
+      }
       if (hits.length === 0) {
         // be forgiving: any word, but only keep results that match the longest NAME word typed. A form or unit word
         // ("capsule", "syrup", "mg") or a single letter must never decide the answer: "Staace Capsule" is not any capsule.

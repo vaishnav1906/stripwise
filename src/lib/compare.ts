@@ -60,6 +60,9 @@ export type Alternative = {
   otherLabel?: ReleaseLabel | "none";
 };
 
+/** Why a listed price may be a data error (see Alternative) */
+export type PriceWarning = Pick<Alternative, "unusuallyCheap" | "conflictRange">;
+
 export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
 
 export type StoreRow = {
@@ -94,6 +97,8 @@ export type Comparison = {
   /** Modified release only: the same ingredients and strength with a different release label (SR vs XL). Not called the
    *  same medicine, never given a saving: listed apart, with "ask your pharmacist". */
   otherRelease: Alternative[];
+  /** What is wrong with the reference product's own listed price, if anything */
+  refWarning: PriceWarning;
 };
 
 export type CompareOptions = {
@@ -202,12 +207,16 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     if (prices.length >= 3) medianByUnit.set(unit, prices.length % 2 ? prices[(prices.length - 1) / 2] : (prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2);
   }
   const conflicts = conflictingPrices(group.products);
-  for (const a of [...tier2, ...janAushadhi, ...chains]) {
-    const range = conflicts.get(a.product.id);
-    if (range) a.conflictRange = range;
-    const m = a.product.source === "brand" ? medianByUnit.get(a.product.unitType) : undefined;
-    if (m !== undefined && a.product.unitPrice !== null && a.product.unitPrice < UNUSUALLY_CHEAP * m) a.unusuallyCheap = true;
-  }
+  const warningFor = (p: Product): PriceWarning => {
+    const w: PriceWarning = {};
+    const range = conflicts.get(p.id);
+    if (range) w.conflictRange = range;
+    const m = p.source === "brand" ? medianByUnit.get(p.unitType) : undefined;
+    if (m !== undefined && p.unitPrice !== null && p.unitPrice < UNUSUALLY_CHEAP * m) w.unusuallyCheap = true;
+    return w;
+  };
+  // the same price carries the same warning wherever it is listed, whatever it is compared with
+  for (const a of [...tier2, ...janAushadhi, ...chains, ...otherRelease]) Object.assign(a, warningFor(a.product));
 
   const nti = group.nti;
   const modifiedRelease = MODIFIED.includes(group.release);
@@ -239,5 +248,6 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     review: group.review ?? null,
     releaseLabel: label,
     otherRelease,
+    refWarning: ref ? warningFor(ref) : {},
   };
 }
