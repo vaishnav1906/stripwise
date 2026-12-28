@@ -1,0 +1,28 @@
+PASS 'dol' + Enter lists Dolo 650 without 'Show all'  (['Dolo 500 Tablet', 'Dolo 650 Tablet', 'Doltan H 12.5mg/20mg Tablet', 'Doltan H 12.5mg/40mg Tablet', 'Doltan 20mg Tablet', 'Dolfre 50mg Tablet', 'Dolfre 100mg Tablet SR', 'Dolfre Plus 325 mg/37.5 mg Tablet', 'Dolonex DT 20mg Tablet', 'Dolonex Rapid 20mg Tablet'])
+PASS It says these are only some of the names
+PASS Check: the banned list can't be read, so nothing is compared  (We couldn't check this against India's list of banned medici)
+PASS Check: Try again brings the comparison  (5)
+PASS Check: one failure doesn't lose a ban's warning
+PASS Check: while the list is still loading, no equivalents are shown
+PASS Every composition fills in without scrolling  (0 of 19 blank)
+PASS 'floace ophthalmic suspension' finds it
+PASS 'floace opthalmic suspension' finds it
+PASS With data saving on, only what is on screen is loaded  (13)
+PASS Home: 'not medical advice' stands right under the search box, on the first screen  (483)
+PASS Check: and then the ban is shown
+PASS Offline after one visit to the home page: a ban is still shown
+PASS Stores: a list that didn't load isn't 'no stores'
+PASS Stores: Try again lists them
+PASS My list says a medicine couldn't be loaded
+PASS A page whose own code hangs once recovers by itself  (16.3 s, asked 2 times)
+PASS The pharmacist's sheet says a medicine is missing from it
+PASS The sheet is never incomplete without saying so, also while trying again  (0)
+PASS The sheet: Try again completes it
+PASS Hanging twice: it says so instead of loading for ever  (17.1 s)
+PASS Try again loads it
+PASS My list: Try again fixes it
+PASS A silent connection: the saved copy is used  (5.6 s)
+PASS A medicine page whose request hangs once recovers by itself  (9.4 s, asked 2 times)
+PASS Hanging twice: it says so, and Try again opens the page
+
+26/26 passed
