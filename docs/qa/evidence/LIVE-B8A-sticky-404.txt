@@ -1,0 +1,12 @@
+# Right after deployment dpl_CmLpnDZG8brsGHyLdpqHFZsdX8L1 (a3dfdeb), 28 Dec 2026, live from 19:34:55
+27 fresh browsers, three pages each, with Chrome's network log: 1 browser failed on every page, the others at most 2.12 s
+76 loads in one profile per browser: heading within 2.47 s; 478 HTML requests without a browser: at most 0.78 s
+
+The failing browser (service worker allowed), from its network log, seconds from its start:
+  2.51  GET /assets/PharmacistCard-DFmYAZPs.js (a file of this release)
+  2.81  404, content-type text/html, content-disposition 404.html, date 14:05:02 GMT (19:35:02),
+        cache-control: public, max-age=31536000, immutable
+  3.11  the page has reloaded itself; the same file is answered from the browser's own cache: the 404
+  then  the same on /p/vd/br-4oid1e, /m/ja-1617 and /list; no heading in 60 s on the first two, then the tab crashed
+It was the only 4xx answer in that log. A few minutes later all 47 files under /assets/ answered 200.
+A file that doesn't exist gets the same header today: 404 with max-age=31536000, immutable (vercel.json, since 9 Dec 2026).

@@ -199,6 +199,8 @@ with sync_playwright() as p:
         page.wait_for_selector("[data-testid=confirm-brand], #pc", timeout=20000)
         if page.locator("[data-testid=confirm-brand]").count(): page.click("[data-testid=confirm-no]")
         page.click("[data-testid=photo-continue]"); page.wait_for_selector("[data-testid=check-results]")
+        # since batch 7B Check shows no match until the list of banned medicines has been read
+        page.wait_for_function("() => !document.querySelector('[data-testid=ban-checking]')")
         check(f"[{label}] photo leads to a match", page.locator("[data-testid=check-match]").count() >= 1)
         # Stop works at once while reading; a photo with no medicine says so instead of showing an empty form
         page.goto(BASE + "/photo", wait_until="networkidle")
