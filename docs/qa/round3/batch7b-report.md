@@ -90,6 +90,14 @@ Live checks, evidence `docs/qa/evidence/LIVE-B7B-*.txt`:
 The journeys and the search 150-set were run only locally, on the same build.
 
 **Page loads.** 299 loads were recorded right after the deployment and 531 alongside the live suites. Every page opened. One of
-the 299 took 19.7 seconds; the others in the later run took at most 2.2. The slow one fits a stall ended by the 15-second limit
-on page code, but that recorder kept no request timeline, so this is not proven. The recorder that does keep one saw no load over
-5 seconds. The cause of the stall is still unknown.
+the 299 took 19.7 seconds; the slowest of the 531 took 2.2.
+
+**Correction, the same day.** This section first said that the slow load fitted a stall ended by the 15-second limit on page
+code. A recorder with timelines, run right after the next deployment (`120d670`, this record), caught two loads of 19.6 seconds
+among 216, and they show something else: the page's own HTML took 19.2 seconds to be answered, before any app code or medicine
+data was asked for. Both were the second page opened in a new browser. The same pattern a few minutes later, 189 loads with and
+without the service worker, showed none. Evidence: `LIVE-B7B-slow-html.txt`.
+- So far it was seen only in the first minute or so after a deployment. Whether the wait is on the hosting side, in the network or
+  in the browser is not known.
+- **The limits added in this batch don't shorten this wait**, because the app isn't running yet. They cover data and page code.
+- It may not be the same fault as the Dolo 650 stall (batch 7A) or the missing heading on `/m/ja-1751` (local, this batch).
