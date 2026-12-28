@@ -8,14 +8,15 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { cannotSearch, findBrands, mergePacks, otherScript, productQuery, sortBrands, type WithPacks } from "../lib/searchIntent";
+import { cannotSearch, findBrands, isOneWord, mergePacks, otherScript, productQuery, sortBrands, startsOrder, type WithPacks } from "../lib/searchIntent";
 import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
 import { byMedicine, type Lookalikes } from "../lib/lookalikes";
 import { shards, type NameHit } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useTitle } from "../lib/useTitle";
 
-/** A lookup that hasn't answered in this long is treated as failed (offline, or a very poor connection). */
+/** A lookup that hasn't answered in this long is treated as failed (offline, or a very poor connection). Long enough for
+ *  one stalled request to be given up and asked for again (see getJson.ts). */
 const LOOKUP_TIMEOUT_MS = 10_000;
 /** Looking for names one letter away is a help, not the answer: it gets a short time budget. */
 const NEAR_BUDGET_MS = 4_000;
@@ -25,7 +26,7 @@ const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
 /** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
  *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
 type BrandHit = WithPacks<NameHit>;
-type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** products on hold with this name */ held: string[]; /** near, by medicine; null when that isn't known */ medicines: Lookalikes<BrandHit>[] | null };
+type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** more names start this way than are listed */ more: boolean; /** products on hold with this name */ held: string[]; /** near, by medicine; null when that isn't known */ medicines: Lookalikes<BrandHit>[] | null };
 /** Names that only start with the word typed: the first ten, then "Show all" */
 const STARTS_SHOWN = 10;
 
@@ -76,12 +77,15 @@ export default function Search() {
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
-    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], held: [], medicines: null };
+    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], more: false, held: [], medicines: null };
     // only names where every word typed is a whole word of the name are answers; the rest start the same way. A form typed
     // with a brand ("calpol syrup") selects the brand's products in that form (see findBrands)
-    const found = await withTimeout(findBrands(pq.text, shards.searchNames));
-    const exact = found.exact;
-    let similar = found.rest;
+    // one word: every name it starts is looked at, not the first 40 in the alphabet ("dol" never reached Dolo)
+    const oneWord = isOneWord(pq.text);
+    const found = await withTimeout(findBrands(pq.text, shards.searchNames, oneWord ? 5000 : undefined));
+    const exact = found.exact.slice(0, 40);
+    let similar = oneWord ? startsOrder(found.rest) : found.rest;
+    const more = found.rest.length > similar.length;
     let near: NameHit[] = [];
     let held: string[] = [];
     if (exact.length === 0) {
@@ -98,7 +102,7 @@ export default function Search() {
     }
     // merged before anything is counted, so "8 results" and "(32)" are the cards shown
     const [e, n, s] = await Promise.all([exact, near, similar].map((list) => mergePacks(list, shards.product)));
-    return { q, exact: e, near: n, starts: s, held, medicines: await byMedicine(n, shards.product) };
+    return { q, exact: e, near: n, starts: s, more, held, medicines: await byMedicine(n, shards.product) };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
@@ -230,9 +234,10 @@ export default function Search() {
           )}
           {starts.length > 0 && (
             <section data-testid="starts-results">
-              <h2>{t("search.startsWith", { q: startWord, n: starts.length })}</h2>
+              <h2>{t(brands.data?.more ? "search.startsWithSome" : "search.startsWith", { q: startWord, n: starts.length })}</h2>
               <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
               <BrandList hits={startsShown} testid="starts-list" />
+              {brands.data?.more && <p className="small muted" data-testid="starts-more">{t("search.typeMore")}</p>}
               {startsShown.length < starts.length && (
                 <button className="linklike small" type="button" onClick={() => setStartsAllFor(q)} data-testid="starts-show-all">{t("tiers.showAll", { count: starts.length })}</button>
               )}

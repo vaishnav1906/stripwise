@@ -50,7 +50,10 @@ export const cannotSearch = (raw: string): boolean => {
 /** Letters outside the Latin script, so the advice can be "type it in English letters" (the µ of "10 µg" is a Greek letter: not counted) */
 export const otherScript = (raw: string): boolean => /[^\P{L}\p{Script=Latin}µμ]/u.test(raw);
 
-const tokens = (s: string) => s.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
+/** "Opthalmic" and the like: over a hundred names in the 2022 catalogue are misspelled, so both spellings find both */
+export const sameSpelling = (s: string): string => s.replace(/oph?tha?l[ai]?mic|ophtalmic/g, "ophthalmic");
+
+const tokens = (s: string) => sameSpelling(s.toLowerCase()).split(/[^a-z0-9.]+/).filter(Boolean);
 
 /**
  * Is this brand name an answer to the query, or only a name that starts the same way? Every word typed must be a
@@ -160,6 +163,12 @@ export function suggestOrder<T extends { id: string; name: string; form: string 
   const first = [...exact.slice(0, EXACT_FIRST), ...bySize.flatMap((g) => g.slice(0, PER_NAME))];
   const shown = new Set(first.map((h) => h.id));
   return [...first, ...[...exact, ...rest].filter((h) => !shown.has(h.id))];
+}
+
+/** The names that only start with the word typed, for the results page: the names with the most products first, a few of
+ *  each ("dolo" for "dol"), and no more than `limit` */
+export function startsOrder<T extends { id: string; name: string; form: string }>(rest: T[], limit = 40): T[] {
+  return suggestOrder([], rest).slice(0, limit);
 }
 
 /** A form word typed with a brand name ("calpol syrup"): people say "syrup" for suspensions and drops too */

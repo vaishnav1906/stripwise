@@ -58,7 +58,7 @@ function releaseFiles(): Plugin {
         .filter((f) => f.endsWith(".js") || f.endsWith(".css"))
         .sort()
         .map((f) => `/assets/${f}`);
-      const build = createHash("sha256").update(files.join("\n")).digest("hex").slice(0, 12);
+      const build = createHash("sha256").update(files.join("\n")).update(readFileSync("dist/data/banned.json")).digest("hex").slice(0, 12);
       const sw = readFileSync("dist/sw.js", "utf8")
         .replace('const BUILD = "dev";', `const BUILD = "${build}";`)
         .replace("const PRECACHE = [];", `const PRECACHE = ${JSON.stringify(files)};`);

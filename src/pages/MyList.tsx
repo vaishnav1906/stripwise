@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CardPanel } from "../components/PharmacistCard";
 import { FormBadge } from "../components/FormBadge";
+import { LoadFailed } from "../components/LoadFailed";
 import { HeldNote } from "../components/HeldNote";
 import { canonicalDescriptor, shardOf } from "../lib/canonical";
 import { compareGroup, type Alternative } from "../lib/compare";
@@ -43,6 +44,8 @@ type Resolved = {
   flagged?: boolean;
   /** ...or unusually high: its cost is shown, but no saving against it, until the person types what they pay */
   high?: boolean;
+  /** couldn't be loaded */
+  failed?: boolean;
   /** kept out of the app until a question about it is settled (data/curated/held-pending-verification.json) */
   held?: boolean;
 };
@@ -55,6 +58,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
       let group: ProductGroup | null = null;
       let name = item.id;
       let descriptor: string | null = null;
+      let failed = false;
       const official = data.byId.get(item.id);
       try {
         if (official) {
@@ -77,7 +81,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
           }
         }
       } catch {
-        // offline and not saved yet: shown without options
+        failed = true; // offline and not saved yet: shown without options, and the page says so
       }
       let brand: Product | null = null;
       let generic: Product | null = null;
@@ -98,7 +102,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
         high = Boolean(c.refWarning.unusuallyHigh);
       }
       const careful = Boolean(group && (group.nti || ["sustained", "delayed", "dispersible", "dissolving"].includes(group.release)));
-      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, janAushadhi, careful, flagged, high };
+      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, janAushadhi, careful, flagged, high, failed };
     }),
   );
 }
@@ -275,6 +279,8 @@ export default function MyList() {
     <div className="stack">
       <h1>{t("household.title")}</h1>
       <p className="muted small">{t("list.savedOnly", { date: asOfText() })}</p>
+
+      {!state.loading && resolved.some((r) => r.failed) && <LoadFailed text={t("load.someMissing", { n: resolved.filter((r) => r.failed).length })} onRetry={state.retry} testId="list-failed" />}
 
       <section className="stat household" data-testid="list-totals" aria-live="polite">
         {summary.counted === 0 ? (

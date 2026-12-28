@@ -1,6 +1,6 @@
 // Search result extras (QA verdict after round 3, items 1 and 3):
 //   - every brand card says what is in it and who makes it, read from the same data files the product pages use, and
-//     only once the card is on screen (so a long list doesn't fetch every file at once);
+//     when the card comes on screen, the others in turn after that (so a long list doesn't fetch every file at once);
 //   - an official generic's card shows the cheapest brands with exactly its composition, so a search by ingredient
 //     shows brands too.
 import { useEffect, useRef, useState } from "react";
@@ -13,8 +13,39 @@ import { shardOf } from "../lib/canonical";
 import { shards } from "../lib/shards";
 import type { Medicine } from "../lib/types";
 
-/** true once the element has come near the screen */
-function useOnScreen<T extends Element>(): [React.RefObject<T | null>, boolean] {
+/** Cards further down wait for their turn, one every TURN_MS, after those on screen */
+const FIRST_TURN_MS = 700;
+const TURN_MS = 80;
+const waiting = new Set<() => void>();
+let ticking = false;
+function inTurn(run: () => void): () => void {
+  waiting.add(run);
+  const next = () => {
+    const [first] = waiting;
+    if (!first) {
+      ticking = false;
+      return;
+    }
+    waiting.delete(first);
+    first();
+    setTimeout(next, TURN_MS);
+  };
+  if (!ticking) {
+    ticking = true;
+    setTimeout(next, FIRST_TURN_MS);
+  }
+  return () => void waiting.delete(run);
+}
+
+/** The person asked their phone to save data, or is on a very slow connection: only what is on screen is loaded */
+function savingData(): boolean {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return Boolean(c?.saveData || /2g/.test(c?.effectiveType ?? ""));
+}
+
+/** true once the element has come near the screen; with `inTurnToo`, soon after the page opens even if it hasn't, so a
+ *  screen reader, a printout or a screenshot doesn't meet blank lines */
+function useOnScreen<T extends Element>(inTurnToo = false): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -31,8 +62,12 @@ function useOnScreen<T extends Element>(): [React.RefObject<T | null>, boolean] 
       }
     }, { rootMargin: "200px" });
     io.observe(el);
-    return () => io.disconnect();
-  }, [seen]);
+    const leave = inTurnToo && !savingData() ? inTurn(() => setSeen(true)) : undefined;
+    return () => {
+      io.disconnect();
+      leave?.();
+    };
+  }, [seen, inTurnToo]);
   return [ref, seen];
 }
 
@@ -43,9 +78,9 @@ export function per5ml(text: string, form: string): string {
   return text.replace(/(\d+(?:\.\d+)?) (mg|mcg|g)\/ml\b/g, (_, v: string, u: string) => `${Math.round(Number(v) * 5 * 1000) / 1000} ${u}/5 ml`);
 }
 
-/** "Paracetamol 650 mg · Micro Labs Ltd" for a brand card, loaded when the card is on screen */
+/** "Paracetamol 650 mg · Micro Labs Ltd" for a brand card */
 export function BrandComposition({ id, shard }: { id: string; shard: string }) {
-  const [ref, seen] = useOnScreen<HTMLParagraphElement>();
+  const [ref, seen] = useOnScreen<HTMLParagraphElement>(true);
   const [text, setText] = useState<{ what: string; maker: string } | null>(null);
   useEffect(() => {
     if (!seen) return;

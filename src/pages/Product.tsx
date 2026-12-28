@@ -2,6 +2,7 @@ import { AlertTriangle, Check, ListPlus } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeldNote } from "../components/HeldNote";
+import { LoadFailed } from "../components/LoadFailed";
 import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
 import { AdviceNote } from "../components/AdviceNote";
 import { shardOf } from "../lib/canonical";
@@ -53,9 +54,7 @@ export default function ProductPage() {
   }
   if (state.error) {
     return (
-      <div className="callout warn" role="alert">
-        <span>{navigator.onLine ? t("product.loadError") : t("product.loadErrorOffline")}</span>
-      </div>
+      <LoadFailed text={navigator.onLine ? t("product.loadError") : t("product.loadErrorOffline")} onRetry={state.retry} testId="product-failed" />
     );
   }
   if (!found) return <Missing id={id} />;

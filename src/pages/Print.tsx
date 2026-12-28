@@ -1,5 +1,6 @@
 import { Printer } from "lucide-react";
 import { Link } from "react-router-dom";
+import { LoadFailed } from "../components/LoadFailed";
 import { asOfText, data } from "../lib/data";
 import { useT } from "../lib/i18n";
 import { describeComposition } from "../lib/normalise";
@@ -40,6 +41,8 @@ export default function Print() {
     return rows.filter((r): r is Row => r !== null);
   }, [ids]);
   const rows = state.data ?? [];
+  // a sheet for a pharmacist must never leave a medicine out without saying so
+  const missing = state.loading ? 0 : list.length - rows.length;
   const noteText = (n: Note) =>
     n.kind === "official"
       ? t("print.officialName", { name: n.name, code: n.code })
@@ -59,9 +62,10 @@ export default function Print() {
 
       <section className="card" data-testid="pharmacist-sheet">
         <h2>{t("print.heading")}</h2>
+        {missing > 0 && <LoadFailed text={t("load.someMissing", { n: missing })} onRetry={state.retry} testId="print-missing" />}
         {state.loading && rows.length === 0 ? (
           <p className="muted" role="status">{t("common.loading")}</p>
-        ) : rows.length === 0 ? (
+        ) : rows.length === 0 && missing === 0 ? (
           <p className="muted">{t("print.empty")}</p>
         ) : (
           <ol>

@@ -702,5 +702,11 @@
   "list.typeYourPrice": "To compare costs, type the price you pay and the pack size below.",
   "search.typeLatin": "We can't search for “{q}” in these letters yet. That doesn't mean it isn't in our list.",
   "search.typeLatinHow": "Type the medicine's name in English letters, exactly as printed on the strip (for example “Pan 40”).",
-  "store.notByPin": "We can list only Jan Aushadhi stores by PIN code, so we haven't looked for these. Use your current location above, or the map links below."
+  "store.notByPin": "We can list only Jan Aushadhi stores by PIN code, so we haven't looked for these. Use your current location above, or the map links below.",
+  "banned.unchecked": "We couldn't check this against India's list of banned medicines, so nothing is compared. Check your connection.",
+  "load.brands": "We couldn't load the other products with this composition. Check your connection.",
+  "load.stores": "We couldn't load the Jan Aushadhi store list. This doesn't mean there are none near you. Check your connection.",
+  "load.someMissing": "Some of your medicines couldn't be shown here ({n}), so this page is incomplete. Check your connection.",
+  "search.startsWithSome": "Some other names that start with “{q}” ({n})",
+  "search.typeMore": "More names start this way than are listed here. Type more letters of the name on your strip."
 }

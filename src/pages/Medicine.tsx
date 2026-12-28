@@ -18,8 +18,9 @@ import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
 import NotFound from "./NotFound";
 import { TierView } from "../components/TierView";
+import { LoadFailed } from "../components/LoadFailed";
 import { ScheduleNote } from "../components/ScheduleNote";
-import { BannedWarning, useBanned } from "../components/BannedWarning";
+import { BannedWarning, BanUnchecked, useBanCheck } from "../components/BannedWarning";
 import { shards } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 
@@ -32,7 +33,7 @@ export default function MedicinePage() {
   const [values, setValues] = useState<CalcValues>({ price: "", qty: m?.packQty ? String(m.packQty) : "", perDay: "" });
   const key = m?.canonicalKey ?? null;
   const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
-  const banned = useBanned(m?.parsed ?? null);
+  const { state: banState, ban: banned, retry: retryBan } = useBanCheck(m?.parsed ?? null);
   if (!m) return <NotFound what="medicine" />;
 
   const inList = list.some((i) => i.id === m.id);
@@ -69,6 +70,7 @@ export default function MedicinePage() {
       <Flags flags={m.flags} />
 
       {banned && <BannedWarning ban={banned} />}
+      {banState === "failed" && <BanUnchecked retry={retryBan} />}
 
       <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
 
@@ -128,7 +130,8 @@ export default function MedicinePage() {
         </section>
       )}
 
-      {tiers.data && tiers.data.products.length > 1 && (
+      {tiers.error && banState !== "failed" && <LoadFailed text={t("load.brands")} onRetry={tiers.retry} testId="tiers-failed" />}
+      {tiers.data && tiers.data.products.length > 1 && banState === "done" && (
         <section className="stack">
           <h2>{t("med.brands")}</h2>
           <TierView group={tiers.data} referenceId={tiers.data.products.some((p) => p.id === m.id) ? m.id : null} perDay={usablePerDay(values, m.packUnit)} />

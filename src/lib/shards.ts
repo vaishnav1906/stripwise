@@ -1,18 +1,14 @@
 // Loads the on-demand data files from /data/. Each file is fetched once and remembered, and the service worker
 // keeps them for offline use. Nothing here is personal: the files are the same for everyone.
-import { FIRST_LETTER_MIN, LONG_WORD, nearDistance, slipDistance } from "./searchIntent";
+import { FIRST_LETTER_MIN, LONG_WORD, nearDistance, sameSpelling, slipDistance } from "./searchIntent";
 import { shardOf } from "./canonical";
+import { getJson } from "./getJson";
 import type { Form, Release } from "./types";
 import { nameFile, namePrefix, SHARD_VERSION, toProduct, type Manifest, type MovedFile, type NameEntry, type NamesFile, type TypoIndexFile, typoIndexKey, type TailIndexFile, tailIndexKey, type Product, type ProductGroup, type ShardFile } from "./shardTypes";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
-const defaultFetch: FetchJson = async (path) => {
-  const res = await fetch(path);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Couldn't load ${path} (${res.status})`);
-  return res.json();
-};
+const defaultFetch: FetchJson = (path) => getJson(path);
 
 export type NameHit = { name: string; id: string; shard: string; pack: string; form: Form; release: Release; sharedBy?: string };
 
@@ -165,12 +161,15 @@ export function createShardReader(fetchJson: FetchJson = defaultFetch, base = "/
    * Matching ignores case, spaces and punctuation, so "pan40" finds "Pan 40".
    */
   async function searchNames(query: string, limit = 20): Promise<NameHit[]> {
-    const q = query.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const q = plain(query);
     if (q.length < 2) return [];
+    const spelled = sameSpelling(q);
     const entries = await namesFor(query);
     const hits: NameHit[] = [];
     for (const [name, id, shardName, pack, form, release, maker] of entries) {
-      if (name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(q)) {
+      const n = plain(name);
+      if (n.startsWith(q) || sameSpelling(n).startsWith(spelled)) {
         hits.push({ name, id, shard: shardName, pack, form, release, ...(maker !== undefined ? { sharedBy: maker } : {}) });
         if (hits.length >= limit) break;
       }

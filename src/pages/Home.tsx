@@ -1,5 +1,6 @@
 import { ArrowRight, Camera, HeartPulse, MapPin, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
+import { AdviceNote } from "../components/AdviceNote";
 import { MedicineKinds } from "../components/MedicineKinds";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
@@ -27,6 +28,7 @@ export default function Home() {
         </h1>
         <p className="lead">{t("home.lead")}</p>
         <SearchBox />
+        <AdviceNote />
         <div className="tries" data-testid="popular">
           <span>{t("home.try")}</span>
           {TRIES.map((q) => (

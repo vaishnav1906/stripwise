@@ -1,6 +1,7 @@
 // Loads nearby stores. Kendras come from our own data files; pharmacies come from OpenStreetMap's free Overpass
 // service, asked only when the person taps "Use my current location", with the position rounded to ~1 km.
 // Nothing about the person is stored on any server; answers are kept 15 minutes in this tab (sessionStorage).
+import { getJson } from "./getJson";
 import { cellFile, cellsAround, overpassRequest, parseOverpass, pinFile, roundPosition, type LatLng, type NearbyStore } from "./stores";
 
 type KendraRow = [string, string, string, string, string, number | null, number | null];
@@ -22,11 +23,8 @@ function kendraStores(rows: KendraRow[]): NearbyStore[] {
 
 async function loadKendraFile(name: string, available: Set<string>): Promise<KendraRow[]> {
   if (!available.has(name)) return []; // not in the directory: don't ask
-  const res = await fetch(`/data/kendras/${name}`);
-  if (res.status === 404) return [];
-  if (!res.ok) throw new Error(`kendras ${res.status}`);
-  const json = (await res.json()) as { k?: KendraRow[] };
-  return Array.isArray(json.k) ? json.k : [];
+  const json = (await getJson(`/data/kendras/${name}`)) as { k?: KendraRow[] } | null;
+  return Array.isArray(json?.k) ? json.k : [];
 }
 
 /** Kendras for a PIN code: that PIN first, then the rest of its 3-digit area. */

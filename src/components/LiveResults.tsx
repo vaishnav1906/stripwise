@@ -7,14 +7,15 @@ import { findMatches } from "../lib/match";
 import { perUnitText, rupees, rupeesPerUnit, savings } from "../lib/money";
 import { describeComposition, findForm, parseMedicine } from "../lib/normalise";
 import { SavingsSummary } from "./SavingsSummary";
-import { BannedWarning, useBanned } from "./BannedWarning";
+import { BannedWarning, BanUnchecked, useBanCheck } from "./BannedWarning";
 import type { Parsed } from "../lib/types";
 
 /** A composition that is banned, or under review for a ban, is never compared: the notice is shown instead of the
  *  official generic and the saving. Nothing is shown until the rules have loaded. */
 function BanGate({ parsed, children }: { parsed: Parsed; children: ReactNode }) {
-  const ban = useBanned(parsed);
-  if (ban === undefined) return null;
+  const { state, ban, retry } = useBanCheck(parsed);
+  if (state === "loading") return null;
+  if (state === "failed") return <BanUnchecked retry={retry} />;
   return ban ? <div style={{ marginTop: 12 }}><BannedWarning ban={ban} /></div> : <>{children}</>;
 }
 

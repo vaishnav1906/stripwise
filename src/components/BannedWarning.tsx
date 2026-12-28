@@ -1,25 +1,42 @@
 import { Ban, Scale } from "lucide-react";
 import { banFor, type BanMatch, type BannedRule } from "../lib/banned";
 import type { CourtCase } from "../lib/courtCases";
+import { getJson } from "../lib/getJson";
 import { useT } from "../lib/i18n";
 import type { Parsed } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
+import { LoadFailed } from "./LoadFailed";
 
 let rules: Promise<BannedRule[]> | null = null;
-/** The prohibited-combination rules, fetched once, only on pages that check a composition. */
+/** The prohibited-combination rules, fetched once, only on pages that check a composition. A list that couldn't be read is
+ *  an error, never "nothing is banned" (it was, until batch 7B, and was remembered until the page was reloaded). */
 export function bannedRules(): Promise<BannedRule[]> {
-  rules ??= fetch("/data/banned.json")
-    .then((r) => (r.ok ? r.json() : { rules: [] }))
-    .then((d: { rules: BannedRule[] }) => d.rules)
-    .catch(() => []);
+  rules ??= getJson("/data/banned.json")
+    .then((d) => {
+      const list = (d as { rules?: BannedRule[] } | null)?.rules;
+      if (!Array.isArray(list) || list.length === 0) throw new Error("The list of banned medicines is missing");
+      return list;
+    })
+    .catch((err: unknown) => {
+      rules = null; // can be tried again
+      throw err;
+    });
   return rules;
 }
 
-/** The ban (or the category ban awaiting review) this composition falls under, or null; undefined while loading. */
-export function useBanned(parsed: Parsed | null): BanMatch | null | undefined {
+export type BanCheck = { state: "loading" | "failed" | "done"; /** the ban, or the category ban awaiting review */ ban: BanMatch | null; retry: () => void };
+
+/** The ban this composition falls under. Only "done" with no ban means it was checked and isn't on the list. */
+export function useBanCheck(parsed: Parsed | null): BanCheck {
   const key = parsed ? JSON.stringify([parsed.components, parsed.form, parsed.release, parsed.route ?? null]) : "";
   const s = useAsync(() => (parsed ? bannedRules().then((r) => banFor(parsed, r)) : Promise.resolve(null)), [key]);
-  return s.loading ? undefined : (s.data ?? null);
+  return { state: s.loading ? "loading" : s.error ? "failed" : "done", ban: s.loading ? null : (s.data ?? null), retry: s.retry };
+}
+
+/** The list couldn't be read: said plainly, and nothing is compared until it has been */
+export function BanUnchecked({ retry }: { retry: () => void }) {
+  const t = useT();
+  return <LoadFailed text={t("banned.unchecked")} onRetry={retry} testId="ban-unchecked" />;
 }
 
 /** A clear warning: this combination is prohibited in India; or, for a category ban that needs a qualified

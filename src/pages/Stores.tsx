@@ -1,6 +1,7 @@
 import { Clock, ExternalLink, LocateFixed, MapPin, Navigation, Phone } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { LoadFailed } from "../components/LoadFailed";
 import { useT } from "../lib/i18n";
 import { shards } from "../lib/shards";
 import { currentPosition, kendrasForPin, kendrasNear, osmPharmacies } from "../lib/storeData";
@@ -16,7 +17,7 @@ type Phase =
   | { kind: "idle"; error?: string }
   | { kind: "locating" }
   | { kind: "loading"; where: Where }
-  | { kind: "done"; where: Where; kendras: NearbyStore[]; pharmacies: NearbyStore[]; osmError: boolean };
+  | { kind: "done"; where: Where; kendras: NearbyStore[]; pharmacies: NearbyStore[]; osmError: boolean; /** our own Jan Aushadhi list couldn't be read: not the same as "none here" */ kendraError?: boolean };
 
 function StoreCard({ s, i = 0 }: { s: NearbyStore; i?: number }) {
   const t = useT();
@@ -70,9 +71,12 @@ export default function Stores() {
   const load = async (where: Where) => {
     setPhase({ kind: "loading", where });
     if (where.kind === "pin") {
-      const available = new Set((await shards.manifest().catch(() => null))?.kendraFiles ?? []);
-      const kendras = await kendrasForPin(where.pin, available).catch(() => []);
-      setPhase({ kind: "done", where, kendras, pharmacies: [], osmError: false });
+      try {
+        const available = new Set((await shards.manifest())?.kendraFiles ?? []);
+        setPhase({ kind: "done", where, kendras: await kendrasForPin(where.pin, available), pharmacies: [], osmError: false });
+      } catch {
+        setPhase({ kind: "done", where, kendras: [], pharmacies: [], osmError: false, kendraError: true });
+      }
       return;
     }
     const [kendras, osm] = await Promise.all([
@@ -174,17 +178,19 @@ export default function Stores() {
               </button>
             )}
           </div>
-          {!directoryLoaded && kendrasShown && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
+          {!directoryLoaded && kendrasShown && !phase.kendraError && <p className="small muted" data-testid="no-kendra-data">{t("store.noKendraData")}</p>}
           {phase.where.kind === "gps" && directoryLoaded && phase.kendras.length === 0 && kendrasShown && (
             <p className="small" data-testid="gps-kendra-hint">{t("store.gpsKendraHint")}</p>
           )}
           {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })}{!notByPin && ` · ${t("store.pinNoOsm")}`}</p>}
-          {phase.where.kind === "pin" && directoryLoaded && kendrasShown && (
+          {phase.where.kind === "pin" && directoryLoaded && kendrasShown && !phase.kendraError && (
             <p className="small" data-testid="kendra-count">{t("store.kendraCount", { n: phase.kendras.filter((k) => k.pincode === (phase.where.kind === "pin" ? phase.where.pin : "")).length, near: phase.kendras.filter((k) => k.pincode !== (phase.where.kind === "pin" ? phase.where.pin : "")).length, pin: phase.where.pin, prefix: phase.where.pin.slice(0, 3) })}{shown.length > 60 ? ` ${t("store.first60")}` : ""}</p>
           )}
           {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}
           {notByPin ? (
             <p className="callout" role="status" data-testid="no-stores">{t("store.notByPin")}</p>
+          ) : phase.kendraError ? (
+            <LoadFailed text={t("load.stores")} onRetry={() => void load(phase.where)} testId="stores-failed" />
           ) : shown.length === 0 ? (
             <p className="muted" data-testid="no-stores">{t("store.none")}</p>
           ) : (

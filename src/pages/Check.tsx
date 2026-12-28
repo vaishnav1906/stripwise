@@ -19,7 +19,8 @@ import type { Form, Medicine, PackUnit, Route } from "../lib/types";
 import { useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
-import { BannedWarning, CourtNote, useBanned } from "../components/BannedWarning";
+import { LoadFailed } from "../components/LoadFailed";
+import { BannedWarning, BanUnchecked, CourtNote, useBanCheck } from "../components/BannedWarning";
 import { canonicalKey } from "../lib/canonical";
 import { releaseLabel } from "../lib/releaseLabel";
 import { shards } from "../lib/shards";
@@ -143,7 +144,7 @@ export default function Check() {
   const tiers = useAsync(() => (key ? shards.group(key) : Promise.resolve(null)), [key]);
   const matches = parsed ? findMatches(parsed, data.catalog) : null;
   // a combination prohibited in India: warn, and offer no "equivalents" for it
-  const banned = useBanned(parsed);
+  const { state: banState, ban: banned, retry: retryBan } = useBanCheck(parsed);
   const court = parsed ? courtCase(parsed.components.map((x) => x.salt)) : null;
   // drops with no route can't be matched to anything: say why instead of showing nothing
   const routeNeeded = parsed?.form === "drops" && !parsed.route;
@@ -213,6 +214,10 @@ export default function Check() {
           </p>
           {banned ? (
             <BannedWarning ban={banned} />
+          ) : banState === "failed" ? (
+            <BanUnchecked retry={retryBan} />
+          ) : banState === "loading" ? (
+            <p className="muted" role="status" data-testid="ban-checking">{t("common.loading")}</p>
           ) : (
           <>
           {routeNeeded && (
@@ -287,6 +292,7 @@ export default function Check() {
             </section>
           )}
 
+          {tiers.error && <LoadFailed text={t("load.brands")} onRetry={tiers.retry} testId="tiers-failed" />}
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
               <h2>{t("check.everyProduct")}</h2>

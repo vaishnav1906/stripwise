@@ -7,7 +7,11 @@ const SHELL = `stripwise-shell-${BUILD}`;
 const DATA = "stripwise-data-v1";
 /** Medicine data files kept for offline use, the most recently fetched first; older ones are dropped (about 7 MB at most). */
 const DATA_LIMIT = 400;
-const START = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.ico"];
+/** Shorter than the page's own limit for a silent request (STALL_MS in src/lib/getJson.ts) */
+const SLOW_MS = 5000;
+const START = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.ico",
+  // the list of banned medicines: Check compares nothing without it, so it is saved from the first visit
+  "/data/banned.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll([...START, ...PRECACHE])).then(() => self.skipWaiting()));
@@ -82,14 +86,15 @@ self.addEventListener("fetch", (event) => {
 
   // medicine data files: the newest copy when online (the data is rebuilt under the same names), the saved one offline
   if (url.pathname.startsWith("/data/")) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          keep(event, DATA, req, res);
-          return res;
-        })
-        .catch(() => caches.match(req, { ignoreVary: true })),
-    );
+    const saved = () => caches.match(req, { ignoreVary: true });
+    const fresh = fetch(req).then((res) => {
+      keep(event, DATA, req, res);
+      return res;
+    });
+    // a connection that is up but doesn't answer: the saved copy, if there is one, rather than waiting on
+    const late = new Promise((resolve) => setTimeout(resolve, SLOW_MS)).then(saved).then((hit) => hit || fresh);
+    late.catch(() => undefined);
+    event.respondWith(Promise.race([fresh, late]).catch(saved));
     return;
   }
 
