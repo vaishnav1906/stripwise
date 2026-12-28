@@ -1,0 +1,20 @@
+frozen Stage 2 sets: manifest verified
+
+PRESCRIPTION STATUS (official CDSCO text):
+  A-adjudicated        18/18 = 100.0% [82.4, 100.0]
+  B-official-random    76/80 = 95.0% [87.8, 98.0]
+  C-control            29/29 = 100.0% [88.3, 100.0]
+  all                  123/127 = 96.9% [92.2, 98.8]
+  FAIL B-official-random | **** | expected H got not-H (H 123 as printed)
+  FAIL B-official-random | **** | expected H got not-H (H 360 as printed)
+  FAIL B-official-random | N-butyI-2-cyanoacrylate | expected H got not-H (H 349 as printed)
+  FAIL B-official-random | **** | expected H got not-H (H 95 as printed)
+
+RELEASE TYPE (stated on the product's own label): correct of those compared; held back = not compared (not an error, a coverage cost)
+  sustained    67/67 = 100.0% [94.6, 100.0]  held back 72/139
+  dispersible  12/12 = 100.0% [75.7, 100.0]  held back 2/14
+  dissolving   5/5 = 100.0% [56.6, 100.0]  held back 2/7
+  delayed      57/57 = 100.0% [93.7, 100.0]  held back 17/74
+  immediate    40/41 = 97.6% [87.4, 99.6]  held back 19/60
+  all          181/182 = 99.5% [97.0, 99.9]  held back 112/294; wrong release 1
+  WRONG Roles 20 Tablet [strip of 15 tablets] expected immediate got delayed
