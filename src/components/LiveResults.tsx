@@ -4,7 +4,7 @@ import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
 import type { LookupMatch } from "../lib/lookupClient";
 import { findMatches } from "../lib/match";
-import { perUnitText, rupees, rupeesShort, savings } from "../lib/money";
+import { perUnitText, rupees, rupeesPerUnit, savings } from "../lib/money";
 import { describeComposition, findForm, parseMedicine } from "../lib/normalise";
 import { SavingsSummary } from "./SavingsSummary";
 import { BannedWarning, useBanned } from "./BannedWarning";
@@ -52,7 +52,7 @@ export function LiveResults({ matches, source, at }: { matches: LookupMatch[]; s
                   <dt>{t("live.listedPrice")}</dt>
                   <dd>
                     {rupees(m.listedPrice)}
-                    {m.listedPerUnit !== undefined && <span className="muted"> {t("live.each", { price: rupeesShort(m.listedPerUnit) })}</span>}
+                    {m.listedPerUnit !== undefined && <span className="muted"> {t("live.each", { price: rupeesPerUnit(m.listedPerUnit) })}</span>}
                     {m.mrp !== undefined && <span className="muted"> · MRP {rupees(m.mrp)}</span>}
                   </dd>
                 </>

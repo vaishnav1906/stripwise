@@ -11,6 +11,7 @@ import type { Release } from "./types";
 import { conflictingPrices, priceStatus } from "./priceStatus";
 import { listingKey, withoutCopies } from "./brandKey";
 import { releaseLabel, type ReleaseLabel } from "./releaseLabel";
+import { percentLess } from "./money";
 
 
 export const ESTABLISHED_MANUFACTURERS = [
@@ -55,6 +56,8 @@ export type Alternative = {
    *  (Under a tenth until 23 Dec 2026; raised after "Alice 650mg" at Rs 0.33 against a median of Rs 1.90 drove an
    *  86% headline for Dolo 650.) */
   unusuallyCheap?: boolean;
+  /** A brand price more than UNUSUALLY_HIGH times the group's middle brand price: a data error, or a costly original brand */
+  unusuallyHigh?: boolean;
   /** The same name and pack is listed more than once in the source at different prices: [lowest, highest]. Shown as
    *  a range; never wins the badge, since which figure is right is not known */
   conflictRange?: [number, number];
@@ -63,7 +66,7 @@ export type Alternative = {
 };
 
 /** Why a listed price may be a data error (see Alternative) */
-export type PriceWarning = Pick<Alternative, "unusuallyCheap" | "conflictRange">;
+export type PriceWarning = Pick<Alternative, "unusuallyCheap" | "unusuallyHigh" | "conflictRange">;
 
 export type CachedPrice = { productId: string; store: StoreId; sellingPrice: number; observedAt: string };
 
@@ -122,6 +125,9 @@ export type CompareOptions = {
 const CACHE_TTL_DAYS = 7;
 /** A price under this share of its group's median is treated as a possible data error (see Alternative.unusuallyCheap) */
 export const UNUSUALLY_CHEAP = 0.25;
+/** ...and one more than this many times the median as well (Fabrimol 500: ₹57.50 a tablet, others about ₹1). Real for
+ *  some original brands (Nexavar), so it is marked, never hidden; but no saving is claimed against it. */
+export const UNUSUALLY_HIGH = 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function alternative(p: Product, ref: Product | null, perDay?: number): Alternative {
@@ -135,7 +141,7 @@ function alternative(p: Product, ref: Product | null, perDay?: number): Alternat
     product: p,
     comparable: true,
     savingPerUnit: round2(exact),
-    savingPercent: ref.unitPrice > 0 ? Math.round((exact / ref.unitPrice) * 100) : null,
+    savingPercent: ref.unitPrice > 0 ? percentLess(exact, ref.unitPrice) : null,
     savingPerMonth: perDay && perDay > 0 ? round2(exact * perDay * 30) : null,
   };
 }
@@ -219,6 +225,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     if (range) w.conflictRange = range;
     const m = p.source === "brand" ? medianByUnit.get(p.unitType) : undefined;
     if (m !== undefined && p.unitPrice !== null && p.unitPrice < UNUSUALLY_CHEAP * m) w.unusuallyCheap = true;
+    if (m !== undefined && p.unitPrice !== null && p.unitPrice > UNUSUALLY_HIGH * m) w.unusuallyHigh = true;
     return w;
   };
   // the same price carries the same warning wherever it is listed, whatever it is compared with
@@ -228,9 +235,11 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   const modifiedRelease = MODIFIED.includes(group.release);
   const careful = nti || modifiedRelease;
 
+  const refWarning = ref ? warningFor(ref) : {};
   let bestSavingId: string | null = null;
   let bestAnyId: string | null = null;
-  if (!careful && ref) {
+  // nothing is "best" against a price that is probably wrong
+  if (!careful && ref && !refWarning.unusuallyHigh) {
     const any = [...tier2, ...janAushadhi, ...chains]
       .filter((a) => a.comparable && !a.unusuallyCheap && !a.conflictRange && a.savingPerUnit !== null && a.savingPerUnit > 0)
       .sort((a, b) => (b.savingPerUnit ?? 0) - (a.savingPerUnit ?? 0))[0];
@@ -255,6 +264,6 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     court: courtCase(group.descriptor.split(" | ")[0].split("; ").map((x) => x.split("=")[0].trim())),
     releaseLabel: label,
     otherRelease,
-    refWarning: ref ? warningFor(ref) : {},
+    refWarning,
   };
 }

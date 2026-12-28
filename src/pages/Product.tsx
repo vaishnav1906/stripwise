@@ -7,7 +7,7 @@ import { AdviceNote } from "../components/AdviceNote";
 import { shardOf } from "../lib/canonical";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
-import { rupees, rupeesShort } from "../lib/money";
+import { rupees, rupeesPerUnit } from "../lib/money";
 import { addToList } from "../lib/myList";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { shards } from "../lib/shards";
@@ -89,7 +89,7 @@ export default function ProductPage() {
         <div className="product-price">
           {product.unitPrice !== null ? (
             <>
-              <span className="figure">{rupeesShort(product.unitPrice)}</span>
+              <span className="figure">{rupeesPerUnit(product.unitPrice)}</span>
               <span className="small">/ {unit} · {rupees(product.mrp)} {t("tiers.for", { price: "", pack: product.unitSize }).trim()}</span>
             </>
           ) : (
@@ -106,6 +106,13 @@ export default function ProductPage() {
         </div>
       )}
 
+      {c.refWarning.unusuallyHigh && (
+        <div className="callout warn" role="note" data-testid="own-price-high">
+          <AlertTriangle size={18} aria-hidden="true" />
+          <span>{t("product.unusualHigh")}</span>
+        </div>
+      )}
+
       {best && best.savingPercent !== null && best.product.unitPrice !== null && (
         <section className="best-deal" data-testid="best-deal">
           {/* a saving is a claim: shown as it is, never animated from 0 */}
@@ -115,7 +122,7 @@ export default function ProductPage() {
           <p><strong>{t("product.less", { unit })}</strong></p>
           <AdviceNote />
           <p className="small">
-            {t("product.bestWith", { name: best.product.name, price: rupeesShort(best.product.unitPrice), unit })} {t("product.allBelow")}
+            {t("product.bestWith", { name: best.product.name, price: rupeesPerUnit(best.product.unitPrice), unit })} {t("product.allBelow")}
             {cheaperFlagged && <> {t("product.cheaperFlagged")}</>}
           </p>
           <p className="small muted" data-testid="price-basis">

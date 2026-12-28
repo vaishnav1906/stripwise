@@ -36,7 +36,8 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
   } else if (ref) {
     const all = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2];
     const best = all.find((a) => a.product.id === (c.bestSavingId ?? c.bestAnyId)) ?? null;
-    if (best && best.comparable && best.savingPerUnit !== null && best.savingPerUnit > 0 && best.product.unitPrice !== null) {
+    if (c.refWarning.unusuallyHigh) parts.push(t("product.unusualHigh"));
+    else if (best && best.comparable && best.savingPerUnit !== null && best.savingPerUnit > 0 && best.product.unitPrice !== null) {
       const unit = unitName(lang, best.product.unitType);
       parts.push(t("speech.cheaper", { alt: best.product.name, altUnit: spokenRupees(best.product.unitPrice), unitName: unit, saving: spokenRupees(best.savingPerUnit) }));
       if (perDay && perDay > 0) parts.push(t("speech.cheaperMonth", { month: spokenRupees(best.savingPerUnit * perDay * 30) }));

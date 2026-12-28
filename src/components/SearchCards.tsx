@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { compareGroup } from "../lib/compare";
 import { useT, unitName } from "../lib/i18n";
-import { rupeesShort } from "../lib/money";
+import { rupeesPerUnit } from "../lib/money";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
 import { shardOf } from "../lib/canonical";
 import { shards } from "../lib/shards";
@@ -91,7 +91,7 @@ export function GenericBrandPeek({ m, count }: { m: Medicine; count?: number }) 
         // three different names: another pack, or another maker's product of the same name, is in the full list
         const names = new Set<string>();
         const ok = c.tier2
-          .filter((a) => !a.unusuallyCheap && !a.conflictRange && a.product.unitPrice !== null)
+          .filter((a) => !a.unusuallyCheap && !a.conflictRange && !a.unusuallyHigh && a.product.unitPrice !== null)
           .filter((a) => !names.has(a.product.name.toLowerCase()) && names.add(a.product.name.toLowerCase()))
           .slice(0, 3);
         setBrands(ok.map((a) => ({ id: a.product.id, name: a.product.name, price: a.product.unitPrice, unit: a.product.unitType })));
@@ -111,7 +111,7 @@ export function GenericBrandPeek({ m, count }: { m: Medicine; count?: number }) 
             <span key={b.id}>
               {i > 0 && " · "}
               <Link to={`/p/${shardOf(m.canonicalKey!)}/${b.id}`} data-testid="peek-brand">{b.name}</Link>
-              {b.price !== null && <span className="muted"> {rupeesShort(b.price)}/{unitName(t.lang, b.unit)}</span>}
+              {b.price !== null && <span className="muted"> {rupeesPerUnit(b.price)}/{unitName(t.lang, b.unit)}</span>}
             </span>
           ))}
           {/* a single one is already linked right here */}

@@ -1,11 +1,12 @@
 import { useT } from "../lib/i18n";
 import { ScanLine } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AskAI } from "../components/AskAI";
 import { HeldSearchNote } from "../components/HeldNote";
 import { LiveLookup } from "../components/LiveLookup";
 import { buildNotFoundPrompt, notFoundSearches } from "../lib/prompts";
+import { cannotSearch } from "../lib/searchIntent";
 import { useTitle } from "../lib/useTitle";
 import { liveLookupEnabled } from "../lib/lookupClient";
 import { useAsync } from "../lib/useAsync";
@@ -39,6 +40,9 @@ export default function Lookup() {
       </div>
     );
   }
+
+  // an old link with a name in Hindi or Marathi letters: it was never looked up, so "isn't in our list" would be false
+  if (cannotSearch(q)) return <Navigate to={`/search?q=${encodeURIComponent(q)}`} replace />;
 
   return (
     <div className="stack">

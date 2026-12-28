@@ -122,6 +122,8 @@ export default function Stores() {
   // the official Kendra list has no opening hours, so "Open 24 hours" is only offered for the map's pharmacies
   const hours = phase.kind === "done" && phase.where.kind === "gps";
   const shown = all.filter((s) => (filter === "all" || s.kind === filter) && (!only24 || !hours || s.open24));
+  // only Jan Aushadhi stores are held by PIN: an empty list of the others means "not looked up", not "none there"
+  const notByPin = phase.kind === "done" && phase.where.kind === "pin" && filter !== "all" && filter !== "janaushadhi";
   const kendrasShown = filter === "all" || filter === "janaushadhi";
 
   return (
@@ -176,12 +178,14 @@ export default function Stores() {
           {phase.where.kind === "gps" && directoryLoaded && phase.kendras.length === 0 && kendrasShown && (
             <p className="small" data-testid="gps-kendra-hint">{t("store.gpsKendraHint")}</p>
           )}
-          {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })} · {t("store.pinNoOsm")}</p>}
+          {phase.where.kind === "pin" && <p className="small muted">{t("store.pinArea", { pin: phase.where.pin })}{!notByPin && ` · ${t("store.pinNoOsm")}`}</p>}
           {phase.where.kind === "pin" && directoryLoaded && kendrasShown && (
             <p className="small" data-testid="kendra-count">{t("store.kendraCount", { n: phase.kendras.filter((k) => k.pincode === (phase.where.kind === "pin" ? phase.where.pin : "")).length, near: phase.kendras.filter((k) => k.pincode !== (phase.where.kind === "pin" ? phase.where.pin : "")).length, pin: phase.where.pin, prefix: phase.where.pin.slice(0, 3) })}{shown.length > 60 ? ` ${t("store.first60")}` : ""}</p>
           )}
           {phase.osmError && <p className="small form-error" role="alert">{t("store.osmFailed")}</p>}
-          {shown.length === 0 ? (
+          {notByPin ? (
+            <p className="callout" role="status" data-testid="no-stores">{t("store.notByPin")}</p>
+          ) : shown.length === 0 ? (
             <p className="muted" data-testid="no-stores">{t("store.none")}</p>
           ) : (
             <>

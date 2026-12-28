@@ -8,7 +8,7 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { findBrands, mergePacks, productQuery, sortBrands, type WithPacks } from "../lib/searchIntent";
+import { cannotSearch, findBrands, mergePacks, otherScript, productQuery, sortBrands, type WithPacks } from "../lib/searchIntent";
 import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
 import { byMedicine, type Lookalikes } from "../lib/lookalikes";
 import { shards, type NameHit } from "../lib/shards";
@@ -117,7 +117,9 @@ export default function Search() {
   const combinationsOnly = useMemo(() => generics.length > 0 && pq.kind !== "none" && data.search.combinationsOnly(pq.text), [generics, pq]);
 
   // nothing at all for THIS query, and the brand search didn't fail: that is when the "not in our list yet" help is needed
-  const nothing = q.length >= 2 && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
+  // (a name in Hindi or Marathi letters, or a number alone, was never looked up: that says so here instead)
+  const unsearchable = conditions.length === 0 && cannotSearch(q);
+  const nothing = q.length >= 2 && !unsearchable && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
   const navigate = useNavigate();
   useEffect(() => {
     if (!nothing) return;
@@ -150,8 +152,16 @@ export default function Search() {
               ))}
             </section>
           )}
-          {pq.kind === "none" && pq.reason === "no-letters" && conditions.length === 0 && (
-            <p className="callout warn" data-testid="no-medicine-name">{t("search.noLetters")}</p>
+          {unsearchable && (
+            <section className="stack" style={{ gap: 12 }} data-testid="no-medicine-name">
+              <p className="callout warn" role="status">
+                <span>{otherScript(q) ? <><strong>{t("search.typeLatin", { q })}</strong> {t("search.typeLatinHow")}</> : t("search.noLetters")}</span>
+              </p>
+              <div className="row">
+                <Link className="btn" to="/photo">{t("lookup.takePhoto")}</Link>
+                <Link className="btn secondary" to="/check">{t("lookup.typeIt")}</Link>
+              </div>
+            </section>
           )}
           {brands.error ? (
             <div className="callout warn" role="alert" data-testid="search-offline">
@@ -161,7 +171,7 @@ export default function Search() {
                 <button className="linklike" type="button" onClick={() => setAttempt((n) => n + 1)} data-testid="search-retry">{t("search.retry")}</button>
               </span>
             </div>
-          ) : (
+          ) : unsearchable ? null : (
             <p role="status" aria-live="polite" data-testid="result-count">
               {!current || nothing
                 ? t("search.searching")

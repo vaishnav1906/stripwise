@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { compareGroup, type Alternative, type Comparison } from "../lib/compare";
 import type { ReleaseLabel } from "../lib/releaseLabel";
 import { asOfText } from "../lib/data";
-import { rupees, rupeesShort } from "../lib/money";
+import { rupees, rupeesPerUnit } from "../lib/money";
 import { aggregate } from "../lib/priceReports";
 import { shardOf } from "../lib/canonical";
 import type { Product, ProductGroup } from "../lib/shardTypes";
@@ -52,7 +52,7 @@ function PriceStatusChip({ p }: { p: Product }) {
   );
 }
 
-function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product | null; badge: boolean }) {
+function Saving({ a, refProduct, badge, noClaim }: { a: Alternative; refProduct: Product | null; badge: boolean; noClaim: boolean }) {
   const t = useT();
   if (!refProduct) return null;
   const u = (p: Product) => unitName(t.lang, unitWord(p));
@@ -63,9 +63,10 @@ function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product 
       </p>
     );
   }
-  if (a.savingPerUnit === null) return null;
+  // this medicine's own listed price is unusually high: "98% less" than a price that may be wrong is not a saving
+  if (a.savingPerUnit === null || (noClaim && a.savingPerUnit > 0)) return null;
   if (a.savingPerUnit <= 0) {
-    return <p className="small muted">{a.savingPerUnit === 0 ? t("saving.same") : t("saving.more", { amount: rupeesShort(-a.savingPerUnit), unit: u(a.product) })}</p>;
+    return <p className="small muted">{a.savingPerUnit === 0 ? t("saving.same") : t("saving.more", { amount: rupeesPerUnit(-a.savingPerUnit), unit: u(a.product) })}</p>;
   }
   return (
     <p className="small saving" data-testid="saving">
@@ -74,7 +75,7 @@ function Saving({ a, refProduct, badge }: { a: Alternative; refProduct: Product 
           <BadgeCheck size={14} aria-hidden="true" /> {t("saving.best")}
         </span>
       )}{" "}
-      {t("saving.save", { amount: rupeesShort(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
+      {t("saving.save", { amount: rupeesPerUnit(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
       {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
       {priceMonth(a.product, pmbiAsOf()) !== priceMonth(refProduct, pmbiAsOf()) && (
         <span className="muted" data-testid="mixed-dates">
@@ -93,7 +94,7 @@ function Community({ productId }: { productId: string }) {
   const best = [...agg].sort((a, b) => a.medianUnitPrice - b.medianUnitPrice)[0];
   return (
     <p className="small" data-testid="community-price">
-      {t("tiers.reported", { price: rupeesShort(best.medianUnitPrice), store: best.store, count: best.count })}
+      {t("tiers.reported", { price: rupeesPerUnit(best.medianUnitPrice), store: best.store, count: best.count })}
     </p>
   );
 }
@@ -131,16 +132,17 @@ function ProductCard({ a, all, comparison, shard, onReport, refProduct, index = 
           {p.source === "pmbi" ? t("tiers.janAushadhi") : p.source === "chain" ? t("tiers.chainGeneric", { chain: p.chain ?? "" }) : p.manufacturer}
           {p.drugCode ? <span className="drug-code" data-testid="drug-code">{t("tiers.drugCode", { code: p.drugCode })}</span> : null}
         </p>
-        <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} />
+        <Saving a={a} refProduct={refProduct} badge={comparison.bestSavingId === p.id} noClaim={Boolean(comparison.refWarning.unusuallyHigh)} />
         {/* beside the price itself, not the saving: a wrong price is wrong whether or not it is cheaper than this one */}
         {a.unusuallyCheap && <p className="small warn-text" style={{ margin: "2px 0 0" }} data-testid="unusual-price">{t("saving.unusual")}</p>}
+        {a.unusuallyHigh && <p className="small warn-text" style={{ margin: "2px 0 0" }} data-testid="unusual-high">{t("saving.unusualHigh")}</p>}
         <Community productId={p.id} />
         <ReportButton p={p} all={all} onReport={onReport} />
       </div>
       <div className="price-col">
         {p.unitPrice !== null ? (
           <>
-            <span className="figure unit-figure">{rupeesShort(p.unitPrice)}</span>
+            <span className="figure unit-figure">{rupeesPerUnit(p.unitPrice)}</span>
             <span className="small muted">/ {unitName(t.lang, unitWord(p))}</span>
           </>
         ) : (
@@ -184,6 +186,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   const stores = c.tier1 ? c.tier1.stores.filter((s) => !noShops || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
   const anyUnusual = Boolean(c.refWarning.unusuallyCheap) || [...c.tier2, ...c.otherRelease].some((a) => a.unusuallyCheap);
+  const anyHigh = Boolean(c.refWarning.unusuallyHigh) || [...c.tier2, ...c.otherRelease].some((a) => a.unusuallyHigh);
   const card = (a: Alternative, i: number) => <ProductCard key={a.product.id} a={a} all={group.products} comparison={c} shard={shard} onReport={setReporting} refProduct={ref} index={i} />;
 
   return (
@@ -209,6 +212,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}{perDay ? ` ${t("common.monthNote")}` : ""}</p>
       {anyUnusual && <p className="small muted" data-testid="unusual-rule" style={{ margin: 0 }}>{t("price.unusualRule")}</p>}
+      {anyHigh && <p className="small muted" data-testid="unusual-high-rule" style={{ margin: 0 }}>{t("price.unusualHighRule")}</p>}
       {anyAlternatives && <AdviceNote />}
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
@@ -240,7 +244,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
                   {s.price.kind === "cached" && <>{rupees(s.price.value)} <span className="muted small">{t("tiers.seenAgo", { days: s.price.ageDays })}</span></>}
                   {s.price.kind === "community" && (
                     <>
-                      {t("tiers.perUnit", { price: rupeesShort(s.price.unitPrice), unit: t.lang === "en" ? unitWord(c.tier1!.product) : unitName(t.lang, unitWord(c.tier1!.product)) })}{" "}
+                      {t("tiers.perUnit", { price: rupeesPerUnit(s.price.unitPrice), unit: t.lang === "en" ? unitWord(c.tier1!.product) : unitName(t.lang, unitWord(c.tier1!.product)) })}{" "}
                       <span className="muted small">{t("tiers.yourReports", { count: s.price.count })}</span>
                     </>
                   )}

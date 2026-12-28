@@ -694,5 +694,13 @@
   "sched.group.hydantoin": "hydantoins",
   "sched.group.thiazide": "medicines related to chlorothiazide",
   "amount.cost": "At the price you gave, that is about {amount} a month.",
-  "list.typeMonthly": "Type how many are taken in a month to see the monthly cost."
+  "list.typeMonthly": "Type how many are taken in a month to see the monthly cost.",
+  "saving.unusualHigh": "Unusually high price in our data: check the MRP printed on the pack.",
+  "price.unusualHighRule": "“Unusually high” means more than 10 times the middle price among the brands of this medicine. It can be a mistake in the data, or a costly original brand.",
+  "product.unusualHigh": "This product's listed price is unusually high in our data, and may be a mistake. Check the MRP printed on the pack. We show no saving against this price.",
+  "list.unusualHigh": "This product's listed price is unusually high in our data, and may be a mistake: check the MRP printed on the pack.",
+  "list.typeYourPrice": "To compare costs, type the price you pay and the pack size below.",
+  "search.typeLatin": "We can't search for “{q}” in these letters yet. That doesn't mean it isn't in our list.",
+  "search.typeLatinHow": "Type the medicine's name in English letters, exactly as printed on the strip (for example “Pan 40”).",
+  "store.notByPin": "We can list only Jan Aushadhi stores by PIN code, so we haven't looked for these. Use your current location above, or the map links below."
 }

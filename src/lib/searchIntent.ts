@@ -40,6 +40,16 @@ export function productQuery(raw: string): ProductQuery {
   return { kind: "name", text };
 }
 
+/** Typed in Hindi, Marathi or any letters we can't search names in ("डोलो 650"), or a number alone: not finding it says
+ *  nothing about our list, so it must never be answered with "isn't in our list" */
+export const cannotSearch = (raw: string): boolean => {
+  const pq = productQuery(raw);
+  return pq.kind === "none" && pq.reason === "no-letters";
+};
+
+/** Letters outside the Latin script, so the advice can be "type it in English letters" (the µ of "10 µg" is a Greek letter: not counted) */
+export const otherScript = (raw: string): boolean => /[^\P{L}\p{Script=Latin}µμ]/u.test(raw);
+
 const tokens = (s: string) => s.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
 
 /**

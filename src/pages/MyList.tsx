@@ -12,7 +12,7 @@ import { AmountCheck } from "../components/AmountCheck";
 import { NumberField } from "../components/NumberField";
 import { mustConfirm, noSavingAt, packKind, typedNumber } from "../lib/amount";
 import { claimMonths, householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdInput, type HouseholdLine, type PricePoint } from "../lib/household";
-import { rupees, rupeesShort } from "../lib/money";
+import { rupees, rupeesPerUnit } from "../lib/money";
 import { removeFromList, updateItem, type ListItem } from "../lib/myList";
 import { buildListCard } from "../lib/pharmacistCard";
 import { copyText } from "../lib/prompts";
@@ -41,6 +41,8 @@ type Resolved = {
   careful: boolean;
   /** the saved product's own listed price carries a warning (unusually low, or listed twice at different prices) */
   flagged?: boolean;
+  /** ...or unusually high: its cost is shown, but no saving against it, until the person types what they pay */
+  high?: boolean;
   /** kept out of the app until a question about it is settled (data/curated/held-pending-verification.json) */
   held?: boolean;
 };
@@ -81,6 +83,7 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
       let generic: Product | null = null;
       let janAushadhi: Product | null = null;
       let flagged = false;
+      let high = false;
       if (group && current) {
         const c = compareGroup(group, current.id);
         // only options that are actually cheaper per unit than what is taken now
@@ -92,9 +95,10 @@ async function resolve(items: ListItem[]): Promise<Resolved[]> {
         if (generic && generic.source !== "pmbi") janAushadhi = cheapest(c.tier3.janAushadhi);
         // the saved product itself may be one whose listed price looks wrong: say so on its row
         flagged = Boolean(c.refWarning.unusuallyCheap || c.refWarning.conflictRange);
+        high = Boolean(c.refWarning.unusuallyHigh);
       }
       const careful = Boolean(group && (group.nti || ["sustained", "delayed", "dispersible", "dissolving"].includes(group.release)));
-      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, janAushadhi, careful, flagged };
+      return { item, name, descriptor: descriptor ?? group?.descriptor ?? null, group, current, brand, generic, janAushadhi, careful, flagged, high };
     }),
   );
 }
@@ -115,7 +119,7 @@ function inputFor(r: Resolved): HouseholdInput {
     // a choice that no longer has an option (the chain became dearer, the price was withdrawn) counts as no choice
     choice: r.item.choice === "janaushadhi" && !r.janAushadhi ? (r.generic?.source === "pmbi" ? "generic" : "current") : (r.item.choice ?? "current"),
     careful: r.careful,
-    noSaving: noSavingAt(perDayOf(r.item), r.current?.unitType ?? "unit"),
+    noSaving: noSavingAt(perDayOf(r.item), r.current?.unitType ?? "unit") || Boolean(r.high && !own),
   };
 }
 
@@ -154,6 +158,7 @@ function Row({ r }: { r: Resolved }) {
       {r.held && <HeldNote names={[r.name]} />}
       {r.careful && <p className="small warn-text">{t("caution.short")}</p>}
       {r.flagged && <p className="small warn-text" data-testid="list-unusual">{t("list.unusualPrice")}</p>}
+      {r.high && !(item.yourPrice && item.yourQty) && <p className="small warn-text" data-testid="list-unusual-high">{t("list.unusualHigh")}{!r.careful && ` ${t("list.typeYourPrice")}`}</p>}
       <div className="grid two">
         <label className="field">
           {t("list.howOften")}
@@ -183,16 +188,16 @@ function Row({ r }: { r: Resolved }) {
         <label className="field">
           {t("list.option")}
           <select value={inputFor(r).choice} onChange={(e) => updateItem(item.id, { choice: e.target.value as Choice })} data-testid="choice">
-            <option value="current">{t("list.keepCurrent")}{r.current?.unitPrice ? ` (${rupeesShort(r.current.unitPrice)}/${unitWord})` : ""}</option>
-            <option value="brand" disabled={!r.brand}>{r.brand ? `${t("list.cheaperBrand")}: ${r.brand.name} (${rupeesShort(r.brand.unitPrice ?? 0)}/${unitWord})` : t("list.cheaperBrandNone")}</option>
+            <option value="current">{t("list.keepCurrent")}{r.current?.unitPrice ? ` (${rupeesPerUnit(r.current.unitPrice)}/${unitWord})` : ""}</option>
+            <option value="brand" disabled={!r.brand}>{r.brand ? `${t("list.cheaperBrand")}: ${r.brand.name} (${rupeesPerUnit(r.brand.unitPrice ?? 0)}/${unitWord})` : t("list.cheaperBrandNone")}</option>
             <option value="generic" disabled={!r.generic}>
               {r.generic
-                ? `${r.generic.source === "pmbi" ? t("list.janAushadhi") : r.generic.chain ?? t("list.genericChain")}: ${r.generic.name} (${rupeesShort(r.generic.unitPrice ?? 0)}/${unitWord})`
+                ? `${r.generic.source === "pmbi" ? t("list.janAushadhi") : r.generic.chain ?? t("list.genericChain")}: ${r.generic.name} (${rupeesPerUnit(r.generic.unitPrice ?? 0)}/${unitWord})`
                 : t("list.genericNone")}
             </option>
             {r.generic && r.generic.source !== "pmbi" && (
               <option value="janaushadhi" disabled={!r.janAushadhi}>
-                {r.janAushadhi ? `${t("list.janAushadhi")}: ${r.janAushadhi.name} (${rupeesShort(r.janAushadhi.unitPrice ?? 0)}/${unitWord})` : t("list.janAushadhiNone")}
+                {r.janAushadhi ? `${t("list.janAushadhi")}: ${r.janAushadhi.name} (${rupeesPerUnit(r.janAushadhi.unitPrice ?? 0)}/${unitWord})` : t("list.janAushadhiNone")}
               </option>
             )}
           </select>

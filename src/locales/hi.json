@@ -128,7 +128,15 @@
     "list.typeMonthly",
     "amount.confirmed",
     "search.didYouMeanNote",
-    "search.differentMedicines"
+    "search.differentMedicines",
+    "saving.unusualHigh",
+    "price.unusualHighRule",
+    "product.unusualHigh",
+    "list.unusualHigh",
+    "list.typeYourPrice",
+    "search.typeLatin",
+    "search.typeLatinHow",
+    "store.notByPin"
   ],
   "skip": "सामग्री पर जाएँ",
   "lang.label": "भाषा",
@@ -800,5 +808,13 @@
   "sched.group.hydantoin": "हाइडेंटॉइन",
   "sched.group.thiazide": "क्लोरोथायज़ाइड से जुड़ी दवाएँ",
   "amount.cost": "आपकी बताई क़ीमत पर यह लगभग {amount} प्रति माह है।",
-  "list.typeMonthly": "महीने का ख़र्च देखने के लिए लिखें कि महीने में कितनी ली जाती हैं।"
+  "list.typeMonthly": "महीने का ख़र्च देखने के लिए लिखें कि महीने में कितनी ली जाती हैं।",
+  "saving.unusualHigh": "हमारे डेटा में यह कीमत असामान्य रूप से ज़्यादा है: पैक पर छपी MRP देखें।",
+  "price.unusualHighRule": "“असामान्य रूप से ज़्यादा” का मतलब है इस दवा के ब्रांडों की बीच की कीमत के 10 गुना से भी ज़्यादा। यह डेटा की गलती हो सकती है, या कोई महँगा मूल ब्रांड।",
+  "product.unusualHigh": "हमारे डेटा में इस दवा की सूचीबद्ध कीमत असामान्य रूप से ज़्यादा है, और गलत हो सकती है। पैक पर छपी MRP देखें। इस कीमत के मुकाबले हम कोई बचत नहीं दिखाते।",
+  "list.unusualHigh": "हमारे डेटा में इस दवा की सूचीबद्ध कीमत असामान्य रूप से ज़्यादा है, और गलत हो सकती है: पैक पर छपी MRP देखें।",
+  "list.typeYourPrice": "खर्च की तुलना के लिए नीचे अपनी चुकाई कीमत और पैक का आकार लिखें।",
+  "search.typeLatin": "हम अभी “{q}” को इन अक्षरों में नहीं खोज सकते। इसका मतलब यह नहीं कि यह हमारी सूची में नहीं है।",
+  "search.typeLatinHow": "दवा का नाम अंग्रेज़ी अक्षरों में लिखें, ठीक वैसे जैसे स्ट्रिप पर छपा है (जैसे “Pan 40”)।",
+  "store.notByPin": "पिन कोड से हम सिर्फ़ जन औषधि केंद्र दिखा सकते हैं, इसलिए हमने ये दुकानें नहीं खोजीं। ऊपर अपनी अभी की लोकेशन इस्तेमाल करें, या नीचे दिए मैप लिंक।"
 }

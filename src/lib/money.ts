@@ -9,6 +9,15 @@ export function rupees(n: number): string {
   return `₹${inr.format(round2(n))}`;
 }
 
+/** Per-unit prices always show paise: ₹29.90 for 30 is ₹0.9967 a tablet, and "₹1" would look exact */
+export const rupeesPerUnit = rupees;
+
+/** How much less, in whole percent. "100% less" would mean free, so anything that still costs something is at most 99% */
+export function percentLess(difference: number, from: number): number {
+  const percent = Math.round((difference / from) * 100);
+  return difference < from ? Math.min(99, percent) : percent;
+}
+
 /** ₹6 for whole rupees, otherwise always two decimals: ₹6.60 */
 export function rupeesShort(n: number): string {
   const v = round2(n);
@@ -45,7 +54,7 @@ export function savings(opts: { yourPrice: number; yourQty: number; officialPerU
     kind: "saving",
     yourPerUnit,
     perUnit: diff,
-    percent: Math.round((diff / yourPerUnit) * 100),
+    percent: percentLess(diff, yourPerUnit),
     perMonth,
     perYear: perMonth === null ? null : round2(perMonth * 12),
   };
