@@ -182,6 +182,8 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   const rxOnly = sched.kind === "injection" || (sched.kind === "scheduled" && sched.schedule !== "G");
   // no online sellers for prescription-only medicines, nor for a composition a category ban may cover, one before the
   // courts, one that appears to belong to a group on the schedules, or one whose brand only a doctor should change
+  // its status is still being settled (the courts, or a category ban): the page warns, so it never says where to buy it
+  const unsettled = Boolean(c.review || c.court);
   const noShops = rxOnly || c.review || c.court || c.caution.text || (sched.kind === "unlisted" && sched.group);
   const stores = c.tier1 ? c.tier1.stores.filter((s) => !noShops || !s.url) : [];
   const anyAlternatives = c.tier2.length + c.tier3.janAushadhi.length + c.tier3.chains.length > 0;
@@ -217,7 +219,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
 
-      {!anyAlternatives && (
+      {!anyAlternatives && !unsettled && (
         <section className="card no-alt stack" data-testid="no-alternatives">
           <h2 style={{ margin: 0 }}>{t("tiers.noAlt")}</h2>
           <p className="small muted" style={{ margin: 0 }}>{t("tiers.noAltWhere", { name: ref?.name ?? ingredientsFromDescriptor(group.descriptor).join(" + ") })}</p>
@@ -232,9 +234,9 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       {c.tier1 && (
         <section className="card tier1" data-testid="tier1">
-          <h2 className="tier-title">{t("tiers.t1")}</h2>
+          <h2 className="tier-title">{t(unsettled ? "photo.listed" : "tiers.t1")}</h2>
           <p className="small muted" style={{ margin: 0 }}>{c.tier1.product.name} · {c.tier1.product.manufacturer}</p>
-          <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>
+          {!unsettled && <h3 className="small" style={{ marginTop: 12 }}><Store size={16} aria-hidden="true" /> {t("tiers.t1stores")}</h3>}
           <ul className="store-rows" data-testid="store-rows" id="tier1-stores">
             {stores.map((s) => (
               <li key={s.store} data-store={s.store}>
@@ -264,14 +266,17 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
           <Community productId={c.tier1.product.id} />
           <div className="row" style={{ marginTop: 10 }}>
             <ReportButton p={c.tier1.product} all={group.products} onReport={setReporting} />
-            <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy">
-              <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
-            </Link>
+            {!unsettled && (
+              <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy">
+                <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
+              </Link>
+            )}
           </div>
         </section>
       )}
 
-      <section data-testid="tier2">
+      {/* under review nothing is compared, so "no other brand" would be untrue */}
+      {!c.review && <section data-testid="tier2">
         <div className="row between">
           <h2 className="tier-title">{ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
             <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-2">{t("kinds.k2.title")}</Link></h2>
@@ -294,14 +299,14 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
             <button className="linklike" type="button" onClick={() => setShowAll(true)} data-testid="show-all">{t("tiers.showAll", { count: c.tier2.length })}</button>
           </p>
         )}
-        {c.tier2.length > 0 && (
+        {c.tier2.length > 0 && !unsettled && (
           <Link className="btn secondary small" to="/stores?filter=all" data-testid="find-pharmacy-t2">
             <MapPin size={14} aria-hidden="true" /> {t("store.findNearby")}
           </Link>
         )}
-      </section>
+      </section>}
 
-      <section data-testid="tier3">
+      {!c.review && <section data-testid="tier3">
         <h2 className="tier-title">{t("tiers.t3")}{" "}
           <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-3">{t("kinds.k3.title")}</Link></h2>
         {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (
@@ -311,7 +316,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
             {[...c.tier3.janAushadhi, ...c.tier3.chains].sort((a, b) => (a.product.unitPrice ?? Infinity) - (b.product.unitPrice ?? Infinity)).map(card)}
           </ul>
         )}
-        {c.tier3.janAushadhi.length > 0 && (
+        {c.tier3.janAushadhi.length > 0 && !unsettled && (
           <Link
             className="btn small"
             to={`/stores?filter=janaushadhi${c.tier3.janAushadhi[0].product.drugCode ? `&code=${c.tier3.janAushadhi[0].product.drugCode}` : ""}`}
@@ -320,7 +325,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
             <MapPin size={14} aria-hidden="true" /> {t("store.findKendra")}
           </Link>
         )}
-      </section>
+      </section>}
 
       {c.otherRelease.length > 0 && (
         <section className="card stack" data-testid="other-release">

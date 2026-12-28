@@ -30,10 +30,14 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
   }
 
   if (c.court) parts.push(t("court.title"), t("court.text", { notification: c.court.notification }));
+  if (c.review) {
+    const single = c.review.startsWith("single:"); // as in ReviewNote
+    parts.push(t("banned.reviewTitle"), t(single ? "banned.singleReviewText" : "banned.reviewText", { notification: c.review.replace(/^single:/, "") }));
+  }
   if (c.caution.text) {
     parts.push(t("caution.text"));
     if (c.caution.nti) parts.push(t("caution.nti"));
-  } else if (ref) {
+  } else if (ref && !c.review) {
     const all = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2];
     const best = all.find((a) => a.product.id === (c.bestSavingId ?? c.bestAnyId)) ?? null;
     if (c.refWarning.unusuallyHigh) parts.push(t("product.unusualHigh"));

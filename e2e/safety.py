@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4173").rstrip("/")
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
 # name, page, group it appears to belong to, schedule shown, online shop links expected
+REVIEW = ["/p/2r/br-m83pke", "/p/6h/br-6t5uqv", "/p/b1/br-393zf8", "/p/e6/br-w2hzh5", "/p/jq/br-g7iicb", "/p/lh/br-clghif", "/m/ja-595", "/m/ja-1637", "/p/ql/br-18s2w0t", "/p/ti/br-q7h6l8", "/p/x9/br-m0y4eu"]
 MEDS = [
     ("Warf 1 (warfarin)", "/p/1p/br-zz9kqc", None, "none", 0),
     ("Morcontin 10 (morphine)", "/p/kh/br-1y8qjbh", "narcotic", "none", 0),
@@ -36,12 +37,25 @@ with sync_playwright() as p:
     check("Saridon: no online shop links", n(SHOP) == 0, n(SHOP))
     check("Saridon: nothing on the page calls it banned", not re.search(r"\bbanned\b", re.sub(r"Banned-Drugs", "", T("main")), re.I) and n("[data-testid=banned-warning]") == 0)
     check("Saridon: the page no longer says a pharmacist can usually sell it", "usually sell" not in T("main"))
-    check("Saridon: a nearby pharmacy can still be found", n("[data-testid=find-pharmacy], [data-testid=no-alt-stores]") > 0)
+    # Until batch 8A this expected a nearby-pharmacy button. The owner decided on 28 Dec 2026 that a page with this warning never says where to buy.
+    NEARBY = "main a[href*='/stores']"
+    check("Saridon: the page doesn't say where to buy it", n(NEARBY) == 0 and "where you can buy" not in T("main") and "Where it's sold" not in T("main"), n(NEARBY))
+    check("Saridon: the printed MRP and 'ask a doctor or pharmacist' stay", "46.50" in T("[data-testid=tier1]") and "Ask a doctor or pharmacist" in note)
     shot("saridon")
     go("/check?c=Paracetamol 250 mg %2B Propyphenazone 150 mg %2B Caffeine 50 mg&f=tablet", "[data-testid=court-note]")
     check("Check: the same composition carries the note once, and no shop links", n("[data-testid=court-note]") == 1 and n(SHOP) == 0)
+    check("Check: nor a nearby-pharmacy button", n(NEARBY) == 0)
     go("/check?c=Paracetamol 300 mg %2B Propyphenazone 175 mg %2B Caffeine 25 mg&f=tablet", "[data-testid=court-note]")
     check("Check: so does a strength no product has", n("[data-testid=court-note]") == 1)
+    check("Check: and no nearby-pharmacy button there", n(NEARBY) == 0)
+
+    # ---- every group a category ban may cover (11 groups, 18 products)
+    for path in REVIEW:
+        go(path, "[data-testid=review-warning]"); pg.wait_for_load_state("networkidle"); m = T("main")
+        check(f"Under review {path}: the warning, and nothing about where to buy or 'no other brand'", n(NEARBY) == 0 and n(SHOP) == 0 and not re.search("where you can buy|Where it's sold|No other brand|No cheaper alternative", m) and "ask your doctor or pharmacist" in m)
+    go("/p/ql/br-18s2w0t", "[data-testid=tier1]"); check("Allrite D: its printed MRP stays", "50.00" in T("[data-testid=tier1]")); shot("review")
+    # the change stops there: an ordinary medicine still says where it's sold
+    go("/p/vd/br-4oid1e", "[data-testid=tier1]"); check("Dolo 650 still offers a nearby pharmacy", n("[data-testid=find-pharmacy]") == 1 and "Where it's sold" in T("[data-testid=tier1]"))
 
     # ---- shop links and the "can I buy it myself" note
     def med(name, path, group=None, code="none", shops=0):

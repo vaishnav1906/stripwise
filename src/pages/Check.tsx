@@ -267,7 +267,7 @@ export default function Check() {
                   {t("check.noExactText")}{" "}
                   <Link to={`/lookup?q=${encodeURIComponent(c)}`}>{t("check.tryLookup")}</Link>
                 </p>
-                {!tiers.data && (
+                {!tiers.data && !court && (
                   <Link className="btn secondary small" to="/stores?filter=all" data-testid="no-exact-stores">{t("store.findNearby")}</Link>
                 )}
               </div>
