@@ -41,8 +41,8 @@ export default function Print() {
     return rows.filter((r): r is Row => r !== null);
   }, [ids]);
   const rows = state.data ?? [];
-  // a sheet for a pharmacist must never leave a medicine out without saying so
-  const missing = state.loading ? 0 : list.length - rows.length;
+  // a sheet for a pharmacist must never leave a medicine out without saying so, also while it is being asked for again
+  const missing = state.data ? list.length - rows.length : 0;
   const noteText = (n: Note) =>
     n.kind === "official"
       ? t("print.officialName", { name: n.name, code: n.code })

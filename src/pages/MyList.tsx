@@ -280,7 +280,7 @@ export default function MyList() {
       <h1>{t("household.title")}</h1>
       <p className="muted small">{t("list.savedOnly", { date: asOfText() })}</p>
 
-      {!state.loading && resolved.some((r) => r.failed) && <LoadFailed text={t("load.someMissing", { n: resolved.filter((r) => r.failed).length })} onRetry={state.retry} testId="list-failed" />}
+      {resolved.some((r) => r.failed) && <LoadFailed text={t("load.someMissing", { n: resolved.filter((r) => r.failed).length })} onRetry={state.retry} testId="list-failed" />}
 
       <section className="stat household" data-testid="list-totals" aria-live="polite">
         {summary.counted === 0 ? (

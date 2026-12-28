@@ -3,16 +3,20 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "
 import { Layout } from "./components/Layout";
 import { useT } from "./lib/i18n";
 import Home from "./pages/Home";
+import { within } from "./lib/within";
 import NotFound from "./pages/NotFound";
 import Search from "./pages/Search";
 
+/** Page code is small (under 50 KB): one that hasn't come in this long is treated as failed, or the page would stay empty */
+const PAGE_CODE_MS = 15_000;
+
 /**
- * A page fetched when it first opens. If the fetch fails (a new release replaced the file, or the connection dropped),
- * reload once to get the current release; if that already happened, say so instead of showing a blank page.
+ * A page fetched when it first opens. If the fetch fails (a new release replaced the file, or the connection dropped) or
+ * hangs, reload once to get the current release; if that already happened, say so instead of showing a blank page.
  */
 function page<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
   return lazy(() =>
-    load().catch(() => {
+    within(load(), PAGE_CODE_MS).catch(() => {
       const key = `stripwise.reload:${window.location.pathname}`;
       if (navigator.onLine && !sessionStorage.getItem(key)) {
         sessionStorage.setItem(key, "1");

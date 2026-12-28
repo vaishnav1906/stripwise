@@ -66,6 +66,12 @@ def banned(new):
     check("Check: while the list is still loading, no equivalents are shown", has(g3, "[data-testid=ban-checking]") and not any(has(g3, f"[data-testid={x}]") for x in ("check-tiers", "no-exact")))
     g3.wait_for_selector("[data-testid=banned-warning]"); check("Check: and then the ban is shown", True)
 
+def page_code(new):
+    c, g = new(); n = Net(c, "/assets/Medicine-", "hang"); t = time.time()
+    g.goto(BASE + "/m/ja-1751"); g.wait_for_selector("h1"); check("A page whose own code hangs once recovers by itself", n.asked == 2 and time.time() - t < 20, f"{time.time() - t:.1f} s, asked {n.asked} times")
+    c, g = new(); g.set_default_timeout(40000); Net(c, "/assets/Medicine-", "hang", "hang")
+    g.goto(BASE + "/m/ja-1751"); g.wait_for_selector("[data-testid=page-failed]"); g.click("[data-testid=page-failed] a"); g.wait_for_selector("h1"); check("Hanging twice: it says so, and Try again opens the page", True)
+
 def lists(new):
     c, g = new(); Net(c, "/data/kendras/", "fail", "fail")
     g.goto(BASE + "/stores?pin=411001"); g.wait_for_selector("[data-testid=stores-failed]")
@@ -75,7 +81,8 @@ def lists(new):
     Net(c, "/shards/vd.json", *["fail"] * 4)
     g.goto(BASE + "/list"); g.wait_for_selector("[data-testid=list-failed]"); check("My list says a medicine couldn't be loaded", "(1)" in T(g, "[data-testid=list-failed]"))
     g.goto(BASE + PRINT); g.wait_for_selector("[data-testid=print-missing]"); check("The pharmacist's sheet says a medicine is missing from it", "incomplete" in T(g, "[data-testid=print-missing]") and "Levothyroxine" in T(g, "[data-testid=pharmacist-sheet]").title())
-    g.click("[data-testid=load-retry]"); g.wait_for_function("() => !document.querySelector('[data-testid=print-missing]')"); check("The sheet: Try again completes it", "Dolo 650" in T(g, "[data-testid=pharmacist-sheet]"))
+    g.evaluate("""() => { window.__gap = 0; const look = () => { const s = document.querySelector('[data-testid=pharmacist-sheet]'); if (!s.innerText.includes('Paracetamol 650') && !document.querySelector('[data-testid=print-missing]')) window.__gap++; }; new MutationObserver(look).observe(document.body, { childList: true, subtree: true, characterData: true }); }""")
+    g.click("[data-testid=load-retry]"); g.wait_for_function("() => !document.querySelector('[data-testid=print-missing]')"); check("The sheet is never incomplete without saying so, also while trying again", g.evaluate("window.__gap") == 0, g.evaluate("window.__gap")); check("The sheet: Try again completes it", "Dolo 650" in T(g, "[data-testid=pharmacist-sheet]"))
     Net(c, "/shards/vd.json", "fail", "fail"); g.goto(BASE + "/list"); g.wait_for_selector("[data-testid=list-failed]")
     g.click("[data-testid=load-retry]"); g.wait_for_selector("[data-testid=list-item] h2:has-text('Dolo 650')"); g.wait_for_timeout(300); check("My list: Try again fixes it", not has(g, "[data-testid=list-failed]"))
 
@@ -104,5 +111,5 @@ def worker(new):
     Net(c, "/shards/vd.json", *["hang"] * 6); t = time.time(); g.goto(BASE + DOLO); g.wait_for_selector(READY); s = time.time() - t
     check("A silent connection: the saved copy is used", s < 8, f"{s:.1f} s")
 
-with ThreadPoolExecutor(3) as pool: list(pool.map(session, [banned, hang_twice, search, worker, lists, hang_once]))
+with ThreadPoolExecutor(4) as pool: list(pool.map(session, [page_code, banned, hang_twice, search, worker, lists, hang_once]))
 print(f"\n{sum(rows)}/{len(rows)} passed"); sys.exit(0 if all(rows) and rows else 1)

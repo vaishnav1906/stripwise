@@ -5,6 +5,7 @@ import en from "../src/locales/en.json";
 import hi from "../src/locales/hi.json";
 import mr from "../src/locales/mr.json";
 import { getJson } from "../src/lib/getJson";
+import { within } from "../src/lib/within";
 import { findBrands, isWholeWordMatch, sameSpelling, startsOrder } from "../src/lib/searchIntent";
 import { createShardReader } from "../src/lib/shards";
 
@@ -59,6 +60,14 @@ describe("reading a data file", () => {
   });
   it("no data file is read with a bare fetch any more", () => {
     for (const f of ["src/lib/shards.ts", "src/lib/storeData.ts", "src/components/BannedWarning.tsx"]) expect(readFileSync(f, "utf8"), f).not.toMatch(/\bfetch\(`?"?\/?/);
+  });
+});
+
+describe("a page's own code", () => {
+  it("one that hangs is treated as failed, one that answers or fails in time passes through", async () => {
+    await expect(within(new Promise(() => undefined), 20)).rejects.toThrow("No answer in 20 ms");
+    expect(await within(Promise.resolve(3), 20)).toBe(3);
+    await expect(within(Promise.reject(new Error("gone")), 20)).rejects.toThrow("gone");
   });
 });
 
