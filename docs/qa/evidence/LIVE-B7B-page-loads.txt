@@ -1,0 +1,7 @@
+# right after the deployment: fresh profiles (stall.py), then one long-lived profile per worker (stall2.py)
+/ 69 median 0.35 p95 0.88 max 1.53 stalls 0
+/search? 69 median 0.17 p95 0.42 max 0.45 stalls 0
+/p/vd/br 69 median 0.93 p95 1.02 max 1.18 stalls 0
+loads 92 slowest 19.7 stalls 0
+# alongside the live suites, with request timelines for loads over 5 s (stall3.py)
+loads 531 h1 median 0.43 max 1.83 | idle median 0.93 max 2.17 | over 5 s: 0

@@ -1,6 +1,6 @@
 # Batch 7B: loading and search
 
-Date: 28 December 2026. Branch `qa-batch7b`, cut from `main` at `0e8b7f7`. Not released: waiting for the owner's approval.
+Date: 28 December 2026. Branch `qa-batch7b`, cut from `main` at `0e8b7f7`. Released the same day (last section).
 Triage: `reaudit-triage-2026-12-28.md`.
 
 ## What changed
@@ -69,3 +69,27 @@ All on the final build (`index-D4fL7Hce.js`), local, under the site's security p
 - **The app's main file has no limit of its own.** If that file hangs, the page stays blank until it is reloaded.
 - 8 seconds, 5 seconds and 15 seconds are the developer's choice.
 - Six new texts in Hindi and Marathi, two of them about safety, are written by the developer and await native-speaker review.
+
+## Release
+
+Approved by the owner and released on 28 December 2026: `main` fast-forwarded from `0e8b7f7` to `b252151`, production deployment
+`dpl_Bv7WNmcBtRz1nnPSkcaq5bxG6oLM`, bundle `index-D4fL7Hce.js` (the tested build). Unit tests were 623/623 just before the merge.
+
+Live checks, evidence `docs/qa/evidence/LIVE-B7B-*.txt`:
+
+| Suite | Result on the live site |
+|---|---|
+| Loading (new) | 26/26 |
+| Truth; safety; clarity; amounts; batch 4B checks | 36/36; 43/43; 37/37; 46/46; 14/14 |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Search safety | typos 59/60; Hindi 20/20; Marathi 20/20 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+The journeys and the search 150-set were run only locally, on the same build.
+
+**Page loads.** 299 loads were recorded right after the deployment and 531 alongside the live suites. Every page opened. One of
+the 299 took 19.7 seconds; the others in the later run took at most 2.2. The slow one fits a stall ended by the 15-second limit
+on page code, but that recorder kept no request timeline, so this is not proven. The recorder that does keep one saw no load over
+5 seconds. The cause of the stall is still unknown.

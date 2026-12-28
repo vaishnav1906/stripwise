@@ -1,0 +1,38 @@
+PASS Fabrimol 500mg Tablet: says its own price is unusually high
+PASS Fabrimol 500mg Tablet: no headline, no badge and no saving line
+PASS Fabrimol 500mg Tablet: cheaper products are still listed, and the rule is explained
+PASS Opitone 30 Tablet: says its own price is unusually high
+PASS Opitone 30 Tablet: no headline, no badge and no saving line
+PASS Opitone 30 Tablet: cheaper products are still listed, and the rule is explained
+PASS Betafoam Tablet: says its own price is unusually high
+PASS Betafoam Tablet: no headline, no badge and no saving line
+PASS Betafoam Tablet: cheaper products are still listed, and the rule is explained
+PASS Nexavar 200mg Tablet: says its own price is unusually high
+PASS Nexavar 200mg Tablet: no headline, no badge and no saving line
+PASS Nexavar 200mg Tablet: cheaper products are still listed, and the rule is explained
+PASS Dolo 650 keeps its headline  (79%)
+PASS Fabrimol 500mg Tablet is marked where another page lists it  (/p/8g/br-pourbw)
+PASS My list: cost only, no saving against an unusually high price  (₹1,725.00 a month Now about ₹1,725.00 a month (medicines counted: 1). A month is counted as 30 days, and a year as 12 of)
+PASS My list: with the price the person pays, the comparison is back  (Now about ₹120.00 a month; with this option about ₹8.58: ₹111.42 less.)
+PASS Every per-tablet price shows paise  (['₹1.00', '₹0.71', '₹0.72', '₹0.79'])
+PASS /search डोलो 650: asks for English letters, never 'not in our list yet'
+PASS /lookup डोलो 650: asks for English letters, never 'not in our list yet'
+PASS /search पैरासिटामोल: asks for English letters, never 'not in our list yet'
+PASS /lookup पैरासिटामोल: asks for English letters, never 'not in our list yet'
+PASS /search पॅरासिटामॉल: asks for English letters, never 'not in our list yet'
+PASS /lookup पॅरासिटामॉल: asks for English letters, never 'not in our list yet'
+PASS It offers the photo and the strip
+PASS A problem in Hindi still works
+PASS A number alone: says a number names no medicine
+PASS A name we looked for and don't have still says so
+PASS Stores by PIN, generic-chain: says we haven't looked, not that there are none
+PASS Stores by PIN, retail-chain: says we haven't looked, not that there are none
+PASS Stores by PIN, local: says we haven't looked, not that there are none
+PASS Stores by PIN: Jan Aushadhi still lists its stores  (31)
+PASS No page errors  ([])
+PASS hi /p/8g/br-: translated, no sideways scroll  (hi-IN)
+PASS hi /search?q: translated, no sideways scroll  (hi-IN)
+PASS mr /p/8g/br-: translated, no sideways scroll  (mr-IN)
+PASS mr /search?q: translated, no sideways scroll  (mr-IN)
+
+36/36 passed
