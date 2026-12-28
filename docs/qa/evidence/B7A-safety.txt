@@ -1,0 +1,45 @@
+PASS Saridon: a note says it was prohibited in 2018 and is still being examined  (The legal status of this combination is being checked. The government prohibited it in Sep)
+PASS Saridon: no online shop links  (0)
+PASS Saridon: nothing on the page calls it banned
+PASS Saridon: the page no longer says a pharmacist can usually sell it
+PASS Saridon: a nearby pharmacy can still be found
+PASS Check: the same composition carries the note once, and no shop links
+PASS Check: so does a strength no product has
+PASS Thyronorm 50: schedule none  (('none', None))
+PASS Thyronorm 50: no online shop links  (0)
+PASS Thyronorm: the note says to ask first, and how old the text is
+PASS Warf 1 (warfarin): schedule none  (('none', None))
+PASS Warf 1 (warfarin): no online shop links  (0)
+PASS Morcontin 10 (morphine): schedule none, group narcotic  (('none', 'narcotic'))
+PASS Morcontin 10 (morphine): no online shop links  (0)
+PASS Morcontin 10 (morphine): says it may need a prescription, and that nobody qualified has confirmed it
+PASS Susten 200 (progesterone): schedule none, group hormone  (('none', 'hormone'))
+PASS Susten 200 (progesterone): no online shop links  (0)
+PASS Susten 200 (progesterone): says it may need a prescription, and that nobody qualified has confirmed it
+PASS Eptoin 50 (phenytoin): schedule none, group hydantoin  (('none', 'hydantoin'))
+PASS Eptoin 50 (phenytoin): no online shop links  (0)
+PASS Eptoin 50 (phenytoin): says it may need a prescription, and that nobody qualified has confirmed it
+PASS Phenergan 25 (promethazine): schedule G  (('G', None))
+PASS Phenergan 25 (promethazine): online shop links stay  (5)
+PASS Dolo 650 (paracetamol): schedule none  (('none', None))
+PASS Dolo 650 (paracetamol): online shop links stay  (5)
+PASS Search: Lupisulide Cold is said to be on hold  (Lupisulide Cold Tablet: on hold while we check it. Something about this listing )
+PASS Search: and isn't among the results
+PASS Search: no look-alike is offered for it (insulin was, 'Lupisulin')
+PASS Search: cetmet cold: on hold, no look-alikes
+PASS Search: suhit cold: on hold, no look-alikes
+PASS Search: cetcip cold: on hold, no look-alikes
+PASS Search: ambrolite cold: on hold, no look-alikes
+PASS Search: zextra 600: on hold, no look-alikes
+PASS Its old page says so instead of 'not found'
+PASS A wrong address is still 'not found'
+PASS My list: a saved product on hold is named and explained
+PASS My list: a saved product whose file moved is still found  (Alkasol Oral Solution Sugar Free Remove Solution How often Choose… 1 m)
+PASS An ordinary search has no such note
+PASS An old link to a moved product still opens it  (Alkasol Oral Solution Sugar Free)
+PASS Check: a strength typed in g/ml finds its products  (32)
+PASS Saridon's note in hi, no shop links
+PASS Saridon's note in mr, no shop links
+PASS no page errors  ([])
+
+43/43 passed

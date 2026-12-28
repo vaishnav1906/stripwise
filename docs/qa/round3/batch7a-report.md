@@ -1,0 +1,61 @@
+# Batch 7A: truthfulness
+
+Date: 28 December 2026. Branch `qa-batch7a`, cut from `main` at `6b50bfe`. Not merged or deployed.
+Triage: `reaudit-triage-2026-12-28.md`.
+
+## What changed
+
+**A listed price that is far too high is marked, and no saving is claimed against it.** "Unusually high" means more than 10
+times the middle price among the medicine's brands, with at least three priced brands. 164 products are marked; 156 of them
+could show a saving before.
+- On its own page: "This product's listed price is unusually high in our data, and may be a mistake. Check the MRP printed on
+  the pack. We show no saving against this price." No headline, no badge and no "less per tablet" lines. The cheaper products
+  are still listed with their prices. Read aloud, it says the same.
+- Where another page lists it, it carries the warning too, and the page says what "unusually high" means.
+- My list: its cost is shown, but no saving, until the person types the price they pay and the pack size.
+- Some of these prices are real: Nexavar, Sutent and Sprycel are costly original brands. So the wording says "may be a mistake",
+  and nothing is hidden.
+
+**No page says "100% less".** That would mean free. Anything that still costs something is shown as at most 99% less. This also
+covers the savings calculator.
+
+**A name typed in Hindi or Marathi letters is never "not in our list yet".** "डोलो 650" now says: "We can't search for "डोलो 650"
+in these letters yet. That doesn't mean it isn't in our list. Type the medicine's name in English letters, exactly as printed
+on the strip", with buttons to take a photo or type in the composition. A number alone ("650") gets the note written for it.
+Old `/lookup` links with such a name lead there too. Problems in Hindi ("बुखार") work as before.
+
+**Stores by PIN.** Under Generic chain, Retail chain and Local chemist the page now says: "We can list only Jan Aushadhi stores by
+PIN code, so we haven't looked for these", and points to the current location and the map links.
+
+**Per-unit prices always show paise.** Thyronorm 50 is "₹1.00 / tablet", not "₹1".
+
+No medicine data was changed (digest `9453b248`).
+
+## Tests
+
+New: `tests/qa-batch7a.test.ts`, `e2e/truth.py`. No earlier test, frozen definition or expected result was changed.
+
+## Results
+
+All on the final build (`index-BLLmhgP7.js`), local, under the site's security policy. Evidence: `docs/qa/evidence/B7A-*.txt`.
+
+| Suite | Result |
+|---|---|
+| Unit tests | 610/610 (21 new) |
+| **New:** high prices, Hindi letters, stores by PIN, paise (`e2e/truth.py`) | **36/36**. Against production the high-price checks fail, and it then stops at My list |
+| Batch 6A safety; 6B clarity; amounts | 43/43; 37/37; 46/46 |
+| P0; Stage 2; search safety | identical to before |
+| Search 150-set; journeys | identical to batch 6B (typos 44/50; journeys 98/100: D2-03 by design, Cipladine Ointment) |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+## Not done, and limits
+
+- **The limit of 10 times is the developer's choice**, like the "under a quarter" rule for low prices. Prices below it can be
+  wrong too: 129 pages still have a headline of 95% or more, for example GD Met 500 (metformin) at Rs 16 a tablet against
+  Rs 0.42, and Olumiant 2 mg at Rs 3,020 against Rs 22, where only two brands are listed. All are 2022 prices and say so.
+- Medicines still can't be searched in Hindi or Marathi letters. That needs a reviewed list of names (the owner's decision).
+- Eight new texts in Hindi and Marathi are written by the developer and await native-speaker review.
+- Batch 7B: "dol" and Dolo, the "ophthalmic" spelling, compositions without scrolling, the line under the home search box.

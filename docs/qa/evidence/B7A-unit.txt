@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 C:/Users/Admin/Documents/stripwise
+
+
+ Test Files  41 passed (41)
+      Tests  610 passed (610)
+   Start at  12:07:10
+   Duration  5.27s (tests 45%, setup 28%, import 17%, environment 6%, transform 3%, worker 1%)
+
+    Isolate  41 workers spawned · ~251ms startup each (spawn + environment, per file)
+             at least ~434ms faster with isolate: false — reuses workers across files instead of one per file
+

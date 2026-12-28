@@ -1,6 +1,6 @@
 # Triage of the 16-phase re-audit of 28 Dec 2026
 
-Source: `external-reaudit-2026-12-28.md`. Checked on the live site (batch 6B, app bundle `index-BGydc49H.js`, data `9453b248`), in the code and in the data. Nothing has been changed yet.
+Source: `external-reaudit-2026-12-28.md`. Checked on the live site (batch 6B, app bundle `index-BGydc49H.js`, data `9453b248`), in the code and in the data. Nothing had been changed when this was written; batch 7A followed (`batch7a-report.md`).
 
 ## The nine findings
 
