@@ -1,6 +1,6 @@
 # Batch 7A: truthfulness
 
-Date: 28 December 2026. Branch `qa-batch7a`, cut from `main` at `6b50bfe`. Not merged or deployed.
+Date: 28 December 2026. Branch `qa-batch7a`, cut from `main` at `6b50bfe`. Released the same day (last section).
 Triage: `reaudit-triage-2026-12-28.md`.
 
 ## What changed
@@ -59,3 +59,35 @@ All on the final build (`index-BLLmhgP7.js`), local, under the site's security p
 - Medicines still can't be searched in Hindi or Marathi letters. That needs a reviewed list of names (the owner's decision).
 - Eight new texts in Hindi and Marathi are written by the developer and await native-speaker review.
 - Batch 7B: "dol" and Dolo, the "ophthalmic" spelling, compositions without scrolling, the line under the home search box.
+
+## Production release
+
+Approved by the owner ("Merge and deploy") on 28 December 2026. Fast-forward merge of `4c4d3a8` into `main`; 610/610 unit tests
+passed immediately before it. Deployment `dpl_4wMjBCDA3nKkvVdtgVgQog4rFUH6`, bundle `index-BLLmhgP7.js`, data `9453b248`: the
+build that was tested.
+
+| Suite (live) | Result |
+|---|---|
+| High prices, Hindi letters, stores by PIN, paise | 36/36 |
+| Batch 6A safety; 6B clarity; amounts | 43/43; 37/37; 46/46 |
+| Pages; choices; batch 4B checks | 34/34; 27/27; 14/14 |
+| Layout | **first run 179/180: Dolo 650 at 1024 px did not load within 20 seconds.** Second run 182/182 |
+| Browser suite | 488/488 |
+| Solid bars; security-policy sweep; live-lookup safety | 6/6; 21/21, nothing blocked; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Search safety | Hindi 20/20, Marathi 20/20, typos 59/60: the same as locally |
+
+**The Dolo 650 stall is open, and "a passing network problem" was too quick an answer in batch 6B.**
+- The same page failed at the same width in the first live run after both releases, and passed in every later run.
+- The suite's own sequence (home, search, Dolo 650) was then repeated in fresh profiles with every request recorded: 72 times
+  alone and 43 times under the same load as the first run. None stalled; the slowest load took 2.2 seconds. Not reproduced.
+- What both failures share is that they came just after a deployment. That is a lead, not a cause.
+- Reading the code showed a weakness whatever the cause: a request for a medicine data file has no time limit and is not
+  repeated. If one hangs, the page stays on its loading outline; if one fails, the page gives an error without a "Try again" button.
+- Proposed for batch 7B: a time limit, one automatic retry and a "Try again" button; and the recorder is run first after the
+  next deployment, to catch the request that hangs.
+
+The journeys and the 150-search set were run on the local build only.
+Rollback target: `dpl_9cUJ2xUxR1Sgz9q5nLg1CoYDEdQU` (`6b50bfe`, batch 6B). Rolling back brings the "100% less" headlines back.
+Evidence: `docs/qa/evidence/LIVE-B7A-*.txt`.
