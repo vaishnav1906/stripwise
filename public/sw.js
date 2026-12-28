@@ -14,7 +14,10 @@ const START = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon
   "/data/banned.json"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll([...START, ...PRECACHE])).then(() => self.skipWaiting()));
+  // "no-cache": each file is checked with the server. During a deployment a browser could be told that a new file doesn't
+  // exist, and keep that answer for a year (batch 8B); this also replaces such an answer in the browser's own cache.
+  const files = [...START, ...PRECACHE].map((url) => new Request(url, { cache: "no-cache" }));
+  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(files)).then(() => self.skipWaiting()));
 });
 
 /**
@@ -104,7 +107,7 @@ self.addEventListener("fetch", (event) => {
       caches.match(req, { ignoreVary: true }).then(
         (hit) =>
           hit ||
-          fetch(req).then((res) => {
+          fetch(req, { cache: "no-cache" }).then((res) => {
             keep(event, SHELL, req, res);
             return res;
           }),
