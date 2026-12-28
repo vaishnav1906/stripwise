@@ -97,6 +97,8 @@ code. A recorder with timelines, run right after the next deployment (`120d670`,
 among 216, and they show something else: the page's own HTML took 19.2 seconds to be answered, before any app code or medicine
 data was asked for. Both were the second page opened in a new browser. The same pattern a few minutes later, 189 loads with and
 without the service worker, showed none. Evidence: `LIVE-B7B-slow-html.txt`.
+- The next deployment (`1db7df0`) was recorded from its first seconds, with Chrome's network log: 223 browser loads and 562 plain
+  requests, none slow. So a deployment alone doesn't bring it on.
 - So far it was seen only in the first minute or so after a deployment. Whether the wait is on the hosting side, in the network or
   in the browser is not known.
 - **The limits added in this batch don't shorten this wait**, because the app isn't running yet. They cover data and page code.
