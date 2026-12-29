@@ -1,0 +1,6 @@
+typo     59/60 = 98.3% [95% CI 91.1, 99.7]
+hindi    20/20 = 100.0% [95% CI 83.9, 100.0]
+marathi  20/20 = 100.0% [95% CI 83.9, 100.0]
+
+failures:
+  typo [sub] Supimocin Ointment (target Supirocin Ointment) -> answer: Mupirocin Ointment IP 2 % w/w offered=True
