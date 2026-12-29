@@ -1,7 +1,7 @@
 # Batch 8B: a wrong "not found" no longer sticks
 
-Date: 28 December 2026. Branch `qa-batch8b`, cut from local `main` (`a3dfdeb` plus the batch 8A release record). Not released:
-waiting for the owner's approval.
+Date: 28 December 2026. Branch `qa-batch8b`, cut from local `main` (`a3dfdeb` plus the batch 8A release record). Released the
+same day with the owner's approval (last section).
 
 ## The bug
 
@@ -54,3 +54,34 @@ No earlier test or expected result was changed in this batch.
   saved copies, as before.
 - A browser that is already affected is repaired only once it visits the site again.
 - The 19-second wait for a page's HTML, seen after two deployments, is a different problem and still unexplained.
+
+## Release
+
+Approved by the owner and released on 28 December 2026: `main` fast-forwarded from `a3dfdeb` to `243ae7a`, production deployment
+`dpl_APG9wLCk2c3S557vt1a4zzNgbx1s`, bundle `index-GU9Xmb-3.js` (the tested build). Unit tests were 625/625 just before the merge.
+The live site sends `public, max-age=0, must-revalidate` for a real file and for a missing one.
+
+Live checks, evidence `docs/qa/evidence/LIVE-B8B-*.txt`:
+
+| Suite | Result on the live site |
+|---|---|
+| Wrong "not found" (`e2e/sticky-404.py`) | 3/3 (0/3 before the fix) |
+| Loading | 25/26, then 26/26 on a second run (below) |
+| Safety; truth; clarity; amounts; batch 4B checks | 59/59; 36/36; 37/37; 46/46; 14/14 |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Search safety | typos 59/60 as before; Hindi 20/20; Marathi 20/20 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+The session closed during the live run. The search race and the offline suites were run on 29 December, on the same bundle. The
+journeys and the search 150-set were run only locally.
+
+**The loading failure:** when a medicine's data hangs twice, the page must say so within 22 seconds. It did, but after 23.4 seconds.
+The second run took 17.9 seconds; earlier runs took 17.1 to 18.3. The app itself waits 16 seconds; the rest is loading the page.
+The slow run shared the computer and connection with other suites, which may explain it; not proven. The test is unchanged.
+
+**The first minute** (`LIVE-B8B-first-minute.txt`): all 29 fresh browsers showed every page. Two of their 87 page loads took about
+10.6 seconds, the others at most 2.4. In both slow ones Chrome sent the request on a connection that no longer answered, gave up
+after 10 seconds and got the page at once on a new one. The logs don't show which side dropped the connections, and nothing in
+them points to this batch. The earlier 19-second wait may have the same cause; there is no such log for it.

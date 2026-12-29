@@ -1,0 +1,19 @@
+# Right after deployment dpl_APG9wLCk2c3S557vt1a4zzNgbx1s (243ae7a), 28 Dec 2026, live by 20:49:47
+Fresh browsers, three pages each, seconds until the heading (service worker allowed: 15 browsers, blocked: 14):
+SLOW allow worker 2 browser 1 page 3 /list 10.57 {"worker": 1, "fetch": 1, "dns": 1, "conn": 1, "connEnd": 1, "req": 1, "resp": 10038, "proto": "", "ctl": true}
+SLOW block worker 3 browser 1 page 3 /list 10.63 {"worker": 0, "fetch": 1, "dns": 10009, "conn": 10009, "connEnd": 10024, "req": 10025, "resp": 10032, "proto": "h2", "ctl": false}
+allow page 1 n 15 median 1.15 max 2.38 over 5 s 0
+allow page 2 n 15 median 0.96 max 1.12 over 5 s 0
+allow page 3 n 15 median 0.53 max 10.57 over 5 s 1
+block page 1 n 14 median 1.15 max 2.26 over 5 s 0
+block page 2 n 14 median 0.93 max 1.03 over 5 s 0
+block page 3 n 14 median 0.92 max 10.63 over 5 s 1
+One profile per browser:
+loads 79 h1 median 0.63 max 2.07 | idle median 1.08 max 2.65 | over 5 s: 0
+HTML requests without a browser:
+probe 465 median 0.03 max 0.74
+The two slow loads, from Chrome's network logs (seconds from each browser's start; both asked for /list):
+  20.46 / 20.47  request sent on the open HTTP/2 connection, silent since 19.94 / 11.95; Chrome also sends a ping
+  30.46 / 30.48  no reply in 10 s: ERR_HTTP2_PING_FAILED, connection closed, request repeated on a new connection
+  30.50 / 30.51  200 on the new connection
+The logs don't show which side dropped the connections.

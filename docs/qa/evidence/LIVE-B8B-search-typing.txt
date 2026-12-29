@@ -1,0 +1,18 @@
+PASS [desktop] typing 'dolo 650' while 'telma 40' opens is kept  (dolo 650)
+PASS [desktop] typing 'zzzq' while 'pantoprazole' opens is kept  (zzzq)
+PASS [desktop] typing 'telma 40' while 'Dolo 650' opens is kept  (telma 40)
+PASS [desktop] and Enter then searches for it  (q=telma%2040)
+PASS [desktop] after a search the box shows it  (telma 40)
+PASS [desktop] and gives up focus, so a phone's keyboard closes
+PASS [desktop] no suggestions left open
+PASS [desktop] Back shows that page's own search  (paracetamol)
+PASS [mobile] typing 'dolo 650' while 'telma 40' opens is kept  (dolo 650)
+PASS [mobile] typing 'zzzq' while 'pantoprazole' opens is kept  (zzzq)
+PASS [mobile] typing 'telma 40' while 'Dolo 650' opens is kept  (telma 40)
+PASS [mobile] and Enter then searches for it  (q=telma%2040)
+PASS [mobile] after a search the box shows it  (telma 40)
+PASS [mobile] and gives up focus, so a phone's keyboard closes
+PASS [mobile] no suggestions left open
+PASS [mobile] Back shows that page's own search  (paracetamol)
+
+16/16 passed
