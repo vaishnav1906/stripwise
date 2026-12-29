@@ -1,0 +1,11 @@
+# Slow 3G, first visit, "Dolo 650" (offline scenario 7), repeated on the live site, 29 Dec 2026, 22:40-22:46, 4 browsers at a time
+run set 1: 42 runs, 2 failed (both from 22:40:59, in separate browsers)   run set 2: 40 runs, 1 failed
+run set 3: 44 runs, 0 failed (24 with the service worker, 20 without)     run set 4: 39 runs, 1 failed (21 with: 1; 18 without: 0)
+together: 165 runs, 4 failed (38 of them without the service worker: 0 failed). Median about 7 s; a failure shows the message at 16.4 s.
+Chrome's network logs, all four failures: the browser's one connection to the site falls silent at 6.4-6.8 s; every request sent
+after that stays unanswered. In the two logs read in full, 12 requests were sent, 3 answered; /sw.js itself was among the 9
+unanswered, so the service worker's code had not reached the browser. (The other two logs were overwritten by the next run set.)
+At the same time as run set 2: six kept-open connections with a request every 0.5 s (live site, gstatic.com, cloudflare.com, two
+each): 963 requests, slowest 0.3 s.
+Connections left idle for 6.5 s and used again, without a browser: 261 of 261 answered for each of the live site, vercel.com,
+gstatic.com and cloudflare.com.

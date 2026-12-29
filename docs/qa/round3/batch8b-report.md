@@ -72,7 +72,7 @@ Live checks, evidence `docs/qa/evidence/LIVE-B8B-*.txt`:
 | Search safety | typos 59/60 as before; Hindi 20/20; Marathi 20/20 |
 | Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
 | Typing while a search opens; search race | 16/16; 16/16 |
-| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+| Pages offline; offline | 22/22; 18/18, **17/18**, 18/18 (below) |
 
 The session closed during the live run. The search race and the offline suites were run on 29 December, on the same bundle. The
 journeys and the search 150-set were run only locally.
@@ -80,6 +80,19 @@ journeys and the search 150-set were run only locally.
 **The loading failure:** when a medicine's data hangs twice, the page must say so within 22 seconds. It did, but after 23.4 seconds.
 The second run took 17.9 seconds; earlier runs took 17.1 to 18.3. The app itself waits 16 seconds; the rest is loading the page.
 The slow run shared the computer and connection with other suites, which may explain it; not proven. The test is unchanged.
+
+**The offline failure (open):** in the second run, on mobile, the first search on slow 3G ended after 16.4 seconds with "We couldn't
+load the medicine list: you may be offline" instead of a result. Repeated on the live site, 4 of 165 runs failed the same way
+(`LIVE-B8B-slow-3g.txt`): the browser's connection to the site stops answering, and the retry goes out on the same connection.
+- The cause is not known. Other connections from this computer worked normally at the time.
+- Nothing links it to this batch: in the two failures whose logs were read in full, the new service worker had not been received
+  yet, and the new header only matters on a later visit. There is no direct comparison with the previous release, though. This
+  check passed all 95 times it was recorded in earlier live runs, which is too few to rule out a fault this rare.
+- The first version of this record wrongly said 3 of 3.
+
+**The checks before the merge:** the merge command was meant to stop by itself if a check failed, but that stop did not work in the
+shell used. The printed results showed 625/625 and an intact data guard before the push; the type check was run again on the
+released code on 29 December and passes.
 
 **The first minute** (`LIVE-B8B-first-minute.txt`): all 29 fresh browsers showed every page. Two of their 87 page loads took about
 10.6 seconds, the others at most 2.4. In both slow ones Chrome sent the request on a connection that no longer answered, gave up
