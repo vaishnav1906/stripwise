@@ -87,7 +87,7 @@ load the medicine list: you may be offline" instead of a result. Repeated on the
 - The cause is not known. Other connections from this computer worked normally at the time.
 - Nothing links it to this batch: in the two failures whose logs were read in full, the new service worker had not been received
   yet, and the new header only matters on a later visit. There is no direct comparison with the previous release, though. This
-  check passed all 95 times it was recorded in earlier live runs, which is too few to rule out a fault this rare.
+  check passed all 90 times it was recorded in earlier live runs, which is too few to rule out a fault this rare.
 - The first version of this record wrongly said 3 of 3.
 
 **The checks before the merge:** the merge command was meant to stop by itself if a check failed, but that stop did not work in the
