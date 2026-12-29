@@ -8,12 +8,13 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { cannotSearch, findBrands, isOneWord, mergePacks, otherScript, productQuery, sortBrands, startsOrder, type WithPacks } from "../lib/searchIntent";
+import { cannotSearch, findBrands, isOneWord, mergePacks, NEXT_AFTER, nextLetterName, otherScript, productQuery, sortBrands, startsOrder, type WithPacks } from "../lib/searchIntent";
 import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
 import { byMedicine, type Lookalikes } from "../lib/lookalikes";
 import { shards, type NameHit } from "../lib/shards";
 import { useAsync } from "../lib/useAsync";
 import { useTitle } from "../lib/useTitle";
+import { packText } from "../lib/localText";
 
 /** A lookup that hasn't answered in this long is treated as failed (offline, or a very poor connection). Long enough for
  *  one stalled request to be given up and asked for again (see getJson.ts). */
@@ -26,9 +27,11 @@ const withTimeout = <T,>(p: Promise<T>): Promise<T> =>
 /** exact: names with every word typed; near: names a slip away ("Did you mean"); starts: names that only start with the
  *  word typed ("Dolokind" for "dolo"), which are not suggestions of a misspelling */
 type BrandHit = WithPacks<NameHit>;
-type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** more names start this way than are listed */ more: boolean; /** products on hold with this name */ held: string[]; /** near, by medicine; null when that isn't known */ medicines: Lookalikes<BrandHit>[] | null };
+type BrandAnswer = { q: string; exact: BrandHit[]; near: BrandHit[]; starts: BrandHit[]; /** more names start this way than are listed */ more: boolean; /** one of them is a letter longer than the word typed (see nextLetterName) */ next: boolean; /** products on hold with this name */ held: string[]; /** near, by medicine; null when that isn't known */ medicines: Lookalikes<BrandHit>[] | null };
 /** Names that only start with the word typed: the first ten, then "Show all" */
 const STARTS_SHOWN = 10;
+/** ... and only three when they stand between the products named exactly what was typed */
+const STARTS_BETWEEN = 3;
 
 function BrandList({ hits, testid, under }: { hits: BrandHit[]; testid: string; /** below a medicine's own heading */ under?: boolean }) {
   const t = useT();
@@ -40,8 +43,8 @@ function BrandList({ hits, testid, under }: { hits: BrandHit[]; testid: string; 
           <Link to={`/p/${h.shard}/${h.id}`} className="card med" data-testid="brand-card">
             <Name>{h.name}</Name>
             <p className="small" style={{ margin: 0 }}>
-              <FormBadge form={h.form} release={h.release} /> <span className="muted">{h.pack}</span>
-              {h.otherPacks.length > 0 && <span className="muted" data-testid="other-packs"> · {t("search.alsoPacks", { packs: h.otherPacks.join(", ") })}</span>}
+              <FormBadge form={h.form} release={h.release} /> <span className="muted">{packText(t.lang, h.pack)}</span>
+              {h.otherPacks.length > 0 && <span className="muted" data-testid="other-packs"> · {t("search.alsoPacks", { packs: h.otherPacks.map((p) => packText(t.lang, p)).join(", ") })}</span>}
             </p>
             <BrandComposition id={h.id} shard={h.shard} />
             {h.sharedBy !== undefined && (
@@ -77,14 +80,14 @@ export default function Search() {
   const conditions = useMemo(() => conditionsFor(q), [q]);
   // each answer carries the query it was for: right after the query changes, the previous answer is still in state
   const brands = useAsync(async (): Promise<BrandAnswer> => {
-    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], more: false, held: [], medicines: null };
+    if (q.length < 2 || pq.kind !== "name") return { q, exact: [], near: [], starts: [], more: false, next: false, held: [], medicines: null };
     // only names where every word typed is a whole word of the name are answers; the rest start the same way. A form typed
     // with a brand ("calpol syrup") selects the brand's products in that form (see findBrands)
     // one word: every name it starts is looked at, not the first 40 in the alphabet ("dol" never reached Dolo)
     const oneWord = isOneWord(pq.text);
     const found = await withTimeout(findBrands(pq.text, shards.searchNames, oneWord ? 5000 : undefined));
     const exact = found.exact.slice(0, 40);
-    let similar = oneWord ? startsOrder(found.rest) : found.rest;
+    let similar = oneWord ? startsOrder(found.rest, undefined, pq.text) : found.rest;
     const more = found.rest.length > similar.length;
     let near: NameHit[] = [];
     let held: string[] = [];
@@ -102,7 +105,7 @@ export default function Search() {
     }
     // merged before anything is counted, so "8 results" and "(32)" are the cards shown
     const [e, n, s] = await Promise.all([exact, near, similar].map((list) => mergePacks(list, shards.product)));
-    return { q, exact: e, near: n, starts: s, more, held, medicines: await byMedicine(n, shards.product) };
+    return { q, exact: e, near: n, starts: s, more, next: oneWord && nextLetterName(pq.text, found.rest) !== null, held, medicines: await byMedicine(n, shards.product) };
   }, [q, pq, attempt, genericNamed]);
   const current = brands.data?.q === q && !brands.loading;
   const exact = brands.data?.q === q ? brands.data.exact : [];
@@ -111,8 +114,10 @@ export default function Search() {
   const similar = [...near, ...starts];
   const medicines = brands.data?.q === q ? brands.data.medicines : null;
   const [startsAllFor, setStartsAllFor] = useState<string | null>(null);
-  const startsShown = startsAllFor === q ? starts : starts.slice(0, STARTS_SHOWN);
   const startWord = (pq.kind === "name" ? pq.text : q).split(/\s+/)[0] ?? "";
+  // "dol": Dolo is one letter away, so those names come after the first two Dol products, not after all nine
+  const between = exact.length > NEXT_AFTER && starts.length > 0 && Boolean(brands.data?.next);
+  const startsShown = startsAllFor === q ? starts : starts.slice(0, between ? STARTS_BETWEEN : STARTS_SHOWN);
   // a generic found only through a small typo says what it was taken to mean ("paracetmol" -> "paracetamol")
   const corrected = useMemo(() => (generics.length > 0 && pq.kind !== "none" ? data.search.correction(pq.text) : null), [generics, pq]);
   // how many brands share each generic's composition, shown on its card
@@ -124,6 +129,17 @@ export default function Search() {
   // (a name in Hindi or Marathi letters, or a number alone, was never looked up: that says so here instead)
   const unsearchable = conditions.length === 0 && cannotSearch(q);
   const nothing = q.length >= 2 && !unsearchable && current && !brands.error && generics.length === 0 && exact.length === 0 && similar.length === 0 && conditions.length === 0;
+  const startsSection = starts.length > 0 && (
+    <section data-testid="starts-results">
+      <h2>{t(brands.data?.more ? "search.startsWithSome" : "search.startsWith", { q: startWord, n: starts.length })}</h2>
+      <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
+      <BrandList hits={startsShown} testid="starts-list" />
+      {brands.data?.more && <p className="small muted" data-testid="starts-more">{t("search.typeMore")}</p>}
+      {startsShown.length < starts.length && (
+        <button className="linklike small" type="button" onClick={() => setStartsAllFor(q)} data-testid="starts-show-all">{t("tiers.showAll", { count: starts.length })}</button>
+      )}
+    </section>
+  );
   const navigate = useNavigate();
   useEffect(() => {
     if (!nothing) return;
@@ -188,8 +204,15 @@ export default function Search() {
           {exact.length > 0 && (
             <section data-testid="brand-results">
               <h2>{t("search.brands")}</h2>
-              <BrandList hits={exact} testid="brand-list" />
+              <BrandList hits={between ? exact.slice(0, NEXT_AFTER) : exact} testid="brand-list" />
               {exact.length >= 40 && <p className="small muted">{t("search.first40")}</p>}
+            </section>
+          )}
+          {between && startsSection}
+          {between && (
+            <section data-testid="more-exact">
+              <h2>{t("search.moreNamed", { q: startWord, n: exact.length - NEXT_AFTER })}</h2>
+              <BrandList hits={exact.slice(NEXT_AFTER)} testid="more-list" />
             </section>
           )}
           {generics.length > 0 && (
@@ -232,17 +255,7 @@ export default function Search() {
               )}
             </section>
           )}
-          {starts.length > 0 && (
-            <section data-testid="starts-results">
-              <h2>{t(brands.data?.more ? "search.startsWithSome" : "search.startsWith", { q: startWord, n: starts.length })}</h2>
-              <p className="small muted" style={{ marginTop: 0 }}>{t("search.didYouMeanNote")}</p>
-              <BrandList hits={startsShown} testid="starts-list" />
-              {brands.data?.more && <p className="small muted" data-testid="starts-more">{t("search.typeMore")}</p>}
-              {startsShown.length < starts.length && (
-                <button className="linklike small" type="button" onClick={() => setStartsAllFor(q)} data-testid="starts-show-all">{t("tiers.showAll", { count: starts.length })}</button>
-              )}
-            </section>
-          )}
+          {!between && startsSection}
         </>
       )}
     </div>

@@ -4,14 +4,14 @@ import { AmountCheck } from "../components/AmountCheck";
 import { AskAI } from "../components/AskAI";
 import { NumberField } from "../components/NumberField";
 import { Flags } from "../components/Flags";
-import { priceText } from "../components/MedicineCard";
 import { ProbableList, SimilarList } from "../components/MatchLists";
 import { SavingsSummary } from "../components/SavingsSummary";
 import { mustConfirm, packKind, typedNumber, noSavingAt } from "../lib/amount";
 import { courtCase } from "../lib/courtCases";
 import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
-import { perUnitText, savings } from "../lib/money";
+import { formName, perUnitLabel, priceText } from "../lib/localText";
+import { savings } from "../lib/money";
 import { addToList, updateItem } from "../lib/myList";
 import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
@@ -63,8 +63,8 @@ function Result({ m, price, qty, perDay, confirmed }: { m: Medicine; price: numb
     <article className="card" data-testid="check-match">
       <h3><Link to={`/m/${m.id}`}>{m.name}</Link></h3>
       <p className="small" style={{ marginBottom: 8 }}>
-        <span className="price">{priceText(m)}</span>
-        {m.perUnit !== null && <span className="muted"> · {perUnitText(m.perUnit, m.packUnit)}</span>}
+        <span className="price">{priceText(t.lang, m)}</span>
+        {m.perUnit !== null && <span className="muted"> · {perUnitLabel(t.lang, m.perUnit, m.packUnit)}</span>}
         <span className="muted"> · {t("check.janCode", { code: m.drugCode })}</span>
       </p>
       <Flags flags={m.flags} />
@@ -210,7 +210,7 @@ export default function Check() {
       {parsed && matches && (
         <section aria-live="polite" className="stack" data-testid="check-results">
           <p>
-            {t("check.weRead")} <strong>{describeComposition(parsed)}</strong> <span className="muted">({parsed.form}{parsed.release !== "immediate" ? `, ${parsed.release} release` : ""})</span>
+            {t("check.weRead")} <strong>{describeComposition(parsed)}</strong> <span className="muted">({formName(t.lang, parsed.form)}{parsed.release !== "immediate" ? `, ${t(`release.${parsed.release}`)}` : ""})</span>
           </p>
           {banned ? (
             <BannedWarning ban={banned} />
@@ -285,7 +285,7 @@ export default function Check() {
                   <li key={m.id}>
                     <Link to={`/m/${m.id}`}>{m.name}</Link>{" "}
                     <span className="chip" data-testid="release-label">{releaseLabel(m.name) ?? t("tiers.labelNone")}</span>{" "}
-                    <span className="small muted">{priceText(m)}</span>
+                    <span className="small muted">{priceText(t.lang, m)}</span>
                   </li>
                 ))}
               </ul>

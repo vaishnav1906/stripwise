@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { asOfText, data } from "../lib/data";
 import { useT } from "../lib/i18n";
+import { groupName } from "../lib/localText";
 import { BRANDS_CREDIT, PMBI_CREDIT, monthLabel } from "../lib/sources";
 import { useTitle } from "../lib/useTitle";
 
@@ -29,7 +30,7 @@ export default function Coverage() {
         <div className="stat"><div className="big" data-testid="cov-total">{total.toLocaleString("en-IN")}</div>{t("coverage.statTotal")}</div>
         <div className="stat"><div className="big" data-testid="cov-priced">{priced.toLocaleString("en-IN")}</div>{t("coverage.statPriced")}</div>
         <div className="stat"><div className="big">{data.groups.length}</div>{t("coverage.statGroups")}</div>
-        <div className="stat"><div className="big" style={{ fontSize: "1.2rem" }}>{asOfText()}</div>{t("coverage.statDownloaded")}</div>
+        <div className="stat"><div className="big" style={{ fontSize: "1.2rem" }}>{asOfText(t.lang)}</div>{t("coverage.statDownloaded")}</div>
       </section>
 
       <section className="card">
@@ -42,7 +43,7 @@ export default function Coverage() {
             <tbody>
               {data.groups.map((g) => (
                 <tr key={g.group}>
-                  <th scope="row" style={{ textTransform: "none", letterSpacing: 0, fontSize: "0.95rem", color: "var(--text)" }}>{g.group}</th>
+                  <th scope="row" style={{ textTransform: "none", letterSpacing: 0, fontSize: "0.95rem", color: "var(--text)" }}>{groupName(t.lang, g.group)}</th>
                   <td className="num">{g.total}</td>
                   <td className="num">{g.priced}</td>
                   <td className="small muted">{[...g.forms.entries()].sort((a, b) => b[1] - a[1]).map(([f, n]) => `${f} ${n}`).join(", ")}</td>
@@ -61,7 +62,7 @@ export default function Coverage() {
         <ul>
           <li>
             <strong>{t("coverage.pmbiLabel")}</strong>{" "}
-            {fill(t("coverage.pmbiSource", { author: PMBI_CREDIT.author, date: asOfText() }), {
+            {fill(t("coverage.pmbiSource", { author: PMBI_CREDIT.author, date: asOfText(t.lang) }), {
               name: <a href={PMBI_CREDIT.url} target="_blank" rel="noopener noreferrer">{PMBI_CREDIT.name}</a>,
             })}
           </li>
@@ -70,7 +71,7 @@ export default function Coverage() {
             {fill(
               t("coverage.brandsSource", {
                 author: BRANDS_CREDIT.author,
-                label: t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf) }),
+                label: t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf, t.lang) }),
                 changes: t("source.changes"),
                 licenceName: BRANDS_CREDIT.licence,
               }),

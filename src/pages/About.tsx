@@ -38,7 +38,7 @@ export default function About() {
         <h2>{t("about.data.title")}</h2>
         <p>
           {fill(t("about.data.pmbi", { count: data.meta.count.toLocaleString("en-IN") }), {
-            date: <strong>{asOfText()}</strong>,
+            date: <strong>{asOfText(t.lang)}</strong>,
             link: external(data.meta.sourceUrl, t("about.data.officialList")),
           })}
         </p>
@@ -46,7 +46,7 @@ export default function About() {
           {fill(t("about.data.brands", { author: BRANDS_CREDIT.author, changes: t("source.changes"), licenceName: BRANDS_CREDIT.licence }), {
             dataset: external(BRANDS_CREDIT.url, BRANDS_CREDIT.name),
             licence: external(BRANDS_CREDIT.licenceUrl, BRANDS_CREDIT.licence),
-            label: <strong>{t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf) })}</strong>,
+            label: <strong>{t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf, t.lang) })}</strong>,
           })}
         </p>
         <p className="small muted" style={{ marginBottom: 0 }}>{t("about.data.note")}</p>

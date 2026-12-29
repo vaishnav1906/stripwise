@@ -4,13 +4,12 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AskAI } from "../components/AskAI";
 import { Flags } from "../components/Flags";
-import { priceText } from "../components/MedicineCard";
 import { SimilarList } from "../components/MatchLists";
 import { SavingsCalculator, type CalcValues } from "../components/SavingsCalculator";
 import { packKind, typedNumber, usablePerDay } from "../lib/amount";
 import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
-import { perUnitText } from "../lib/money";
+import { formName, groupName, packText, perUnitLabel, priceText } from "../lib/localText";
 import { addToList, removeFromList, updateItem } from "../lib/myList";
 import { describeComposition } from "../lib/normalise";
 import { buildPrompt, medicineSearches } from "../lib/prompts";
@@ -61,8 +60,8 @@ export default function MedicinePage() {
       <header>
         <h1 style={{ marginBottom: 8 }}>{m.name}</h1>
         <div className="row">
-          <span className="chip brand">{m.group}</span>
-          <span className="chip">{m.parsed.form}</span>
+          <span className="chip brand">{groupName(t.lang, m.group)}</span>
+          <span className="chip">{formName(t.lang, m.parsed.form)}</span>
           {m.parsed.release !== "immediate" && <span className="chip">{t(`release.${m.parsed.release}`)}</span>}
         </div>
       </header>
@@ -80,20 +79,20 @@ export default function MedicinePage() {
           <dt>{t("med.composition")}</dt>
           <dd>{composition}</dd>
           <dt>{t("med.pack")}</dt>
-          <dd>{m.unitSize}</dd>
+          <dd>{packText(t.lang, m.unitSize)}</dd>
           <dt>{t("med.price")}</dt>
-          <dd className="price" data-testid="price">{priceText(m)}</dd>
+          <dd className="price" data-testid="price">{priceText(t.lang, m)}</dd>
           {m.perUnit !== null && (
             <>
               <dt>{t("med.per", { unit: unitName(t.lang, m.packUnit) })}</dt>
-              <dd className="price" data-testid="per-unit">{perUnitText(m.perUnit, m.packUnit)}</dd>
+              <dd className="price" data-testid="per-unit">{perUnitLabel(t.lang, m.perUnit, m.packUnit)}</dd>
             </>
           )}
           <dt>{t("med.code")}</dt>
           <dd>{m.drugCode}</dd>
         </dl>
         <p className="small muted" style={{ marginBottom: 0 }}>
-          {t("med.source", { date: asOfText() })}
+          {t("med.source", { date: asOfText(t.lang) })}
         </p>
       </section>
 
@@ -122,7 +121,7 @@ export default function MedicinePage() {
             {matches.exact.map((o) => (
               <li key={o.id}>
                 <Link className="card med" to={`/m/${o.id}`}>
-                  <strong>{o.name}</strong> <span className="muted">· {priceText(o)}</span>
+                  <strong>{o.name}</strong> <span className="muted">· {priceText(t.lang, o)}</span>
                 </Link>
               </li>
             ))}

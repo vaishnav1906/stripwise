@@ -12,9 +12,10 @@ import { rupees, rupeesPerUnit } from "../lib/money";
 import { aggregate } from "../lib/priceReports";
 import { shardOf } from "../lib/canonical";
 import type { Product, ProductGroup } from "../lib/shardTypes";
-import { LISTED_MRP_LABEL, monthLabel } from "../lib/sources";
+import { BRANDS_CREDIT, monthLabel } from "../lib/sources";
 import { useReports } from "../lib/useReports";
-import { unitName, useT } from "../lib/i18n";
+import { unitName, useT, type Lang } from "../lib/i18n";
+import { packText } from "../lib/localText";
 import { comparisonSpeech } from "../lib/speech";
 import { ListenButton } from "./ListenButton";
 import { AdviceNote } from "./AdviceNote";
@@ -30,15 +31,15 @@ import { pmbiAsOf } from "../lib/data";
 
 const unitWord = (p: Product) => p.unitType;
 
-export function sourceLabel(p: Product): string {
-  if (p.source === "pmbi") return `PMBI official list, ${asOfText()}`;
-  if (p.checkedAsOf) return `Listed MRP (as of ${monthLabel(p.checkedAsOf)}, hand-checked)`;
-  return LISTED_MRP_LABEL;
+export function sourceLabel(t: ReturnType<typeof useT>, p: Product): string {
+  if (p.source === "pmbi") return t("source.pmbi", { date: asOfText(t.lang) });
+  if (p.checkedAsOf) return t("source.checked", { month: monthLabel(p.checkedAsOf, t.lang) });
+  return t("source.listedMrp", { month: monthLabel(BRANDS_CREDIT.asOf, t.lang) });
 }
 
 /** "Historical, unverified price (Nov 2022) · not today's shop price", in the reader's language */
-export function priceStatusText(t: (key: string, vars?: Record<string, string | number>) => string, p: Product): string {
-  return t(`price.${priceStatus(p)}`, { month: monthLabel(priceMonth(p, pmbiAsOf()) ?? "") });
+export function priceStatusText(t: ReturnType<typeof useT>, p: Product): string {
+  return t(`price.${priceStatus(p)}`, { month: monthLabel(priceMonth(p, pmbiAsOf()) ?? "", t.lang) });
 }
 
 /** What kind of price this is: official and current, hand-checked, historical (not today's), or none */
@@ -79,7 +80,7 @@ function Saving({ a, refProduct, badge, noClaim }: { a: Alternative; refProduct:
       {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
       {priceMonth(a.product, pmbiAsOf()) !== priceMonth(refProduct, pmbiAsOf()) && (
         <span className="muted" data-testid="mixed-dates">
-          {" "}{t("saving.mixedDates", { a: monthLabel(priceMonth(refProduct, pmbiAsOf()) ?? ""), b: monthLabel(priceMonth(a.product, pmbiAsOf()) ?? "") })}
+          {" "}{t("saving.mixedDates", { a: monthLabel(priceMonth(refProduct, pmbiAsOf()) ?? "", t.lang), b: monthLabel(priceMonth(a.product, pmbiAsOf()) ?? "", t.lang) })}
         </span>
       )}
     </p>
@@ -101,9 +102,9 @@ function Community({ productId }: { productId: string }) {
 
 /** "Report price paid" names its product for screen readers: a page can hold 55 of these buttons. The maker is added, and
  *  the pack too where one maker lists the same name twice. */
-export function reportName(p: Product, all: Product[]): string {
+export function reportName(p: Product, all: Product[], lang: Lang = "en"): string {
   const twins = all.filter((x) => x.name === p.name && x.manufacturer === p.manufacturer);
-  return [p.name, p.manufacturer, twins.length > 1 ? p.unitSize : ""].filter(Boolean).join(", ");
+  return [p.name, p.manufacturer, twins.length > 1 ? packText(lang, p.unitSize) : ""].filter(Boolean).join(", ");
 }
 
 function ReportButton({ p, all, onReport }: { p: Product; all: Product[]; onReport: (p: Product) => void }) {
@@ -111,7 +112,7 @@ function ReportButton({ p, all, onReport }: { p: Product; all: Product[]; onRepo
   return (
     <button className="linklike small" type="button" onClick={() => onReport(p)} data-testid="report-open">
       <MessageSquarePlus size={14} aria-hidden="true" /> {t("tiers.report")}
-      <span className="sr-only">: {reportName(p, all)}</span>
+      <span className="sr-only">: {reportName(p, all, t.lang)}</span>
     </button>
   );
 }
@@ -148,8 +149,8 @@ function ProductCard({ a, all, comparison, shard, onReport, refProduct, index = 
         ) : (
           <span className="small muted">{t("tiers.noListed")}</span>
         )}
-        {p.mrp > 0 && <span className="small muted pack">{t("tiers.for", { price: rupees(p.mrp), pack: p.unitSize })}</span>}
-        <span className="source">{sourceLabel(p)}</span>
+        {p.mrp > 0 && <span className="small muted pack">{t("tiers.for", { price: rupees(p.mrp), pack: packText(t.lang, p.unitSize) })}</span>}
+        <span className="source">{sourceLabel(t, p)}</span>
         <PriceStatusChip p={p} />
         {a.conflictRange && (
           <span className="small warn-text" data-testid="price-conflict">
@@ -173,7 +174,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
   const shard = shardOf(group.key);
   const ref = referenceId ? (group.products.find((p) => p.id === referenceId) ?? null) : null;
   const community = ref ? aggregate(reports, ref.id) : [];
-  const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(ref) : undefined, community, releaseLabel });
+  const c = compareGroup(group, referenceId, { establishedOnly, perDay, mrpAsOf: ref ? sourceLabel(t, ref) : undefined, community, releaseLabel });
   // how many brands there are before the "established makers" filter, so the filter says what it left out
   const allBrands = establishedOnly ? compareGroup(group, referenceId, { releaseLabel }).tier2.length : 0;
   // prescription-only medicines (Schedule H, H1, X, injections) are never linked to online sellers: only the printed MRP

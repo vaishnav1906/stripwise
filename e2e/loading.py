@@ -93,6 +93,7 @@ def search(new):
     check("It says these are only some of the names", "Some other names" in T(g, "[data-testid=starts-results] h2") and has(g, "[data-testid=starts-more]"))
     if SHOTS: g.screenshot(path=f"{SHOTS}/7b-dol.png", full_page=True)
     blank = lambda: g.evaluate("[...document.querySelectorAll('[data-testid=brand-composition]')].filter(e => !e.innerText.trim()).length")
+    g.evaluate("document.querySelector('[data-testid=starts-show-all]').click()")  # since batch 9A the page starts with 12 cards, not 19
     g.wait_for_timeout(5000); n = g.locator("[data-testid=brand-composition]").count(); check("Every composition fills in without scrolling", n >= 15 and blank() == 0 and g.evaluate("scrollY") == 0, f"{blank()} of {n} blank")
     for q in ("floace ophthalmic suspension", "floace opthalmic suspension"):
         g.goto(f"{BASE}/search?q={quote(q)}"); g.wait_for_selector("[data-testid=brand-list]"); check(f"'{q}' finds it", "Floace Opthalmic Suspension" in T(g, "[data-testid=brand-list]") and not has(g, "[data-testid=close-results]"))

@@ -243,7 +243,7 @@ export default function MyList() {
   // the list's numbers change without refetching: merge fresh settings into what was resolved
   const resolved = useMemo(() => (state.data ?? []).map((r) => ({ ...r, item: list.find((i) => i.id === r.item.id) ?? r.item })).filter((r) => list.some((i) => i.id === r.item.id)), [state.data, list]);
   const summary = householdSummary(resolved.map(lineFor));
-  const months = claimMonths(resolved.map(inputFor)).map(monthLabel);
+  const months = claimMonths(resolved.map(inputFor)).map((m) => monthLabel(m, t.lang));
   const toConfirm = resolved.filter(unconfirmed).length;
   const card = useMemo(
     () => buildListCard(resolved.filter((r) => r.descriptor).map((r) => ({
@@ -278,7 +278,7 @@ export default function MyList() {
   return (
     <div className="stack">
       <h1>{t("household.title")}</h1>
-      <p className="muted small">{t("list.savedOnly", { date: asOfText() })}</p>
+      <p className="muted small">{t("list.savedOnly", { date: asOfText(t.lang) })}</p>
 
       {resolved.some((r) => r.failed) && <LoadFailed text={t("load.someMissing", { n: resolved.filter((r) => r.failed).length })} onRetry={state.retry} testId="list-failed" />}
 

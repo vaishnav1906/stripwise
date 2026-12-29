@@ -7,6 +7,7 @@ import { shards, type NameHit } from "../lib/shards";
 import type { Form, Release } from "../lib/types";
 import { FormBadge } from "./FormBadge";
 import { useT } from "../lib/i18n";
+import { packText } from "../lib/localText";
 
 type Suggestion = { key: string; to: string; name: string; detail: string; form: Form; release: Release; kind: "brand" | "generic" };
 
@@ -15,7 +16,7 @@ async function suggest(q: string): Promise<Suggestion[]> {
   const text = q.trim();
   if (text.length < 2) return [];
   const generics: Suggestion[] = data.search.search(text, 5).map((m) => ({
-    key: m.id, to: `/m/${m.id}`, name: m.name, detail: `Jan Aushadhi · ${m.unitSize}`, form: m.parsed.form, release: m.parsed.release, kind: "generic",
+    key: m.id, to: `/m/${m.id}`, name: m.name, detail: m.unitSize, form: m.parsed.form, release: m.parsed.release, kind: "generic",
   }));
   let brands: NameHit[] = [];
   try {
@@ -156,7 +157,7 @@ export function SearchBox({ initial = "", autoFocus = false }: { initial?: strin
                 {s.kind === "generic" && <span className="s-tag"> · {t("search.generic")}</span>}
               </span>
               <span className="s-detail">
-                <FormBadge form={s.form} release={s.release} /> {s.detail}
+                <FormBadge form={s.form} release={s.release} /> {s.kind === "generic" && `${t("list.janAushadhi")} · `}{packText(t.lang, s.detail)}
               </span>
             </li>
           ))}

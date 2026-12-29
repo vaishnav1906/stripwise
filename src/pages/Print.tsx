@@ -80,7 +80,7 @@ export default function Print() {
           </ol>
         )}
         <p className="small muted" style={{ marginBottom: 0 }}>
-          {t("print.footer", { date: asOfText() })}
+          {t("print.footer", { date: asOfText(t.lang) })}
         </p>
       </section>
     </div>

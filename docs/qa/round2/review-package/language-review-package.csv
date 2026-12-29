@@ -697,3 +697,64 @@ STANDARD,load.stores,Stores,We couldn't load the Jan Aushadhi store list. This d
 SAFETY,load.someMissing,"My list, pharmacist sheet","Some of your medicines couldn't be shown here ({n}), so this page is incomplete. Check your connection.","आपकी कुछ दवाएँ यहाँ नहीं दिखाई जा सकीं ({n}), इसलिए यह पेज अधूरा है। अपना कनेक्शन जाँचें।","तुमची काही औषधे येथे दाखवता आली नाहीत ({n}), म्हणून हे पान अपूर्ण आहे. तुमचे कनेक्शन तपासा.",,,,28 Dec 2026 (QA batch 7B): new. AWAITING NATIVE-SPEAKER REVIEW.
 STANDARD,search.startsWithSome,Search,Some other names that start with “{q}” ({n}),“{q}” से शुरू होने वाले कुछ दूसरे नाम ({n}),“{q}” ने सुरू होणारी काही इतर नावे ({n}),,,,28 Dec 2026 (QA batch 7B): new. AWAITING NATIVE-SPEAKER REVIEW.
 STANDARD,search.typeMore,Search,More names start this way than are listed here. Type more letters of the name on your strip.,इस तरह शुरू होने वाले और भी नाम हैं जो यहाँ नहीं हैं। अपनी स्ट्रिप पर छपे नाम के और अक्षर लिखें।,अशी सुरुवात असलेली आणखी नावे आहेत जी येथे नाहीत. तुमच्या स्ट्रिपवरील नावाची आणखी अक्षरे लिहा.,,,,28 Dec 2026 (QA batch 7B): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.tablet,"Search, medicine and product pages",tablet,टैबलेट,टॅबलेट,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.capsule,"Search, medicine and product pages",capsule,कैप्सूल,कॅप्सूल,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.syrup,"Search, medicine and product pages",syrup,सिरप,सिरप,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.suspension,"Search, medicine and product pages",suspension,सस्पेंशन,सस्पेन्शन,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.solution,"Search, medicine and product pages",solution,सॉल्यूशन,सोल्युशन,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.injection,"Search, medicine and product pages",injection,इंजेक्शन,इंजेक्शन,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.infusion,"Search, medicine and product pages",infusion,इन्फ्यूज़न (ड्रिप),इन्फ्युजन (ड्रिप),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.ointment,"Search, medicine and product pages",ointment,मरहम,मलम,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.cream,"Search, medicine and product pages",cream,क्रीम,क्रीम,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.gel,"Search, medicine and product pages",gel,जेल,जेल,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.lotion,"Search, medicine and product pages",lotion,लोशन,लोशन,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.drops,"Search, medicine and product pages",drops,ड्रॉप्स,थेंब,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.powder,"Search, medicine and product pages",powder,पाउडर,पावडर,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.sachet,"Search, medicine and product pages",sachet,सैशे,सॅशे,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.granules,"Search, medicine and product pages",granules,दाने (ग्रैन्यूल),दाणे (ग्रॅन्यूल),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.inhaler,"Search, medicine and product pages",inhaler,इनहेलर,इनहेलर,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.suppository,"Search, medicine and product pages",suppository,सपोज़िटरी,सपोझिटरी,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.lozenge,"Search, medicine and product pages",lozenge,चूसने की गोली,चघळायची गोळी,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.emulsion,"Search, medicine and product pages",emulsion,इमल्शन,इमल्शन,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.spray,"Search, medicine and product pages",spray,स्प्रे,स्प्रे,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.shampoo,"Search, medicine and product pages",shampoo,शैम्पू,शाम्पू,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.mouthwash,"Search, medicine and product pages",mouthwash,माउथवॉश,माउथवॉश,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.patch,"Search, medicine and product pages",patch,पैच,पॅच,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.liquid,"Search, medicine and product pages",liquid,तरल दवा,द्रव औषध,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.film,"Search, medicine and product pages",film,फ़िल्म,फिल्म,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,form.other,"Search, medicine and product pages",other,अन्य,इतर,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.surgical-medical-consumables,"Search, Jan Aushadhi medicine page",Surgical & Medical Consumables,सर्जिकल और मेडिकल सामान,सर्जिकल आणि वैद्यकीय साहित्य,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.cardiovascular-system-cvs,"Search, Jan Aushadhi medicine page",Cardiovascular System (CVS),हृदय और रक्त वाहिकाएँ,हृदय आणि रक्तवाहिन्या,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.central-nervous-system-cns,"Search, Jan Aushadhi medicine page",Central Nervous System (CNS),मस्तिष्क और तंत्रिका तंत्र,मेंदू आणि मज्जासंस्था,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.antibiotics,"Search, Jan Aushadhi medicine page",Antibiotics,एंटीबायोटिक,अँटिबायोटिक,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.anti-diabetic,"Search, Jan Aushadhi medicine page",Anti-Diabetic,मधुमेह (डायबिटीज़),मधुमेह (डायबिटीस),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.gastrointestinal-git,"Search, Jan Aushadhi medicine page",Gastrointestinal (GIT),पेट और आँतें,पोट आणि आतडी,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.respiratory,"Search, Jan Aushadhi medicine page",Respiratory,साँस और फेफड़े,श्वसन आणि फुप्फुसे,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.supplement-vitamin-mineral,"Search, Jan Aushadhi medicine page",Supplement/Vitamin/Mineral,सप्लीमेंट/विटामिन/मिनरल,सप्लिमेंट/व्हिटॅमिन/मिनरल,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.analgesic-antipyretic-anti-inflammatory,"Search, Jan Aushadhi medicine page",Analgesic/Antipyretic/Anti-Inflammatory,दर्द/बुखार/सूजन,वेदना/ताप/सूज,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.oncology,"Search, Jan Aushadhi medicine page",Oncology,कैंसर,कर्करोग,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.dermatology-topical-external,"Search, Jan Aushadhi medicine page",Dermatology/Topical/External,त्वचा/बाहरी इस्तेमाल,त्वचा/बाह्य वापर,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.opthalmic-otic,"Search, Jan Aushadhi medicine page",Opthalmic/Otic,आँख/कान,डोळे/कान,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.urology,"Search, Jan Aushadhi medicine page",Urology,मूत्र रोग,मूत्रविकार,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.nutraceuticals,"Search, Jan Aushadhi medicine page",Nutraceuticals,न्यूट्रास्यूटिकल,न्यूट्रास्युटिकल,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.gynaecology,"Search, Jan Aushadhi medicine page",Gynaecology,स्त्री रोग,स्त्रीरोग,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.ortho,"Search, Jan Aushadhi medicine page",Ortho,हड्डी और जोड़,हाडे आणि सांधे,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.anti-histaminic,"Search, Jan Aushadhi medicine page",Anti-Histaminic,एलर्जी (एंटीहिस्टामिन),अ‍ॅलर्जी (अँटिहिस्टामिन),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.derma-care,"Search, Jan Aushadhi medicine page",Derma Care,त्वचा की देखभाल,त्वचेची काळजी,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+NORMAL,group.anti-fungal,"Search, Jan Aushadhi medicine page",Anti-Fungal,फंगस (एंटीफंगल),बुरशी (अँटिफंगल),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.tablets,Pack sizes,{n} tablets,{n} गोलियों,{n} गोळ्यां,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.capsules,Pack sizes,{n} capsules,{n} कैप्सूल,{n} कॅप्सूल,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.pieces,Pack sizes,{n}'s,{n} नग,{n} नग,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.strip,Pack sizes,strip of {what},{what} की स्ट्रिप,{what}ची स्ट्रिप,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.bottle,Pack sizes,bottle of {what},{what} की बोतल,{what}ची बाटली,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.vial,Pack sizes,vial of {what},{what} की शीशी (वायल),{what}ची कुपी (व्हायल),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.tube,Pack sizes,tube of {what},{what} की ट्यूब,{what}ची ट्यूब,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.packet,Pack sizes,packet of {what},पैकेट ({what}),पाकीट ({what}),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.box,Pack sizes,box of {what},बॉक्स ({what}),बॉक्स ({what}),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.ampoule,Pack sizes,ampoule of {what},एम्प्यूल ({what}),अँप्यूल ({what}),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,pack.prefilled-syringe,Pack sizes,prefilled syringe of {what},पहले से भरी सिरिंज ({what}),आधीच भरलेली सिरिंज ({what}),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,source.pmbi,Under every Jan Aushadhi price,"PMBI official list, {date}","PMBI की सरकारी सूची, {date}","PMBI ची अधिकृत यादी, {date}",,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+SAFETY,source.checked,Under prices checked by hand,"Listed MRP (as of {month}, hand-checked)","छपी MRP ({month} की, हाथ से जाँची गई)","छापील MRP ({month} ची, हाताने तपासलेली)",,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,price.processing,Medicine cards,Price still being processed,कीमत अभी तय की जा रही है,किंमत अजून ठरवली जात आहे,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+SAFETY,card.askFirst,Medicine cards,ask before switching,बदलने से पहले पूछें,बदलण्यापूर्वी विचारा,,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.
+STANDARD,search.moreNamed,Search,More products named “{q}” ({n}),“{q}” नाम के और उत्पाद ({n}),“{q}” नावाची आणखी उत्पादने ({n}),,,,29 Dec 2026 (QA batch 9A): new. AWAITING NATIVE-SPEAKER REVIEW.

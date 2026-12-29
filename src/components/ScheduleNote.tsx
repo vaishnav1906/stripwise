@@ -50,7 +50,7 @@ export function ScheduleNote({ salts, form, compact = false }: { salts: string[]
         </p>
         <p className="small sched-label">{t("sched.label")}</p>
         <p className="small muted sched-src">
-          {t("sched.source", { date: monthLabel(SCHEDULES_AS_OF) })}{" "}
+          {t("sched.source", { date: monthLabel(SCHEDULES_AS_OF, t.lang) })}{" "}
           <a href={SCHEDULES_SOURCE_URL} target="_blank" rel="noopener noreferrer">CDSCO</a>
         </p>
       </div>

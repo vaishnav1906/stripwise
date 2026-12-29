@@ -148,27 +148,49 @@ export const isOneWord = (text: string) => /^[a-z]+$/i.test(text.trim());
 const EXACT_FIRST = 5;
 const PER_NAME = 3;
 
+/** Of the products named exactly the word typed, how many stand before a name one letter longer */
+export const NEXT_AFTER = 2;
+
+/**
+ * The brand one letter longer than the word typed ("dolo" for "dol"), when it has more than a few products and no longer
+ * name has more: whoever typed "dol" may well be a letter short of it. "pan" has none (Pancef has more than Pant), so
+ * its products stay together.
+ */
+export function nextLetterName(typed: string, hits: { name: string }[]): string | null {
+  const word = typed.toLowerCase();
+  const count = new Map<string, number>();
+  for (const h of hits) {
+    const w = tokens(h.name)[0] ?? "";
+    if (word && w.startsWith(word)) count.set(w, (count.get(w) ?? 0) + 1);
+  }
+  const [best] = [...count].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length);
+  return best && best[0].length === word.length + 1 && best[1] > PER_NAME ? best[0] : null;
+}
+
 /**
  * The order for as-you-type suggestions of one word. "dol" is a brand, but also the start of "dolo": listing every Dol
  * product first left no room for Dolo. So the word itself comes first, then the longer names, those with the most
  * products first (the shorter name on a tie), a few of each; whatever is left follows.
  */
-export function suggestOrder<T extends { id: string; name: string; form: string }>(exact: T[], rest: T[]): T[] {
+export function suggestOrder<T extends { id: string; name: string; form: string }>(exact: T[], rest: T[], typed = tokens(exact[0]?.name ?? "")[0] ?? ""): T[] {
   const names = new Map<string, T[]>();
   for (const h of sortBrands(rest)) {
     const word = tokens(h.name)[0] ?? "";
     names.set(word, [...(names.get(word) ?? []), h]);
   }
+  const next = nextLetterName(typed, rest);
+  const soon = (names.get(next ?? "") ?? []).slice(0, PER_NAME);
+  if (next) names.delete(next);
   const bySize = [...names].sort(([a, x], [b, y]) => y.length - x.length || a.length - b.length).map(([, g]) => g);
-  const first = [...exact.slice(0, EXACT_FIRST), ...bySize.flatMap((g) => g.slice(0, PER_NAME))];
+  const first = [...exact.slice(0, NEXT_AFTER), ...soon, ...exact.slice(NEXT_AFTER, EXACT_FIRST), ...bySize.flatMap((g) => g.slice(0, PER_NAME))];
   const shown = new Set(first.map((h) => h.id));
   return [...first, ...[...exact, ...rest].filter((h) => !shown.has(h.id))];
 }
 
 /** The names that only start with the word typed, for the results page: the names with the most products first, a few of
- *  each ("dolo" for "dol"), and no more than `limit` */
-export function startsOrder<T extends { id: string; name: string; form: string }>(rest: T[], limit = 40): T[] {
-  return suggestOrder([], rest).slice(0, limit);
+ *  each ("dolo" for "dol"), and no more than `limit`. A name one letter longer than the word typed is the first */
+export function startsOrder<T extends { id: string; name: string; form: string }>(rest: T[], limit = 40, typed = ""): T[] {
+  return suggestOrder([], rest, typed).slice(0, limit);
 }
 
 /** A form word typed with a brand name ("calpol syrup"): people say "syrup" for suspensions and drops too */

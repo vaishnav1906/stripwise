@@ -1,4 +1,5 @@
 // Where the data comes from, credited the same way in the build, the data files and the app.
+import type { Lang } from "./i18n";
 
 export const PMBI_CREDIT = {
   name: "Jan Aushadhi product and MRP list",
@@ -19,11 +20,13 @@ export const BRANDS_CREDIT = {
     "StripWise parsed each composition, pack and price, removed discontinued products and rows it could not read with confidence, and regrouped products by exact composition.",
 };
 
-/** "2022-11" -> "Nov 2022" */
-export function monthLabel(yyyyMm: string): string {
+/** Hindi and Marathi dates keep the digits printed on strips (2022, not २०२२) */
+export const dateLocale = (lang: Lang) => (lang === "en" ? "en-IN" : `${lang}-IN-u-nu-latn`);
+
+/** "2022-11" -> "Nov 2022"; "नवंबर 2022" in Hindi */
+export function monthLabel(yyyyMm: string, lang: Lang = "en"): string {
   const m = yyyyMm.match(/^(\d{4})-(\d{2})/);
   if (!m) return yyyyMm;
-  return new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  return new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString(dateLocale(lang), { month: lang === "en" ? "short" : "long", year: "numeric" });
 }
 
-export const LISTED_MRP_LABEL = `Listed MRP (as of ${monthLabel(BRANDS_CREDIT.asOf)})`;

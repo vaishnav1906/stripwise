@@ -105,7 +105,7 @@ export function Layout() {
             <p>{t("footer.names")}</p>
             <p className="small" data-testid="footer-affiliation">{t("footer.affiliation")}</p>
             <p data-testid="footer-prices">
-              {t("footer.prices", { date: asOfText() })} (
+              {t("footer.prices", { date: asOfText(t.lang) })} (
               <a href={data.meta.sourceUrl} target="_blank" rel="noopener noreferrer">
                 {t("footer.source")}
               </a>

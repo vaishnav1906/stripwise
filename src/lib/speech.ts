@@ -4,6 +4,7 @@ import { priceStatus } from "./priceStatus";
 import type { Comparison } from "./compare";
 import type { HouseholdSummary } from "./household";
 import { LANGS, translate, unitName, type Lang } from "./i18n";
+import { packText } from "./localText";
 
 /** Rupees as they should be spoken: whole rupees for big amounts, paise only when it matters. */
 export function spokenRupees(n: number): string {
@@ -24,7 +25,7 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
   if (ref) {
     parts.push(
       ref.mrp > 0 && ref.unitPrice !== null
-        ? t("speech.price", { name: ref.name, pack: spokenRupees(ref.mrp), packSize: ref.unitSize, unit: spokenRupees(ref.unitPrice), unitName: unitName(lang, ref.unitType) })
+        ? t("speech.price", { name: ref.name, pack: spokenRupees(ref.mrp), packSize: packText(lang, ref.unitSize), unit: spokenRupees(ref.unitPrice), unitName: unitName(lang, ref.unitType) })
         : t("speech.noPrice", { name: ref.name }),
     );
   }

@@ -8,6 +8,7 @@ import { AdviceNote } from "../components/AdviceNote";
 import { shardOf } from "../lib/canonical";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
+import { packText } from "../lib/localText";
 import { rupees, rupeesPerUnit } from "../lib/money";
 import { addToList } from "../lib/myList";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
@@ -89,12 +90,12 @@ export default function ProductPage() {
           {product.unitPrice !== null ? (
             <>
               <span className="figure">{rupeesPerUnit(product.unitPrice)}</span>
-              <span className="small">/ {unit} · {rupees(product.mrp)} {t("tiers.for", { price: "", pack: product.unitSize }).trim()}</span>
+              <span className="small">/ {unit} · {rupees(product.mrp)} {t("tiers.for", { price: "", pack: packText(t.lang, product.unitSize) }).trim()}</span>
             </>
           ) : (
             <span className="small">{t("tiers.noListed")}</span>
           )}
-          <div className="source">{sourceLabel(product)}</div>
+          <div className="source">{sourceLabel(t, product)}</div>
         </div>
       </header>
 

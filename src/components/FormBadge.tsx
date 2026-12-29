@@ -1,4 +1,6 @@
 // Small drawn badges for the dosage form and release type. Drawn by us: no packaging photos.
+import { useT } from "../lib/i18n";
+import { formName } from "../lib/localText";
 import type { Form, Release } from "../lib/types";
 
 const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -35,13 +37,14 @@ const RELEASE: Partial<Record<Release, { code: string; title: string }>> = {
 };
 
 export function FormBadge({ form, release }: { form: Form; release?: Release }) {
+  const t = useT();
   const r = release ? RELEASE[release] : undefined;
   return (
     <span className="form-badge" data-form={form}>
       <Icon form={form} />
-      <span>{form}</span>
+      <span>{formName(t.lang, form)}</span>
       {r && (
-        <abbr className="release-pill" title={r.title} data-release={release}>
+        <abbr className="release-pill" title={t.lang === "en" ? r.title : t(`release.${release}`)} data-release={release}>
           {r.code}
         </abbr>
       )}

@@ -17,6 +17,7 @@ import { brandsInText, catalogVocabulary, guessFromText, type SaltVocabulary } f
 import type { Form } from "../lib/types";
 import { useTitle } from "../lib/useTitle";
 import { priceMonth, priceStatus } from "../lib/priceStatus";
+import { packText } from "../lib/localText";
 import { monthLabel } from "../lib/sources";
 import { pmbiAsOf } from "../lib/data";
 
@@ -110,8 +111,8 @@ function ConfirmBrand({ matches, choose, paid, onYes, onNo }: { matches: BrandMa
           {ingredientsFromDescriptor(m.group.descriptor).map((i) => <li key={i}>{i}</li>)}
         </ul>
         <dl className="confirm-facts small">
-          <div><dt>{t("photo.pack")}</dt><dd>{m.hit.pack}</dd></div>
-          {m.product.mrp > 0 && <div><dt>{t("photo.listed")}</dt><dd>{rupees(m.product.mrp)} <span className="muted" data-testid="confirm-price-status">· {t(`price.${priceStatus(m.product)}`, { month: monthLabel(priceMonth(m.product, pmbiAsOf()) ?? "") })}</span></dd></div>}
+          <div><dt>{t("photo.pack")}</dt><dd>{packText(t.lang, m.hit.pack)}</dd></div>
+          {m.product.mrp > 0 && <div><dt>{t("photo.listed")}</dt><dd>{rupees(m.product.mrp)} <span className="muted" data-testid="confirm-price-status">· {t(`price.${priceStatus(m.product)}`, { month: monthLabel(priceMonth(m.product, pmbiAsOf()) ?? "", t.lang) })}</span></dd></div>}
           {paid && <div><dt>{t("photo.onStrip")}</dt><dd data-testid="confirm-paid">{rupees(Number(paid))}</dd></div>}
         </dl>
       </div>

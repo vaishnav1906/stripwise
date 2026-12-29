@@ -4,7 +4,8 @@ import { data } from "../lib/data";
 import { useT } from "../lib/i18n";
 import type { LookupMatch } from "../lib/lookupClient";
 import { findMatches } from "../lib/match";
-import { perUnitText, rupees, rupeesPerUnit, savings } from "../lib/money";
+import { packText, perUnitLabel } from "../lib/localText";
+import { rupees, rupeesPerUnit, savings } from "../lib/money";
 import { describeComposition, findForm, parseMedicine } from "../lib/normalise";
 import { SavingsSummary } from "./SavingsSummary";
 import { BannedWarning, BanUnchecked, useBanCheck } from "./BannedWarning";
@@ -65,8 +66,8 @@ export function LiveResults({ matches, source, at }: { matches: LookupMatch[]; s
                 <div style={{ marginTop: 12 }}>
                   <p className="small" style={{ marginBottom: 6 }}>
                     <strong>{t("live.officialSame")}</strong>{" "}
-                    <Link to={`/m/${official.id}`}>{official.name}</Link> · {official.mrp > 0 ? t("tiers.for", { price: rupees(official.mrp), pack: official.unitSize }) : t("live.priceProcessing")}
-                    {official.perUnit !== null && <> ({perUnitText(official.perUnit, official.packUnit)})</>}
+                    <Link to={`/m/${official.id}`}>{official.name}</Link> · {official.mrp > 0 ? t("tiers.for", { price: rupees(official.mrp), pack: packText(t.lang, official.unitSize) }) : t("live.priceProcessing")}
+                    {official.perUnit !== null && <> ({perUnitLabel(t.lang, official.perUnit, official.packUnit)})</>}
                   </p>
                   {s && official.perUnit && <SavingsSummary s={s} unit={official.packUnit} officialPerUnit={official.perUnit} />}
                 </div>
