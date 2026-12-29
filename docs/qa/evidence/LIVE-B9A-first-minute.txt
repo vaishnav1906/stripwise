@@ -1,0 +1,21 @@
+# Right after deployment dpl_AgyDXHQinMMDyHqQQaT85GQY1ReG (6bf5efb), 29 Dec 2026, live by 23:33:15
+Fresh browsers, three pages each, seconds until the heading (service worker allowed / blocked):
+allow page 1 n 15 median 1.4 max 1.9 over 5 s 0
+allow page 2 n 15 median 0.88 max 1.1 over 5 s 0
+allow page 3 n 15 median 0.54 max 1.09 over 5 s 0
+block page 1 n 16 median 1.4 max 2.02 over 5 s 0
+block page 2 n 16 median 0.97 max 1.53 over 5 s 0
+block page 3 n 16 median 0.61 max 1.06 over 5 s 0
+One profile per browser:
+loads 66 h1 median 0.7 max 1.83 | idle median 1.17 max 2.53 | over 5 s: 0
+HTML requests without a browser (new = a new connection each time):
+SLOW new 23:33:19 /m/ja-1617 21.31 200 HIT bom1::mmhff-1798567421603-809b23395976
+probe 122 median 0.03 max 21.31
+
+# Where the 21.31 s went
+Sent at 23:33:19 on a new connection. Vercel's own id on the answer holds the time 23:33:41, so the request reached Vercel only then.
+Bare TCP connections, 40 s, about 3 minutes later, while the live suites ran, 22 addresses, about 150 connections each, median 6-7 ms:
+  www.gstatic.com 142.251.156.120, 23:36:41: 21.05 s, then WinError 10060 (connection attempt failed)
+  stripwise-info.vercel.app 216.198.79.195, 23:36:30: 1.04 s; its other address 64.29.17.195: at most 0.07 s
+  every other address (Google, Cloudflare): at most 0.45 s
+So a connection from this computer can hang for 21 s to a host that has nothing to do with the site.

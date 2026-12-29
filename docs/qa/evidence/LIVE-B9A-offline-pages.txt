@@ -1,0 +1,24 @@
+PASS [desktop] /check opens offline
+PASS [desktop] /photo opens offline
+PASS [desktop] /list opens offline
+PASS [desktop] /about opens offline
+PASS [desktop] /privacy opens offline
+PASS [desktop] /coverage opens offline
+PASS [desktop] /strip opens offline
+PASS [desktop] /conditions opens offline
+PASS [desktop] /lookup opens offline
+PASS [desktop] /stores opens offline
+PASS [desktop] /bogus opens offline
+PASS [mobile] /check opens offline
+PASS [mobile] /photo opens offline
+PASS [mobile] /list opens offline
+PASS [mobile] /about opens offline
+PASS [mobile] /privacy opens offline
+PASS [mobile] /coverage opens offline
+PASS [mobile] /strip opens offline
+PASS [mobile] /conditions opens offline
+PASS [mobile] /lookup opens offline
+PASS [mobile] /stores opens offline
+PASS [mobile] /bogus opens offline
+
+22/22 passed

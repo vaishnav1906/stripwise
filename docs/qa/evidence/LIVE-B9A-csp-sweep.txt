@@ -1,0 +1,23 @@
+PASS policy header sent
+PASS page /
+PASS page /search?q=Dolo%20650
+PASS page /search?q=paracetamol%20650
+PASS page /m/ja-1
+PASS page /check?c=paracetamol%20650%20mg&f=tablet&n=10&p=30
+PASS page /check?c=paracetmol%20650&f=tablet&p=abc
+PASS page /lookup?q=zzzqx
+PASS page /list
+PASS page /list/print
+PASS page /coverage
+PASS page /strip
+PASS page /stores?pin=400001
+PASS page /conditions
+PASS page /conditions/acidity
+PASS page /about
+PASS page /privacy
+PASS page /bogus
+PASS page /photo
+PASS photo reader reads the sample strip
+PASS Hindi page and fonts
+
+21/21 passed, 0 blocked

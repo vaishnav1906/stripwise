@@ -1,0 +1,43 @@
+PASS English: the price's date and the pack read as before
+PASS 'dol' + Enter: two Dol products, then Dolo
+PASS 'dol': every Dol product is still listed
+PASS hi /search?q=dolo: no leftover English
+PASS hi /search?q=dolo: nothing sticks out sideways
+PASS mr /search?q=dolo: no leftover English
+PASS mr /search?q=dolo: nothing sticks out sideways
+PASS 'dol': Show all still opens the other names
+PASS 'pan' isn't interrupted: its products stay together
+PASS hi /search?q=metformin: no leftover English
+PASS hi /search?q=metformin: nothing sticks out sideways
+PASS mr /search?q=metformin: no leftover English
+PASS mr /search?q=metformin: nothing sticks out sideways
+PASS hi /p/vd/br-4oid1e: no leftover English
+PASS hi /p/vd/br-4oid1e: nothing sticks out sideways
+PASS mr /p/vd/br-4oid1e: no leftover English
+PASS mr /p/vd/br-4oid1e: nothing sticks out sideways
+PASS hi /m/ja-1617: no leftover English
+PASS hi /m/ja-1617: nothing sticks out sideways
+PASS mr /m/ja-1617: no leftover English
+PASS mr /m/ja-1617: nothing sticks out sideways
+PASS hi /check?c=Paracetamol+650+mg&f=tablet&n=15&p=30: no leftover English
+PASS hi /check?c=Paracetamol+650+mg&f=tablet&n=15&p=30: nothing sticks out sideways
+PASS mr /check?c=Paracetamol+650+mg&f=tablet&n=15&p=30: no leftover English
+PASS mr /check?c=Paracetamol+650+mg&f=tablet&n=15&p=30: nothing sticks out sideways
+PASS hi /about: no leftover English
+PASS hi /about: nothing sticks out sideways
+PASS mr /about: no leftover English
+PASS mr /about: nothing sticks out sideways
+PASS hi /coverage: no leftover English
+PASS hi /coverage: nothing sticks out sideways
+PASS mr /coverage: no leftover English
+PASS mr /coverage: nothing sticks out sideways
+PASS hi /list: no leftover English
+PASS hi /list: nothing sticks out sideways
+PASS mr /list: no leftover English
+PASS mr /list: nothing sticks out sideways
+PASS hi /photo: no leftover English
+PASS hi /photo: nothing sticks out sideways
+PASS mr /photo: no leftover English
+PASS mr /photo: nothing sticks out sideways
+
+41/41 passed

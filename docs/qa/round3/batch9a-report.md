@@ -1,6 +1,6 @@
 # Batch 9A: "dol" and Dolo, and leftover English on Hindi and Marathi pages
 
-Date: 29 December 2026. Branch `qa-batch9a`, cut from `main` (`9ef8c6c`). Not released: waiting for the owner's approval.
+Date: 29 December 2026. Branch `qa-batch9a`, cut from `main` (`9ef8c6c`). Released the same day with the owner's approval (last section).
 Answers `external-reaudit-2026-12-29.md`.
 
 ## The re-audit's five issues, checked on the live site
@@ -58,3 +58,33 @@ All on the final build (`index-BXglv9AR.js`), local. Evidence: `docs/qa/evidence
 - Packs come in 465 wordings. Common ones are translated; an unusual product word stays in English inside the sentence
   ("60 मिलीलीटर Oral Suspension की बोतल").
 - The rare failed first search on a very slow connection (`batch8b-report.md`) is still open.
+
+## Release
+
+Approved by the owner and released on 29 December 2026: `main` fast-forwarded from `9ef8c6c` to `6bf5efb`, production deployment
+`dpl_AgyDXHQinMMDyHqQQaT85GQY1ReG`, bundle `index-BXglv9AR.js` (the tested build). The type check, the data guard and 640/640 unit
+tests passed just before the merge, run from a script that stops at the first failure.
+
+Live checks, evidence `docs/qa/evidence/LIVE-B9A-*.txt`:
+
+| Suite | Result on the live site |
+|---|---|
+| Leftover English, "dol" | 41/41 |
+| Loading; truth; safety; clarity; amounts; batch 4B checks; "not found" | 26/26; 36/36; 59/59; 37/37; 46/46; 14/14; 3/3 |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Search safety | typos 58/60, then 59/60 as before when run alone; Hindi 20/20; Marathi 20/20 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+The journeys and the search 150-set were run only locally, on the same build. The name that differs is "Pariwvae CR" again. That
+test looks once, 0.6 seconds after the page's requests have ended; the suggestion can come later on a busy computer.
+
+**The first minute** (`LIVE-B9A-first-minute.txt`): all 31 fresh browsers showed every page, in at most 2.02 seconds. One request
+sent without a browser took 21.31 seconds.
+
+**The long waits after deployments: probably the network here.** That request reached Vercel only at the end of the 21 seconds. A few
+minutes later a connection from this computer to a Google address hung for 21.05 seconds too. So the wait can happen without the
+site being involved. Whether this computer, the router or the provider drops the connections is not known; the tests open thousands
+of connections and may add to it. It may also explain the 19-second waits (batches 7B and 8A) and the connections that fell silent
+in the slow-3G search (batch 8B); not proven.
