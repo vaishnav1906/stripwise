@@ -8,6 +8,30 @@ Made by [Vaishnav](https://github.com/vaishnav1906).
 
 Live: https://stripwise-info.vercel.app
 
+<p align="center">
+  <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" alt="StripWise in use" width="760"></a><br>
+  <a href="docs/media/demo.mp4"><b>▶ Watch the full demo video</b></a>
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/02-suggest.webp" alt="Search"><br><sub><b>Search</b>: brands and generics together, as you type</sub></td>
+    <td width="50%" valign="top"><img src="docs/media/03-compare.webp" alt="Compare"><br><sub><b>Compare</b>: the same composition, and what it could cost</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/04-same.webp" alt="Other brands"><br><sub><b>Other brands</b>: every exact match, cheapest first, with price warnings</sub></td>
+    <td width="50%" valign="top"><img src="docs/media/06-check.webp" alt="Check my strip"><br><sub><b>Check my strip</b>: type what is printed on your own strip</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/media/05-hindi.webp" alt="In Hindi and Marathi"><br><sub><b>In Hindi and Marathi</b>: one tap in the header</sub></td>
+    <td width="50%" valign="top"><img src="docs/media/01-home.webp" alt="Home"><br><sub><b>Home</b>: 1,73,429 products and 2,453 official generics</sub></td>
+  </tr>
+</table>
+
+Prices in the pictures are listed MRPs from the dataset, not what a shop charges today.
+
 ## What it does
 
 - **Search brands and generics together**, with suggestions as you type (173,000+ brands and the official generics), showing pack size and form.
