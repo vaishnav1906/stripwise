@@ -4,7 +4,7 @@ import { Download, IdCard, Share2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { Comparison } from "../lib/compare";
 import { asOfText } from "../lib/data";
-import { buildCard, cardLines, CARD_HEIGHT, CARD_WIDTH, drawCard, type CardData } from "../lib/pharmacistCard";
+import { buildCard, cardLines, cardOptions, cardShareText, CARD_HEIGHT, CARD_WIDTH, drawCard, type CardData } from "../lib/pharmacistCard";
 import type { Product, ProductGroup } from "../lib/shardTypes";
 import { BRANDS_CREDIT, monthLabel } from "../lib/sources";
 
@@ -104,26 +104,17 @@ export function CardPanel({ card, fileName, shareText }: { card: CardData; fileN
 }
 
 export function PharmacistCardButton({ group, comparison, prescribed }: { group: ProductGroup; comparison: Comparison; prescribed: Product | null }) {
-  const options = useMemo(
-    () => [...comparison.tier3.janAushadhi, ...comparison.tier3.chains, ...comparison.tier2].map((a) => a.product),
-    [comparison],
-  );
+  const offered = useMemo(() => cardOptions(comparison), [comparison]);
+  const options = useMemo(() => offered.map((o) => o.product), [offered]);
   const t = useT();
   const [open, setOpen] = useState(false);
   const [chosenId, setChosenId] = useState<string>(() => options[0]?.id ?? "");
   const chosen = options.find((p) => p.id === chosenId) ?? options[0] ?? null;
   const card = useMemo(
-    () => buildCard({ group, prescribed, equivalent: chosen, brandAsOf: `(as of ${monthLabel(BRANDS_CREDIT.asOf)})`, pmbiAsOf: `(${asOfText()})` }),
-    [group, prescribed, chosen],
+    () => buildCard({ group, prescribed, equivalent: chosen, doubtful: offered.some((o) => o.doubtful && o.product === chosen), brandAsOf: `(as of ${monthLabel(BRANDS_CREDIT.asOf)})`, pmbiAsOf: `(${asOfText()})` }),
+    [group, prescribed, chosen, offered],
   );
-  const shareText = [
-    "StripWise: medicine composition reference",
-    prescribed ? `Prescribed: ${prescribed.name}` : "",
-    `Composition: ${card.composition[0]?.value} (${group.form}, ${card.composition[2]?.value})`,
-    chosen ? `Equivalent: ${chosen.name}${chosen.drugCode ? ` (Jan Aushadhi drug code ${chosen.drugCode})` : ""}` : "",
-    card.warning ?? "",
-    "Information only, not medical advice.",
-  ].filter(Boolean).join("\n");
+  const shareText = cardShareText(card, prescribed, chosen);
 
   return (
     <section className="card" data-testid="pharmacist-card">

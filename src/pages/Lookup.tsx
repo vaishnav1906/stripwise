@@ -6,7 +6,7 @@ import { AskAI } from "../components/AskAI";
 import { HeldSearchNote } from "../components/HeldNote";
 import { LiveLookup } from "../components/LiveLookup";
 import { buildNotFoundPrompt, notFoundSearches } from "../lib/prompts";
-import { cannotSearch } from "../lib/searchIntent";
+import { cannotSearch, productQuery, splitFormWord } from "../lib/searchIntent";
 import { useTitle } from "../lib/useTitle";
 import { liveLookupEnabled } from "../lib/lookupClient";
 import { useAsync } from "../lib/useAsync";
@@ -20,6 +20,8 @@ export default function Lookup() {
   const tr = useT();
   useTitle(q ? tr("lookup.notListed", { q }) : tr("lookup.title"));
   const live = useAsync(() => liveLookupEnabled(), []);
+  const pq = productQuery(q);
+  const name = pq.kind === "none" ? q : pq.text;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -53,7 +55,7 @@ export default function Lookup() {
         </p>
       </header>
 
-      <HeldSearchNote q={q} />
+      <HeldSearchNote q={splitFormWord(name)?.name ?? name} />
 
       <section className="card">
         <h2 className="row" style={{ gap: 8 }}><ScanLine size={22} aria-hidden="true" /> {tr("lookup.useStrip")}</h2>

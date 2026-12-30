@@ -16,7 +16,7 @@ import { addToList, updateItem } from "../lib/myList";
 import { describeComposition, parseMedicine } from "../lib/normalise";
 import { buildPrompt } from "../lib/prompts";
 import type { Form, Medicine, PackUnit, Route } from "../lib/types";
-import { useT } from "../lib/i18n";
+import { unitName, unitNames, useT } from "../lib/i18n";
 import { useTitle } from "../lib/useTitle";
 import { TierView } from "../components/TierView";
 import { LoadFailed } from "../components/LoadFailed";
@@ -54,8 +54,14 @@ const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsul
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 
-/** `perDay` is the amount given; `confirmed`: the person has said a high one is right (see lib/amount.ts) */
-function Result({ m, price, qty, perDay, confirmed }: { m: Medicine; price: number; qty: number; perDay: number; confirmed: boolean }) {
+/** `perDay` is the amount given; `confirmed`: the person has said a high one is right (see lib/amount.ts). `unit` is what
+ *  the form counted in: an injection is counted in vials, but many official ones are priced per ml. A price per vial is
+ *  never compared with one per ml, so the amount is then asked for in the official unit. */
+function Result({ m, price, qty: typedQty, perDay: typedPerDay, unit, confirmed }: { m: Medicine; price: number; qty: number; perDay: number; unit: PackUnit; confirmed: boolean }) {
+  const sameUnit = m.packUnit === unit;
+  const [amount, setAmount] = useState("");
+  const qty = sameUnit ? typedQty : (typedNumber(amount, packKind(m.packUnit)) ?? NaN);
+  const perDay = sameUnit ? typedPerDay : NaN;
   const s = m.perUnit !== null ? savings({ yourPrice: price, yourQty: qty, officialPerUnit: m.perUnit, perDay: noSavingAt(perDay, m.packUnit) ? null : perDay }) : null;
   const [added, setAdded] = useState(false);
   const t = useT();
@@ -68,6 +74,11 @@ function Result({ m, price, qty, perDay, confirmed }: { m: Medicine; price: numb
         <span className="muted"> · {t("check.janCode", { code: m.drugCode })}</span>
       </p>
       <Flags flags={m.flags} />
+      {!sameUnit && m.perUnit !== null && Number.isFinite(price) && (
+        <div style={{ marginTop: 10 }} data-testid="other-unit">
+          <NumberField label={t("check.otherUnit", { unit: unitName(t.lang, m.packUnit), units: unitNames(t.lang, m.packUnit) })} kind={packKind(m.packUnit)} inputMode="decimal" min="0" step="any" value={amount} onChange={(v) => { setAmount(v); setAdded(false); }} />
+        </div>
+      )}
       {s && m.perUnit !== null && (
         <div style={{ marginTop: 10 }}>
           <SavingsSummary s={s} unit={m.packUnit} officialPerUnit={m.perUnit} />
@@ -257,7 +268,7 @@ export default function Check() {
           {exact.length > 0 ? (
             <>
               <h2>{t("check.officialSame")}</h2>
-              {exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} confirmed={confirmed} />)}
+              {exact.slice(0, 5).map((m) => <Result key={m.id} m={m} price={price} qty={qty} perDay={perDay} unit={unit} confirmed={confirmed} />)}
             </>
           ) : (
             !noStrength && (
@@ -296,7 +307,7 @@ export default function Check() {
           {tiers.data && (
             <section className="stack" data-testid="check-tiers">
               <h2>{t("check.everyProduct")}</h2>
-              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) && !noSavingAt(perDay, unit) ? perDay : undefined} releaseLabel={typedLabel} />
+              <TierView group={tiers.data} referenceId={null} perDay={Number.isFinite(perDay) && !noSavingAt(perDay, unit) && tiers.data.products.every((p) => p.unitType === unit) ? perDay : undefined} releaseLabel={typedLabel} />
             </section>
           )}
 

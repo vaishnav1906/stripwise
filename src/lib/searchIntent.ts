@@ -7,9 +7,13 @@
 import { otherMassUnits } from "./normalise";
 import { editDistance } from "./stripText";
 
-const FILLER = new Set(["ki", "ka", "ke", "ko", "dawa", "dawai", "davai", "dava", "goli", "golee", "golia", "goliyan", "medicine", "ke liye", "liye", "wali", "vali"]);
-const UNIT_OR_FORM = /^(?:\d*(?:mg|mcg|ml|gm?|kg|iu|units?)|tabs?|tablets?|caps?|capsules?|syrup|injection|inj|drops?|cream|gel|ointment|suspension|strip|bottle|sachet)$/;
-const CONDITION_ONLY =new Set(["bp", "sugar", "thyroid", "pressure", "blood pressure", "high bp", "low bp", "diabetes"]);
+const FILLER = new Set(["ki", "ka", "ke", "ko", "dawa", "dawai", "davai", "dava", "goli", "golee", "golia", "goliyan", "medicine", "ke liye", "liye", "wali", "vali",
+  // no product name in the catalogue has any of these words (checked 30 Dec 2026)
+  "price", "prices", "cost", "rate", "mrp", "buy", "online", "order", "uses", "used", "substitute", "substitutes", "composition"]);
+/** What a prescription puts before the name ("Tab. Dolo 650", "Syp Calpol"): names have it at the end */
+const FORM_FIRST = /^(?:tabs?|tablets?|caps?|capsules?|syp|syrup|susp|suspension|inj|injection|drops?|oint|ointment|cream|gel)$/;
+const UNIT_OR_FORM = /^(?:\d*(?:mg|mcg|ml|gm?|kg|iu|units?)|tabs?|tablets?|caps?|capsules?|syrup|syp|susp|oint|injection|inj|drops?|cream|gel|ointment|suspension|strip|bottle|sachet)$/;
+const CONDITION_ONLY = new Set(["bp", "sugar", "thyroid", "pressure", "blood pressure", "high bp", "low bp", "diabetes"]);
 /** Abbreviation -> the ingredient words the official generic names use */
 export const ALIASES: Record<string, string> = {
   ors: "oral rehydration salts", "ors powder": "oral rehydration salts", "ors sachet": "oral rehydration salts",
@@ -24,10 +28,18 @@ export type ProductQuery =
   | { kind: "name"; text: string };
 
 export function productQuery(raw: string): ProductQuery {
-  const lower = raw.toLowerCase().trim();
+  const lower = raw.toLowerCase().trim()
+    .replace(/^t\.\s*(?=[a-z]{3})/, "tab ") // "T. Dolo 650", as doctors write it
+    .replace(/(\d),(?=\d{3}(?!\d))/g, "$1") // "60,000 IU"
+    .replace(/\bside effects?\b/g, " ")
+    // how many are in the pack is no part of the name: "10s", "15's", "strip of 15", "tablet 15 tablets"
+    .replace(/\b\d{1,3}\s*['’]?s\b/g, " ")
+    .replace(/\b(?:strip|pack|packet|box) of \d+\b/g, " ")
+    .replace(/(?<=\b(?:tab|tablet|cap|capsule)s?\s+)\d+\s*(?=(?:tablet|capsule)s?\b)/g, " ");
   // only Latin letters and digits can match a medicine name: Devanagari is matched through conditions instead
-  const latin = lower.replace(/[^a-z0-9%./ ]+/g, " ").replace(/\s+/g, " ").trim();
+  const latin = lower.replace(/[^a-z0-9%./ ]+/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
   let words = latin.split(" ").filter((w) => w && !FILLER.has(w));
+  if (words.length > 1 && FORM_FIRST.test(words[0]) && /^[a-z]/.test(words[1]) && !UNIT_OR_FORM.test(words[1])) words = [...words.slice(1), words[0]];
   // a strength typed before the name ("650 dolo", "500mg paracetamol"): names put it after, so move it there
   const lead = words.findIndex((w) => !/^\d+(?:\.\d+)?(?:mg|mcg|ml|gm?|iu)?$/.test(w) && !/^(?:mg|mcg|ml|gm?|iu)$/.test(w));
   if (lead > 0 && /^\d/.test(words[0]) && /^[a-z]{3,}/.test(words[lead])) words = [...words.slice(lead), ...words.slice(0, lead)];
@@ -53,7 +65,7 @@ export const otherScript = (raw: string): boolean => /[^\P{L}\p{Script=Latin}µ�
 /** "Opthalmic" and the like: over a hundred names in the 2022 catalogue are misspelled, so both spellings find both */
 export const sameSpelling = (s: string): string => s.replace(/oph?tha?l[ai]?mic|ophtalmic/g, "ophthalmic");
 
-const tokens = (s: string) => sameSpelling(s.toLowerCase()).split(/[^a-z0-9.]+/).filter(Boolean);
+const tokens = (s: string) => sameSpelling(s.toLowerCase()).split(/[^a-z0-9.]+|\.(?!\d)/).filter(Boolean);
 
 /**
  * Is this brand name an answer to the query, or only a name that starts the same way? Every word typed must be a
@@ -195,12 +207,12 @@ export function startsOrder<T extends { id: string; name: string; form: string }
 
 /** A form word typed with a brand name ("calpol syrup"): people say "syrup" for suspensions and drops too */
 const FORM_WORDS: [RegExp, string[]][] = [
-  [/^(?:syrups?|suspensions?|liquids?)$/, ["syrup", "suspension", "solution", "liquid", "emulsion", "drops"]],
+  [/^(?:syrups?|syp|suspensions?|susp|liquids?)$/, ["syrup", "suspension", "solution", "liquid", "emulsion", "drops"]],
   [/^(?:tablets?|tabs?)$/, ["tablet"]],
   [/^(?:capsules?|caps?)$/, ["capsule"]],
   [/^(?:injections?|inj|vials?|infusions?)$/, ["injection", "infusion"]],
   [/^drops?$/, ["drops"]],
-  [/^(?:creams?|ointments?|gels?)$/, ["cream", "ointment", "gel"]],
+  [/^(?:creams?|ointments?|oint|gels?)$/, ["cream", "ointment", "gel"]],
 ];
 
 /** "calpol syrup" -> the name to look up ("calpol") and the forms asked for; null when no form word was typed, or
@@ -234,6 +246,15 @@ export async function findBrands<T extends { id: string; name: string; form: str
   for (const inOther of whole.length === 0 ? otherMassUnits(text) : []) {
     const same = (await searchNames(inOther, limit)).filter((h) => isWholeWordMatch(h.name, inOther));
     if (same.length > 0) return { exact: sortBrands(same), rest: [] };
+  }
+  // "dolo 650 mg" for "Dolo 650 Tablet": many names print the strength without its unit. The number must be there in full
+  // ("dolo 65 mg" is not Dolo 650)
+  const bare = text.replace(/(\d)\s*mg\b/gi, "$1");
+  if (whole.length === 0 && bare !== text) {
+    const again = await findBrands(bare, searchNames, limit);
+    const numbers = bare.match(/\d+(?:\.\d+)?/g) ?? [];
+    const exact = again.exact.filter((h) => numbers.every((n) => tokens(h.name).includes(n)));
+    if (exact.length > 0) return { exact, rest: again.rest };
   }
   const others = hits.filter((h) => !whole.includes(h));
   const split = whole.length === 0 ? splitFormWord(text) : null;

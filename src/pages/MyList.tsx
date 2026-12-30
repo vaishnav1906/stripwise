@@ -15,7 +15,7 @@ import { mustConfirm, noSavingAt, packKind, typedNumber } from "../lib/amount";
 import { claimMonths, householdLine, householdSummary, perDayOf, unitsPerMonth, type Choice, type HouseholdInput, type HouseholdLine, type PricePoint } from "../lib/household";
 import { rupees, rupeesPerUnit } from "../lib/money";
 import { removeFromList, updateItem, type ListItem } from "../lib/myList";
-import { buildListCard } from "../lib/pharmacistCard";
+import { buildListCards, cardLines } from "../lib/pharmacistCard";
 import { copyText } from "../lib/prompts";
 import { priceMonth } from "../lib/priceStatus";
 import { shards } from "../lib/shards";
@@ -239,19 +239,19 @@ export default function MyList() {
   const [copied, setCopied] = useState(false);
   const [showCard, setShowCard] = useState(false);
   const ids = list.map((i) => `${i.id}:${i.shard ?? ""}`).join(",");
-  const state = useAsync(() => resolve(list), [ids]);
+  const state = useAsync(() => resolve(list), [ids], true);
   // the list's numbers change without refetching: merge fresh settings into what was resolved
   const resolved = useMemo(() => (state.data ?? []).map((r) => ({ ...r, item: list.find((i) => i.id === r.item.id) ?? r.item })).filter((r) => list.some((i) => i.id === r.item.id)), [state.data, list]);
   const summary = householdSummary(resolved.map(lineFor));
   const months = claimMonths(resolved.map(inputFor)).map((m) => monthLabel(m, t.lang));
   const toConfirm = resolved.filter(unconfirmed).length;
-  const card = useMemo(
-    () => buildListCard(resolved.filter((r) => r.descriptor).map((r) => ({
+  const cards = useMemo(
+    () => buildListCards(resolved.filter((r) => r.descriptor).map((r) => ({
       name: r.name,
       descriptor: r.descriptor!,
       careful: r.careful,
       choice: askFor(r),
-    }))),
+    })), resolved.filter((r) => !r.descriptor).map((r) => r.name)),
     [resolved],
   );
 
@@ -325,7 +325,9 @@ export default function MyList() {
           <Copy size={18} aria-hidden="true" /> {copied ? t("list.copied") : t("list.copy")}
         </button>
       </div>
-      {showCard && <CardPanel card={card} fileName="stripwise-my-medicines.png" shareText={card.list?.map((i) => `• ${i.name}: ${i.composition}. ${i.choice}`).join("\n") ?? ""} />}
+      {showCard && cards.map((card, i) => (
+        <CardPanel key={i} card={card} fileName={`stripwise-my-medicines${cards.length > 1 ? `-${i + 1}` : ""}.png`} shareText={cardLines(card).slice(0, card.list?.length).map((l) => `• ${l.label}: ${l.value}`).join("\n")} />
+      ))}
       <p className="small muted">{t("list.footer")}</p>
     </div>
   );

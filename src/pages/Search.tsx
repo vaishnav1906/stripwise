@@ -8,7 +8,7 @@ import { conditionsFor, isRestricted } from "../lib/conditions";
 import { useLang, useT } from "../lib/i18n";
 import { SearchBox } from "../components/SearchBox";
 import { data } from "../lib/data";
-import { cannotSearch, findBrands, isOneWord, mergePacks, NEXT_AFTER, nextLetterName, otherScript, productQuery, sortBrands, startsOrder, type WithPacks } from "../lib/searchIntent";
+import { cannotSearch, findBrands, isOneWord, mergePacks, NEXT_AFTER, nextLetterName, otherScript, productQuery, sortBrands, splitFormWord, startsOrder, type WithPacks } from "../lib/searchIntent";
 import { BrandComposition, GenericBrandPeek } from "../components/SearchCards";
 import { byMedicine, type Lookalikes } from "../lib/lookalikes";
 import { shards, type NameHit } from "../lib/shards";
@@ -99,7 +99,7 @@ export default function Search() {
       // typed already answers ("paracetamol"); given a short time budget, after which the answers found so far are shown.
       // a product on hold is what was meant: names that only look like it are never offered for it (without this,
       // "Lupisulide Cold", a painkiller, was answered with "Did you mean Lupisulin", an insulin)
-      held = await shards.heldNames(pq.text);
+      held = await shards.heldNames(splitFormWord(pq.text)?.name ?? pq.text);
       near = genericNamed || held.length > 0 ? [] : await Promise.race([shards.nearNames(pq.text, 10), new Promise<NameHit[]>((r) => setTimeout(() => r([]), NEAR_BUDGET_MS))]).catch(() => []);
       similar = similar.filter((h) => !near.some((n) => n.id === h.id));
     }

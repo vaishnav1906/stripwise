@@ -203,7 +203,8 @@
     "source.checked",
     "price.processing",
     "card.askFirst",
-    "search.moreNamed"
+    "search.moreNamed",
+    "check.otherUnit"
   ],
   "skip": "मजकुराकडे जा",
   "lang.label": "भाषा",
@@ -950,5 +951,6 @@
   "source.checked": "छापील MRP ({month} ची, हाताने तपासलेली)",
   "price.processing": "किंमत अजून ठरवली जात आहे",
   "card.askFirst": "बदलण्यापूर्वी विचारा",
-  "search.moreNamed": "“{q}” नावाची आणखी उत्पादने ({n})"
+  "search.moreNamed": "“{q}” नावाची आणखी उत्पादने ({n})",
+  "check.otherUnit": "या औषधाची किंमत प्रति {unit} आहे. तुमच्या संपूर्ण पॅकमध्ये एकूण किती {units} आहेत?"
 }

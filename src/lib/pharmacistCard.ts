@@ -1,6 +1,6 @@
 // The card a person can save or send on WhatsApp and show at the pharmacy counter, even with no signal.
 // buildCard() decides WHAT goes on it (pure, unit-tested); drawCard() paints it on a 1080x1350 canvas.
-import { CAUTION_TEXT } from "./compare";
+import { CAUTION_TEXT, type Comparison } from "./compare";
 import { isInsulin } from "./flags";
 import type { Product, ProductGroup } from "./shardTypes";
 import type { Release } from "./types";
@@ -31,6 +31,8 @@ export type CardData = {
   equivalent: CardLine[] | null;
   /** A list of medicines instead of one comparison (from My medicines) */
   list?: { name: string; composition: string; choice: string }[];
+  /** Saved medicines that are on no card (couldn't be read, or on hold) */
+  missing?: string[];
   warning: string | null;
   noteEn: string;
   noteHi: string;
@@ -67,6 +69,8 @@ export function buildCard(input: {
   group: ProductGroup;
   prescribed: Product | null;
   equivalent: Product | null;
+  /** its price carries a warning (possible data error): the card says so beside it */
+  doubtful?: boolean;
   brandAsOf: string;
   pmbiAsOf: string;
 }): CardData {
@@ -91,7 +95,7 @@ export function buildCard(input: {
             label: equivalent.source === "pmbi" ? "Jan Aushadhi equivalent" : equivalent.source === "chain" ? `${equivalent.chain ?? "Generic chain"} equivalent` : "Equivalent brand",
             value: `${equivalent.name}${equivalent.drugCode ? ` (drug code ${equivalent.drugCode})` : equivalent.manufacturer && equivalent.source !== "pmbi" ? ` (${equivalent.manufacturer})` : ""}`,
           },
-          { label: "Expected price", value: priceLine(equivalent, asOf(equivalent)) },
+          { label: "Expected price", value: `${priceLine(equivalent, asOf(equivalent))}${input.doubtful ? " (unusual price: please check)" : ""}` },
         ]
       : null,
     warning: careful ? `${isInsulin(group.descriptor.split(" | ")[0]) ? "Insulin." : group.nti ? "Narrow therapeutic index medicine." : "Modified-release medicine."} ${CAUTION_TEXT}` : null,
@@ -101,14 +105,48 @@ export function buildCard(input: {
   };
 }
 
+/** The products to offer on the card, in the page's order, but those whose price carries a warning last: the first one is
+ *  what the card asks for unless the person picks another. */
+export function cardOptions(c: Pick<Comparison, "tier2" | "tier3">): { product: Product; doubtful: boolean }[] {
+  const all = [...c.tier3.janAushadhi, ...c.tier3.chains, ...c.tier2].map((a) => ({ product: a.product, doubtful: Boolean(a.unusuallyCheap || a.conflictRange) }));
+  return [...all.filter((o) => !o.doubtful), ...all.filter((o) => o.doubtful)];
+}
+
+/** The message sent with the card */
+export function cardShareText(card: CardData, prescribed: Product | null, chosen: Product | null): string {
+  return [
+    "StripWise: medicine composition reference",
+    prescribed ? `Prescribed: ${prescribed.name}` : "",
+    ...card.composition.map((l) => `${l.label}: ${l.value}`),
+    chosen ? `Equivalent: ${chosen.name}${chosen.drugCode ? ` (Jan Aushadhi drug code ${chosen.drugCode})` : ""}` : "",
+    card.warning ?? "",
+    "Information only, not medical advice.",
+  ].filter(Boolean).join("\n");
+}
+
+/** How many medicines stay readable on one card */
+export const LIST_CARD_MAX = 8;
+
+type ListCardItem = { name: string; descriptor: string; choice: string; careful: boolean };
+
+/** Every medicine in My medicines, on as many cards as that takes; the last card names any that couldn't be put on one. */
+export function buildListCards(items: ListCardItem[], missing: string[] = []): CardData[] {
+  const of = Math.max(1, Math.ceil(items.length / LIST_CARD_MAX));
+  return Array.from({ length: of }, (_, i) => ({
+    ...buildListCard(items.slice(i * LIST_CARD_MAX, (i + 1) * LIST_CARD_MAX)),
+    ...(of > 1 ? { title: `StripWise — My Medicines, card ${i + 1} of ${of}` } : {}),
+    ...(i === of - 1 && missing.length > 0 ? { missing } : {}),
+  }));
+}
+
 /** One card for several medicines (My medicines). */
-export function buildListCard(items: { name: string; descriptor: string; choice: string; careful: boolean }[]): CardData {
+export function buildListCard(items: ListCardItem[]): CardData {
   return {
     title: "StripWise — My Medicines (composition reference)",
     prescribed: null,
     composition: [],
     equivalent: null,
-    list: items.slice(0, 8).map((i) => ({ name: i.name, composition: ingredientsFromDescriptor(i.descriptor).join(" + ") + ` (${i.descriptor.split(" | ")[1]}${i.descriptor.split(" | ")[2] !== "immediate" ? `, ${i.descriptor.split(" | ")[2]} release` : ""})`, choice: i.choice })),
+    list: items.map((i) => ({ name: i.name, composition: ingredientsFromDescriptor(i.descriptor).join(" + ") + ` (${i.descriptor.split(" | ")[1]}${i.descriptor.split(" | ")[2] !== "immediate" ? `, ${i.descriptor.split(" | ")[2]} release` : ""})`, choice: i.choice })),
     warning: items.some((i) => i.careful) ? `Some of these need care: ${CAUTION_TEXT}` : null,
     noteEn: NOTE_EN,
     noteHi: NOTE_HI,
@@ -116,12 +154,15 @@ export function buildListCard(items: { name: string; descriptor: string; choice:
   };
 }
 
+const NOT_ON_CARD = "Also saved, but not on this card";
+
 /** The same card as text, in the order it is painted: for screen readers, and for reading without the picture. */
 export function cardLines(card: CardData): CardLine[] {
   return [
     ...(card.prescribed ?? []),
     ...card.composition,
     ...(card.list ?? []).map((i) => ({ label: i.name, value: `${i.composition}. ${i.choice}` })),
+    ...(card.missing ? [{ label: NOT_ON_CARD, value: card.missing.join(", ") }] : []),
     ...(card.equivalent ?? []),
     ...(card.warning ? [{ label: "Take care", value: card.warning }] : []),
   ];
@@ -203,6 +244,7 @@ function layout(ctx: Ctx, card: CardData, scale: number, paint: boolean): number
       text(i.choice, 26, 400, "#4b5563", FONT, 8);
       y += z(4);
     }
+    if (card.missing) text(`${NOT_ON_CARD}: ${card.missing.join(", ")}`, 26, 400, "#7c2d12", FONT, 8);
     y += z(8);
   }
 

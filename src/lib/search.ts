@@ -14,6 +14,11 @@ const QUERY_SYNONYMS: [RegExp, string][] = [
   [/\btabs?\b/g, "tablet"],
   [/\bcaps\b/g, "capsule"],
   [/\binj\b/g, "injection"],
+  [/\bsyp\b/g, "syrup"],
+  [/\bsusp\b/g, "suspension"],
+  [/\boint\b/g, "ointment"],
+  // labels say "potassium clavulanate" or "clavulanic acid" for the same ingredient
+  [/\bclavulanic acid\b/g, "clavulanate"],
   [/(?<=\d\s*)(?:µg|μg|ug|micrograms?)(?![a-z])/g, "mcg"],
   [/(?<=\d\s*)milligrams?(?![a-z])/g, "mg"],
 ];

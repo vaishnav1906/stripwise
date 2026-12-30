@@ -769,5 +769,6 @@
   "source.checked": "Listed MRP (as of {month}, hand-checked)",
   "price.processing": "Price still being processed",
   "card.askFirst": "ask before switching",
-  "search.moreNamed": "More products named “{q}” ({n})"
+  "search.moreNamed": "More products named “{q}” ({n})",
+  "check.otherUnit": "This medicine is priced per {unit}. How many {units} are in your whole pack?"
 }
