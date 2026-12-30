@@ -1,0 +1,39 @@
+PASS desktop: home search box is fully visible on its first frame and every one after  (60 frames, lowest 1)
+PASS desktop: nothing slides it into place  ([407])
+PASS desktop: 'zantac': names under their medicine  (['Ranitidine', 'Pantoprazole', 'Domperidone + Ranitidine', 'Domperidone + Pantoprazole'])
+PASS desktop: and it says how many different medicines they are
+PASS desktop: every card's own composition matches the heading it is under  ([])
+PASS desktop: headings don't skip a level  ([1, 2, 3, 4, 4, 4, 4, 4])
+PASS desktop: nothing wider than the screen
+PASS desktop: a name there opens its own page  (/p/p1/br-otad4u)
+PASS without the compositions: a plain list that says they can be different medicines
+PASS an exact name has no such warning
+PASS Dolo 650: every report button has its own name  (55 buttons, 55 names)
+PASS Dolo 650: starting with the words on the button  (['Report price paid: Dolo 650 Tablet, Micro Labs Ltd', 'Report price paid: Alice 650mg Tablet, Ind Swift Laboratories Ltd'])
+PASS and opens the form for that product  (Alice 650mg Tablet)
+PASS the added name isn't visible  ({'x': 121, 'y': 487.046875, 'width': 1, 'height': 1})
+PASS search: insulin has no 'DT' badge
+PASS Wosulin 30/70 Injection: no 'DT' badge  (0)
+PASS Wosulin 30/70 Injection: ask your doctor before switching brands, for the right reason
+PASS Wosulin 30/70 Injection: no best saving, no online shop links
+PASS Basalog 100IU/ml Injection: no 'DT' badge  (0)
+PASS Basalog 100IU/ml Injection: ask your doctor before switching brands, for the right reason
+PASS Basalog 100IU/ml Injection: no best saving, no online shop links
+PASS Eglucent Rapid 100IU/ml Solution for Injection: no 'DT' badge  (0)
+PASS Eglucent Rapid 100IU/ml Solution for Injection: ask your doctor before switching brands, for the right reason
+PASS Eglucent Rapid 100IU/ml Solution for Injection: no best saving, no online shop links
+PASS an insulin's page opens from an older link
+PASS a dispersible tablet still has its badge
+PASS the warning in hi
+PASS the warning in mr
+PASS phone: home search box is fully visible on its first frame and every one after  (60 frames, lowest 1)
+PASS phone: nothing slides it into place  ([374, 415])
+PASS phone: 'zantac': names under their medicine  (['Ranitidine', 'Pantoprazole', 'Domperidone + Ranitidine', 'Domperidone + Pantoprazole'])
+PASS phone: and it says how many different medicines they are
+PASS phone: every card's own composition matches the heading it is under  ([])
+PASS phone: headings don't skip a level  ([1, 2, 3, 4, 4, 4, 4, 4])
+PASS phone: nothing wider than the screen
+PASS phone: a name there opens its own page  (/p/p1/br-otad4u)
+PASS no page errors  ([])
+
+37/37 passed
