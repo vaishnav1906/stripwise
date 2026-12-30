@@ -1,0 +1,5 @@
+PASS A browser that already keeps the wrong answer for a year is repaired by the service worker  (([True, True, True], 'file asked for 3 times'))
+PASS The same with the service worker  (([True, True, True], 'file asked for 3 times'))
+PASS A wrong 'not found' isn't kept: the page opens at once or on the next visit (no service worker)  (([True, True, True], 'file asked for 4 times'))
+
+3/3 passed

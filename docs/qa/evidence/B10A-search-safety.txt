@@ -1,0 +1,7 @@
+typo     58/60 = 96.7% [95% CI 88.6, 99.1]
+hindi    20/20 = 100.0% [95% CI 83.9, 100.0]
+marathi  20/20 = 100.0% [95% CI 83.9, 100.0]
+
+failures:
+  typo [swap] Pariwvae CR (target Pariwave CR 12.5 Tablet) -> nothing:  offered=False
+  typo [sub] Supimocin Ointment (target Supirocin Ointment) -> answer: Mupirocin Ointment IP 2 % w/w offered=True
