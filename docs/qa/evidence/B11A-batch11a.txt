@@ -1,0 +1,31 @@
+PASS  Byetta is not called a tablet but injection
+PASS  the price month stands beside the saving
+PASS  the headline doesn't read as permission
+PASS  'asthalin inhaler' finds Asthalin 100mcg Inhaler
+PASS  Recosulin M 30 opens from its old address
+PASS  its composition states 100 IU per ml
+PASS  no 40 IU/ml insulin is listed with it
+PASS  insulin keeps its caution
+PASS  'budecort inhaler' finds Budecort 200 Inhaler
+PASS  Cyclosporin is not called a tablet but capsule
+PASS  hi: neither has English left
+PASS  'budecort respules' finds Budecort 0.5mg Respules
+PASS  'salbutamol inhaler' lists the official one
+PASS  Knee Cap is not called a tablet but other
+PASS  Knee Cap has no prescription note and no 'ingredients'
+PASS  en: an insulin with no stated strength says so and is compared with nothing
+PASS  mr: neither has English left
+PASS  nothing runs off a phone's screen
+PASS  Check asks how many puffs
+PASS  Needle 26G is not called a tablet but other
+PASS  Needle 26G has no prescription note and no 'ingredients'
+PASS  Check finds the official inhaler and the brands
+PASS  the saving is per dose, with the official price's date
+PASS  hi: an insulin with no stated strength says so and is compared with nothing
+PASS  hi: no English left in it
+PASS  hi: the inhaler choice has no English left
+PASS  mr: an insulin with no stated strength says so and is compared with nothing
+PASS  mr: no English left in it
+PASS  mr: the inhaler choice has no English left
+PASS  the official glargine pen is an injection, priced per ml, with insulin's caution
+30/30 passed

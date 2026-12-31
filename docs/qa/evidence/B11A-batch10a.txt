@@ -1,0 +1,24 @@
+PASS  the WhatsApp text names the form and release
+PASS  “dolo 650 price” leads with Dolo 650 Tablet
+PASS  a price per vial is not compared with one per ml
+PASS  the amount is asked for in ml
+PASS  with 2 ml typed, 65% less per ml
+PASS  vials a day make no monthly figure per ml
+PASS  My medicines gets the ml, and no daily amount in vials
+PASS  tablets are compared as before
+PASS  11 saved medicines are on two cards, none left out
+PASS  each card saves under its own name
+PASS  the second card's text has its own three medicines
+PASS  “dolo 650 mg” leads with Dolo 650 Tablet
+PASS  hi: the question has no English left
+PASS  “Tab. Dolo 650” leads with Dolo 650 Tablet
+PASS  no paracetamol products under pantoprazole while its data loads
+PASS  pantoprazole's own products follow
+PASS  “T. Dolo 650” leads with Dolo 650 Tablet
+PASS  mr: the question has no English left
+PASS  “dolo 650 mg tablet 15 tablets” leads with Dolo 650 Tablet
+PASS  “syp calpol” leads with Calpol
+PASS  “cap. omez 20” leads with Omez 20mg Capsule
+PASS  “amoxicillin 500mg + clavulanic acid 125mg” leads with Amoxycillin 500mg and Potassium Clavulanate 125mg Tablets IP
+PASS  “paracetamol 1,000 mg” leads with Paracetamol Tablets IP 1000 Mg
+23/23 checks passed
