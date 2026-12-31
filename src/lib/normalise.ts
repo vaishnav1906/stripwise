@@ -1,6 +1,7 @@
 // Turns a medicine name or the composition printed on a strip into a structured, comparable form.
 // Official names look like "Aceclofenac 100mg and Paracetamol 325mg Tablets" or "Pregabalin Capsules IP 75 mg";
 // a strip says things like "PANTOPRAZOLE-40MG" or "Paracetamol 500 mg". Both end up as the same structure.
+import { isInsulin } from "./flags";
 import { parsePackSize } from "./pack";
 import type { Component, Form, PackUnit, Parsed, Release, Route, Strength } from "./types";
 
@@ -95,11 +96,13 @@ export function comparableStrength(s: Strength): string {
 
 export const SALT_SYNONYMS: Record<string, string> = {
   amoxycillin: "amoxicillin", acetaminophen: "paracetamol", "clavulanic acid": "potassium clavulanate",
-  clavulanate: "potassium clavulanate", "clavulanate potassium": "potassium clavulanate", ciclosporin: "cyclosporine", thyroxine: "levothyroxine",
+  clavulanate: "potassium clavulanate", "clavulanate potassium": "potassium clavulanate", ciclosporin: "cyclosporine", cyclosporin: "cyclosporine", thyroxine: "levothyroxine",
   // "Thyroxine Sodium Tablets IP" is the Indian Pharmacopoeia name for levothyroxine sodium
   "thyroxine sodium": "levothyroxine", "levo thyroxine": "levothyroxine", "levo thyroxine sodium": "levothyroxine",
   "vitamin d3": "cholecalciferol", colecalciferol: "cholecalciferol", frusemide: "furosemide",
   albuterol: "salbutamol", glyburide: "glibenclamide", rifampin: "rifampicin", adrenaline: "epinephrine",
+  // the official list has one pen named only "Glargine 100 IU": without this it carried no insulin caution
+  glargine: "insulin glargine",
   "vitamin c": "ascorbic acid", "vitamin b12": "cyanocobalamin", "vitamin b6": "pyridoxine",
 };
 
@@ -135,10 +138,10 @@ export const FORMS: [RegExp, Form][] = [
   // oral films and mouth-dissolving strips: a different form from tablets ("Ondansetron 4mg Oral Disintegrating Strips")
   [/\b(?:oral(?:ly)?\s+)?(?:disintegrating|dissolving)\s+(?:strips?|films?)\b|\boral\s+(?:thin\s+)?films?\b/i, "film"],
   [/\b(?:eye|ear|nasal|oral)?\s*drops?\b/i, "drops"],
-  [/\binjections?\b|\binj\b\.?/i, "injection"],
+  [/\binjections?\b|\binj\b\.?|\binection\b/i, "injection"], // "Cefepime 250 Mg Inection", as the official list prints it
   [/\binfusions?\b/i, "infusion"],
   [/\btablets?\b|\btabs?\b/i, "tablet"],
-  [/\bcapsules?\b|\bcaps?\b/i, "capsule"],
+  [/\bcapsules?\b|\bcaps?\b|\bcapulses\b/i, "capsule"], // "Cyclosporin Capulses", likewise
   [/\bsyrups?\b/i, "syrup"],
   [/\bsuspensions?\b/i, "suspension"],
   [/\bsolutions?\b/i, "solution"],
@@ -198,6 +201,23 @@ const ROUTES: [RegExp, Route, Form[] | null][] = [
   [/\b(?:rectal|per[\s-]?rectal|anal|enema)\b/i, "rectal", null],
   [/\b(?:oral|paediatric|pediatric|infant)\s+drops?\b|\bdrops?\s+for\s+oral\b|\boral\s+(?:solution\s+)?drops?\b/i, "oral", ["drops"]],
 ];
+/**
+ * The form of a product whose name and pack use none of the words above. It used to be called a tablet, whatever it was:
+ * insulin cartridges, needles, soap, a blood pressure monitor (QA batch 11A). What isn't recognised here is "other".
+ * `device`: the official list files it under surgical and medical consumables.
+ */
+export function formOf(name: string, pack: string, device = false): Form {
+  if (device) return "other";
+  const text = `${name} ${pack}`;
+  const known = findForm(name) ?? findForm(pack);
+  if (known) return known.form;
+  if (/\b(?:tabcaps?|captabs?|caplets?|dragees?|tabelts?)\b/i.test(text)) return "tablet";
+  if (/\b(?:transpules?|pulmules?|nexcaps?|instacaps?|redicaps?)\b/i.test(text)) return "inhaler";
+  if (/\b(?:pre-?\s?filled|pens?|cartri[dg]*es?|vials?|ampoules?|immunoglobulin)\b/i.test(text)) return "injection";
+  return "other";
+}
+export const DEVICE_GROUP = "Surgical & Medical Consumables";
+
 /** Forms that exist for more than one route; for tablets and capsules only "vaginal" counts. */
 const ROUTE_SENSITIVE = new Set<Form>(["drops", "ointment", "cream", "gel", "lotion", "spray", "solution", "suspension", "emulsion", "suppository", "liquid"]);
 
@@ -232,6 +252,7 @@ function cleanSaltText(chunk: string): string {
   return chunk
     .replace(STRENGTH_RE, " ")
     .replace(/\([^)]*\)/g, " ")
+    .replace(/\b(?:in\s+)?pre-?\s?filled\s+(?:disposable\s+)?(?:pen|syringe)s?\b/gi, " ") // what it comes in is no part of the medicine's name
     .replace(/[-:–]+\s*$/g, " ")
     .replace(/^\s*[-:–]+/g, " ")
     .replace(/\b(?:for|of|each|contains?|oral|topical|nasal|eye|ear|external|rectal|vaginal)\b\s*$/i, " ")
@@ -239,6 +260,36 @@ function cleanSaltText(chunk: string): string {
     .replace(/\b(?:ophthalmic|opthalmic|otic|topical|transdermal|dental|eye|ear)\b/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** The strengths insulin is sold in, in IU per ml */
+const INSULIN_STRENGTHS = new Set([40, 100, 200, 300, 500]);
+
+/**
+ * An insulin's strength is always per ml, whatever the source leaves out (QA batch 11A):
+ *  - a mixture is recorded only as its proportions ("30 % + 70 %"), so 40 and 100 IU/ml were "exactly the same". The
+ *    strength printed in `text` (the name) becomes part of it: "30 % of 100 iu/ml". Not printed: left as it is, and
+ *    never compared (strengthUnstated in compare.ts).
+ *  - "100 IU" is 100 IU per ml, not per vial: a 10 ml vial was compared with a 3 ml cartridge, one for one.
+ *  - the official list names some mixtures as one ingredient, with the proportions in brackets ("(50:50)"): they are
+ *    part of the name, or a 50:50 mixture would answer for a 30:70 one, and for plain insulin.
+ *  - "3.64 IU/ml" is 3.64 mg/ml written with the wrong unit: the strength in the name counts.
+ */
+export function insulinPerMl(p: Parsed, text: string): void {
+  if (p.components.length === 0 || !p.components.every((c) => isInsulin(c.salt))) return;
+  const mix = text.match(/\b(\d\d)\s*:\s*(\d\d)\b/) ?? text.match(/\b(\d\d)\s*%.*?\b(\d\d)\s*%/);
+  if (p.components.length === 1 && mix && Number(mix[1]) + Number(mix[2]) === 100 && !p.components[0].salt.endsWith(`${mix[1]}/${mix[2]}`)) {
+    p.components[0].salt += ` ${mix[1]}/${mix[2]}`;
+  }
+  const printed = Number(text.match(/(\d+)\s*(?:iu|units?)\b/i)?.[1]);
+  const stated = INSULIN_STRENGTHS.has(printed) ? printed : undefined;
+  for (const c of p.components) {
+    const s = c.strength;
+    if (s?.unit === "%" && stated) c.strength = { value: s.value, unit: `% of ${stated} iu/ml` };
+    else if ((s?.unit === "iu" || s?.unit === "unit") && (!s.per || (s.per.unit === "ml" && s.per.value === 1))) {
+      c.strength = { value: stated && !INSULIN_STRENGTHS.has(s.value) ? stated : s.value, unit: "iu", per: { value: 1, unit: "ml" } };
+    }
+  }
 }
 
 /**
@@ -257,7 +308,8 @@ export function parseMedicine(text: string, formHint?: Form): Parsed {
   const cleaned = noBrackets.replace(NOISE, " ").replace(/\s+/g, " ").trim();
 
   const found = findForm(cleaned);
-  const form: Form = found?.form ?? formHint ?? "tablet";
+  // "other" was decided from the whole name: a "Knee Cap" is no capsule, a "Belt, Cream color" no cream
+  const form: Form = formHint === "other" ? "other" : (found?.form ?? formHint ?? "tablet");
   const left = found ? cleaned.slice(0, found.index) : cleaned;
   const right = found ? cleaned.slice(found.index) : "";
 
@@ -310,7 +362,9 @@ export function parseMedicine(text: string, formHint?: Form): Parsed {
     releaseType = "delayed";
   }
   const route = findRoute(source, form);
-  return { ...(route ? { route } : {}), components, total, form, release: releaseType };
+  const parsed: Parsed = { ...(route ? { route } : {}), components, total, form, release: releaseType };
+  insulinPerMl(parsed, source);
+  return parsed;
 }
 
 const ALWAYS_GASTRO_RESISTANT = new Set(["pantoprazole", "rabeprazole", "esomeprazole", "omeprazole", "lansoprazole"]);

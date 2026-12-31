@@ -53,12 +53,14 @@ async function trim(cache) {
   for (const req of keys.slice(0, Math.max(0, keys.length - DATA_LIMIT))) await cache.delete(req);
 }
 
-/** Save a copy, and keep the worker alive until it is saved. */
+/** Save a copy, and keep the worker alive until it is saved. The saved one is replaced only once the whole new one has
+ *  arrived: a connection cut half way used to leave nothing (batch 11A). */
 function keep(event, cacheName, key, res) {
   if (!res || !res.ok) return;
   const copy = res.clone();
   event.waitUntil(
     caches.open(cacheName).then(async (cache) => {
+      await copy.clone().blob();
       await cache.delete(key);
       await cache.put(key, copy);
       if (cacheName === DATA) await trim(cache);

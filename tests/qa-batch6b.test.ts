@@ -59,7 +59,7 @@ describe("insulin", () => {
     for (const s of ["Aspirin 75 mg Soluble Tablets", "Zinc Sulphate Dispersible Tablets 20 mg", "Amoxycillin 250 DT"]) expect(findRelease(s), s).toBe("dispersible");
   });
   it("no insulin carries a release label, and every one carries the caution", () => {
-    expect(insulins.flatMap((x) => x.g[4]).length).toBe(115);
+    expect(insulins.flatMap((x) => x.g[4]).length).toBe(144); // 115 until batch 11A read 29 more (strength per ml, or volume, taken from the name)
     for (const { g } of insulins) expect([g[0], g[2], g[3]]).toEqual([g[0], "immediate", 1]);
   });
   it("so no page offers another insulin as a saving", async () => {
@@ -82,11 +82,11 @@ describe("insulin", () => {
     expect(isNarrowTherapeuticIndex("insulin glargine")).toBe(true);
     expect(isNarrowTherapeuticIndex("metformin")).toBe(false);
   });
-  it("older links to the 38 that changed file still open", async () => {
+  it("older links to the 90 that changed file (38 in 6B, more in 11A) still open", async () => {
     const { moved } = json<MovedFile>("public/data/moved.json");
     expect((await reader.product("br-nosuch", "a1"))).toBeNull();
     const ids = insulins.flatMap((x) => x.g[4].map((i) => i[0])).filter((id) => id in moved);
-    expect(ids).toHaveLength(38);
+    expect(ids).toHaveLength(90);
     for (const id of ids) expect((await reader.product(id, moved[id] === "vd" ? "aa" : "vd"))?.product.id).toBe(id);
   });
 });

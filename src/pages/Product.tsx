@@ -3,16 +3,19 @@ import { Link, useParams } from "react-router-dom";
 import { FormBadge } from "../components/FormBadge";
 import { HeldNote } from "../components/HeldNote";
 import { LoadFailed } from "../components/LoadFailed";
-import { TierView, priceStatusText, sourceLabel } from "../components/TierView";
+import { TierView, mixedDates, priceStatusText, sourceLabel } from "../components/TierView";
 import { AdviceNote } from "../components/AdviceNote";
 import { shardOf } from "../lib/canonical";
 import { compareGroup } from "../lib/compare";
 import { unitName, useT } from "../lib/i18n";
 import { packText } from "../lib/localText";
+import { pmbiAsOf } from "../lib/data";
 import { rupees, rupeesPerUnit } from "../lib/money";
 import { addToList } from "../lib/myList";
 import { ingredientsFromDescriptor } from "../lib/pharmacistCard";
+import { priceMonth } from "../lib/priceStatus";
 import { shards } from "../lib/shards";
+import { monthLabel } from "../lib/sources";
 import { useAsync } from "../lib/useAsync";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
@@ -72,6 +75,10 @@ export default function ProductPage() {
       [...c.tier2, ...c.tier3.janAushadhi, ...c.tier3.chains].some((a) => (a.unusuallyCheap || a.conflictRange) && a.product.unitPrice !== null && a.product.unitPrice < best.product.unitPrice!),
   );
 
+  // how old the figure is, right beside it: most are two prices of 2022
+  const month = priceMonth(product, pmbiAsOf()) ?? "";
+  const savingDate = best && (mixedDates(t, product, best.product) ?? t("product.savingDate", { month: monthLabel(month, t.lang) }));
+
   return (
     <div className="stack" data-testid="product-page">
       <p className="small"><Link to="/">← {t("nav.search")}</Link></p>
@@ -119,7 +126,7 @@ export default function ProductPage() {
           <span className="figure" data-testid="saving-percent">{best.savingPercent}%</span>
           {/* one text column beside the figure: however many lines are added, none can slip into the figure's column */}
           <div className="best-deal-text">
-          <p><strong>{t("product.less", { unit })}</strong></p>
+          <p><strong>{t("product.less", { unit })}</strong> <span data-testid="saving-date">{savingDate}</span></p>
           <AdviceNote />
           <p className="small">
             {t("product.bestWith", { name: best.product.name, price: rupeesPerUnit(best.product.unitPrice), unit })} {t("product.allBelow")}

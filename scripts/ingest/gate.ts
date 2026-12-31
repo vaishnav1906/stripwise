@@ -2,7 +2,8 @@
 // equivalence index only when its ingredients, every strength, its form and its pack are read with confidence.
 // Anything less goes to the quarantine log with a reason, and is never offered as an equivalent.
 import { canonicalKey } from "../../src/lib/canonical";
-import { findRelease, findRoute, parseMedicine, SEVERAL_MODIFIED } from "../../src/lib/normalise";
+import { isInsulin } from "../../src/lib/flags";
+import { findRelease, findRoute, insulinPerMl, parseMedicine, SEVERAL_MODIFIED } from "../../src/lib/normalise";
 import { parsePackSize, unitBasis } from "../../src/lib/pack";
 import { corroborate } from "./corroborate";
 import { banFor, loadBanned, type BannedRule } from "./banned";
@@ -53,9 +54,11 @@ export function gateRow(row: SourceRow): GateResult {
     if (/\bOD\b/.test(row.name) && parsed.release === "immediate") reasons.push("AMBIGUOUS_RELEASE");
   }
   // divalproex and mesalazine come in more than one modified-release form: a listing that doesn't say which can't be compared
-  if (parsed.release === "immediate" && ["tablet", "capsule", "granules", "sachet"].includes(parsed.form) && parsed.components.some((c) => SEVERAL_MODIFIED.has(c.salt)) && !reasons.includes("AMBIGUOUS_RELEASE")) {
+  if (parsed.release === "immediate" && ["tablet", "capsule", "granules", "sachet", "other"].includes(parsed.form) && parsed.components.some((c) => SEVERAL_MODIFIED.has(c.salt)) && !reasons.includes("AMBIGUOUS_RELEASE")) {
     reasons.push("AMBIGUOUS_RELEASE");
   }
+  // the catalogue gives an insulin mixture's strength per ml only in its name
+  insulinPerMl(parsed, row.name);
   if (parsed.components.length === 0 || !parsed.components.every((c) => trustworthySalt(c.salt))) reasons.push("AMBIGUOUS_SALT");
   // a combination from a source that may have dropped a third ingredient must be confirmed by the product name
   if (row.compositionMaybeTruncated && parsed.components.length >= 2) {
@@ -66,6 +69,10 @@ export function gateRow(row: SourceRow): GateResult {
   // "Respik Plus" listed as risperidone alone, while "Sizodon Plus" is risperidone + trihexyphenidyl: a single
   // ingredient under a "Plus" name may be a combination the source didn't record
   if (row.composition && row.composition !== row.name && parsed.components.length === 1 && /\bplus\b/i.test(row.name)) {
+    reasons.push("NAME_SUGGESTS_COMBINATION");
+  }
+  // "Xsulin 30/70" recorded as plain insulin: a mixture whose parts the source left out
+  if (row.composition !== row.name && parsed.components.length === 1 && isInsulin(parsed.components[0].salt) && /\b\d\d\/\d\d\b/.test(row.name)) {
     reasons.push("NAME_SUGGESTS_COMBINATION");
   }
   // forms the parser has no exact word for (pessaries, gummies, kits, wafers ...) look like tablets but aren't
@@ -92,7 +99,14 @@ export function gateRow(row: SourceRow): GateResult {
   const key = canonicalKey(parsed);
   if (key === null && !reasons.includes("AMBIGUOUS_SALT") && !reasons.includes("AMBIGUOUS_ROUTE")) reasons.push("MISSING_STRENGTH");
 
-  const pack = unitBasis(parsed, parsePackSize(row.unitSize, parsed.form));
+  const read = parsePackSize(row.unitSize, parsed.form);
+  let pack = unitBasis(parsed, read);
+  if (pack.qty === null && read.containers && parsed.components.every((c) => isInsulin(c.salt))) {
+    // "packet of 3 cartridges", with "3ml" in the name; if the volume isn't given, a price per cartridge, which is never
+    // compared with one per ml
+    const each = Number(row.name.match(/(\d+(?:\.\d+)?)\s*ml\b/i)?.[1]);
+    pack = each > 0 ? { qty: read.containers * each, unit: "ml" } : { qty: read.containers, unit: "vial" };
+  }
   if (pack.qty === null || !(pack.qty > 0)) reasons.push("UNPARSED_PACK");
   // "Merocare 250mg Injection | vial of 250 injections": a pack count equal to the strength, 50 or more, is the
   // strength misread as a count

@@ -94,7 +94,7 @@ export function parsePackSize(unitSize: string, form: Form): PackInfo {
     if (doses && Number(doses[1]) >= 10) return { qty: Number(doses[1]), unit: "dose", basis: "stated" };
     if (doses) return unreadable;
     // rotacaps and respules are one dose each: "30's", "60 s in container", "packet of 30 rotacaps", "2 ml respules"
-    const caps = s.match(new RegExp(String.raw`^(?:(?:${CONTAINER})s? of )?${NUM}\s*(?:'s|’s|s\b|rotacaps?|respules?|capsules?)`));
+    const caps = s.match(new RegExp(String.raw`^(?:(?:${CONTAINER})s? of )?${NUM}\s*(?:'s|’s|s\b|rotacaps?|respules?|capsules?|transpules?|nebulisers?|nexcaps?|instacaps?|redicaps?)`));
     if (caps) return { qty: Number(caps[1]), unit: "dose", basis: "stated" };
     // an inhaled medicine sold as just "2 ml" is a single nebuliser respule
     if (/^\d+(?:\.\d+)?\s*ml\b(?!.*\b(?:bottle|vial)\b)/.test(s)) return { qty: 1, unit: "dose", basis: "stated" };
@@ -129,8 +129,9 @@ export function parsePackSize(unitSize: string, form: Form): PackInfo {
       if (injectable) return { qty: 1, unit: "vial", containers: 1, ...(m.unit === "ml" ? { volumeMl: m.qty } : {}), basis: "stated" };
       // "packet of 1 gm Sachet", "sachet of 5.9 gm Powder": one sachet (the strength is per sachet)
       if ((form === "sachet" || form === "granules" || form === "powder") && /sachet/.test(s)) return { qty: 1, unit: "sachet", basis: "stated" };
-      // "strip of 60 ml Tablet": a solid dose measured in ml or g is a broken label, not a pack size
-      if (form === "tablet" || form === "capsule") return unreadable;
+      // "strip of 60 ml Tablet": a solid dose measured in ml or g is a broken label, not a pack size. Nor is a form we don't
+      // know compared by weight: a soap, a face wash and a mouth paste can hold the same ingredient at the same strength
+      if (form === "tablet" || form === "capsule" || form === "other") return unreadable;
       return { ...m, basis: "stated" };
     }
     if (injectable) return { qty: n, unit: "vial", containers: n, basis: "stated" };

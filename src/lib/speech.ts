@@ -35,6 +35,7 @@ export function comparisonSpeech(lang: Lang, c: Comparison, perDay?: number): st
     const single = c.review.startsWith("single:"); // as in ReviewNote
     parts.push(t("banned.reviewTitle"), t(single ? "banned.singleReviewText" : "banned.reviewText", { notification: c.review.replace(/^single:/, "") }));
   }
+  if (c.noStrength) parts.push(t("tiers.noStrength"));
   if (c.caution.text) {
     parts.push(t("caution.text"));
     if (c.caution.nti) parts.push(t("caution.nti"));

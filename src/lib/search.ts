@@ -31,7 +31,7 @@ export function normaliseQuery(q: string): string {
   return s.replace(/[^a-z0-9%µμ./ ]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
-const FORM_OR_UNIT = /^(?:tablets?|capsules?|syrup|suspension|injection|infusion|drops?|cream|gel|ointment|lotion|solution|sachet|powder|granules|spray|oral|eye|ear|nasal|ophthalmic|opthalmic|otic|topical|vaginal|dental|paediatric|pediatric|kid|junior|strip|bottle|vial|mg|mcg|ml|gm|units?|forte|plus|sr|er|xr|dt|md)$/;
+const FORM_OR_UNIT = /^(?:tablets?|capsules?|syrup|suspension|injection|infusion|drops?|cream|gel|ointment|lotion|solution|sachet|powder|granules|spray|inhalers?|rotacaps?|respules?|oral|eye|ear|nasal|ophthalmic|opthalmic|otic|topical|vaginal|dental|paediatric|pediatric|kid|junior|strip|bottle|vial|mg|mcg|ml|gm|units?|forte|plus|sr|er|xr|dt|md)$/;
 
 type Doc = { id: string; text: string };
 
@@ -129,7 +129,7 @@ export function createSearch(catalog: Medicine[]): SearchIndex {
   const byId = new Map(catalog.map((m) => [m.id, m]));
   const docs: Doc[] = catalog.map((m) => ({
     id: m.id,
-    text: normaliseQuery(`${m.name} ${m.parsed.components.map((c) => c.salt).join(" ")} ${m.group}`),
+    text: normaliseQuery(`${m.name} ${m.parsed.components.map((c) => c.salt).join(" ")} ${m.group}${m.parsed.form === "inhaler" ? " inhaler" : ""}`), // "Salbutamol Inhalation IP" is an inhaler
   }));
   const mini = new MiniSearch<Doc>({
     fields: ["text"],

@@ -10,6 +10,7 @@ import type { Product, ProductGroup } from "./shardTypes";
 import type { Release } from "./types";
 import { conflictingPrices, priceStatus } from "./priceStatus";
 import { listingKey, withoutCopies } from "./brandKey";
+import { isInsulin } from "./flags";
 import { releaseLabel, type ReleaseLabel } from "./releaseLabel";
 import { percentLess } from "./money";
 
@@ -84,6 +85,11 @@ export type StoreRow = {
   savingVsMrp: number | null;
 };
 
+/** An insulin mixture recorded only as its proportions ("30 %"): 40 and 100 IU/ml can't be told apart, so nothing is
+ *  compared with it. One whose strength is known reads "30 % of 100 iu/ml" (insulinPerMl in normalise.ts). */
+export const strengthUnstated = (descriptor: string): boolean =>
+  descriptor.split(" | ")[0].split("; ").some((part) => isInsulin(part.split("=")[0]) && part.endsWith(" %"));
+
 export type Comparison = {
   group: ProductGroup;
   caution: { nti: boolean; modifiedRelease: boolean; text: string | null };
@@ -97,6 +103,8 @@ export type Comparison = {
   bestAnyId: string | null;
   /** the category-ban notification awaiting review, when the group is not compared because of it */
   review: string | null;
+  /** an insulin whose strength per ml the source doesn't state: not compared */
+  noStrength: boolean;
   /** the combination was prohibited and is before the courts: a neutral note, and no online shops (see courtCases.ts) */
   court: CourtCase | null;
   /** Modified release only: the label the comparison is made for (the reference's, or the one typed), null if none */
@@ -190,7 +198,8 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
   // a composition that may fall under a category ban (awaiting a qualified reviewer) is never compared
   // an exact copy of a listing is shown once, and the product's own copy isn't "another brand"
   const brands = withoutCopies(group.products.filter((p) => p.source === "brand" && p.id !== ref?.id && !(ref?.source === "brand" && listingKey(p) === listingKey(ref))));
-  const all = group.review ? [] : [...brands, ...group.products.filter((p) => p.source !== "brand" && p.id !== ref?.id)];
+  const noStrength = strengthUnstated(group.descriptor);
+  const all = group.review || noStrength ? [] : [...brands, ...group.products.filter((p) => p.source !== "brand" && p.id !== ref?.id)];
   const alt = (p: Product) => alternative(p, ref, opts.perDay);
 
   // modified release: only the same release label is "the same"; SR vs XL, ER, PR... is listed apart (see releaseLabel.ts)
@@ -261,6 +270,7 @@ export function compareGroup(group: ProductGroup, referenceId: string | null, op
     bestSavingId,
     bestAnyId,
     review: group.review ?? null,
+    noStrength,
     court: courtCase(group.descriptor.split(" | ")[0].split("; ").map((x) => x.split("=")[0].trim())),
     releaseLabel: label,
     otherRelease,

@@ -1,7 +1,7 @@
 // Merges every data source through the normaliser gate and produces the build reports.
 // Pure (no file access), so the tests can run it on fixtures.
 import { parsePackSize, unitBasis } from "../../src/lib/pack";
-import { parseMedicine } from "../../src/lib/normalise";
+import { DEVICE_GROUP, formOf, parseMedicine } from "../../src/lib/normalise";
 import type { RawRow } from "../build-data";
 import { rowsFromBrandCsv } from "./brands";
 import { ceilingsFromCsv, kendrasFromCsv } from "./extras";
@@ -58,6 +58,7 @@ export function pmbiSourceRows(rows: RawRow[], asOf: string, sourceName: string)
     rowNumber: i + 2,
     name: r.name,
     composition: r.name,
+    formHint: formOf(r.name, r.unitSize, r.group === DEVICE_GROUP),
     unitSize: r.unitSize,
     mrp: r.mrp,
     drugCode: r.drugCode,

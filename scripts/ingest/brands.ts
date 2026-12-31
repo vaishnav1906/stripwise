@@ -3,7 +3,7 @@
 //   brand_name, manufacturer, salt_composition, pack_size_raw, mrp_inr, is_discontinued, source_name, source_date
 //   name, price(₹), Is_discontinued, manufacturer_name, type, pack_size_label, short_composition1, short_composition2
 // Prices from these files are shown as "Listed MRP (as of <dataset date>)": they are not live prices.
-import { findForm } from "../../src/lib/normalise";
+import { findForm, formOf } from "../../src/lib/normalise";
 import { cell, column, money, readTable, shortId, yes } from "./columns";
 import type { SourceKind, SourceRow } from "./types";
 
@@ -46,7 +46,7 @@ export function rowsFromBrandCsv(text: string, opts: CatalogOptions): SourceRow[
     const maker = cell(r, iMaker) || undefined;
     const chain = cell(r, iChain) || opts.chain || chainOf(`${maker ?? ""} ${name}`);
     // the form is in the brand name ("Dolo 650 Tablet") or the pack label ("strip of 15 tablets")
-    const formHint = findForm(`${name} ${unitSize} ${cell(r, iType)}`)?.form;
+    const formHint = findForm(`${name} ${unitSize} ${cell(r, iType)}`)?.form ?? formOf(name, unitSize);
     return {
       source: chain ? "chain" : kind,
       id: `${chain ? "ch" : prefix}-${shortId(`${chain ?? ""}|${name}|${maker ?? ""}|${unitSize}`)}`,

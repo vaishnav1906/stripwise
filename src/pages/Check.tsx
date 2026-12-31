@@ -43,6 +43,7 @@ const FORMS: { value: string; form: Form; route?: Route; label: string; qty: str
   { value: "ointment", form: "ointment", label: "Ointment", qty: "g" },
   { value: "cream", form: "cream", label: "Cream", qty: "g" },
   { value: "gel", form: "gel", label: "Gel", qty: "g" },
+  { value: "inhaler", form: "inhaler", label: "Inhaler", qty: "dose" },
   { value: "powder", form: "powder", label: "Powder or sachet", qty: "sachet" },
 ];
 
@@ -50,7 +51,7 @@ const FORMS: { value: string; form: Form; route?: Route; label: string; qty: str
 const withRoute = (p: ReturnType<typeof parseMedicine>, route?: Route) => (route && !p.route && p.form === "drops" ? { ...p, route } : p);
 
 /** the locale key for each choice's label */
-const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsule", "syrup": "syrup", "suspension": "suspension", "solution": "solution", "drops-eye": "dropsEye", "drops-ear": "dropsEar", "drops-eye-ear": "dropsEyeEar", "drops-nose": "dropsNose", "drops-oral": "dropsOral", "drops": "dropsOther", "injection": "injection", "ointment": "ointment", "cream": "cream", "gel": "gel", "powder": "powder"};
+const FORM_KEY: Record<string, string> = {"tablet": "tablet", "capsule": "capsule", "syrup": "syrup", "suspension": "suspension", "solution": "solution", "drops-eye": "dropsEye", "drops-ear": "dropsEar", "drops-eye-ear": "dropsEyeEar", "drops-nose": "dropsNose", "drops-oral": "dropsOral", "drops": "dropsOther", "injection": "injection", "ointment": "ointment", "cream": "cream", "gel": "gel", "inhaler": "inhaler", "powder": "powder"};
 
 const toNum = (s: string | null) => (s === null || s.trim() === "" || !Number.isFinite(Number(s)) ? NaN : Number(s));
 

@@ -11,7 +11,7 @@ import { asOfText, data } from "../lib/data";
 import { findMatches } from "../lib/match";
 import { formName, groupName, packText, perUnitLabel, priceText } from "../lib/localText";
 import { addToList, removeFromList, updateItem } from "../lib/myList";
-import { describeComposition } from "../lib/normalise";
+import { describeComposition, DEVICE_GROUP } from "../lib/normalise";
 import { buildPrompt, medicineSearches } from "../lib/prompts";
 import { useMyList } from "../lib/useMyList";
 import { useTitle } from "../lib/useTitle";
@@ -49,6 +49,8 @@ export default function MedicinePage() {
     });
   };
 
+  // a needle or a blood pressure monitor has no ingredients to show, look up or ask about, and no prescription schedule
+  const device = m.group === DEVICE_GROUP;
   const composition = describeComposition(m.parsed);
   const issue = `https://github.com/vaishnav1906/stripwise/issues/new?title=${encodeURIComponent(`Wrong match or price: ${m.name}`)}&body=${encodeURIComponent(`Medicine: ${m.name} (${m.id})\n\nWhat looks wrong:\n`)}`;
 
@@ -71,13 +73,17 @@ export default function MedicinePage() {
       {banned && <BannedWarning ban={banned} />}
       {banState === "failed" && <BanUnchecked retry={retryBan} />}
 
-      <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />
+      {!device && <ScheduleNote salts={m.parsed.components.map((c) => c.salt)} form={m.parsed.form} />}
 
       <section className="card" aria-labelledby="official">
         <h2 id="official">{t("med.official")}</h2>
         <dl className="kv">
-          <dt>{t("med.composition")}</dt>
-          <dd>{composition}</dd>
+          {!device && (
+            <>
+              <dt>{t("med.composition")}</dt>
+              <dd>{composition}</dd>
+            </>
+          )}
           <dt>{t("med.pack")}</dt>
           <dd>{packText(t.lang, m.unitSize)}</dd>
           <dt>{t("med.price")}</dt>
@@ -139,10 +145,10 @@ export default function MedicinePage() {
 
       <SimilarList items={matches.similar} />
 
-      <AskAI
+      {!device && <AskAI
         prompt={buildPrompt({ have: `${composition} ${m.parsed.form}`, medicine: m, asOf: asOfText() })}
         searches={medicineSearches(m)}
-      />
+      />}
 
       <p className="small muted">
         {t("med.wrong")}{" "}

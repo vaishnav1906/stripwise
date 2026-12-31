@@ -42,6 +42,12 @@ export function priceStatusText(t: ReturnType<typeof useT>, p: Product): string 
   return t(`price.${priceStatus(p)}`, { month: monthLabel(priceMonth(p, pmbiAsOf()) ?? "", t.lang) });
 }
 
+/** What to say when two prices compared are from different months, else null */
+export function mixedDates(t: ReturnType<typeof useT>, ref: Product, other: Product): string | null {
+  const [a, b] = [ref, other].map((p) => priceMonth(p, pmbiAsOf()) ?? "");
+  return a === b ? null : t("saving.mixedDates", { a: monthLabel(a, t.lang), b: monthLabel(b, t.lang) });
+}
+
 /** What kind of price this is: official and current, hand-checked, historical (not today's), or none */
 function PriceStatusChip({ p }: { p: Product }) {
   const t = useT();
@@ -69,6 +75,7 @@ function Saving({ a, refProduct, badge, noClaim }: { a: Alternative; refProduct:
   if (a.savingPerUnit <= 0) {
     return <p className="small muted">{a.savingPerUnit === 0 ? t("saving.same") : t("saving.more", { amount: rupeesPerUnit(-a.savingPerUnit), unit: u(a.product) })}</p>;
   }
+  const mixed = mixedDates(t, refProduct, a.product);
   return (
     <p className="small saving" data-testid="saving">
       {badge && (
@@ -78,11 +85,7 @@ function Saving({ a, refProduct, badge, noClaim }: { a: Alternative; refProduct:
       )}{" "}
       {t("saving.save", { amount: rupeesPerUnit(a.savingPerUnit), unit: u(a.product), percent: a.savingPercent ?? 0, name: refProduct.name })}
       {a.savingPerMonth !== null && <> · {t("saving.month", { amount: rupees(a.savingPerMonth) })}</>}
-      {priceMonth(a.product, pmbiAsOf()) !== priceMonth(refProduct, pmbiAsOf()) && (
-        <span className="muted" data-testid="mixed-dates">
-          {" "}{t("saving.mixedDates", { a: monthLabel(priceMonth(refProduct, pmbiAsOf()) ?? "", t.lang), b: monthLabel(priceMonth(a.product, pmbiAsOf()) ?? "", t.lang) })}
-        </span>
-      )}
+      {mixed && <span className="muted" data-testid="mixed-dates"> {mixed}</span>}
     </p>
   );
 }
@@ -205,22 +208,28 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
 
       {c.review && <ReviewNote notification={c.review} />}
       {c.court && <CourtNote court={c.court} />}
+      {c.noStrength && (
+        <div className="callout warn" role="note" data-testid="no-strength">
+          <AlertTriangle size={22} aria-hidden="true" />
+          <span>{t("tiers.noStrength")}</span>
+        </div>
+      )}
 
       <ScheduleNote salts={saltsFromDescriptor(group.descriptor)} form={group.form} />
 
       <p className="small muted">
-        {t("tiers.same")} <FormBadge form={group.form} release={group.release} />{" "}
+        {!c.noStrength && t("tiers.same")} <FormBadge form={group.form} release={group.release} />{" "}
         <span data-testid="descriptor">{ingredientsFromDescriptor(group.descriptor).join(" + ")}</span>
       </p>
 
-      <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}{perDay ? ` ${t("common.monthNote")}` : ""}</p>
+      {!c.noStrength && <p className="small muted" data-testid="saving-method" style={{ margin: 0 }}>{t("saving.method", { unit: unitName(t.lang, group.products[0]?.unitType ?? "tablet") })}{perDay ? ` ${t("common.monthNote")}` : ""}</p>}
       {anyUnusual && <p className="small muted" data-testid="unusual-rule" style={{ margin: 0 }}>{t("price.unusualRule")}</p>}
       {anyHigh && <p className="small muted" data-testid="unusual-high-rule" style={{ margin: 0 }}>{t("price.unusualHighRule")}</p>}
       {anyAlternatives && <AdviceNote />}
 
       <ListenButton build={(lang) => comparisonSpeech(lang, c, perDay)} />
 
-      {!anyAlternatives && !unsettled && (
+      {!anyAlternatives && !unsettled && !c.noStrength && (
         <section className="card no-alt stack" data-testid="no-alternatives">
           <h2 style={{ margin: 0 }}>{t("tiers.noAlt")}</h2>
           <p className="small muted" style={{ margin: 0 }}>{t("tiers.noAltWhere", { name: ref?.name ?? ingredientsFromDescriptor(group.descriptor).join(" + ") })}</p>
@@ -276,8 +285,8 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
         </section>
       )}
 
-      {/* under review nothing is compared, so "no other brand" would be untrue */}
-      {!c.review && <section data-testid="tier2">
+      {/* under review, or with no strength stated, nothing is compared, so "no other brand" would be untrue */}
+      {!c.review && !c.noStrength && <section data-testid="tier2">
         <div className="row between">
           <h2 className="tier-title">{ref ? t("tiers.t2") : t("tiers.t2noRef")}{" "}
             <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-2">{t("kinds.k2.title")}</Link></h2>
@@ -307,7 +316,7 @@ export function TierView({ group, referenceId, perDay, releaseLabel }: { group: 
         )}
       </section>}
 
-      {!c.review && <section data-testid="tier3">
+      {!c.review && !c.noStrength && <section data-testid="tier3">
         <h2 className="tier-title">{t("tiers.t3")}{" "}
           <Link to="/#kinds" className="kind-tag" data-testid="kind-tag-3">{t("kinds.k3.title")}</Link></h2>
         {c.tier3.janAushadhi.length + c.tier3.chains.length === 0 ? (

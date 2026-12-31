@@ -11,7 +11,7 @@ const FILLER = new Set(["ki", "ka", "ke", "ko", "dawa", "dawai", "davai", "dava"
   // no product name in the catalogue has any of these words (checked 30 Dec 2026)
   "price", "prices", "cost", "rate", "mrp", "buy", "online", "order", "uses", "used", "substitute", "substitutes", "composition"]);
 /** What a prescription puts before the name ("Tab. Dolo 650", "Syp Calpol"): names have it at the end */
-const FORM_FIRST = /^(?:tabs?|tablets?|caps?|capsules?|syp|syrup|susp|suspension|inj|injection|drops?|oint|ointment|cream|gel)$/;
+const FORM_FIRST = /^(?:tabs?|tablets?|caps?|capsules?|syp|syrup|susp|suspension|inj|injection|drops?|oint|ointment|cream|gel|inhaler|rotacaps?|respules?)$/;
 const UNIT_OR_FORM = /^(?:\d*(?:mg|mcg|ml|gm?|kg|iu|units?)|tabs?|tablets?|caps?|capsules?|syrup|syp|susp|oint|injection|inj|drops?|cream|gel|ointment|suspension|strip|bottle|sachet)$/;
 const CONDITION_ONLY = new Set(["bp", "sugar", "thyroid", "pressure", "blood pressure", "high bp", "low bp", "diabetes"]);
 /** Abbreviation -> the ingredient words the official generic names use */
@@ -212,6 +212,7 @@ const FORM_WORDS: [RegExp, string[]][] = [
   [/^(?:capsules?|caps?)$/, ["capsule"]],
   [/^(?:injections?|inj|vials?|infusions?)$/, ["injection", "infusion"]],
   [/^drops?$/, ["drops"]],
+  [/^(?:inhalers?|rotacaps?|respules?)$/, ["inhaler"]],
   [/^(?:creams?|ointments?|oint|gels?)$/, ["cream", "ointment", "gel"]],
 ];
 
