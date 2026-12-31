@@ -1,7 +1,7 @@
 # Batch 11A: insulin strengths, inhalers, wrong "tablet" labels, and three smaller fixes from the audit of 31 December
 
-Date: 31 December 2026. Branch `qa-batch11a`, cut from the local `main` (`1c3bb0b`, the release record of batch 10A, which is
-not pushed to `main` yet). **Not merged and not released.** It answers the audit of 31 December
+Date: 31 December 2026. Branch `qa-batch11a`, cut from the local `main` (`1c3bb0b`, the release record of batch 10A, which was
+not pushed to `main` then). Released the same day with the owner's approval (last section). It answers the audit of 31 December
 (`dedicated-audit-triage-2026-12-31.md`).
 
 ## What was wrong, and what changed
@@ -74,3 +74,24 @@ is not an improvement: Cipladine Ointment, a known failure, was simply not drawn
 - Whether the offline fix explains the one failed offline check after batch 10A is not known.
 
 The eight bugs listed at the end of the batch 10A report are still open.
+
+## Release
+
+Approved by the owner and released on 31 December 2026. `main` was fast-forwarded from `d9c9998` to `1aa7494`: production deployment
+`dpl_3btst9QB69sC2TdW3mdT4Zdru824`, live by 12:42:43, bundle `index-CuZsVkNy.js` and data digest `6a0530bd` (the tested build). The
+type check, the data guard and 682/682 unit tests passed just before. The release record of batch 10A went out with it.
+
+Live checks, evidence `docs/qa/evidence/LIVE-B11A-*.txt`:
+
+| Suite | Result on the live site |
+|---|---|
+| This batch's checks; batch 10A's | 30/30; 23/23 |
+| Leftover English; loading; truth; safety; clarity; amounts; batch 4B checks; "not found" | 41/41; 26/26; 36/36; 59/59; 37/37; 46/46; 14/14; 3/3 |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Search safety | typos 58/60, then 59/60 when run alone (identical to the local run); Hindi 20/20; Marathi 20/20 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18 in 3 of 3 runs |
+
+The typo that differs between the two runs is "Pariwvae CR", as in batches 8A, 9A and 10A: the test looks once, and the suggestion can
+come later on a busy computer. The journeys and the search 150-set were run only locally.

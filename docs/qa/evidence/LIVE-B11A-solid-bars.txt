@@ -1,0 +1,8 @@
+PASS [desktop, light] header is solid  (largest pixel change 0 of 255)
+PASS [desktop, dark] header is solid  (largest pixel change 0 of 255)
+PASS [mobile, light] header is solid  (largest pixel change 0 of 255)
+PASS [mobile, light] tab bar is solid  (largest pixel change 0 of 255)
+PASS [mobile, dark] header is solid  (largest pixel change 0 of 255)
+PASS [mobile, dark] tab bar is solid  (largest pixel change 0 of 255)
+
+6/6 passed
