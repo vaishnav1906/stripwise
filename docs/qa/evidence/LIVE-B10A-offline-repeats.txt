@@ -1,0 +1,4 @@
+# 31 Dec 2026, live site (d9c9998), phone size, four browsers at a time for 75 s: scenario 2 of e2e/offline.py repeated
+# (open the site, search "paracetamol", "Dolo 650" and "telma 40" online, go offline, search "paracetamol" again)
+runs 64 ok 64 files saved [12]
+not controlled: 0 | warm searches that ended in a message: 0

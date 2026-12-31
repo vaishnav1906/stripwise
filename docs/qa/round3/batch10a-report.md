@@ -1,6 +1,6 @@
 # Batch 10A: bugs found by our own hunt after every live suite had passed
 
-Date: 30 December 2026. Branch `qa-batch10a`, cut from `main` (`e3f8dfc`). Not merged, not deployed.
+Date: 30 December 2026. Branch `qa-batch10a`, cut from `main` (`e3f8dfc`). Released the same day with the owner's approval (last section).
 
 On 30 December every live suite was run again on the live site and passed (`docs/qa/evidence/LIVE-B9A-R2-*.txt`; typos 59/60 as
 before). A separate hunt, reading the code and trying it on the real data and the live site, found 14 bugs those suites miss. The
@@ -64,3 +64,32 @@ computer. No existing test was changed.
 6. A 101st saved medicine is dropped, and a price report that can't be stored fails, both without a message.
 7. After Back in Check, the box and the result show different medicines.
 8. With no Hindi voice, the English summary names the month in Hindi (since batch 9A).
+
+## Release
+
+Approved by the owner and released on 30 December 2026. `main` had moved to `c7b7429` (demo video and screenshots in the README), so
+that was merged into the branch first; no app code differs from the tested build. `main` was then fast-forwarded to `d9c9998`:
+production deployment `dpl_7oD7JQhYKUPBt9AdWW6JH9WvMcxf`, live by 14:56:26, bundle `index-9JjrPIWt.js` (the tested build). The type
+check, the data guard and 660/660 unit tests passed just before.
+
+Live checks, evidence `docs/qa/evidence/LIVE-B10A-*.txt`:
+
+| Suite | Result on the live site |
+|---|---|
+| This batch's checks | 23/23 |
+| Leftover English; loading; truth; safety; clarity; amounts; batch 4B checks; "not found" | 41/41; 26/26; 36/36; 59/59; 37/37; 46/46; 14/14; 3/3 |
+| Browser suite; pages; choices; layout | 488/488; 34/34; 27/27; 182/182 |
+| Search safety | typos 59/60; Hindi 20/20; Marathi 20/20 |
+| Solid bars; security policy; live-lookup safety | 6/6; 21/21; 4/4 |
+| Typing while a search opens; search race | 16/16; 16/16 |
+| Pages offline; offline | 22/22; 18/18, **17/18**, 18/18 |
+
+The run stopped when the desktop app was closed. The search race and the offline suites were therefore run on 31 December, on the
+same deployment. The journeys and the search 150-set were run only locally.
+
+**One offline check failed once.** On the phone size, "paracetamol", searched online before, answered "you may be offline" instead of
+its results. The same steps repeated 64 times on the live site worked 64 times (`LIVE-B10A-offline-repeats.txt`), and it had not
+failed in the earlier runs whose evidence is kept. The cause is not known. The test doesn't check that the first, online search had
+worked, so a dropped connection then would look the same. Reading the code showed a weakness that could also do it, not shown to be
+the cause: when a saved data file is fetched again, the service worker deletes the saved copy before the new one has fully arrived
+(`keep` in `public/sw.js`), so losing the signal at that moment loses the file.
